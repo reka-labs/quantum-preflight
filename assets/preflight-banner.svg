@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" role="img" aria-labelledby="title desc">
+<title id="title">Quantum Preflight — Preparation, not promises.</title><desc id="desc">Orange orbital lines and a geometric flight path over a carbon background, REKA Labs open initiative.</desc>
+<rect width="1200" height="520" rx="26" fill="#141414"/>
+<g stroke="#383838" stroke-width="1" opacity=".55"><path d="M0 80H1200M0 440H1200M80 0V520M1120 0V520"/><path d="M0 260H1200M600 0V520" stroke-dasharray="4 10"/></g>
+<text x="80" y="52" fill="#FB9800" font-family="Arial,sans-serif" font-size="22" font-weight="700" letter-spacing="4">REKA LABS</text>
+<text x="1120" y="52" text-anchor="end" fill="#C2C2C2" font-family="Arial,sans-serif" font-size="17" letter-spacing="2">OPEN INITIATIVE</text>
+<g transform="translate(920 228)" fill="none" stroke="#FB9800" stroke-width="1.6">
+<ellipse rx="72" ry="30" transform="rotate(0)" opacity="0.240"/>
+<ellipse rx="81" ry="34" transform="rotate(12.857)" opacity="0.275"/>
+<ellipse rx="90" ry="38" transform="rotate(25.714)" opacity="0.310"/>
+<ellipse rx="99" ry="42" transform="rotate(38.571)" opacity="0.345"/>
+<ellipse rx="108" ry="46" transform="rotate(51.428)" opacity="0.380"/>
+<ellipse rx="117" ry="50" transform="rotate(64.285)" opacity="0.415"/>
+<ellipse rx="126" ry="54" transform="rotate(77.142)" opacity="0.450"/>
+<ellipse rx="135" ry="58" transform="rotate(89.999)" opacity="0.485"/>
+<ellipse rx="144" ry="62" transform="rotate(102.856)" opacity="0.520"/>
+<ellipse rx="153" ry="66" transform="rotate(115.713)" opacity="0.555"/>
+<ellipse rx="162" ry="70" transform="rotate(128.57)" opacity="0.590"/>
+<ellipse rx="171" ry="74" transform="rotate(141.427)" opacity="0.625"/>
+<ellipse rx="180" ry="78" transform="rotate(154.284)" opacity="0.660"/>
+<ellipse rx="189" ry="82" transform="rotate(167.141)" opacity="0.695"/>
+<circle r="58" fill="#141414" stroke-width="2"/><circle r="76" stroke-dasharray="2 9" stroke="#C1C1C1"/>
+<path d="M-25 8L-7 26L30-22" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g font-family="Arial,sans-serif"><text x="80" y="190" fill="#F5F5F0" font-size="82" font-weight="700" letter-spacing="-3">Quantum</text><text x="80" y="277" fill="#F5F5F0" font-size="82" font-weight="700" letter-spacing="-3">Preflight<tspan fill="#FB9800">.</tspan></text>
+<text x="82" y="334" fill="#FB9800" font-size="31" font-weight="700">Preparation, not promises.</text>
+<text x="82" y="382" fill="#D5D5D5" font-size="22">Helping everyone prepare for a post-quantum future.</text>
+<text x="80" y="479" fill="#B6B6B6" font-size="18" letter-spacing="2">POWERED BY QALIS</text><text x="1120" y="479" text-anchor="end" fill="#B6B6B6" font-size="18">An open initiative by REKA</text></g>
+</svg>
