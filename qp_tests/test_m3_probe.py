@@ -148,6 +148,15 @@ class Arguments(unittest.TestCase):
             self.assertLess(time.time() - t, 5, args)
         self.assertFalse(os.path.exists(log), "OpenSSL was invoked on a usage error")
 
+    def test_explicit_openssl_is_never_replaced(self):
+        # An unsuitable OPENSSL must fail preflight, not fall back to another binary on the machine.
+        log = tempfile.mktemp(prefix="qp-fake-log-")
+        self.addCleanup(lambda: os.path.exists(log) and os.remove(log))
+        code, out, _ = probe("h:443", "--format", "json", env={"FAKE_VERSION": "OpenSSL 3.0.13", "FAKE_LOG": log})
+        self.assertEqual(code, 2)
+        with open(log) as fh:
+            self.assertFalse([l for l in fh if l.startswith("s_client")])
+
     def test_old_or_missing_openssl_is_a_preflight_error(self):
         code, out, err = probe("h:443", "--format", "json", env={"FAKE_VERSION": "OpenSSL 3.0.13 30 Jan 2024"})
         self.assertEqual(code, 2)

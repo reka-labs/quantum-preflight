@@ -100,6 +100,7 @@ START=$SECONDS
 TMPD=""
 OSSL=""
 OSSL_VERSION=""
+OSSL_SOURCE=""
 TRUST_KIND="system"
 TRUST_DIGEST=""
 
@@ -191,13 +192,20 @@ ossl_ok() {  # OpenSSL 3.5 or later (not LibreSSL)
   [ "$major" -gt 3 ] || { [ "$major" -eq 3 ] && [ "$minor" -ge 5 ]; } || return 1
   OSSL_VERSION="$(printf '%s' "$v" | cut -d' ' -f1-2)"
 }
-for c in "${OPENSSL:-}" openssl /opt/homebrew/opt/openssl@3/bin/openssl /usr/local/opt/openssl@3/bin/openssl \
-         /opt/homebrew/bin/openssl /usr/local/bin/openssl /usr/bin/openssl; do
-  [ -n "$c" ] || continue
-  command -v "$c" >/dev/null 2>&1 || continue
-  if ossl_ok "$c"; then OSSL="$c"; break; fi
-done
-[ -n "$OSSL" ] || emit_error "OpenSSL 3.5 or later not found (set OPENSSL=/path/to/openssl)"
+if [ -n "${OPENSSL:-}" ]; then
+  # An explicit choice is honoured exactly: never silently replaced by another binary.
+  ossl_ok "$OPENSSL" && OSSL="$OPENSSL"
+  [ -n "$OSSL" ] || emit_error "the OpenSSL named by OPENSSL is not OpenSSL 3.5 or later"
+  OSSL_SOURCE="OPENSSL environment variable"
+else
+  for c in openssl /opt/homebrew/opt/openssl@3/bin/openssl /usr/local/opt/openssl@3/bin/openssl \
+           /opt/homebrew/bin/openssl /usr/local/bin/openssl /usr/bin/openssl; do
+    command -v "$c" >/dev/null 2>&1 || continue
+    if ossl_ok "$c"; then OSSL="$c"; break; fi
+  done
+  [ -n "$OSSL" ] || emit_error "OpenSSL 3.5 or later not found (set OPENSSL=/path/to/openssl)"
+  OSSL_SOURCE="discovered on this system"
+fi
 
 KEMS="$(bounded 15 "$OSSL" list -kem-algorithms 2>/dev/null || true)"
 group_supported() {
@@ -215,7 +223,9 @@ fi
 if [ -n "$CA_FILE" ]; then
   TRUST_KIND="ca_file"
   [ -e "$CA_FILE" ] || emit_error "CA file not found"
-  [ ! -p "$CA_FILE" ] && [ ! -S "$CA_FILE" ] && [ ! -b "$CA_FILE" ] && [ ! -c "$CA_FILE" ] || emit_error "CA file is not a regular file"
+  if [ -p "$CA_FILE" ] || [ -S "$CA_FILE" ] || [ -b "$CA_FILE" ] || [ -c "$CA_FILE" ]; then
+    emit_error "CA file is not a regular file"
+  fi
   [ -f "$CA_FILE" ] || emit_error "CA file is not a regular file"
   [ -r "$CA_FILE" ] || emit_error "CA file cannot be read"
   [ -s "$CA_FILE" ] || emit_error "CA file is empty"
@@ -309,7 +319,7 @@ classify() {  # offer index, s_client output, exit status
 handshake() {  # offer index
   local i="$1" o="$1" groups="${GROUPS_FOR[$1]}" left per out rc
   local -a args=(s_client -connect "$CONNECT" -brief)
-  [ "$HOST_IS_IP" -eq 1 ] && args+=(-verify_ip "$HOST") || args+=(-servername "$SNI" -verify_hostname "$SNI")
+  if [ "$HOST_IS_IP" -eq 1 ]; then args+=(-verify_ip "$HOST"); else args+=(-servername "$SNI" -verify_hostname "$SNI"); fi
   if [ "$TRUST_KIND" = "ca_file" ]; then args+=(-CAfile "$TMPD/ca.pem" -no-CApath -no-CAstore); fi
   [ -z "$groups" ] || args+=(-groups "$groups")
   left="$(remaining)"
@@ -381,7 +391,7 @@ if [ "$FORMAT" = "json" ]; then
   printf ']}\n}\n'
 else
   trust_text="system trust"; [ "$TRUST_KIND" = "system" ] || trust_text="CA file only ($TRUST_DIGEST)"
-  printf 'Target: %s (identity %s)   %s   Trust: %s   Policy: %s\n\n' "$CONNECT" "$SNI" "$OSSL_VERSION" "$trust_text" "$POLICY"
+  printf 'Target: %s (identity %s)   %s (%s)   Trust: %s   Policy: %s\n\n' "$CONNECT" "$SNI" "$OSSL_VERSION" "$OSSL_SOURCE" "$trust_text" "$POLICY"
   for i in 0 1 2 3; do
     detail="${VER[$i]:+${VER[$i]} }${GRP[$i]}"
     printf '%-15s %s%s%s\n' "${OFFERS[$i]}:" "${OUT[$i]}" "${detail:+ $detail}" "${WHY[$i]:+ ($(clean_line "${WHY[$i]}"))}"
