@@ -54,6 +54,9 @@ class GoRuntime(unittest.TestCase):
     @classmethod
     def tearDownClass(cls):
         m3.LoopbackIntegration.tearDownClass.__func__(cls)
+        for p in cls.procs:
+            if p.stdout:
+                p.stdout.close()
 
     def go_server(self, *args, env=None):
         e = dict(os.environ)

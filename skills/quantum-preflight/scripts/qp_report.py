@@ -10,16 +10,27 @@ assemble   Combine one scanner json-v2 document (optional), any number of probe 
            json-v2 `assessment` report. Nothing is invented: runs, coverage, findings
            and probe results are copied as produced; one evidence record is added per
            probe run. The result is checked with qp_contract before it is written.
+           With a policy registry (the bundled one by default), every policy_refs entry
+           is checked: a missing, draft, superseded or out-of-date entry gives a warning
+           and a limitation labelling that finding "not supported by current policy".
+policy     Check the policy registry against a date: list entries that cannot support a
+           recommendation (draft, superseded or past review_by); exit 1 when any entry is
+           past review_by.
 render     Write a Markdown summary of an assessment report (coverage, TLS results,
            evidence records, risks, limitations) for QUANTUM_SAFE.md.
 
 Usage
   qp_report.py assemble --meta META.json [--scan SCAN.json] [--probe PROBE.json ...] [--out FILE]
+                       [--registry REGISTRY.json] [--as-of YYYY-MM-DD]
+  qp_report.py policy [--registry REGISTRY.json] [--as-of YYYY-MM-DD]
   qp_report.py render REPORT.json
 
 meta JSON (written by the assistant):
   {"assessment": {...}, "capabilities": [...], "approvals": [...], "records": [...],
-   "changes": [...], "session": "s1", "probe_approvals": {"<probe run_id>": "<approval id>"}}
+   "changes": [...], "session": "s1", "probe_approvals": {"<probe run_id>": "<approval id>"},
+   "annotations": {"<finding id>": {"tier": "Q2", "owner": {"kind": "self"},
+                                    "disposition": "hybrid", "policy_refs": ["nist-ir-8547"]}}}
+  Annotations add only those four fields to existing findings; scanner fields are never changed.
 
 Exit codes
   0  report assembled (or rendered) and the contract checks pass
@@ -27,6 +38,7 @@ Exit codes
   2  usage error or unreadable input
 """
 import argparse
+import datetime
 import json
 import os
 import sys
@@ -69,7 +81,52 @@ def probe_record(doc, session):
     return rec
 
 
-def assemble(meta, scan=None, probes=()):
+DEFAULT_REGISTRY = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "references",
+                                "policy-registry.json")
+ANNOTATION_KEYS = ("tier", "owner", "disposition", "policy_refs")
+NOT_SUPPORTED = "not supported by current policy"
+
+
+def entry_problems(registry, as_of):
+    """Map entry ID to a problem string for entries that cannot support a recommendation."""
+    out = {}
+    for e in registry.get("entries", []):
+        if e.get("status") != "current":
+            out[e["id"]] = "entry {} is {}".format(e["id"], e.get("status"))
+        elif e.get("review_by", "") < as_of:
+            out[e["id"]] = "entry {} was due for review on {}".format(e["id"], e["review_by"])
+    return out
+
+
+def policy_labels(findings, registry, as_of):
+    """Return (warnings, limitations) for findings whose policy references are not current."""
+    ids = {e["id"] for e in registry.get("entries", [])}
+    problems = entry_problems(registry, as_of)
+    warnings, limits = [], []
+    for f in findings:
+        for ref in f.get("policy_refs", []):
+            why = "entry {} is not in registry {}".format(ref, registry.get("registry_version")) if ref not in ids \
+                else problems.get(ref)
+            if why:
+                warnings.append("finding {} cites {}: {}".format(f["id"], ref, why))
+                limits.append("Finding {}: {} ({}).".format(f["id"], NOT_SUPPORTED, why))
+    return warnings, limits
+
+
+def annotate(findings, annotations):
+    by_id = {f["id"]: f for f in findings}
+    for fid, ann in annotations.items():
+        if fid not in by_id:
+            raise ValueError("annotation for unknown finding {}".format(fid))
+        extra = set(ann) - set(ANNOTATION_KEYS)
+        if extra:
+            raise ValueError("annotation for {} may set only {}; got {}".format(fid, ", ".join(ANNOTATION_KEYS),
+                                                                           ", ".join(sorted(extra))))
+        by_id[fid].update(ann)
+
+
+def assemble(meta, scan=None, probes=(), registry=None, as_of=None, warnings=None):
+    """Build the assessment report. Policy warnings, if any, are appended to `warnings`."""
     session = meta.get("session", "session-1")
     runs, records = [], []
     if scan is not None:
@@ -89,7 +146,15 @@ def assemble(meta, scan=None, probes=()):
         runs.append(probe_run(doc, approvals_for.get(doc["run"]["run_id"])))
         records.append(probe_record(doc, session))
     # The assistant may add inferred or user-reported findings; observed ones come only from runs.
-    findings = findings + [f for f in meta.get("findings", []) if f.get("source") != "observed"]
+    findings = [dict(f) for f in findings] + [f for f in meta.get("findings", []) if f.get("source") != "observed"]
+    annotate(findings, meta.get("annotations", {}))
+    if registry is not None:
+        found, limits = policy_labels(findings, registry, as_of or datetime.date.today().isoformat())
+        if limits:
+            meta = dict(meta, assessment=dict(meta["assessment"],
+                                              limitations=list(meta["assessment"].get("limitations", [])) + limits))
+        if warnings is not None:
+            warnings.extend(found)
     report = {"schema_version": "2.0", "profile": "assessment", "runs": runs, "coverage": coverage,
               "suppressions": suppressions, "findings": findings,
               "records": records + meta.get("records", []), "assessment": meta["assessment"],
@@ -103,6 +168,19 @@ def assemble(meta, scan=None, probes=()):
         counts[f["severity"]] += 1
     report["summary"] = counts  # always recomputed from the findings (SR-V5)
     return report
+
+
+def policy_report(registry, as_of):
+    """Exit status 1 only when an entry is past review_by (the registry needs a person to
+    re-check sources). Draft and superseded entries are listed: they cannot support a
+    recommendation, but recording them is correct (for example, a standard not yet final)."""
+    problems = entry_problems(registry, as_of)
+    overdue = [e["id"] for e in registry.get("entries", []) if e.get("review_by", "") < as_of]
+    lines = ["Registry {} (reviewed {}), checked against {}: {} entries, {} past review, {} cannot support a "
+             "recommendation.".format(registry.get("registry_version"), registry.get("reviewed"), as_of,
+                                      len(registry.get("entries", [])), len(overdue), len(problems))]
+    lines += ["- {}: {}".format(k, v) for k, v in sorted(problems.items())]
+    return lines, bool(overdue)
 
 
 def _md(s):
@@ -122,6 +200,23 @@ def render(report):
            "links not followed {} · excluded subtrees {}".format(cov["status"], c["examined"], c["header_inspected"],
                                                                c["skipped"], c["suppressed"], c["unreadable"],
                                                                c["link_not_followed"], c["excluded_subtree"]), ""]
+    caps = report.get("capabilities", [])
+    out += ["### What could be done here", ""]
+    if caps:
+        out += ["| Capability | State | Scope | Evidence |", "|---|---|---|---|"]
+        out += ["| {} | {} | {} | {} |".format(c["flag"], c["state"], _md(c["scope"]), _md(c["evidence"])) for c in caps]
+    else:
+        out.append("No capabilities were checked (learn mode, or none recorded).")
+    out.append("")
+    sup = report.get("suppressions", [])
+    out += ["### Suppressions", ""]
+    if sup:
+        out += ["Suppression is not risk acceptance.", "", "| Scope | Source | Reason | Owner | Expiry |", "|---|---|---|---|---|"]
+        out += ["| {} | {} | {} | {} | {} |".format(_md(x["scope"]), x["source"], _md(x.get("reason") or "not given"),
+                                                 _md(x["owner"]), _md(x["expiry"])) for x in sup]
+    else:
+        out.append("None.")
+    out.append("")
     if cov["status"] == "not_examined":
         out += ["No repository content was examined in this assessment. Findings come from what was supplied or reported.", ""]
     probes = [r for r in report["runs"] if r["kind"] == "probe"]
@@ -161,15 +256,40 @@ def main(argv=None):
     a.add_argument("--scan")
     a.add_argument("--probe", action="append", default=[])
     a.add_argument("--out")
+    a.add_argument("--registry", default=DEFAULT_REGISTRY)
+    a.add_argument("--as-of")
+    pol = sub.add_parser("policy")
+    pol.add_argument("--registry", default=DEFAULT_REGISTRY)
+    pol.add_argument("--as-of")
     r = sub.add_parser("render")
     r.add_argument("report")
     args = p.parse_args(argv)
     if not args.cmd:
         p.print_usage(sys.stderr)
         return 2
+    as_of = getattr(args, "as_of", None) or datetime.date.today().isoformat()
+    if getattr(args, "as_of", None):
+        try:
+            datetime.date.fromisoformat(args.as_of)
+        except ValueError:
+            sys.stderr.write("error: --as-of must be a date in the form YYYY-MM-DD\n")
+            return 2
+    warnings = []
     try:
+        if args.cmd == "policy":
+            registry = _load(args.registry)
+            _, errors = qp_contract.check(registry)
+            if errors:
+                for e in errors:
+                    sys.stderr.write("invalid: {}\n".format(qp_contract_clean(e)))
+                return 1
+            lines, stale = policy_report(registry, as_of)
+            sys.stdout.write("\n".join(lines) + "\n")
+            return 1 if stale else 0
         if args.cmd == "assemble":
-            report = assemble(_load(args.meta), _load(args.scan) if args.scan else None, [_load(x) for x in args.probe])
+            registry = _load(args.registry) if args.registry else None
+            report = assemble(_load(args.meta), _load(args.scan) if args.scan else None,
+                              [_load(x) for x in args.probe], registry, as_of, warnings)
         else:
             report = _load(args.report)
     except (OSError, ValueError, KeyError) as exc:
@@ -180,6 +300,8 @@ def main(argv=None):
         for e in errors or ["not an assessment report"]:
             sys.stderr.write("invalid: {}\n".format(qp_contract_clean(e)))
         return 1
+    for w in warnings:
+        sys.stderr.write("warning: {}\n".format(qp_contract_clean(w)))
     text = json.dumps(report, indent=2) + "\n" if args.cmd == "assemble" else render(report)
     if args.cmd == "assemble" and args.out:
         with open(args.out, "w", encoding="utf-8") as fh:

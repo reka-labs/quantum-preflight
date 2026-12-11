@@ -405,7 +405,7 @@
     {
       "path": "skills/quantum-preflight/SKILL.md",
       "before_sha256": "40ec903b9e9efa4dbb476244a58b85ef529034dbb3a884ef1f614af55f07eff3",
-      "after_sha256": "7c0826b3a1ea1d81d1cee8c9a97e8fdd5f7f0fb7fb935263184623b0641a31e4",
+      "after_sha256": "af4bae97a6428295d6ac4119ef11b3e326ad3b888c29f0429d73cde801524de1",
       "label": "WP4.2 instructions; WP4.6 rename; DEV-01",
       "requirement": "QP-IF-CAP, QP-IF-APPROVAL, QP-QA-01 to QP-QA-16, QP-PAR-U43",
       "reason": "QALIS operating section (modes, capability detection, action catalogue, human-only and never actions, evidence and claims, policy registry); DEV-01 wording in rule 1 and step 4; json-v2, probe and qp_report usage; name quantum-preflight. Upstream workflow steps 0 to 10 are kept."
@@ -445,7 +445,7 @@
     {
       "path": "skills/quantum-preflight/references/report-template.md",
       "before_sha256": "c860d65c0a0674366bbc5d45a6a12b02867de1fc5633fc58aba6469fa53ec739",
-      "after_sha256": "efe83ee96345a0ea5b9ac43578ae2edbedafc25d942f5b4195746bfcd075d0b4",
+      "after_sha256": "d061c5a1b6e495f45d5fa4a4937366d71f83838d5f5beb5ccad4c3f161a7e42a",
       "label": "WP4.3 report",
       "requirement": "QP-IF-REPORT",
       "reason": "IR 8547 reference corrected; coverage, assessment, tier, owner, source, risk decisions and assessment record sections added."

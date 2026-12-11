@@ -2,10 +2,10 @@
 
 Write this file at the project root. Be concrete (`file:line`, versions, config keys), honest about what is not done, and never include secret values (key names/ARNs/paths are fine; values are not).
 
-Alongside it, keep the machine-readable record: assemble `quantum-preflight-report.json` with `scripts/qp_report.py assemble` (scanner run, probe runs and your assessment data) and paste the output of `scripts/qp_report.py render` under **Assessment record**. If assembly reports a contract error, fix the inputs; never edit the evidence to make it pass. Use the result words Pass, Fail, Partial, Not run and Unsupported, and say who verified what (`independence` in the record): an AI role in a separate session is not a human review.
+Alongside it, keep the machine-readable record: assemble `quantum-preflight-report.json` with `scripts/qp_report.py assemble` (scanner run, probe runs and your assessment data) and use the output of `scripts/qp_report.py render` as the **Assessment record** section. If assembly reports a contract error, fix the inputs; never edit the evidence to make it pass. Use the result words Pass, Fail, Partial, Not run and Unsupported, and say who verified what (`independence` in the record): an AI role in a separate session is not a human review.
 
 ```markdown
-# Quantum-safe status
+# Post-quantum readiness status
 
 _Last updated: <YYYY-MM-DD> · Mode: <migration of existing app | new project baseline>_
 
@@ -18,6 +18,7 @@ _Last updated: <YYYY-MM-DD> · Mode: <migration of existing app | new project ba
 - **Agility:** <e.g. "All crypto goes through src/crypto/; outputs carry version + algorithm ID + key ID; writer algorithms set in config/crypto.yaml.">
 - **Coverage:** <complete | partial (why) | not examined>, from the scanner's coverage ledger. Exit 0 from the scanner does not mean complete coverage.
 - **Assessment:** mode <learn | assess | plan | migrate | verify | maintain>, intensity <quick | standard>, policy registry <version, reviewed date>.
+- **What I could do here:** <capabilities checked, e.g. "read the repository and ran the scanner; no network">. Missing evidence is labelled missing, never filled in.
 
 Not claimed: <state plainly what is still classical, e.g. "Public TLS certificates and JWT signatures remain classical.">
 
@@ -66,7 +67,7 @@ Only a person can accept a risk. Blocked items include *Blocked: requires expert
 
 ## Assessment record
 
-<Output of `scripts/qp_report.py render quantum-preflight-report.json`: coverage, TLS checks per target and policy, evidence records with result and independence, risk decisions, limitations and which protections were enforced by tools versus advisory.>
+<Replace this section, heading included, with the output of `scripts/qp_report.py render quantum-preflight-report.json`: coverage, TLS checks per target and policy, evidence records with result and independence, risk decisions, limitations and which protections were enforced by tools versus advisory.>
 
 ## Data migration
 
