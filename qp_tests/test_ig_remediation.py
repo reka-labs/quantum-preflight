@@ -255,16 +255,18 @@ class R10Consistency(Base):
         self.assertTrue(self.assemble_errors(m))
 
     def test_meta_cannot_override_probe_aggregate(self):
-        failing = copy.deepcopy(self.probe)
-        failing["aggregate"].update({"satisfied": False, "exit_code": 1, "reasons": ["hybrid: hybrid-only offer trust_failure"]})
-        failing["offers"][1].update({"outcome": "trust_failure", "chain_verified": False, "identity_verified": None})
-        report = qp_report.assemble(self.meta(), self.scan, [failing]) if not qp_contract.full_check(
-            failing)[1] else None
-        if report is None:
-            self.skipTest("could not build a consistent failing probe fixture")
+        """A probe run whose policy is not met (exit 1) yields a Fail record; changing that
+        record to Pass is rejected (SR-V3)."""
+        with open(os.path.join(ig.SCHEMAS, "examples", "valid", "probe-indeterminate-with-peer-exit1.json"),
+                  encoding="utf-8") as fh:
+            failing = json.load(fh)
+        self.assertEqual(qp_contract.full_check(failing)[1], [])
+        report = qp_report.assemble(ig.meta([failing["run"]["run_id"]]), self.scan, [failing])
+        self.assertEqual(qp_contract.full_check(report)[1], [])
         rec = [r for r in report["records"] if r["kind"] == "probe"][0]
         self.assertEqual(rec["result"], "Fail")
         rec["result"] = "Pass"
+        rec.pop("reason", None)
         self.assertTrue([e for e in qp_contract.full_check(report)[1] if "SR-V3" in e])
 
     def test_altered_probe_document_rejected(self):
