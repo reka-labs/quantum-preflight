@@ -1,6 +1,6 @@
 # M4 evidence: references, skill and sample applications
 
-**Status: automated exit criteria met; M4 exit blocked only on human reviews.** CI run {RUN} (commit {SHA}): all {JOBS} jobs passed. The M4 exit in SPECIFICATION section 17 also needs records that only a person can make: the first-time-user usability review (H-09), the H-04 guidance review and the H-08 review of the new registry entries. Those are **pending**, and no automated result stands in for them. "Passed" means the named check ran and passed in the stated environment. Nothing here is a security review or certification.
+**Status: automated exit criteria met; M4 exit blocked only on human reviews.** CI run 48717354015 (commit ed61b71): all 15 jobs passed. The M4 exit in SPECIFICATION section 17 also needs records that only a person can make: the first-time-user usability review (H-09), the H-04 guidance review and the H-08 review of the new registry entries. Those are **pending**, and no automated result stands in for them. "Passed" means the named check ran and passed in the stated environment. Nothing here is a security review or certification.
 
 ## Implementation summary
 
@@ -29,12 +29,24 @@
 
 Local results (Linux, 2026-12-11): upstream 49 OK; Quantum Preflight 147 OK with 2 skipped (Windows-only junction case and one POSIX-user case); samples 15 and 3 OK; Python 3.9 rerun of the M4 and IG files OK with ResourceWarnings as errors.
 
+### CI run 48717354015 (ed61b71): all 15 jobs passed
+
+| Job | Environment observed | Result |
+| --- | --- | --- |
+| baseline ubuntu py3.11, py3.13; container py3.9; macos-15 py3.9, py3.13; windows-2025 py3.9, py3.13 | macOS with GNU bash 3.2.57 | Upstream 49 OK in every job; Quantum Preflight 147 tests OK. Skips are the loopback and Go tests (run in the integration job), the schema layer where jsonschema is absent, platform-specific cases, and on Windows the Bash probe |
+| offline (`--network none`) | python:3.13-slim-bookworm, pinned digest | 49 OK; 147 OK (16 skipped) |
+| TLS loopback integration | alpine:3.22, pinned digest; OpenSSL 3.5.10 (1 Dec 2026); Go 1.24.13; Node 22.24.0 with OpenSSL 3.5.10 | Probe 29 OK; Go scenario 5 OK; Node end to end 3 pass, 0 fail |
+| sample applications | ubuntu-24.04, Python 3.13, cryptography 51.0.1 | 15 OK |
+| Claude Code plugin smoke test | ubuntu-24.04, `@anthropic-ai/claude-code@2.1.345` in a local prefix | smoke: ok |
+| shared contract | jsonschema 4.26.0 | 16 valid, 76 invalid as expected, 990-row truth table; contract and registry tests OK |
+| shell (3) | ShellCheck 0.9.0 on Linux | Pass |
+
 ### Dated Claude Code smoke record (final-name package)
 
 | Date | Where | Claude Code | Steps | Result |
 | --- | --- | --- | --- | --- |
 | 2026-12-11 | Local Linux, throwaway `CLAUDE_CONFIG_DIR` and `HOME` | 2.1.345 | validate, marketplace add (local checkout), install `quantum-preflight@quantum-preflight`, list, details | Validation passed; installed and enabled at user scope; component inventory lists one skill, `quantum-preflight` |
-| 2026-12-11 | CI job "Claude Code plugin smoke test", ubuntu-24.04 | 2.1.345 (pinned npm package) | Same script | Pass (run {RUN}) |
+| 2026-12-11 | CI job "Claude Code plugin smoke test", ubuntu-24.04 | 2.1.345 (pinned npm package) | Same script | Pass (run 48717354015) |
 
 The plugin loader discovered and parsed the skill. Invoking the skill inside an authenticated model session was not run: it needs a signed-in session, which this work does not use. That step belongs to the usability review below.
 
@@ -44,7 +56,8 @@ The plugin loader discovered and parsed the skill. Invoking the skill inside an 
 | --- | --- | --- |
 | 48715499936 (push), 48715520709 (PR) | e634326 | Windows failed: the registry test used OS path separators as keys. Fixed in abdb954. Plugin smoke test, samples and the Node end-to-end test passed on their first run. |
 | 48715804140 | abdb954 | All jobs passed, including the Go scenario in the Alpine OpenSSL 3.5 job |
-| {RUN} | {SHA} | All {JOBS} jobs passed |
+| 48716649209 | ce481e9 | Golden report test failed in every baseline job and the offline job: the fixture had counted cache directories left by local sample runs. Fixed in ed61b71 (the builder scans a clean copy). |
+| 48717354015 | ed61b71 | All 15 jobs passed |
 
 ## Requirement coverage
 

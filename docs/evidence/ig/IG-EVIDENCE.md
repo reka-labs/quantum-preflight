@@ -1,6 +1,6 @@
 # Integration gate evidence: combined report
 
-**Status: exit criteria met** on CI run {RUN} (commit {SHA}, all {JOBS} jobs passed). "Passed" means the named check ran and passed in the stated environment.
+**Status: exit criteria met** on CI run 48717354015 (commit ed61b71, all 15 jobs passed). "Passed" means the named check ran and passed in the stated environment.
 
 ## Implementation summary
 
