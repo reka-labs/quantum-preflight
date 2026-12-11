@@ -33,6 +33,10 @@ On Windows the probe input comes from a contract example because the Bash probe 
 | Blocking: change to legacy JSON | Legacy envelope test; M1 differential | None found |
 | Blocking: leak in combined output | Combined privacy test | None found |
 
+## Carried over from M2
+
+The Windows junction test (`TS03WindowsJunction`, AT-TS-03-h), added after the M2 run, ran and passed on windows-2025 with Python 3.9 and 3.13 in run 48717354015: a junction inside the scan root is not followed and nothing outside the root is read. This closes the M2 open item.
+
 ## Limitations
 
 - Redaction is tested against recognised secret forms and planted canaries; it cannot recognise every secret format.
