@@ -40,7 +40,7 @@ while [ $# -gt 0 ]; do
   case "$1" in
     -h|--help) usage ;;
     --servername)
-      [ $# -ge 2 ] && [ -n "$2" ] && [ "${2#-}" = "$2" ] || die_usage "--servername needs a value"
+      if [ $# -lt 2 ] || [ -z "$2" ] || [ "${2#-}" != "$2" ]; then die_usage "--servername needs a value"; fi
       SNI="$2"; shift 2 ;;
     --also-p384) ALSO_P384=1; shift ;;
     --policy)
@@ -48,7 +48,7 @@ while [ $# -gt 0 ]; do
       case "$2" in transitional|strict) POLICY="$2" ;; *) die_usage "--policy must be transitional or strict" ;; esac
       shift 2 ;;
     --ca-file)
-      [ $# -ge 2 ] && [ -n "$2" ] || die_usage "--ca-file needs a value"
+      if [ $# -lt 2 ] || [ -z "$2" ]; then die_usage "--ca-file needs a value"; fi
       CA_FILE="$2"; shift 2 ;;
     --format)
       [ $# -ge 2 ] || die_usage "--format needs a value"
@@ -68,7 +68,7 @@ elif [[ "$TARGET" =~ ^([A-Za-z0-9._-]+)(:([0-9]+))?$ ]]; then
 else
   die_usage "expected HOST[:PORT]"
 fi
-[[ "$PORT" =~ ^[0-9]{1,5}$ ]] && [ "$PORT" -ge 1 ] && [ "$PORT" -le 65535 ] || die_usage "port must be 1 to 65535"
+if ! [[ "$PORT" =~ ^[0-9]{1,5}$ ]] || [ "$PORT" -lt 1 ] || [ "$PORT" -gt 65535 ]; then die_usage "port must be 1 to 65535"; fi
 [ -n "$SNI" ] || SNI="$HOST"
 if [ -n "${QP_PROBE_DEADLINE_SECONDS:-}" ]; then  # may only lower the total deadline
   [[ "$QP_PROBE_DEADLINE_SECONDS" =~ ^[0-9]+$ ]] || die_usage "QP_PROBE_DEADLINE_SECONDS must be a whole number"
@@ -103,14 +103,13 @@ OSSL_VERSION=""
 TRUST_KIND="system"
 TRUST_DIGEST=""
 
-# shellcheck disable=SC2329  # invoked by the traps below
+# shellcheck disable=SC2317,SC2329  # invoked by the traps below
 cleanup() {
+  # Background jobs are the timer processes themselves (timeout forwards the signal to
+  # OpenSSL; under perl, the job is OpenSSL), so no helper such as pkill is needed.
   local pids p
   pids="$(jobs -p 2>/dev/null || true)"
-  for p in $pids; do
-    pkill -TERM -P "$p" 2>/dev/null || true  # the OpenSSL process under timeout or perl
-    kill -TERM "$p" 2>/dev/null || true
-  done
+  for p in $pids; do kill -TERM "$p" 2>/dev/null || true; done
   [ -z "$TMPD" ] || rm -rf "$TMPD"
 }
 trap cleanup EXIT
@@ -174,12 +173,13 @@ print_offers_json() {
 TMPD="$(mktemp -d 2>/dev/null)" || { TMPD=""; emit_error "cannot create a private temporary directory"; }
 chmod 700 "$TMPD"
 if command -v timeout >/dev/null 2>&1; then
-  bounded() { local s="$1"; shift; timeout -k 2 "$s" "$@"; }
+  TIMER=(timeout -k 2)
 elif command -v perl >/dev/null 2>&1; then
-  bounded() { local s="$1"; shift; perl -e 'alarm shift @ARGV; exec @ARGV or exit 127' "$s" "$@"; }
+  TIMER=(perl -e 'alarm shift @ARGV; exec @ARGV or exit 127')
 else
   emit_error "no time-limit mechanism (timeout or perl) is available; the probe will not run unbounded"
 fi
+bounded() { local s="$1"; shift; "${TIMER[@]}" "$s" "$@"; }
 
 remaining() { echo $((DEADLINE - (SECONDS - START))); }
 
@@ -319,7 +319,7 @@ handshake() {  # offer index
   per=$PER_OFFER; [ "$left" -lt "$per" ] && per="$left"
   # Run as a background job and wait: a trap can interrupt `wait`, so SIGINT and
   # SIGTERM stop the probe and its children promptly (TS-09 cleanup).
-  bounded "$per" "$OSSL" "${args[@]}" </dev/null >"$TMPD/out.$i" 2>&1 &
+  "${TIMER[@]}" "$per" "$OSSL" "${args[@]}" </dev/null >"$TMPD/out.$i" 2>&1 &
   wait "$!"; rc=$?
   out="$(cat "$TMPD/out.$i")"
   classify "$o" "$out" "$rc"
