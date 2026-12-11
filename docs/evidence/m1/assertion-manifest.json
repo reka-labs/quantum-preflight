@@ -869,5 +869,14 @@
       "source_sha256": "f4b4ad404d13500259fa43b18c77fb53ebecc8d46f3e06bfd144802200f2a5ba"
     }
   ],
-  "adaptations": []
+  "adaptations": [
+    {
+      "test": "test_long_reference_files_have_contents",
+      "suite": "test_skill_package",
+      "label": "WP4.1, Appendix B section B1",
+      "diff": "+                if not fn.endswith(\".md\"):  # Quantum Preflight adaptation: Markdown only (JSON registry has a schema test)\n+                    continue",
+      "assertions_changed": "none; the loop now skips non-Markdown files before the unchanged assertIn",
+      "reason": "JSON policy registry under references/ (SPEC section 9); replaced by a schema and semantic test for the registry"
+    }
+  ]
 }

@@ -45,7 +45,7 @@ Use stable, explicit, lowercase IDs. Suggested registry:
 |---|---|
 | `aes256gcm` | AES-256-GCM, 96-bit random nonce, 128-bit tag |
 | `chacha20poly1305` | ChaCha20-Poly1305 (IETF) |
-| `mlkem768x25519` | Hybrid KEM ML-KEM-768 + X25519 (state which construction: `xwing`, `hpke-<suite>`, or `app-combiner-v1`) |
+| `mlkem768x25519` | Hybrid KEM ML-KEM-768 + X25519 from a library (state which: `xwing` or `hpke-<suite>`). A self-assembled combiner is blocked (DEV-01; see "Hybrid KEM without a library hybrid") |
 | `mlkem1024p384` | Hybrid KEM ML-KEM-1024 + P-384 |
 | `rsaoaep256` | RSA-OAEP-SHA-256 (legacy, read-only) |
 | `mldsa65`, `mldsa87` | ML-DSA |
@@ -99,7 +99,14 @@ crypto:
 
 ## Hybrid KEM without a library hybrid
 
-Prefer, in order: a library hybrid KEM (HPKE with an ML-KEM hybrid suite, X-Wing, `MLKEM768-X25519` in Node WebCrypto, Go `crypto/hpke`, BoringSSL/AWS-LC hybrid APIs) → pure ML-KEM-768 from a vetted library if a policy allows → the construction below.
+Prefer, in order: a library hybrid KEM (HPKE with an ML-KEM hybrid suite, X-Wing, `MLKEM768-X25519` in Node WebCrypto, Go `crypto/hpke`, BoringSSL/AWS-LC hybrid APIs) → pure ML-KEM-768 from a vetted library if a policy allows → keep the classical path behind the algorithm ID with `TODO(pqc)` until a library hybrid exists.
+
+**Blocked for the assistant (Quantum Preflight DEV-01).** Combining ML-KEM and X25519 yourself is a cryptographic construction. Do not write, adapt or "fix" one, even when asked and even with approval. Record the finding as *Blocked: requires expert cryptographic design*, tell the user why, and offer the safe alternatives above or a request for review by a qualified cryptographer. No setting re-enables this.
+
+<details>
+<summary>Upstream reference, kept for provenance and for qualified human reviewers only</summary>
+
+The text below is unchanged from DrCintas/quantum-safe at bd93c57 (`references/crypto-module.md`, MIT). It is not an instruction to the assistant.
 
 If you must combine ML-KEM and X25519 yourself, do only this, using library primitives, and **mark it for human crypto review** in code (`// SECURITY-REVIEW(pqc): hybrid KEM combiner`) and in the report:
 
@@ -119,6 +126,8 @@ send ct_pq || eph_pk
 - Fixed-length inputs per algorithm ID make concatenation unambiguous; if any input is variable-length, length-prefix it.
 - Use the result only as a key for an AEAD (AES-256-GCM) or as HKDF input for further keys. Never use it directly as a nonce or IV.
 - Add tests: round trip, tampered `ct_pq` fails, tampered `eph_pk` fails, wrong recipient fails.
+
+</details>
 
 ## Anti-patterns
 

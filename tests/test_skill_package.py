@@ -67,6 +67,8 @@ class SkillPackage(unittest.TestCase):
     def test_long_reference_files_have_contents(self):
         for dirpath, _, files in os.walk(os.path.join(SKILL_DIR, "references")):
             for fn in files:
+                if not fn.endswith(".md"):  # Quantum Preflight adaptation: Markdown only (JSON registry has a schema test)
+                    continue
                 body = read(os.path.join(dirpath, fn))
                 if len(body.splitlines()) > 100:
                     self.assertIn("## Contents", body, fn)

@@ -2,6 +2,8 @@
 
 Write this file at the project root. Be concrete (`file:line`, versions, config keys), honest about what is not done, and never include secret values (key names/ARNs/paths are fine; values are not).
 
+Alongside it, keep the machine-readable record: assemble `quantum-preflight-report.json` with `scripts/qp_report.py assemble` (scanner run, probe runs and your assessment data) and paste the output of `scripts/qp_report.py render` under **Assessment record**. If assembly reports a contract error, fix the inputs; never edit the evidence to make it pass. Use the result words Pass, Fail, Partial, Not run and Unsupported, and say who verified what (`independence` in the record): an AI role in a separate session is not a human review.
+
 ```markdown
 # Quantum-safe status
 
@@ -14,14 +16,16 @@ _Last updated: <YYYY-MM-DD> · Mode: <migration of existing app | new project ba
 - **Signatures:** <e.g. "License signing moved to ML-DSA-65 with dual verification. JWTs still RS256 (library lacks ML-DSA) — TODO(pqc).">
 - **Broken-today fixes:** <MD5/SHA-1/3DES/TLS 1.0 removals>
 - **Agility:** <e.g. "All crypto goes through src/crypto/; outputs carry version + algorithm ID + key ID; writer algorithms set in config/crypto.yaml.">
+- **Coverage:** <complete | partial (why) | not examined>, from the scanner's coverage ledger. Exit 0 from the scanner does not mean complete coverage.
+- **Assessment:** mode <learn | assess | plan | migrate | verify | maintain>, intensity <quick | standard>, policy registry <version, reviewed date>.
 
 Not claimed: <state plainly what is still classical, e.g. "Public TLS certificates and JWT signatures remain classical.">
 
 ## Inventory
 
-| # | Location | What | Category | Lifetime | Exposure | Severity | Decision | Status |
-|---|---|---|---|---|---|---|---|---|
-| 1 | | | | | | | | |
+| # | Location | What | Category | Lifetime | Exposure | Severity | Tier | Owner | Source | Decision | Status |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | | | | | | | | | observed / inferred / user-reported | | |
 
 ## What changed
 
@@ -48,9 +52,21 @@ Every `TODO(pqc)` in the code appears in this table.
 | Cloud KMS key `<alias>` | RSA_2048 ENCRYPT_DECRYPT | Symmetric key / PQ key type | Platform | |
 | Third-party API <name> | <what they support> | <ask them for hybrid PQ TLS> | | `check_tls.sh api.vendor.com` |
 
+## Risk decisions
+
+| Risk | Owner role | Decision | Reason | Evidence | Review by | Accepted by (a person) |
+|---|---|---|---|---|---|---|
+| | | fix / accept / defer / blocked / external | | | | |
+
+Only a person can accept a risk. Blocked items include *Blocked: requires expert cryptographic design* where no library hybrid exists.
+
 ## Key rotation steps
 
 <One block per real key, using the template in tokens-certs-signing.md. Steps only; nothing here was executed.>
+
+## Assessment record
+
+<Output of `scripts/qp_report.py render quantum-preflight-report.json`: coverage, TLS checks per target and policy, evidence records with result and independence, risk decisions, limitations and which protections were enforced by tools versus advisory.>
 
 ## Data migration
 
@@ -63,6 +79,7 @@ Every `TODO(pqc)` in the code appears in this table.
 
 ## References
 
-- FIPS 203 / 204 / 205; NIST IR 8547 (final, Oct 2026): deprecate quantum-vulnerable 112-bit public-key algorithms after 2030, disallow after 2035
+- FIPS 203 / 204 / 205 `[nist-fips-203]` `[nist-fips-204]` `[nist-fips-205]`; NIST IR 8547 (final, Oct 2026) `[nist-ir-8547]`: quantum-vulnerable signature and key-establishment algorithms deprecated after 2030 and disallowed after 2035, at any classical strength
+- Policy registry version and review date used for this report (from `references/policy-registry.json`)
 - <Library docs/versions relied on>
 ```

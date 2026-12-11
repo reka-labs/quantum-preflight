@@ -40,7 +40,7 @@ For each confirmed finding record:
 
 Priority = confidentiality (high) × long secrecy lifetime × external exposure, first.
 
-Within the same category, rank 256-bit curves (X25519, P-256, Ed25519, secp256k1) and RSA-2048 above P-384/P-521 and RSA-3072+. The NSA's Dec 2026 advisory flags curves other than P-384/P-521, and NIST IR 8547 deprecates 112-bit-strength algorithms (RSA-2048, P-256) after 2030, earlier than the rest.
+Within the same category, rank 256-bit curves (X25519, P-256, Ed25519, secp256k1) and RSA-2048 above P-384/P-521 and RSA-3072+. The NSA's Dec 2026 advisory flags curves other than P-384/P-521 `[nsa-pp-26-4956]`. NIST IR 8547 sets the same dates for all quantum-vulnerable public-key algorithms, whatever their classical strength: deprecated after 2030, disallowed after 2035 `[nist-ir-8547]`. The ranking reflects the NSA advisory and exposure, not an earlier NIST date.
 
 ## Manual review checklist
 

@@ -1,0 +1,7 @@
+{
+  "name": "qp-sample-node",
+  "private": true,
+  "description": "Disposable Quantum Preflight sample app (tests only). Prepared with AI assistance.",
+  "license": "MIT",
+  "scripts": { "test": "node --test test/sample.test.js" }
+}
