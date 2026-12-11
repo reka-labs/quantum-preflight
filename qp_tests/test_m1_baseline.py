@@ -127,9 +127,11 @@ class GoldenCorpus(unittest.TestCase):
 
 class Differential(unittest.TestCase):
     def test_candidate_matches_snapshot_on_this_platform(self):
-        for name, root, args in differential.scenarios():
-            self.assertEqual(differential.run(differential.SNAPSHOT, root, args),
-                             differential.run(differential.CANDIDATE, root, args), name)
+        # Exit codes must match exactly; stdout may differ only by the named allowances
+        # (differential.ALLOWANCES), each tied to an approved DEV or fix.
+        unexplained, used = differential.compare_adapted(verbose=False)
+        self.assertEqual(unexplained, [])
+        self.assertTrue(used <= set(differential.ALLOWANCES), used)
 
     def test_snapshot_matches_recorded_golden(self):
         diffs = differential.golden_differences(detail=True)

@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# pqc-scan: ignore-file
 """
 pqc_scan.py - read-only inventory of quantum-vulnerable and legacy cryptography.
 
@@ -15,28 +16,42 @@ What it never does
   Matched lines are redacted (long base64/hex runs and key=value secrets) and truncated.
 
 Findings are candidates for human/agent review, not verdicts.
-Files containing the marker "pqc-scan: ignore-file" are skipped (this file has it).
+A file whose first five lines contain the ignore marker as a comment is skipped
+(this file has it on line 2). A marker elsewhere has no effect (DEV-05).
+
+Quantum Preflight changes (MIT, see NOTICE.md): scan-root containment, bounded
+key-header reads, context-aware redaction, a coverage ledger, header markers,
+explicit configuration inputs, resource limits, output sanitisation and the
+json-v2 format. Legacy JSON keeps the upstream five keys; root is "." unless
+--absolute-root is given.
 
 Usage
-  python3 pqc_scan.py [PATH] [--format markdown|json|text] [--include-tests] [--include-docs]
-                      [--include-vendor] [--fail-on critical|high|medium|low|never]
-                      [--max-per-rule N] [--ignore-file FILE]
+  python3 pqc_scan.py [PATH] [--format markdown|json|json-v2|text] [--include-tests]
+                      [--include-docs] [--include-vendor]
+                      [--fail-on critical|high|medium|low|never] [--max-per-rule N]
+                      [--ignore-file FILE | --no-ignore] [--follow-in-root-symlinks]
+                      [--absolute-root] [--legacy-ignore-marker]
 
 Exit codes
-  0  no finding at or above --fail-on (default: never fail)
-  1  at least one finding at or above --fail-on
-  2  usage error
+  0  no finding other than info at or above --fail-on (default: never fail)
+  1  at least one finding other than info at or above --fail-on
+  2  usage error or local input error
+Exit 0 does not establish complete coverage.
 """
 
 import argparse
+import datetime
 import fnmatch
+import hashlib
 import json
 import os
 import re
+import stat
 import sys
-from typing import Dict, Iterable, List, Optional, Pattern, Tuple
+import uuid
+from typing import Dict, List, Optional, Pattern, Tuple
 
-__version__ = "1.0.0"
+__version__ = "2.0.0.dev0"
 
 SEVERITY_ORDER = {"critical": 4, "high": 3, "medium": 2, "low": 1, "info": 0}
 
@@ -93,6 +108,12 @@ ENV_FILE_RE = re.compile(r"^\.env(\..+)?$|^.+\.env$", re.IGNORECASE)
 ENV_SAFE_RE = re.compile(r"\.(example|sample|template|dist|defaults)$", re.IGNORECASE)
 
 MAX_FILE_BYTES = 1_500_000
+MAX_ENTRIES = 500_000          # discovered entries per scan (resource limit)
+MAX_DEPTH = 100                # directory depth below the root (resource limit)
+HEADER_READ_BYTES = 64         # key files: at most the first line, this many bytes (TS-02)
+IGNORE_MAX_BYTES = 1024 * 1024  # explicit and implicit ignore files (TS-04)
+IGNORE_MAX_ENTRIES = 10_000
+IGNORE_MAX_LINE = 4096
 
 # --------------------------------------------------------------------------------------
 # Rules
@@ -478,28 +499,96 @@ DEPENDENCIES = {
 # Redaction
 # --------------------------------------------------------------------------------------
 
-_SECRET_KV = re.compile(
+_SECRET_KEY = re.compile(
     r"(?i)\b([\w.-]*(?:secret|passw(?:or)?d|pwd|token|api[_-]?key|private[_-]?key|access[_-]?key|"
     r"client[_-]?secret|credential|auth[_-]?key|signing[_-]?key|encryption[_-]?key)[\w.-]*)"
-    r"(\s*[:=]\s*|\"\s*:\s*)([\"']?)([^\"'\s,;}]+)"
+    r"((?:\\?[\"'])?\s*[:=]\s*)"
 )
+_UNQUOTED = re.compile(r"[^\"'`\s,;}]+")
 _LONG_BLOB = re.compile(r"[A-Za-z0-9+/_=-]{40,}")
 _HEX_BLOB = re.compile(r"\b[0-9a-fA-F]{32,}\b")
+_LITERALS = {"none", "null", "true", "false", "undefined"}
+_CODE_PREFIX_WORDS = {"new", "await", "self", "this", "typeof", "yield"}
+_DOTTED_REF = re.compile(r"[A-Za-z_$][\w$]*(?:\.[A-Za-z_$][\w$]*)+")
+_CALL_AFTER = re.compile(r"\s*[A-Za-z_$][\w$.]*\s*\(")
 
 
-def _redact_kv(m) -> str:
-    quote, value = m.group(3), m.group(4)
-    # Unquoted short words are code ("token = new Foo()"), not secrets; quoted or long values are redacted.
-    if not quote and (len(value) < 8 or "(" in value or value.lower() in {"none", "null", "true", "false", "undefined"}):
-        return m.group(0)
-    return m.group(1) + m.group(2) + quote + "[REDACTED]"
+def _safe_code_value(value: str, rest: str) -> bool:
+    """In source code only: an unquoted value is kept when it is clearly a reference
+    (a call, a dotted reference, or `new X(...)`-style) and no string literal follows on
+    the line. A single bare word cannot be shown to be a reference from one line, so it
+    is masked (TS-01, W05)."""
+    if re.search(r"[\"'`]", rest):
+        return False
+    if "(" in value:
+        return True
+    if _DOTTED_REF.fullmatch(value):
+        return True
+    return value in _CODE_PREFIX_WORDS and bool(_CALL_AFTER.match(rest[len(value):]))
 
 
-def redact(line: str, max_len: int = 180) -> str:
-    out = _SECRET_KV.sub(_redact_kv, line)
-    out = _LONG_BLOB.sub("[REDACTED]", out)
-    out = _HEX_BLOB.sub("[REDACTED]", out)
-    out = out.strip()
+def _quoted_end(rest: str) -> Optional[int]:
+    """Index just past the closing quote of a literal at the start of rest, or None if
+    the literal is not closed on this line (ambiguous)."""
+    q = rest[:2] if rest[:1] == "\\" else rest[:1]
+    i, esc = len(q), False
+    while i < len(rest):
+        if rest.startswith(q, i) and not esc:
+            return i + len(q)
+        c = rest[i]
+        esc = (c == "\\" and not esc)
+        i += 1
+    return None
+
+
+def _redact(line: str, kind: Optional[str] = None) -> Optional[str]:
+    """Mask secret-shaped values. Returns None when a secret literal is ambiguous (for
+    example not closed on this line); callers then print a rule-only snippet."""
+    out, pos = [], 0
+    for m in _SECRET_KEY.finditer(line):
+        if m.start() < pos:
+            continue
+        vstart = m.end()
+        out.append(line[pos:vstart])
+        rest = line[vstart:]
+        if rest[:1] in "\"'`" or rest[:2] in ("\\\"", "\\'"):
+            end = _quoted_end(rest)
+            if end is None:
+                return None
+            q = rest[:2] if rest[:1] == "\\" else rest[:1]
+            out.append(q + "[REDACTED]" + q)
+            pos = vstart + end
+            continue
+        mv = _UNQUOTED.match(rest)
+        if not mv:
+            pos = vstart
+            continue
+        value = mv.group(0)
+        if value.lower() in _LITERALS or (kind == "code" and _safe_code_value(value, rest)):
+            out.append(value)
+        else:
+            out.append("[REDACTED]")
+        pos = vstart + len(value)
+    out.append(line[pos:])
+    text = "".join(out)
+    text = _LONG_BLOB.sub("[REDACTED]", text)
+    return _HEX_BLOB.sub("[REDACTED]", text)
+
+
+_CONTROL = re.compile(r"[\x00-\x08\x0b-\x1f\x7f]")
+
+
+def clean(s: str) -> str:
+    """Escape control characters and line breaks so scanned data cannot forge output lines."""
+    s = s.replace("\r", "\\r").replace("\n", "\\n")
+    return _CONTROL.sub(lambda m: "\\x%02x" % ord(m.group(0)), s)
+
+
+def redact(line: str, max_len: int = 180, kind: Optional[str] = None) -> str:
+    out = _redact(line, kind)
+    if out is None:
+        return "[REDACTED]"
+    out = clean(out).strip()
     if len(out) > max_len:
         out = out[: max_len - 1] + "…"
     return out
@@ -518,31 +607,132 @@ class Finding:
         self.severity = severity
         self.category = category
         self.title = title
-        self.path = path
+        self.path = clean(path)
         self.line = line
-        self.snippet = snippet
+        self.snippet = clean(snippet)
         self.advice = advice
 
     def as_dict(self) -> Dict:
         return {k: getattr(self, k) for k in self.__slots__}
 
 
-def load_ignore(root: str, ignore_file: Optional[str]) -> List[Tuple[str, Optional[int]]]:
-    path = ignore_file or os.path.join(root, ".pqcignore")
+class ConfigError(Exception):
+    """A local input error in a configuration input (exit 2)."""
+
+
+def _inside(path: str, root: str) -> bool:
+    try:
+        return os.path.commonpath([os.path.normcase(path), os.path.normcase(root)]) == os.path.normcase(root)
+    except ValueError:  # different drives on Windows
+        return False
+
+
+def _is_devnull(path: str) -> bool:
+    return os.path.normcase(os.path.abspath(path)) == os.path.normcase(os.path.abspath(os.devnull))
+
+
+def _read_regular(path: str, limit: int) -> bytes:
+    """Open a regular file without following a final link where supported and without
+    blocking on FIFOs or devices; read at most limit + 1 bytes."""
+    flags = os.O_RDONLY | getattr(os, "O_NOFOLLOW", 0) | getattr(os, "O_NONBLOCK", 0) | getattr(os, "O_BINARY", 0)
+    fd = os.open(path, flags)
+    try:
+        if not stat.S_ISREG(os.fstat(fd).st_mode):
+            raise ConfigError("not a regular file")
+        chunks, n = [], 0
+        while n <= limit:
+            b = os.read(fd, min(65536, limit + 1 - n))
+            if not b:
+                break
+            chunks.append(b)
+            n += len(b)
+        return b"".join(chunks)
+    finally:
+        os.close(fd)
+
+
+def _read_first_line(path: str, limit: int) -> bytes:
+    """Read one byte at a time up to the first newline or limit bytes, whichever comes
+    first, so no byte after the first line is ever read (TS-02)."""
+    flags = os.O_RDONLY | getattr(os, "O_NOFOLLOW", 0) | getattr(os, "O_NONBLOCK", 0) | getattr(os, "O_BINARY", 0)
+    fd = os.open(path, flags)
+    try:
+        if not stat.S_ISREG(os.fstat(fd).st_mode):
+            raise ConfigError("not a regular file")
+        out = bytearray()
+        while len(out) < limit:
+            b = os.read(fd, 1)
+            if not b or b == b"\n":
+                break
+            out += b
+        return bytes(out)
+    finally:
+        os.close(fd)
+
+
+def load_ignore_input(root: str, ignore_file: Optional[str], no_ignore: bool = False,
+                      warn=None) -> Tuple[List[Tuple[str, Optional[int]]], Dict[str, Optional[str]]]:
+    """TS-04. Returns (entries, record). record is {"kind": ..., "digest": ...} for
+    provenance; it never contains a path. Raises ConfigError for invalid explicit input."""
+    warn = warn or (lambda msg: None)
+    if no_ignore:
+        return [], {"kind": "no_ignore", "digest": None}
+    if ignore_file is not None and _is_devnull(ignore_file):
+        return [], {"kind": "null_ignore", "digest": None}
+    root_real = os.path.realpath(root)
+    if ignore_file is None:
+        path, kind = os.path.join(root, ".pqcignore"), "implicit_ignore"
+        try:
+            st = os.lstat(path)
+        except OSError:
+            return [], {"kind": kind, "digest": None}
+        target = os.path.realpath(path)
+        if stat.S_ISLNK(st.st_mode) and not _inside(target, root_real):
+            raise ConfigError(".pqcignore is a link that leaves the scan root")
+        path = target
+    else:
+        kind = "explicit_ignore"
+        if not os.path.lexists(ignore_file):
+            warn("warning: ignore file not found; no ignore entries are used")
+            return [], {"kind": kind, "digest": None}
+        lexical = os.path.abspath(ignore_file)
+        target = os.path.realpath(ignore_file)
+        if _inside(lexical, root_real) and not _inside(target, root_real):
+            raise ConfigError("ignore file inside the root resolves outside it")
+        path = target
+    try:
+        data = _read_regular(path, IGNORE_MAX_BYTES)
+    except ConfigError as exc:
+        raise ConfigError("ignore file is not a regular file") from exc
+    except OSError:
+        raise ConfigError("ignore file cannot be read")
+    if len(data) > IGNORE_MAX_BYTES:
+        raise ConfigError("ignore file exceeds 1 MiB")
+    text = data.decode("utf-8", errors="replace")
+    if "\ufffd" in text:
+        warn("warning: ignore file has invalid UTF-8; replaced as upstream does")
     entries: List[Tuple[str, Optional[int]]] = []
-    if not os.path.isfile(path):
-        return entries
-    with open(path, "r", encoding="utf-8", errors="replace") as fh:
-        for raw in fh:
-            item = raw.split("#", 1)[0].strip()
-            if not item:
-                continue
-            m = re.match(r"^(.*?):(\d+)$", item)
-            if m:
-                entries.append((m.group(1), int(m.group(2))))
-            else:
-                entries.append((item, None))
-    return entries
+    broad = 0
+    for raw in text.splitlines():
+        if len(raw) > IGNORE_MAX_LINE:
+            raise ConfigError("ignore file has a line longer than 4096 characters")
+        item = raw.split("#", 1)[0].strip()
+        if not item:
+            continue
+        m = re.match(r"^(.*?):(\d+)$", item)
+        entries.append((m.group(1), int(m.group(2))) if m else (item, None))
+        if (m.group(1) if m else item) in ("*", "**", "*/*", "/"):
+            broad += 1
+        if len(entries) > IGNORE_MAX_ENTRIES:
+            raise ConfigError("ignore file has more than 10,000 entries")
+    if broad:
+        warn("warning: {} broad ignore pattern(s) suppress whole trees".format(broad))
+    return entries, {"kind": kind, "digest": "sha256:" + hashlib.sha256(data).hexdigest()}
+
+
+def load_ignore(root: str, ignore_file: Optional[str]) -> List[Tuple[str, Optional[int]]]:
+    """Upstream-compatible wrapper."""
+    return load_ignore_input(root, ignore_file)[0]
 
 
 def is_ignored(rel: str, line: Optional[int], ignores: List[Tuple[str, Optional[int]]]) -> bool:
@@ -581,69 +771,254 @@ def classify(name: str) -> Optional[str]:
     return None
 
 
-def iter_files(root: str, include_tests: bool, include_vendor: bool, include_docs: bool,
-               stats: Dict[str, int]) -> Iterable[Tuple[str, str, str]]:
-    for dirpath, dirnames, filenames in os.walk(root):
-        keep = []
-        for d in dirnames:
-            if d in SKIP_DIRS or (d.startswith(".") and d not in {".github", ".gitlab", ".circleci", ".devcontainer", ".ssh", ".config"}):
+# Header directive line forms per recognised file class (Appendix B, section B6).
+_HASH = ("#",)
+_SLASH = ("//", "/*")
+_DIRECTIVE_BY_EXT = {}
+for _e in (".py", ".pyi", ".sh", ".bash", ".zsh", ".rb", ".pl", ".pm", ".r", ".jl", ".nim", ".ex", ".exs", ".ps1",
+           ".yaml", ".yml", ".toml", ".cfg", ".cnf", ".conf", ".config", ".properties", ".tf", ".tfvars", ".hcl",
+           ".service", ".env.example"):
+    _DIRECTIVE_BY_EXT[_e] = _HASH
+for _e in (".js", ".mjs", ".cjs", ".jsx", ".ts", ".mts", ".cts", ".tsx", ".go", ".java", ".kt", ".kts", ".scala",
+           ".groovy", ".gradle", ".c", ".h", ".cc", ".cpp", ".cxx", ".hh", ".hpp", ".cs", ".m", ".mm", ".swift",
+           ".rs", ".dart", ".php", ".sol", ".zig", ".fs", ".adoc"):
+    _DIRECTIVE_BY_EXT[_e] = _SLASH
+_DIRECTIVE_BY_EXT.update({".ini": ("#", ";"), ".clj": (";",), ".erl": ("%",), ".lua": ("--",), ".vb": ("'",),
+                          ".vue": ("<!--",), ".svelte": ("<!--",), ".astro": ("<!--",), ".xml": ("<!--",),
+                          ".plist": ("<!--",), ".md": ("<!--",), ".mdx": ("<!--",), ".j2": ("{#",),
+                          ".tpl": ("{#",), ".rst": ("..",)})
+
+
+def _directive_forms(rel: str) -> Tuple[str, ...]:
+    name = os.path.basename(rel).lower()
+    if name in CONFIG_NAMES or name.startswith("dockerfile") or name.endswith("_config") or name.startswith(".env"):
+        return _HASH
+    if name.endswith(".env.example") or name in ("pipfile", "gemfile") or name.endswith(".gemspec") or \
+            (name.startswith("requirements") and name.endswith((".txt", ".in"))):
+        return _HASH
+    if name == "go.mod":
+        return ("//",)
+    return _DIRECTIVE_BY_EXT.get(os.path.splitext(name)[1], ())
+
+
+def marker_position(text: str, rel: str) -> Optional[str]:
+    """'header' if the ignore marker is a comment directive in the first five physical
+    lines (BOM ignored, shebang is line 1); 'elsewhere' if the marker text appears but not
+    as a header directive; None if absent (DEV-05)."""
+    if IGNORE_FILE_MARKER not in text:
+        return None
+    forms = _directive_forms(rel)
+    in_block = False
+    for n, line in enumerate(text.lstrip("﻿").splitlines()[:5], 1):
+        s = line.strip()
+        opens = "/*" in forms and s.startswith("/*")
+        if IGNORE_FILE_MARKER in s and forms:
+            if any(s.startswith(f) for f in forms if f != "/*") or opens:
+                return "header"
+            if in_block and (s.startswith("*") or s.startswith(IGNORE_FILE_MARKER)):
+                return "header"
+        if opens and "*/" not in s[2:]:
+            in_block = True
+        elif in_block and "*/" in s:
+            in_block = False
+    return "elsewhere"
+
+
+class ScanResult:
+    """Everything one scan observed. scan() returns the upstream (findings, stats) pair."""
+
+    def __init__(self):
+        self.findings: List[Finding] = []
+        self.stats = {"files_scanned": 0, "skipped_test_dirs": 0, "skipped_test_files": 0,
+                      "skipped_vendor_dirs": 0, "skipped_large_or_binary": 0, "env_files_not_read": 0}
+        self.ledger: List[Dict[str, str]] = []
+        self.suppressions: List[Dict[str, str]] = []
+        self.limits_reached: List[str] = []
+        self.changed = False
+        self.examined: List[Tuple[str, str]] = []  # (relative path, sha256 of bytes examined)
+        self.markers_elsewhere = 0
+        self.config_inputs: List[Dict[str, Optional[str]]] = []
+        self.root_was_link = False
+        self.entries = 0
+
+    def note(self, rel: str, cls: str, reason: Optional[str] = None):
+        e = {"path": clean(rel), "class": cls}
+        if reason:
+            e["reason"] = reason
+        self.ledger.append(e)
+
+    def counts(self) -> Dict[str, int]:
+        c = {k: 0 for k in ("examined", "header_inspected", "skipped", "suppressed", "unreadable",
+                            "link_not_followed", "excluded_subtree")}
+        for e in self.ledger:
+            c[e["class"]] += 1
+        return c
+
+    def status(self) -> str:
+        c = self.counts()
+        return "partial" if (c["unreadable"] or self.changed or self.limits_reached) else "complete"
+
+
+def _is_link(entry) -> bool:
+    if entry.is_symlink():
+        return True
+    if getattr(entry, "is_junction", None) and entry.is_junction():
+        return True
+    try:
+        attrs = getattr(entry.stat(follow_symlinks=False), "st_file_attributes", 0)
+    except OSError:
+        return False
+    return bool(attrs & getattr(stat, "FILE_ATTRIBUTE_REPARSE_POINT", 0))
+
+
+def walk(root_real: str, res: ScanResult, include_tests: bool, include_vendor: bool, include_docs: bool,
+         follow_links: bool):
+    """Contained walk (TS-03, DEV-03). Yields (full, rel, kind) for files to handle and
+    records every other discovered entry in the ledger exactly once."""
+    visited = {os.path.normcase(root_real)}
+    stack = [(root_real, "", 0)]
+    while stack:
+        dirpath, rel_dir, depth = stack.pop()
+        try:
+            with os.scandir(dirpath) as it:
+                entries = sorted(it, key=lambda e: e.name)
+        except OSError:
+            res.note(rel_dir or ".", "unreadable", "directory cannot be listed")
+            continue
+        subdirs = []
+        for e in entries:
+            res.entries += 1
+            if res.entries > MAX_ENTRIES:
+                if "max_entries" not in res.limits_reached:
+                    res.limits_reached.append("max_entries")
+                return
+            rel = (rel_dir + "/" + e.name) if rel_dir else e.name
+            full = os.path.join(dirpath, e.name)
+            target = None
+            if _is_link(e):
+                if not follow_links:
+                    res.note(rel, "link_not_followed", "links are not followed (use --follow-in-root-symlinks)")
+                    continue
+                target = os.path.realpath(full)
+                if not _inside(target, root_real):
+                    res.note(rel, "link_not_followed", "target outside the scan root")
+                    continue
+                if not os.path.exists(target):
+                    res.note(rel, "link_not_followed", "dangling link")
+                    continue
+            try:
+                st = os.stat(target) if target else e.stat(follow_symlinks=False)
+            except OSError:
+                res.note(rel, "unreadable", "cannot stat")
                 continue
-            if not include_vendor and d in VENDOR_DIRS:
-                stats["skipped_vendor_dirs"] += 1
+            if stat.S_ISDIR(st.st_mode):
+                d = e.name
+                if d in SKIP_DIRS or (d.startswith(".") and d not in {".github", ".gitlab", ".circleci", ".devcontainer", ".ssh", ".config"}):
+                    res.note(rel, "excluded_subtree", "tooling or hidden directory")
+                    continue
+                if not include_vendor and d in VENDOR_DIRS:
+                    res.stats["skipped_vendor_dirs"] += 1
+                    res.note(rel, "excluded_subtree", "vendor directory (use --include-vendor)")
+                    continue
+                if not include_tests and d.lower() in TEST_DIRS:
+                    res.stats["skipped_test_dirs"] += 1
+                    res.note(rel, "excluded_subtree", "test directory (use --include-tests)")
+                    continue
+                real = os.path.normcase(target or os.path.realpath(full))
+                if real in visited:
+                    res.note(rel, "link_not_followed", "directory already visited (cycle)")
+                    continue
+                if depth + 1 > MAX_DEPTH:
+                    if "max_depth" not in res.limits_reached:
+                        res.limits_reached.append("max_depth")
+                    res.note(rel, "excluded_subtree", "depth limit reached")
+                    continue
+                visited.add(real)
+                subdirs.append((target or full, rel, depth + 1))
                 continue
-            if not include_tests and d.lower() in TEST_DIRS:
-                stats["skipped_test_dirs"] += 1
+            if not stat.S_ISREG(st.st_mode):
+                res.note(rel, "skipped", "not a regular file (not opened)")
                 continue
-            keep.append(d)
-        dirnames[:] = sorted(keep)
-        for fn in sorted(filenames):
-            kind = classify(fn)
+            kind = classify(e.name)
             if kind is None:
+                lower = e.name.lower()
+                if lower in ("claude.md", "agents.md", "quantum_safe.md"):
+                    res.suppressions.append({"scope": clean(rel), "source": "basename_exclusion",
+                                             "owner": "unknown", "expiry": "unknown"})
+                    res.note(rel, "suppressed", "basename exclusion")
+                else:
+                    res.note(rel, "skipped", "not a recognised file type")
                 continue
             if kind == "doc" and not include_docs:
+                res.note(rel, "skipped", "documentation (use --include-docs)")
                 continue
-            if not include_tests and TEST_FILE_RE.search(fn):
-                stats["skipped_test_files"] += 1
+            if not include_tests and TEST_FILE_RE.search(e.name):
+                res.stats["skipped_test_files"] += 1
+                res.note(rel, "skipped", "test file (use --include-tests)")
                 continue
-            full = os.path.join(dirpath, fn)
-            rel = os.path.relpath(full, root).replace(os.sep, "/")
-            yield full, rel, kind
+            yield (target or full), rel, kind
+        for item in reversed(subdirs):
+            stack.append(item)
+
+
+def read_text_bounded(path: str, res: ScanResult) -> Tuple[Optional[str], Optional[str], Optional[bytes]]:
+    """Returns (text, problem, data). problem is 'large', 'binary', 'unreadable' or None.
+    Reads at most MAX_FILE_BYTES + 1 bytes even if the file grows after its size check."""
+    try:
+        before = os.lstat(path)
+        if before.st_size > MAX_FILE_BYTES:
+            return None, "large", None
+        data = _read_regular(path, MAX_FILE_BYTES)
+        after = os.lstat(path)
+    except ConfigError:
+        return None, "unreadable", None
+    except OSError:
+        return None, "unreadable", None
+    if (after.st_size, after.st_mtime_ns) != (before.st_size, before.st_mtime_ns) or len(data) != before.st_size:
+        res.changed = True
+    if len(data) > MAX_FILE_BYTES:
+        return None, "large", None
+    if b"\x00" in data[:8192]:
+        return None, "binary", None
+    return data.decode("utf-8", errors="replace"), None, data
 
 
 def read_text(path: str) -> Optional[str]:
-    try:
-        if os.path.getsize(path) > MAX_FILE_BYTES:
-            return None
-        with open(path, "rb") as fh:
-            data = fh.read()
-    except OSError:
-        return None
-    if b"\x00" in data[:8192]:
-        return None
-    return data.decode("utf-8", errors="replace")
+    """Upstream-compatible wrapper."""
+    return read_text_bounded(path, ScanResult())[0]
 
 
 def pem_label(path: str) -> Optional[str]:
-    """Return only the PEM/SSH type label from the first line. Never returns key material."""
+    """Return only the PEM/SSH type label from the first line, reading at most 64 bytes and
+    stopping at the first newline (TS-02). Never returns key material."""
     try:
-        with open(path, "rb") as fh:
-            head = fh.read(120)
-    except OSError:
+        head = _read_first_line(path, HEADER_READ_BYTES)
+    except (OSError, ConfigError):
         return None
     text = head.decode("ascii", errors="replace")
     m = re.search(r"-----BEGIN ([A-Z0-9 ]{3,40})-----", text)
     if m:
         return m.group(1)
-    m = re.match(r"(ssh-(?:rsa|dss|ed25519)|ecdsa-sha2-nistp\d+|sk-[\w@.-]+)\s", text)
+    m = re.match(r"(ssh-(?:rsa|dss|ed25519)|ecdsa-sha2-nistp\d+|sk-[\w@.-]+)\s", text + " ")
     if m:
         return m.group(1)
     return None
 
 
+KEY_NOT_OPENED_EXT = {".p12", ".pfx", ".jks", ".keystore", ".der", ".gpg", ".ppk", ".p8"}
+
+
+def keyfile_opens(rel: str) -> bool:
+    """Whether key-file handling reads the header. Private keys by name and binary
+    containers are never opened (TS-02)."""
+    name = os.path.basename(rel).lower()
+    return name not in PRIVATE_KEY_NAMES and os.path.splitext(name)[1] not in KEY_NOT_OPENED_EXT
+
+
 def scan_keyfile(full: str, rel: str) -> List[Finding]:
     name = os.path.basename(rel).lower()
     _, ext = os.path.splitext(name)
-    label = pem_label(full) if ext not in {".p12", ".pfx", ".jks", ".keystore", ".der", ".gpg"} else None
+    label = pem_label(full) if keyfile_opens(rel) else None
     if name in PRIVATE_KEY_NAMES or (label and "PRIVATE KEY" in label) or ext in {".ppk", ".p8"}:
         return [Finding("private-key-file", "high", "secret", "Private key file in the repository (not read)",
                         rel, None, label or ext or name,
@@ -697,8 +1072,10 @@ def scan_manifest(text: str, rel: str, eco: str) -> List[Finding]:
         rx = re.compile(template.replace("{n}", body), re.IGNORECASE)
         for i, line in enumerate(lines, 1):
             if rx.search(line):
+                r = _redact(line, "config")
+                snippet = redact(line, kind="config") if r is not None else "[redacted: rule dependency]"
                 found.append(Finding("dependency", sev, "dependency", "Crypto dependency: " + name.replace("\\", ""),
-                                     rel, i, redact(line), note))
+                                     rel, i, snippet, note))
                 break
     return found
 
@@ -714,9 +1091,12 @@ def _first_match(rule: Rule, line: str):
     return None
 
 
-def scan_text(text: str, rel: str, kind: str) -> List[Finding]:
+def scan_text(text: str, rel: str, kind: str, marker: str = "header") -> List[Finding]:
+    """marker: 'header' honours only a header directive (DEV-05); 'legacy' honours the
+    marker anywhere; 'none' ignores markers (the caller already decided)."""
     findings: List[Finding] = []
-    if IGNORE_FILE_MARKER in text:
+    pos = marker_position(text, rel) if marker != "none" else None
+    if pos == "header" or (pos and marker == "legacy"):
         return findings
     lines = text.splitlines()
     if kind == "doc":  # opt-in (--include-docs): apply code/config rules to prose and snippets
@@ -749,7 +1129,11 @@ def scan_text(text: str, rel: str, kind: str) -> List[Finding]:
             sev = rule.severity
             if rule.escalate_if is not None and rule.escalate_to and rule.escalate_if.search(line):
                 sev = rule.escalate_to
-            snippet = m.group(0) if rule.redact_match else redact(line)
+            if rule.redact_match:
+                snippet = m.group(0)
+            else:
+                r = _redact(line, kind)
+                snippet = redact(line, kind=kind) if r is not None else "[redacted: rule {}]".format(rule.id)
             hits.append(Finding(rule.id, sev, rule.category, rule.title, rel, i, snippet, rule.advice))
         if len(hits) > 1:
             ids = {h.rule for h in hits}
@@ -762,43 +1146,79 @@ def scan_text(text: str, rel: str, kind: str) -> List[Finding]:
     return findings
 
 
-def scan(root: str, include_tests: bool = False, include_vendor: bool = False,
-         include_docs: bool = False, ignore_file: Optional[str] = None) -> Tuple[List[Finding], Dict[str, int]]:
-    root = os.path.abspath(root)
-    stats = {"files_scanned": 0, "skipped_test_dirs": 0, "skipped_test_files": 0,
-             "skipped_vendor_dirs": 0, "skipped_large_or_binary": 0, "env_files_not_read": 0}
-    ignores = load_ignore(root, ignore_file)
-    findings: List[Finding] = []
-    for full, rel, kind in iter_files(root, include_tests, include_vendor, include_docs, stats):
-        if is_ignored(rel, None, [(p, l) for p, l in ignores if l is None]):
+def scan_detailed(root: str, include_tests: bool = False, include_vendor: bool = False,
+                  include_docs: bool = False, ignore_file: Optional[str] = None, no_ignore: bool = False,
+                  follow_links: bool = False, legacy_marker: bool = False, warn=None) -> ScanResult:
+    res = ScanResult()
+    root_abs = os.path.abspath(root)
+    root_real = os.path.realpath(root_abs)
+    res.root_was_link = os.path.normcase(root_real) != os.path.normcase(root_abs)
+    ignores, rec = load_ignore_input(root_abs, ignore_file, no_ignore, warn)
+    res.config_inputs.append(rec)
+    source = {"implicit_ignore": "pqcignore", "explicit_ignore": "explicit_ignore_file"}.get(rec["kind"])
+    for pattern, line in ignores:
+        res.suppressions.append({"scope": clean(pattern if line is None else "{}:{}".format(pattern, line)),
+                                 "source": source or "pqcignore", "owner": "unknown", "expiry": "unknown"})
+    path_ignores = [(p, l) for p, l in ignores if l is None]
+    for full, rel, kind in walk(root_real, res, include_tests, include_vendor, include_docs, follow_links):
+        if is_ignored(rel, None, path_ignores):
+            res.note(rel, "suppressed", "ignore file entry")
             continue
         if kind == "envfile":
-            stats["env_files_not_read"] += 1
-            findings.append(Finding("env-file", "info", "secret", "Environment file present (not read)",
-                                    rel, None, os.path.basename(rel),
-                                    "Not scanned to avoid exposing secrets. Check by hand which keys/algorithms "
-                                    "it configures, without printing values."))
+            res.stats["env_files_not_read"] += 1
+            res.note(rel, "skipped", "environment file (not read)")
+            res.findings.append(Finding("env-file", "info", "secret", "Environment file present (not read)",
+                                        rel, None, os.path.basename(rel),
+                                        "Not scanned to avoid exposing secrets. Check by hand which keys/algorithms "
+                                        "it configures, without printing values."))
             continue
         if kind == "keyfile":
-            stats["files_scanned"] += 1
-            findings.extend(scan_keyfile(full, rel))
+            res.stats["files_scanned"] += 1
+            if keyfile_opens(rel):
+                res.note(rel, "header_inspected", "key file: first line only")
+            else:
+                res.note(rel, "skipped", "private key or key container (not opened)")
+            res.findings.extend(scan_keyfile(full, rel))
             continue
-        text = read_text(full)
+        text, problem, data = read_text_bounded(full, res)
         if text is None:
-            stats["skipped_large_or_binary"] += 1
+            if problem == "unreadable":
+                res.note(rel, "unreadable", "cannot be read")
+            else:
+                res.stats["skipped_large_or_binary"] += 1
+                res.note(rel, "skipped", "large file" if problem == "large" else "binary file")
             continue
-        stats["files_scanned"] += 1
+        res.stats["files_scanned"] += 1
+        pos = marker_position(text, rel)
+        suppressed = pos == "header" or (pos == "elsewhere" and legacy_marker)
+        if pos == "elsewhere" and not legacy_marker:
+            res.markers_elsewhere += 1
         if kind.startswith("manifest:"):
             eco = kind.split(":", 1)[1]
             deps = scan_manifest(text, rel, eco)
             dep_lines = {f.line for f in deps}
-            findings.extend(deps)
-            findings.extend(f for f in scan_text(text, rel, "manifest") if f.line not in dep_lines)
+            res.findings.extend(deps)
+            if not suppressed:
+                res.findings.extend(f for f in scan_text(text, rel, "manifest", marker="none") if f.line not in dep_lines)
+        elif not suppressed:
+            res.findings.extend(scan_text(text, rel, kind, marker="none"))
+        if suppressed:
+            res.suppressions.append({"scope": clean(rel), "source": "header_marker" if pos == "header" else "legacy_marker",
+                                     "owner": "unknown", "expiry": "unknown"})
+            res.note(rel, "suppressed", "ignore marker")
         else:
-            findings.extend(scan_text(text, rel, kind))
-    findings = [f for f in findings if not is_ignored(f.path, f.line, ignores)]
-    findings.sort(key=lambda f: (-SEVERITY_ORDER[f.severity], f.rule, f.path, f.line or 0))
-    return findings, stats
+            res.note(rel, "examined")
+        res.examined.append((rel, hashlib.sha256(data).hexdigest()))
+    res.findings = [f for f in res.findings if not is_ignored(f.path, f.line, ignores)]
+    res.findings.sort(key=lambda f: (-SEVERITY_ORDER[f.severity], f.rule, f.path, f.line or 0))
+    res.ledger.sort(key=lambda e: e["path"])
+    return res
+
+
+def scan(root: str, include_tests: bool = False, include_vendor: bool = False,
+         include_docs: bool = False, ignore_file: Optional[str] = None) -> Tuple[List[Finding], Dict[str, int]]:
+    res = scan_detailed(root, include_tests, include_vendor, include_docs, ignore_file)
+    return res.findings, res.stats
 
 
 # --------------------------------------------------------------------------------------
@@ -817,10 +1237,42 @@ def _md_escape(s: str) -> str:
     return s.replace("|", "\\|").replace("`", "'")
 
 
-def render_markdown(findings: List[Finding], stats: Dict[str, int], root: str, max_per_rule: int) -> str:
+def _top_reasons(res: "ScanResult", n: int = 5) -> List[str]:
+    tally: Dict[str, int] = {}
+    for e in res.ledger:
+        if e["class"] not in ("examined",) and e.get("reason"):
+            k = "{}: {}".format(e["class"].replace("_", " "), e["reason"])
+            tally[k] = tally.get(k, 0) + 1
+    return ["{} ({})".format(k, v) for k, v in sorted(tally.items(), key=lambda kv: (-kv[1], kv[0]))[:n]]
+
+
+def coverage_markdown(res: "ScanResult") -> List[str]:
+    c = res.counts()
+    out = ["## Coverage and suppressions", "",
+           "Coverage: **{}** · examined {} · header inspected {} · skipped {} · suppressed {} · unreadable {} · "
+           "links not followed {} · excluded subtrees {}".format(
+               res.status(), c["examined"], c["header_inspected"], c["skipped"], c["suppressed"], c["unreadable"],
+               c["link_not_followed"], c["excluded_subtree"]), ""]
+    if res.limits_reached:
+        out += ["Limits reached: {}. Coverage is partial.".format(", ".join(res.limits_reached)), ""]
+    reasons = _top_reasons(res)
+    if reasons:
+        out += ["Top reasons: " + "; ".join(_md_escape(r) for r in reasons) + ".", ""]
+    out += ["Exit 0 does not establish complete coverage.", ""]
+    return out
+
+
+def coverage_line(res: "ScanResult") -> str:
+    c = res.counts()
+    return "coverage: {}; examined {}; skipped {}; suppressed {}; unreadable {}".format(
+        res.status(), c["examined"], c["skipped"], c["suppressed"], c["unreadable"])
+
+
+def render_markdown(findings: List[Finding], stats: Dict[str, int], root: str, max_per_rule: int,
+                    res: Optional["ScanResult"] = None) -> str:
     counts = summarize(findings)
     out = ["# Post-quantum crypto inventory (pqc_scan {})".format(__version__), ""]
-    out.append("Root: `{}` · files scanned: {}".format(os.path.abspath(root), stats["files_scanned"]))
+    out.append("Root: `{}` · files scanned: {}".format(clean(root), stats["files_scanned"]))
     out.append("")
     out.append("| critical | high | medium | low | info |")
     out.append("|---|---|---|---|---|")
@@ -841,7 +1293,10 @@ def render_markdown(findings: List[Finding], stats: Dict[str, int], root: str, m
     out.append("")
     if not findings:
         out.append("_No findings._")
-        return "\n".join(out) + "\n"
+        out.append("")
+        if res is not None:
+            out += coverage_markdown(res)
+        return "\n".join(out).rstrip("\n") + "\n"
 
     by_rule: Dict[Tuple[str, str], List[Finding]] = {}
     order: List[Tuple[str, str]] = []
@@ -878,10 +1333,13 @@ def render_markdown(findings: List[Finding], stats: Dict[str, int], root: str, m
             out.append("")
             out.append("_…and {} more (use --format json for all)._".format(len(items) - max_per_rule))
         out.append("")
+    if res is not None:
+        out += coverage_markdown(res)
     return "\n".join(out) + "\n"
 
 
-def render_text(findings: List[Finding], stats: Dict[str, int], max_per_rule: int) -> str:
+def render_text(findings: List[Finding], stats: Dict[str, int], max_per_rule: int,
+                res: Optional["ScanResult"] = None) -> str:
     counts = summarize(findings)
     lines = ["pqc_scan {}: {} files; critical={critical} high={high} medium={medium} low={low} info={info}".format(
         __version__, stats["files_scanned"], **counts)]
@@ -892,7 +1350,51 @@ def render_text(findings: List[Finding], stats: Dict[str, int], max_per_rule: in
             continue
         loc = "{}:{}".format(f.path, f.line) if f.line else f.path
         lines.append("[{}] {} {} :: {}".format(f.severity.upper(), f.rule, loc, f.snippet))
+    if res is not None:
+        lines.append(coverage_line(res))
     return "\n".join(lines) + "\n"
+
+
+def render_json_v2(res: ScanResult, argv: List[str]) -> Dict:
+    run_id = "scan-" + uuid.uuid4().hex[:12]
+    now = datetime.datetime.now(datetime.timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
+    digest = hashlib.sha256("".join("{}\t{}\n".format(r, h) for r, h in sorted(res.examined)).encode()).hexdigest()
+    params: List[str] = []
+    for a in argv:  # paths are never recorded (SR-V12)
+        prev = params[-1] if params else ""
+        if prev == "--ignore-file":
+            params.append("<ignore-file>")
+        elif prev in ("--format", "--fail-on", "--max-per-rule") or a.startswith("-"):
+            params.append(clean(a.split("=", 1)[0] + ("=<value>" if "=" in a and a.startswith("--ignore-file") else a[len(a.split("=", 1)[0]):])))
+        else:
+            params.append("<root>")
+    findings = []
+    for n, f in enumerate(res.findings, 1):
+        d = f.as_dict()
+        d.update({"id": "f-%04d" % n, "run_id": run_id, "source": "observed",
+                  "confidence": "high" if f.rule in ("dependency", "private-key-file", "keystore-file",
+                                                     "key-material-file", "env-file", "private-key-inline") else "medium"})
+        findings.append(d)
+    status = res.status()
+    rec = {"record_id": "rec-" + run_id, "kind": "scan", "check": "scanner run", "run_id": run_id, "time": now,
+           "level": "E1", "proves": "component", "maker": {"role": "scanner", "session": run_id},
+           "independence": "none", "result": "Pass" if status == "complete" else "Partial",
+           "artefact": "stdout:json-v2"}
+    if status != "complete":
+        rec["reason"] = "coverage partial: " + ", ".join(
+            (["unreadable entries"] if res.counts()["unreadable"] else []) + (["entries changed during the scan"] if res.changed else [])
+            + ["limit " + l for l in res.limits_reached])
+    cov = {"status": status, "counts": res.counts(), "changed_during_scan": res.changed, "entries": res.ledger}
+    if res.limits_reached:
+        cov["limits_reached"] = res.limits_reached
+    return {"schema_version": "2.0", "profile": "scanner",
+            "runs": [{"run_id": run_id, "kind": "scanner", "tool": {"name": "pqc_scan", "version": __version__},
+                      "time": now, "parameters": params,
+                      "provenance": {"vcs": "unavailable", "revision": None, "dirty": None,
+                                     "content_digest": "sha256:" + digest,
+                                     "config_inputs": [c for c in res.config_inputs]}}],
+            "coverage": cov, "suppressions": res.suppressions, "findings": findings,
+            "summary": summarize(res.findings), "records": [rec]}
 
 
 def _positive_int(value: str) -> int:
@@ -905,36 +1407,79 @@ def _positive_int(value: str) -> int:
     return n
 
 
+def _stderr(msg: str):
+    sys.stderr.write(clean(msg) + "\n")
+
+
 def main(argv: Optional[List[str]] = None) -> int:
     p = argparse.ArgumentParser(description="Read-only inventory of quantum-vulnerable and legacy cryptography.")
     p.add_argument("path", nargs="?", default=".", help="project root (default: .)")
-    p.add_argument("--format", choices=["markdown", "json", "text"], default="markdown")
+    p.add_argument("--format", choices=["markdown", "json", "json-v2", "text"], default="markdown")
     p.add_argument("--include-tests", action="store_true", help="also scan test dirs/files")
     p.add_argument("--include-vendor", action="store_true", help="also scan vendor/third_party dirs")
     p.add_argument("--include-docs", action="store_true", help="also scan .md/.rst/.txt docs")
     p.add_argument("--fail-on", choices=["critical", "high", "medium", "low", "never"], default="never",
-                   help="exit 1 if any finding at or above this severity (default: never)")
+                   help="exit 1 if any finding other than info is at or above this severity (default: never)")
     p.add_argument("--max-per-rule", type=_positive_int, default=40,
-                   help="rows per rule in markdown/text output (>= 1)")
-    p.add_argument("--ignore-file", help="path to ignore file (default: <root>/.pqcignore)")
+                   help="rows per rule in markdown/text output (>= 1); json and json-v2 are never truncated")
+    p.add_argument("--ignore-file", help="explicit ignore file (default: <root>/.pqcignore)")
+    p.add_argument("--no-ignore", action="store_true", help="use no ignore entries")
+    p.add_argument("--follow-in-root-symlinks", action="store_true",
+                   help="follow links whose targets resolve inside the scan root")
+    p.add_argument("--absolute-root", action="store_true",
+                   help="print the absolute root in json and markdown (discloses a local path)")
+    p.add_argument("--legacy-ignore-marker", action="store_true",
+                   help="deprecated: honour the ignore marker anywhere in a file")
     p.add_argument("--version", action="version", version=__version__)
+    argv = list(sys.argv[1:] if argv is None else argv)
     args = p.parse_args(argv)
+    if hasattr(sys.stdout, "reconfigure"):
+        try:  # never crash on characters the console code page cannot encode (UP-02)
+            sys.stdout.reconfigure(errors="backslashreplace")
+        except (AttributeError, ValueError, OSError):
+            pass
 
-    if not os.path.isdir(args.path):
-        print("error: not a directory: {}".format(args.path), file=sys.stderr)
+    if args.no_ignore and args.ignore_file:
+        _stderr("error: --no-ignore cannot be combined with --ignore-file")
         return 2
+    if not os.path.isdir(args.path):
+        _stderr("error: the scan path is not a directory")
+        return 2
+    if args.absolute_root:
+        _stderr("warning: --absolute-root prints the absolute local path of the scan root")
+    if args.legacy_ignore_marker:
+        _stderr("warning: --legacy-ignore-marker is deprecated; markers anywhere in a file are honoured and listed")
 
-    findings, stats = scan(args.path, args.include_tests, args.include_vendor, args.include_docs, args.ignore_file)
+    try:
+        res = scan_detailed(args.path, args.include_tests, args.include_vendor, args.include_docs,
+                            args.ignore_file, args.no_ignore, args.follow_in_root_symlinks,
+                            args.legacy_ignore_marker, warn=_stderr)
+    except ConfigError as exc:
+        _stderr("error: " + str(exc))
+        return 2
+    findings, stats = res.findings, res.stats
+    root_shown = os.path.abspath(args.path) if args.absolute_root else "."
+    if res.root_was_link:
+        _stderr("note: the scan root is a link; it was resolved once and its target scanned")
+    if res.markers_elsewhere:
+        _stderr("note: {} file(s) contain the ignore marker outside the header; it has no effect there".format(
+            res.markers_elsewhere))
+    if res.limits_reached:
+        _stderr("warning: scan limited ({}); coverage is partial".format(", ".join(res.limits_reached)))
 
     if args.format == "json":
-        json.dump({"version": __version__, "root": os.path.abspath(args.path), "stats": stats,
+        json.dump({"version": __version__, "root": root_shown, "stats": stats,
                    "summary": summarize(findings), "findings": [f.as_dict() for f in findings]},
                   sys.stdout, indent=2)
         sys.stdout.write("\n")
+        _stderr(coverage_line(res) + "; suppressions {}".format(len(res.suppressions)))
+    elif args.format == "json-v2":
+        json.dump(render_json_v2(res, argv), sys.stdout, indent=2)
+        sys.stdout.write("\n")
     elif args.format == "text":
-        sys.stdout.write(render_text(findings, stats, args.max_per_rule))
+        sys.stdout.write(render_text(findings, stats, args.max_per_rule, res))
     else:
-        sys.stdout.write(render_markdown(findings, stats, args.path, args.max_per_rule))
+        sys.stdout.write(render_markdown(findings, stats, root_shown, args.max_per_rule, res))
 
     if args.fail_on != "never":
         threshold = SEVERITY_ORDER[args.fail_on]

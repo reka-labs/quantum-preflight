@@ -81,6 +81,117 @@ def run(script, root, args):
     return p.returncode, out
 
 
+# Approved differences between the pinned upstream and the adapted scanner. Anything
+# not listed here is an unexplained difference and fails the comparison.
+ALLOWANCES = {
+    "A1": "version string (header line and JSON 'version')",
+    "A2": "root shown as '.' instead of the absolute path (DEV-04)",
+    "A3": "Markdown: 'Coverage and suppressions' section appended (DEV-04)",
+    "A4": "text: final 'coverage:' line appended (DEV-04)",
+    "A5": "snippet masked more strictly: the adapted snippet equals the upstream one with spans replaced by [REDACTED], or is a rule-only snippet (TS-01)",
+}
+
+
+def _snippet_ok(up, ad, used):
+    if up == ad:
+        return True
+    import re as _re
+    if _re.fullmatch(r"\[redacted: rule [\w-]+\]", ad):
+        used.add("A5")
+        return True
+    pattern = ".*?".join(_re.escape(part) for part in ad.split("[REDACTED]"))
+    if "[REDACTED]" in ad and _re.fullmatch(pattern, up, _re.S):
+        used.add("A5")
+        return True
+    return False
+
+
+def adapted_differences(fmt, up, ad):
+    """Return (unexplained differences, allowances used) between upstream and adapted stdout."""
+    import re as _re
+    used, bad = set(), []
+    if fmt == "json":
+        try:
+            a, b = json.loads(up), json.loads(ad)
+        except ValueError:
+            return (["invalid JSON"] if up != ad else []), used
+        if list(a) != list(b):
+            bad.append("top-level keys differ")
+        if a.get("version") != b.get("version"):
+            used.add("A1")
+        if a.get("root") != b.get("root"):
+            if b.get("root") == ".":
+                used.add("A2")
+            else:
+                bad.append("root")
+        for k in ("stats", "summary"):
+            if a.get(k) != b.get(k):
+                bad.append(k)
+        fa, fb = a.get("findings", []), b.get("findings", [])
+        if len(fa) != len(fb):
+            bad.append("finding count %d vs %d" % (len(fa), len(fb)))
+        for x, y in zip(fa, fb):
+            for k in x:
+                if k == "snippet":
+                    if not _snippet_ok(x[k], y.get(k), used):
+                        bad.append("snippet %s:%s" % (x["path"], x["line"]))
+                elif x[k] != y.get(k):
+                    bad.append("%s %s:%s" % (k, x["path"], x["line"]))
+        return bad, used
+    la, lb = up.split("\n"), ad.split("\n")
+    if fmt == "markdown" and "## Coverage and suppressions" in lb:
+        i = lb.index("## Coverage and suppressions")
+        lb = lb[:i]
+        while lb and lb[-1] == "":
+            lb.pop()
+        while la and la[-1] == "":
+            la.pop()
+        used.add("A3")
+    if fmt == "text" and len(lb) >= 2 and lb[-2].startswith("coverage: "):
+        lb = lb[:-2] + lb[-1:]
+        used.add("A4")
+    if len(la) != len(lb):
+        return ["line count %d vs %d" % (len(la), len(lb))], used
+    for x, y in zip(la, lb):
+        if x == y:
+            continue
+        if x.startswith(("# Post-quantum crypto inventory (pqc_scan", "pqc_scan ")) and \
+                _re.sub(r"pqc_scan [\w.]+", "pqc_scan V", x) == _re.sub(r"pqc_scan [\w.]+", "pqc_scan V", y):
+            used.add("A1")
+            continue
+        if x.startswith("Root: `<ROOT>`") and y.startswith("Root: `.`") and x[len("Root: `<ROOT>`"):] == y[len("Root: `.`"):]:
+            used.add("A2")
+            continue
+        cells_a, cells_b = x.split("`"), y.split("`")
+        if len(cells_a) == len(cells_b) and all(p == q or _snippet_ok(p, q, used) for p, q in zip(cells_a, cells_b)):
+            continue
+        tail_a, tail_b = x.split(" :: ", 1), y.split(" :: ", 1)
+        if len(tail_a) == 2 and len(tail_b) == 2 and tail_a[0] == tail_b[0] and _snippet_ok(tail_a[1], tail_b[1], used):
+            continue
+        bad.append("line differs: %s" % x[:80])
+    return bad, used
+
+
+def compare_adapted(candidate=CANDIDATE, verbose=True):
+    """Same-platform comparison after the adaptations: exit codes must match exactly and
+    stdout may differ only by the listed allowances."""
+    unexplained, used_all = [], set()
+    for name, root, args in scenarios():
+        a, b = run(SNAPSHOT, root, args), run(candidate, root, args)
+        if a[0] != b[0]:
+            unexplained.append("%s: exit %s vs %s" % (name, a[0], b[0]))
+            continue
+        bad, used = adapted_differences(args[1], a[1], b[1])
+        used_all |= used
+        unexplained += ["%s: %s" % (name, d) for d in bad]
+    if verbose:
+        print("allowances used: %s" % (", ".join(sorted(used_all)) or "none"))
+        print("unexplained differences: %d" % len(unexplained))
+        for u in unexplained[:20]:
+            print("  " + u)
+    return unexplained, used_all
+
+
 def compare(candidate):
     diffs = 0
     n = 0
@@ -134,6 +245,9 @@ def main(argv):
     if argv[:1] == ["compare"]:
         cand = argv[argv.index("--candidate") + 1] if "--candidate" in argv else CANDIDATE
         return 1 if compare(cand) else 0
+    if argv[:1] == ["compare-adapted"]:
+        cand = argv[argv.index("--candidate") + 1] if "--candidate" in argv else CANDIDATE
+        return 1 if compare_adapted(cand)[0] else 0
     print(__doc__)
     return 2
 
