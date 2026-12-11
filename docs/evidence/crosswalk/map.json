@@ -405,15 +405,17 @@
   "note": ""
  },
  "QP-PAR-U30": {
-  "tests": [],
-  "ci": [],
+  "tests": [
+   "qp_tests/test_m4_ci_gate.py"
+  ],
+  "ci": [
+   "baseline (Linux, macOS, Windows)"
+  ],
   "pending": [
-   "P: optional CI gate in a user repository"
+   "P: optional CI gate run inside a real user repository's CI service; host asks before editing CI (H-09)"
   ],
-  "unmet": [
-   "Opt-in CI gate scenarios not built; the standalone scanner copy runs offline (test_m4_package)"
-  ],
-  "note": ""
+  "unmet": [],
+  "note": "Covers a synthetic fixture repository and the documented GitHub Actions step, not every CI service"
  },
  "QP-PAR-U31": {
   "tests": [

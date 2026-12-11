@@ -405,10 +405,10 @@
     {
       "path": "skills/quantum-preflight/SKILL.md",
       "before_sha256": "40ec903b9e9efa4dbb476244a58b85ef529034dbb3a884ef1f614af55f07eff3",
-      "after_sha256": "2ca76b42b444e4fba3b91623eba84d4bd73c4a39010597ae513670f3276aefc2",
+      "after_sha256": "b101d0f9e645cbb4a9e7e41a9849d29ab233f147f1efc4fecc49897f10f06387",
       "label": "WP4.2 instructions; WP4.6 rename; DEV-01",
-      "requirement": "QP-IF-CAP, QP-IF-APPROVAL, QP-QA-01 to QP-QA-16, QP-PAR-U43",
-      "reason": "QALIS operating section (modes, capability detection, action catalogue, human-only and never actions, evidence and claims, policy registry); DEV-01 wording in rule 1 and step 4; json-v2, probe and qp_report usage; name quantum-preflight. Upstream workflow steps 0 to 10 are kept."
+      "requirement": "QP-IF-CAP, QP-IF-APPROVAL, QP-QA-01 to QP-QA-16, QP-PAR-U43, QP-PAR-U30",
+      "reason": "QALIS operating section (modes, capability detection, action catalogue, human-only and never actions, evidence and claims, policy registry); DEV-01 wording in rule 1 and step 4; json-v2, probe and qp_report usage; name quantum-preflight. Upstream workflow steps 0 to 10 are kept. Step 9 classes a CI edit as a change set that needs approval naming the workflow file (U30)."
     },
     {
       "path": ".claude-plugin/plugin.json",
@@ -505,6 +505,14 @@
       "label": "R11 human-only actions",
       "requirement": "QALIS action catalogue (human-only); review finding R11",
       "reason": "One sentence allowed infrastructure changes if the user asked, contradicting the human-only list; now a person does them and the assistant writes the steps."
+    },
+    {
+      "path": "skills/quantum-preflight/references/testing.md",
+      "before_sha256": "015ce6574d455cc43dde380570aeb59e339e617517945988bb3f430b87d781ac",
+      "after_sha256": "fe9fd6ebb50bee632bc97daf76b1cdab67025284dc88c6af6c9bece357b7d48b",
+      "label": "U30 opt-in CI gate",
+      "requirement": "QP-PAR-U30, QALIS action catalogue (change set)",
+      "reason": "One sentence added to the CI scan section: the gate is opt-in and adding or editing a CI file needs a Change set approval naming the workflow file. The upstream example step is unchanged."
     }
   ]
 }

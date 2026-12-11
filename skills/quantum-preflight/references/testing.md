@@ -67,6 +67,8 @@ sshd -t -f path/to/sshd_config   # syntax check of a config in the repo
 
 ## CI scan (optional, ask first)
 
+Opt-in only. Adding or editing a CI file is a change set and needs a Change set approval naming the workflow file; without it, CI files stay unchanged.
+
 Example GitHub Actions step that fails on new high/critical findings:
 
 ```yaml

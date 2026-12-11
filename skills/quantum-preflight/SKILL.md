@@ -191,7 +191,7 @@ Read `references/testing.md`. Running tests needs a Command approval; a TLS prob
 ### 9. Lock it in
 
 - Add the rules block from `references/agents-rules.md` to the project's `CLAUDE.md` (or `AGENTS.md` if that's what the repo uses; create one if neither exists) so every future change follows the same rules. This is a change set: it needs a Change set approval naming the file.
-- Optionally offer a CI step that runs the scanner with `--fail-on high` (example in `references/testing.md`). Ask before adding CI.
+- Optionally offer a CI step that runs the scanner with `--fail-on high` (example in `references/testing.md`). Adding or editing a CI file is a change set: it needs a Change set approval naming the workflow file. Without that approval, leave every CI file unchanged.
 
 ### 10. Report
 

@@ -54,6 +54,8 @@ Fixes were made on the lowest affected branch and merged forward with normal mer
 | `tools/package_skill.py`, `tools/build_golden_report.py`, `tools/differential.py` | R13; R12; allowance A5 now also covers `[path]` |
 | `tools/build_crosswalk.py`, `tools/crosswalk_map_source.py`, `docs/evidence/crosswalk/` | R16 |
 | `tools/nfr04_timing.py` | NFR-04 paired timings |
+| `qp_tests/test_m4_ci_gate.py` | AT-PAR-U30 optional CI gate |
+| `skills/quantum-preflight/references/testing.md` | U30: CI edits need a Change set approval |
 | `qp_tests/test_m1_baseline.py` | R01 guard |
 | `qp_tests/test_m2_remediation.py`, `test_m3_remediation.py`, `test_ig_remediation.py`, `test_m4_remediation.py` | Regression tests (86 in total: 20, 21, 21 and 24) |
 | `qp_tests/m3/fake_openssl.sh` | Synthetic output and preflight delays; records preflight PIDs |
@@ -79,6 +81,7 @@ No upstream test was weakened. The three adapted upstream methods keep their ass
 
   The skipped tests run in CI (non-root Linux and macOS, Windows, and the contract job).
 - Samples: Python 15 OK; Node 3 pass, 0 fail.
+- Follow-up head (backport merged forward, U30 tests): Quantum Preflight 242 run, OK, 3 skipped. The two non-root tests and the Windows junction test were skipped; the jsonschema parity test ran because the package was installed. At the M2 head b56a362 and the M3 head 93cbf24, the milestone suites and the upstream suite were OK. Python 3.9.25: the U30, M1 baseline and M4 suites were OK.
 - Python 3.9.25: upstream 49 OK; the four remediation suites OK (4 skipped, same reasons).
 - jsonschema parity (local venv with jsonschema 4.26.0):
   - all 92 examples agree;
@@ -112,8 +115,9 @@ Highlights from run 48776796367 at 17a61a3:
 | --- | --- | --- | --- | --- |
 | After R02, before the hot-path fix (`nfr04-before-fix.json`, 11 rounds) | 3.01 s | 5.61 s | 6.01 s | 1.86x, 2.00x |
 | Final (`nfr04-final.json`) | 3.22 s | 4.16 s | 4.74 s | 1.29x, 1.47x |
+| PR #5 head b56a362, after the backport (`nfr04-m2-head.json`, 11 rounds) | 2.98 s | 3.90 s | 4.41 s | 1.31x, 1.48x |
 
-The values are medians. The workspace is shared, so expect noise of roughly ±10%. The final head meets the 1.5x target on this machine. The scanner on PR #5's head does not include the hot-path fix; the timing applies to the final head.
+The values are medians. The workspace is shared, so expect noise of roughly ±10%. Both heads meet the 1.5x target on this machine; json-v2 is close to it, so a slower machine or a noisier run could exceed it. The hot-path fix was backported to PR #5 (b56a362) and merged forward through PR #6 (93cbf24) to PR #7, so the M2, M3 and final heads run the same scanner code.
 
 ## Deviations and interpretations
 
@@ -121,6 +125,26 @@ The values are medians. The workspace is shared, so expect noise of roughly ±10
 - **R10 rules in the frozen contract.** Rules that would have contradicted frozen examples were kept in the assembler instead. The frozen examples allow test, verification and review records to cite a scanner run, and allow a Pass scan record with partial coverage. All 92 examples keep their verdicts.
 - **R08 budget.** Subprocess limits use the whole remaining budget. The wall-clock bound is the deadline plus `timeout`'s 2 s kill grace, which is documented in the script. A reserve was tried first, but it stopped the probe from running any handshake under very short test deadlines.
 - **R12 Q4 confirmation.** The schema has no field for a context confirmation, so it travels in `meta.json` (`context_confirmations` → a review or verification record). The assembler enforces it.
+
+## Maintainer decisions
+
+Recorded by Haziq Faris (research and architecture maintainer) on 11 December 2026. Each adopts the interpretation set out above. They are maintainer decisions, not review outcomes: the reviewer may still reject either one at re-review, and the relevant milestone stays open until then.
+
+- **D-R05 (QALIS `.pqcignore` handling).** A missing implicit `.pqcignore` means no entries and gives no warning. An implicit file that exists but cannot be checked, is not a regular file, or resolves outside the root is a configuration error (exit 2). A named ignore file that is missing keeps QALIS's warning.
+- **D-R10 (where rules live).** A rule goes into the frozen contract only when all 92 frozen examples keep their verdicts. Any other rule is enforced by `qp_report.py`, the assembler, and tested there. The frozen contract and its examples are not changed.
+
+## Follow-up after the first remediation reply
+
+- **NFR-04 on every head.** See the table above.
+- **QP-PAR-U30 (optional CI gate).** `qp_tests/test_m4_ci_gate.py` (8 tests, run in the baseline job on Linux, macOS and Windows) covers the automated part on a disposable fixture repository:
+  - the documented CI step runs from a standalone scanner copy;
+  - the threshold matrix fails the gate at and above the configured level, and the legacy default format gates the same way as the other formats;
+  - accepted exceptions in `.pqcignore` clear the gate;
+  - the scanner imports no network module;
+  - without opt-in, a scan changes no file, CI files included.
+
+  `SKILL.md` step 9 and `references/testing.md` now class a CI edit as a change set that needs a Change set approval naming the workflow file. Both adaptations are recorded in the import manifest. The row moves from Pending to Partial. A gate run in a real user repository's CI service, and a host asking before it edits CI, remain pending (P, H-09).
+- **Crosswalk.** 49 Pass, 39 Partial, 1 Pending. Every remaining Partial row waits on a human review (H-04, H-08, H-09, a qualified review) or on behaviour in a real host. The exception is QP-PAR-U28, where the pre-existing-failure scenario is skill workflow that only a host can execute. No row was moved to Pass without its tests.
 
 ## Remaining risks and limitations
 
@@ -142,7 +166,7 @@ H-04 guidance review, H-08 registry review (including the original lattice paper
    - the synthetic classifier outputs;
    - report mutations.
 2. Read `CROSSWALK.md` rows marked Partial and Pending, and confirm or challenge each unmet condition.
-3. Confirm or reject the R05 interpretation above.
+3. Confirm or reject the maintainer decisions D-R05 and D-R10, and check `test_m4_ci_gate.py` against AT-PAR-U30.
 4. If they are accepted, take M2, M3 and IG exits first. M4 then waits only on H-04, H-08 and H-09.
 
 Prepared with AI assistance.
