@@ -205,6 +205,21 @@ class TS03Containment(Tree):
         self.assertIn({"path": "pipe.py", "class": "skipped", "reason": "not a regular file (not opened)"}, res.ledger)
 
 
+@unittest.skipUnless(os.name == "nt", "Windows junctions (AT-TS-03-h)")
+class TS03WindowsJunction(Tree):
+    def test_junction_not_followed_and_nothing_outside_read(self):
+        sentinel = self.write("sentinel.py", "x = hashlib.md5(password)\n", base=self.outside)
+        link = os.path.join(self.root, "junction")
+        r = subprocess.run(["cmd", "/c", "mklink", "/J", link, self.outside], stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        for follow in (False, True):
+            res, seen = self.opened_paths(lambda: pqc_scan.scan_detailed(self.root, follow_links=follow))
+            outside = os.path.normcase(os.path.realpath(self.outside))
+            self.assertFalse([p for p in seen if isinstance(p, str) and os.path.normcase(p).startswith(outside)], follow)
+            self.assertEqual({e["path"]: e["class"] for e in res.ledger}.get("junction"), "link_not_followed", follow)
+            self.assertFalse([f for f in res.findings if f.rule == "weak-hash-md5"])
+
+
 class TS04ConfigInputs(Tree):
     def test_devnull_not_opened(self):
         self.write("a.py", "h = md5(x)\n")
