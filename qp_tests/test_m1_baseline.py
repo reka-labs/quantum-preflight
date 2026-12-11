@@ -1,0 +1,126 @@
+"""M1 baseline tests: import integrity, assertion manifest, golden corpus,
+same-platform differential and recorded golden outputs.
+
+These protect the frozen upstream contract. A change to an upstream file or
+assertion fails here unless it is recorded as an adaptation with its label,
+reason and before/after hashes. Prepared with AI assistance.
+"""
+import hashlib
+import json
+import os
+import subprocess
+import sys
+import unittest
+
+import _support as S
+import build_assertion_manifest
+import differential
+
+
+def sha(path):
+    with open(os.path.join(S.REPO, path), "rb") as fh:
+        return hashlib.sha256(fh.read()).hexdigest()
+
+
+class ImportIntegrity(unittest.TestCase):
+    def setUp(self):
+        self.m = json.load(open(os.path.join(S.REPO, "docs", "evidence", "m1", "import-manifest.json")))
+        self.adapted = {a["path"]: a for a in self.m["adaptations"]}
+
+    def test_pinned_commit(self):
+        self.assertEqual(self.m["commit"], "bd93c57fecb2bd0a4181de4b7aac7b51099eb0bc")
+
+    def test_every_imported_file_matches_or_is_recorded(self):
+        for rec in self.m["files"]:
+            path = rec["path"]
+            if path is None:
+                continue
+            if path in self.adapted:
+                a = self.adapted[path]
+                self.assertEqual(a["before_sha256"], rec["sha256"], path)
+                self.assertEqual(sha(path), a["after_sha256"], "%s changed again after its recorded adaptation" % path)
+                for k in ("label", "reason", "requirement"):
+                    self.assertTrue(a.get(k), "%s adaptation needs %s" % (path, k))
+            else:
+                self.assertEqual(sha(path), rec["sha256"], "%s differs from the pinned upstream without a recorded adaptation" % path)
+
+    @unittest.skipIf(os.name == "nt", "POSIX file modes")
+    def test_executable_bits(self):
+        for rec in self.m["files"]:
+            if rec["path"] and rec["path"] not in self.adapted:
+                self.assertEqual(os.access(os.path.join(S.REPO, rec["path"]), os.X_OK), rec["executable"], rec["path"])
+
+    def test_snapshot_is_never_adapted(self):
+        pinned = {r["upstream_path"]: r["sha256"] for r in self.m["files"]}
+        for name in ("pqc_scan.py", "check_tls.sh"):
+            got = sha(os.path.join("qp_tests", "baseline", "upstream_snapshot", name))
+            self.assertEqual(got, pinned["skills/quantum-safe/scripts/" + name], name)
+
+
+class AssertionManifest(unittest.TestCase):
+    def test_upstream_assertions_unchanged_or_recorded(self):
+        m = json.load(open(build_assertion_manifest.OUT))
+        adapted = {a["test"] for a in m["adaptations"]}
+        now = {(t["suite"], t["test"]): t for t in build_assertion_manifest.extract()}
+        then = {(t["suite"], t["test"]): t for t in m["entries"]}
+        self.assertEqual(set(now), set(then), "upstream tests added or removed")
+        self.assertEqual(len(now), 49)
+        for key, t in then.items():
+            if key[1] in adapted:
+                continue
+            self.assertEqual(now[key]["assertion_calls"], t["assertion_calls"], key)
+            self.assertEqual(now[key]["source_sha256"], t["source_sha256"], key)
+
+
+class GoldenCorpus(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        out = subprocess.run([sys.executable, S.SCANNER, S.CORPUS, "--format", "json"],
+                             stdout=subprocess.PIPE, check=True).stdout
+        cls.findings = json.loads(out.decode("utf-8"))["findings"]
+        cls.expected = json.load(open(os.path.join(S.HERE, "corpus-expected.json")))
+
+    def at(self, path):
+        return [f for f in self.findings if f["path"] == path]
+
+    def test_every_rule_has_a_positive(self):
+        self.assertEqual(len({p["rule"] for p in self.expected["positive"]}), 26)
+
+    def test_positives(self):
+        for p in self.expected["positive"]:
+            hits = [f for f in self.at(p["path"]) if f["rule"] == p["rule"]]
+            self.assertTrue(hits, p)
+            self.assertEqual(hits[0]["severity"], p["severity"], p)
+
+    def test_negatives(self):
+        for p in self.expected["negative"]:
+            self.assertFalse([f for f in self.at(p["path"]) if f["rule"] == p["rule"]], p)
+
+    def test_dependency_signals(self):
+        self.assertEqual(len(self.expected["dependency"]), 68)
+        for p in self.expected["dependency"]:
+            deps = [f for f in self.at(p["path"]) if f["rule"] == "dependency"]
+            self.assertEqual([(f["title"], f["severity"]) for f in deps], [(p["title"], p["severity"])], p["path"])
+
+    def test_prose_is_not_a_dependency(self):
+        for p in self.expected["dependency_negative"]:
+            self.assertFalse([f for f in self.at(p["path"]) if f["rule"] == "dependency"], p)
+
+    def test_characterised_upstream_behaviour(self):
+        # Observed upstream behaviour, preserved in M1 and not endorsed.
+        for p in self.expected["characterised"]:
+            self.assertTrue([f for f in self.at(p["path"]) if f["rule"] == p["rule"] and f["title"] == p["title"]], p)
+
+
+class Differential(unittest.TestCase):
+    def test_candidate_matches_snapshot_on_this_platform(self):
+        for name, root, args in differential.scenarios():
+            self.assertEqual(differential.run(differential.SNAPSHOT, root, args),
+                             differential.run(differential.CANDIDATE, root, args), name)
+
+    def test_snapshot_matches_recorded_golden(self):
+        self.assertEqual(differential.golden_differences(), [])
+
+
+if __name__ == "__main__":
+    unittest.main()

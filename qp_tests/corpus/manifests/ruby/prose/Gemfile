@@ -1,0 +1,3 @@
+source 'https://rubygems.org'
+# rbnacl removed
+gem 'rails'

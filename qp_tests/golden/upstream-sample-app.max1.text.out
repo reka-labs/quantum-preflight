@@ -1,0 +1,21 @@
+pqc_scan 1.0.0: 18 files; critical=10 high=11 medium=9 low=5 info=14
+[CRITICAL] dependency package.json:7 :: "crystals-kyber": "^1.0.0"
+[CRITICAL] ecb-mode src/main/java/Crypto.java:2 :: Cipher c = Cipher.getInstance("AES");
+[CRITICAL] jwt-alg-none server.js:7 :: if (header.alg === 'none') return claims;
+[CRITICAL] legacy-tls deploy/nginx.conf:1 :: ssl_protocols TLSv1 TLSv1.1 TLSv1.2;
+[CRITICAL] prestandard-pq app/legacy_pq.py:1 :: from pqcrypto.kem.kyber768 import generate_keypair
+[CRITICAL] weak-cipher-des main.go:4 :: "crypto/des"
+[CRITICAL] weak-hash-md5 app/crypto.py:8 :: return hashlib.md5(pw.encode()).hexdigest()   # password hashing (bad)
+[HIGH] ecdh-dh app/crypto.py:2 :: from cryptography.hazmat.primitives.asymmetric import padding, x25519, ed25519
+[HIGH] private-key-file keys/server.key :: PRIVATE KEY
+[HIGH] rsa-encryption app/crypto.py:5 :: return pub.encrypt(dek, padding.OAEP(mgf=None, algorithm=None, label=None))
+[HIGH] ssh-kex-pinned deploy/sshd_config:1 :: KexAlgorithms curve25519-sha256,curve25519-sha256@libssh.org
+[HIGH] tls-groups-pinned app/crypto.py:26 :: ctx.set_ecdh_curve("prime256v1")
+[MEDIUM] ec-signatures Services/Crypto.cs:1 :: var ec = ECDsa.Create();
+[MEDIUM] insecure-random Services/Crypto.cs:3 :: var sessionToken = new Random().Next().ToString();
+[MEDIUM] rsa-keys-signatures app/crypto.py:29 :: k = rsa.generate_private_key(65537, 2048)  # token=[REDACTED]
+[LOW] cbc-unauthenticated server.js:9 :: const c2 = crypto.createCipheriv('aes-256-cbc', k, iv);
+[LOW] weak-hash-sha1 app/crypto.py:30 :: blob = "[REDACTED]"  # sha1 of rsa blob
+[INFO] env-file .env :: .env
+[INFO] key-material-file certs/ca.crt :: CERTIFICATE
+[INFO] pq-present Services/Crypto.cs:2 :: using MLKem k = MLKem.GenerateKey(MLKemAlgorithm.MLKem768);

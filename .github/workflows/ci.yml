@@ -1,0 +1,121 @@
+# Quantum Preflight CI (SPECIFICATION section 15.3, WP1.2).
+# Every job listed here is required. A skipped required job is a failure.
+# Actions are pinned to full commit SHAs. Prepared with AI assistance.
+name: ci
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  baseline:
+    name: baseline ${{ matrix.os }} py${{ matrix.python }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: ubuntu-24.04, python: "3.11" }
+          - { os: ubuntu-24.04, python: "3.13" }
+          - { os: macos-15, python: "3.9" }
+          - { os: macos-15, python: "3.13" }
+          - { os: windows-2025, python: "3.9" }
+          - { os: windows-2025, python: "3.13" }
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Record environment
+        shell: bash
+        run: |
+          python -VV
+          python -c "import platform; print(platform.platform(), platform.machine())"
+          echo "runner image: ${ImageOS:-unknown} ${ImageVersion:-unknown}"
+      - name: Upstream tests (untouched, 49)
+        run: python -m unittest discover -s tests -v
+      - name: Quantum Preflight tests
+        working-directory: qp_tests
+        run: python -m unittest discover -s . -p "test_*.py" -v
+
+  baseline-linux-py39:
+    # Upstream CI excludes Linux 3.9 because current Ubuntu runners lack it.
+    # Explicit provisioning in an isolated container (HANDOFF Q1).
+    name: baseline ubuntu (container) py3.9
+    runs-on: ubuntu-24.04
+    container:
+      image: python:3.9.25-slim-bookworm
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+      - name: Record environment
+        run: |
+          python -VV
+          cat /etc/os-release | head -2
+          uname -m
+      - name: Upstream tests (untouched, 49)
+        run: python -m unittest discover -s tests -v
+      - name: Quantum Preflight tests
+        working-directory: qp_tests
+        run: python -m unittest discover -s . -p "test_*.py" -v
+
+  shell:
+    name: shell ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, macos-15, windows-2025]
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+      - name: Bash syntax
+        shell: bash
+        run: |
+          bash --version | head -1
+          bash -n skills/quantum-safe/scripts/check_tls.sh
+          bash -n qp_tests/baseline/upstream_snapshot/check_tls.sh
+          bash -n qp_tests/baseline/fake_openssl.sh
+      - name: ShellCheck (Linux, required)
+        if: runner.os == 'Linux'
+        run: |
+          shellcheck --version
+          shellcheck skills/quantum-safe/scripts/check_tls.sh
+      - name: ShellCheck (where present)
+        if: runner.os != 'Linux'
+        shell: bash
+        run: |
+          if command -v shellcheck >/dev/null 2>&1; then
+            shellcheck --version
+            shellcheck skills/quantum-safe/scripts/check_tls.sh
+          else
+            echo "ShellCheck not present on this runner; Linux ShellCheck is the required check (HANDOFF Q2)."
+          fi
+
+  contract:
+    name: shared contract (schemas and semantic rules)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
+        with:
+          python-version: "3.13"
+      - name: Install development-only validator
+        run: python -m pip install --disable-pip-version-check "jsonschema==4.26.0"
+      - name: Contract examples and truth table
+        run: python tools/check_contract_examples.py
+      - name: Contract tests (both layers)
+        working-directory: qp_tests
+        run: python -m unittest test_m1_contract -v
+
+  offline:
+    # AT-NFR-07: bundled local tools and fixtures run with networking disabled.
+    name: offline (no network)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+      - name: Upstream and Quantum Preflight tests without a network
+        run: |
+          docker run --rm --network none -v "$PWD":/w -w /w python:3.13-slim-bookworm \
+            sh -c 'python -VV && python -m unittest discover -s tests && cd qp_tests && python -m unittest discover -s . -p "test_*.py"'
