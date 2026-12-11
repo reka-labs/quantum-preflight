@@ -39,7 +39,11 @@ jobs:
         run: python -m unittest discover -s tests -v
       - name: Quantum Preflight tests
         working-directory: qp_tests
-        run: python -m unittest discover -s . -p "test_*.py" -v
+        shell: bash
+        run: |
+          # On macOS, run the probe under the system Bash 3.2 (upstream compatibility).
+          if [ "$RUNNER_OS" = "macOS" ]; then export QP_TEST_BASH=/bin/bash; /bin/bash --version | head -1; fi
+          python -m unittest discover -s . -p "test_*.py" -v
 
   baseline-linux-py39:
     # Upstream CI excludes Linux 3.9 because current Ubuntu runners lack it.
@@ -119,3 +123,17 @@ jobs:
         run: |
           docker run --rm --network none -v "$PWD":/w -w /w python:3.13-slim-bookworm@sha256:f0fa218d5b06f9b9235024fa061cde2cb141f726de52134471053d2d9b5324a3 \
             sh -c 'python -VV && python -m unittest discover -s tests && cd qp_tests && python -m unittest discover -s . -p "test_*.py"'
+
+  tls-integration:
+    # AT-TLS-INT and AT-NFR-03: real handshakes on 127.0.0.1 with throwaway certificates
+    # against the OpenSSL 3.5 build in a pinned Alpine image. No external hosts.
+    name: TLS loopback integration (OpenSSL 3.5)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+      - name: Probe tests with a real OpenSSL 3.5
+        run: |
+          docker run --rm -v "$PWD":/w -w /w/qp_tests alpine:3.22 sh -c '
+            apk add --no-cache bash python3 coreutils procps openssl >/dev/null &&
+            cat /etc/alpine-release && openssl version && openssl list -kem-algorithms | grep -i mlkem &&
+            QP_OPENSSL_35=/usr/bin/openssl python3 -m unittest test_m3_probe -v'

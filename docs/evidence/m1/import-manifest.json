@@ -393,6 +393,14 @@
       "label": "DEV-03, DEV-04, DEV-05; fixes D2, D3, D4, D5; TS-01 to TS-06, TS-09 to TS-11",
       "requirement": "QP-TS-01 to QP-TS-06, QP-TS-09 to QP-TS-11, QP-DEV-03 to QP-DEV-05, QP-IF-SCAN-CLI, QP-IF-JSONV2",
       "reason": "M2 scanner safety and reporting: contained walk with ledger and limits, bounded key-header reads, context-aware redaction, header-only ignore marker (self-marker moved to line 2), explicit configuration inputs, json-v2, coverage output, root shown as '.', sanitised diagnostics. Findings and stats on the golden corpus and the upstream fixture are unchanged (differential allowances A1 to A4)."
+    },
+    {
+      "path": "skills/quantum-safe/scripts/check_tls.sh",
+      "before_sha256": "28f5b9c539f353f74a8cbd7558561feec7ae453c0dd50bbfcee127ab3273fbb1",
+      "after_sha256": "9db33884459e10130f67d48b6d4e006716ae94a389355e18d791cf0fac2200fc",
+      "label": "DEV-02; fixes D1, D-TLS; TS-04, TS-07 to TS-11",
+      "requirement": "QP-DEV-02, QP-TS-04, QP-TS-07, QP-TS-08, QP-TS-09, QP-TS-10, QP-TS-11, QP-IF-TLS",
+      "reason": "M3 trustworthy TLS probe: arguments validated before any subprocess (D1 fixed); chain and identity verification with system trust or exclusively a validated CA file copy; per-offer outcomes with peer-response evidence; exact group and version allowlists; transitional and strict policies; four-step exit procedure matching the reference oracle; 15 s per offer and 90 s total deadlines with no unbounded fallback; interruptible handshakes with child cleanup; probe JSON and error documents; Bash 3.2 compatible. Upstream usage text, offers and exit codes 0, 1, 2 and 3 are kept in meaning; --help still exits 2."
     }
   ]
 }

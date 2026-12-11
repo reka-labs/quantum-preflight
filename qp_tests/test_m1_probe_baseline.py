@@ -4,7 +4,8 @@ Runs the untouched upstream check_tls.sh against a test-only OpenSSL stand-in,
 so no network is used. These tests record upstream behaviour, including the
 defects the audit found (D1 hang, unauthenticated PASS, any ML-KEM group
 accepted). They are characterisation, not endorsement: M3 replaces this
-behaviour under DEV-02, and these tests then move to the snapshot only.
+behaviour under DEV-02, so from M3 these tests run against the byte-identical
+upstream snapshot only.
 
 POSIX only: Windows has no evidence here (the justified replacement is the
 M3 portable probe unit tests). Prepared with AI assistance.
@@ -24,7 +25,7 @@ BASH = shutil.which("bash")
 class UpstreamProbe(unittest.TestCase):
     def run_probe(self, mode, *args, timeout=20):
         env = dict(os.environ, OPENSSL=FAKE, FAKE_MODE=mode)
-        p = subprocess.run([BASH, S.PROBE] + list(args), stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+        p = subprocess.run([BASH, S.PROBE_SNAPSHOT] + list(args), stdout=subprocess.PIPE, stderr=subprocess.PIPE,
                            env=env, timeout=timeout)
         return p.returncode, p.stdout.decode()
 
