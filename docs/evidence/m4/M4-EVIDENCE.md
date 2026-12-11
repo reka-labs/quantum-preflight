@@ -1,6 +1,6 @@
 # M4 evidence: references, skill and sample applications
 
-**Status: automated exit criteria met; M4 exit blocked only on human reviews.** CI run 48717354015 (commit ed61b71): all 15 jobs passed. The M4 exit in SPECIFICATION section 17 also needs records that only a person can make: the first-time-user usability review (H-09), the H-04 guidance review and the H-08 review of the new registry entries. Those are **pending**, and no automated result stands in for them. "Passed" means the named check ran and passed in the stated environment. Nothing here is a security review or certification.
+**Review 6294782830 (11 December 2026): changes required (R11 to R16). M4 is open.** The findings are resolved in f5bd4bb, 8268bd7 and 05dd5eb and are awaiting re-review; see the [remediation record](../remediation/REMEDIATION.md). The statement that follows, "automated exit criteria met", was not accurate at fd75e99 and is kept only as history. Original status: CI run 48717354015 (commit ed61b71): all 15 jobs passed. The M4 exit in SPECIFICATION section 17 also needs records that only a person can make: the first-time-user usability review (H-09), the H-04 guidance review and the H-08 review of the new registry entries. Those are **pending**, and no automated result stands in for them. "Passed" means the named check ran and passed in the stated environment. Nothing here is a security review or certification.
 
 ## Implementation summary
 

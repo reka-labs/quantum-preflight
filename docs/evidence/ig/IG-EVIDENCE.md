@@ -1,5 +1,7 @@
 # Integration gate evidence: combined report
 
+**Review 6294782830 (11 December 2026): changes required (R09, R10). The exit below is reopened.** The findings are resolved in 7f6f4fa and 874eb59 with regression tests and are awaiting re-review; see the [remediation record](../remediation/REMEDIATION.md). The original record below is kept as history.
+
 **Status: exit criteria met** on CI run 48717354015 (commit ed61b71, all 15 jobs passed). "Passed" means the named check ran and passed in the stated environment.
 
 ## Implementation summary

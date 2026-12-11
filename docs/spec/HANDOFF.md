@@ -27,11 +27,11 @@
 
 | Milestone | Status | Evidence |
 | --- | --- | --- |
-| M1 | Exit criteria met | [M1-EVIDENCE.md](../evidence/m1/M1-EVIDENCE.md) |
-| M2 | Exit criteria met | [M2-EVIDENCE.md](../evidence/m2/M2-EVIDENCE.md) |
-| M3 | Exit criteria met | [M3-EVIDENCE.md](../evidence/m3/M3-EVIDENCE.md) |
-| IG | Exit criteria met | [IG-EVIDENCE.md](../evidence/ig/IG-EVIDENCE.md) |
-| M4 | Automated exit criteria met; human reviews H-04, H-08 and H-09 pending | [M4-EVIDENCE.md](../evidence/m4/M4-EVIDENCE.md) |
+| M1 | Accepted with conditions (review 6294782830); R01 resolved; tag pending | [M1-EVIDENCE.md](../evidence/m1/M1-EVIDENCE.md) |
+| M2 | Open: R02 to R05 resolved, awaiting re-review | [M2-EVIDENCE.md](../evidence/m2/M2-EVIDENCE.md) |
+| M3 | Open: R06 to R08 resolved, awaiting re-review | [M3-EVIDENCE.md](../evidence/m3/M3-EVIDENCE.md) |
+| IG | Open: R09 and R10 resolved, awaiting re-review | [IG-EVIDENCE.md](../evidence/ig/IG-EVIDENCE.md) |
+| M4 | Open: R11 to R16 resolved, awaiting re-review; H-04, H-08 and H-09 pending | [M4-EVIDENCE.md](../evidence/m4/M4-EVIDENCE.md), [REMEDIATION.md](../evidence/remediation/REMEDIATION.md), [CROSSWALK.md](../evidence/crosswalk/CROSSWALK.md) |
 
 ## 2. Order of work
 

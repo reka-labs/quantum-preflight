@@ -13,7 +13,7 @@ This is the planned sequence, not a release schedule. No executable capability i
 | 04 | Extraction of standalone engineering principles | haziqfaris | **Done** (approved) | Private record; public text written independently |
 | 05 | QALIS methodology and traceability | haziqfaris | **Done** (v1.0 accepted on merge of PR #2) | `docs/qalis/QALIS.md`, `TRACEABILITY.md`, `REVIEW-RESOLUTION.md` |
 | 05b | Engineering specification (Core), diagrams and implementation handoff | haziqfaris | Done (accepted by the maintainer after review rounds V and W) | `docs/spec/SPECIFICATION.md` (v0.3), appendices A to D, schemas with examples, `tools/contract_check.py`, diagrams, `docs/spec/HANDOFF.md` |
-| 06 | Core implementation: milestones M1 to M4 below | haziqfaris (implementation); haboque (implementation review) | **In review**: automated exit criteria met for M1 to M4; human reviews pending | Milestone evidence under `docs/evidence/` |
+| 06 | Core implementation: milestones M1 to M4 below | haziqfaris (implementation); haboque (implementation review) | **In review**: review 6294782830 requested changes; R01 to R16 resolved and awaiting re-review; human reviews pending | Milestone evidence under `docs/evidence/` |
 | 07 | Advanced features: optional roles, challenge protocol, baseline mode, Assured intensity, automated SSH checks | Both | Planned | After Core is verified |
 | 08 | Portable instructions for hosts beyond the upstream routes | haboque | Planned | Dated host evidence |
 | 09 | Regression, security, interoperability evidence; macOS and Windows real TLS | Both, plus independent reviewers | Planned | |

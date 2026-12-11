@@ -1,5 +1,7 @@
 # Phase 06 Core: consolidated implementation review handoff
 
+**Superseded in part.** Review 6294782830 found 12 blocking and 4 should-fix findings against fd75e99. Their resolution, the current heads and results are in [remediation/REMEDIATION.md](remediation/REMEDIATION.md) and [crosswalk/CROSSWALK.md](crosswalk/CROSSWALK.md). The milestone statuses below describe fd75e99 and are no longer current.
+
 **For:** Haboque (implementation review). **From:** Haziq Faris (implementation). **Date:** 11 December 2026.
 
 This asks for an implementation review of Phase 06 Core. It is not a request for security certification, and it does not replace the independent qualified security review that remains a separate release gate. Every result below is a test that ran in the stated environment. Nothing listed as pending has been done.
