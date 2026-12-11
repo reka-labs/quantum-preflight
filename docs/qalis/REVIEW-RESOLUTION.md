@@ -1,4 +1,8 @@
-# Resolution of the QALIS v0.2 technical review (R01 to R24)
+# QALIS review resolution record
+
+This record covers both contributor technical reviews of PR #2. Part 1 (R01 to R24, review of v0.2) is preserved as written for v0.3, with a final status added. Part 2 (S01 to S17, review of v0.3) is resolved in v0.4. Part 3 lists requirements handed to the Phase 05b engineering specification.
+
+## Part 1: review of v0.2 (R01 to R24)
 
 **Review:** contributor technical review of PR #2 at `58ebc5b` (https://github.com/reka-labs/quantum-preflight/pull/2#pullrequestreview-6291047305), 9 blocking, 14 should-fix, 1 suggestion.
 **Resolved in:** QALIS v0.3. **Status:** proposed resolutions; implementation has not started.
@@ -48,4 +52,76 @@
 4. **Baseline drift, challenge protocol and specialist roles are Advanced; CBOM and dependency graphs are Future** (R11, R22).
 5. **Two disposable sample apps (Python and Node)** carry executed migration tests in Phase 06 (R09).
 
+### Final status of R01 to R24 (after v0.4)
+
+| ID | Second-review status | Final status in v0.4 |
+| --- | --- | --- |
+| R01 | Not resolved | Resolved by S03: complete catalogue, unknown actions denied |
+| R02 | Resolved differently, acceptably | Resolved; refined by S09 (permitted vs observed) and S17 (lazy checks) |
+| R03 | Not resolved | Resolved by S04: qualified review for C3 and C4; independence separate from level |
+| R04 | Resolved differently, acceptably | Resolved; oracle detail in S10 |
+| R05 | Not resolved | Resolved by S02: auxiliary input contract |
+| R06 | Resolved differently, acceptably | Resolved; format representation in S05 |
+| R07 | Not resolved | Resolved by S01: outcome enum, policies, ordered exits, truth table |
+| R08 | Not resolved | Resolved by S05: per-format contract |
+| R09 | Resolved differently, acceptably | Resolved; oracles handed to 05b (S12, S13) |
+| R10 | Resolved | Resolved |
+| R11 | Resolved differently, acceptably | Resolved; Core identity simplified (S17) |
+| R12 | Resolved | Resolved |
+| R13 | Resolved differently, acceptably | Resolved; tier per row (S14) |
+| R14 | Resolved differently, acceptably | Resolved; marker and oracle corrected (S06, S07) |
+| R15 | Resolved differently, acceptably | Resolved; format contract (S05), detail in 05b (S12) |
+| R16 | Resolved differently, acceptably | Resolved; RSA ranking and ownership (S11) |
+| R17 | Resolved differently, acceptably | Resolved; TLS semantics (S01), detail in 05b (S12) |
+| R18 | Resolved | Resolved |
+| R19 | Resolved differently, acceptably | Resolved; M1 oracle (S07) |
+| R20 | Resolved differently, acceptably | Resolved for methodology; lattice and RSA-estimate citations are open M4 items |
+| R21 | Resolved | Resolved |
+| R22 | Resolved | Resolved |
+| R23 | Resolved differently, acceptably | Resolved; platform evidence states (S14, S16) |
+| R24 | Resolved differently, acceptably | Resolved; oracles (S10), test IDs in 05b |
+
+## Part 2: review of v0.3 (S01 to S17)
+
+**Review:** https://github.com/reka-labs/quantum-preflight/pull/2#pullrequestreview-6291195595 at `5aabb33`: 6 blocking, 10 should-fix, 1 suggestion; recommendation "not ready".
+**Verified against pinned upstream before deciding:** `check_tls.sh` uses only the three primary results for its exit, prints P-384 without aggregating it, offers `X25519:P-256` as classical, reads protocol text without verification; `pqc_scan.py` carries its marker in the docstring at line 18, runs `scan_manifest` before the marker check, and skips `CLAUDE.md`, `AGENTS.md`, `QUANTUM_SAFE.md` by case-insensitive basename; `test_clean_tree_passes_fail_on` passes `os.devnull`; `test_self_scan_is_quiet` asserts the scanner is quiet; upstream CI excludes Ubuntu with Python 3.9.
+
+**Summary:** 15 accepted, 2 partially accepted, 0 rejected. All six blocking findings resolved at methodology level.
+
+| ID | Sev | Decision | Justification | Correction (v0.4) | Where | Acceptance | Remaining limitation |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| S01 | Blocking | **Accept** | Confirmed in upstream code: authentication is not the only change, and v0.3 could misclassify optional-only success, mid-handshake trust failure and strict refusal | Per-offer outcome enum; `transitional` and `strict` definitions; strict requires explicit `negotiation_refused` and a hybrid default; P-384 never aggregated; trust and identity failures count as reachability; ordered exit table; minimum TLS versions; exclusive `--ca-file`; full list of differences from upstream; truth-table acceptance. No legacy unverified mode | QALIS §16 DEV-02, TS-07, TS-08 | Table-driven test over all outcome combinations for both policies; Linux loopback matrix including wrong identity with other offers timing out | Real deployments not proven |
+| S02 | Blocking | **Partially accept** | Agree on exact-file, file-type, limits, privacy and `os.devnull`. Disagree with rejecting all symlinked ancestors: common system paths (for example `/tmp` on macOS) are links, and a user-named path outside the root is part of the user's environment, not scanned content | TS-04 auxiliary input contract: resolved once; in-root names must resolve in-root; regular files only, handle verified; `os.devnull` treated as empty without opening; `--no-ignore`; size, entry and line limits; errors exit 2; missing file keeps upstream behaviour with a warning; digest instead of path | QALIS §15A TS-03, TS-04 | Fixture list in TS-04, including ancestor links inside and outside the root, FIFO and device not opened, replacement race | Ancestor links outside the root are accepted and recorded; races mitigated |
+| S03 | Blocking | **Accept** | Migrate needs edits, commands and scratch space that v0.3 did not list | Catalogue classes Scratch, Change set, Command, Probe, Publish added; unknown actions denied; package installs human-only; probe authorisation stated as advisory | QALIS §8.1, §8.2 | QA-07 fixtures for every class, including changed scope and repeated use | Host enforcement remains advisory |
+| S04 | Blocking | **Accept** | Risk basis: C3 and C4 changes can cause data loss, lockout or silent security regression that tests may not reveal | Qualified human review required for C3 and C4 at every intensity that offers changes; independence recorded separately from evidence level; same-session role never satisfies independence; C4 stays "prepared" until a person records execution | QALIS §2.2, §4.2, §8.3, §10 | QA-08, QA-10 | Competence of the named reviewer cannot be verified |
+| S05 | Blocking | **Accept** | Legacy JSON cannot carry new data without breaking its contract | Per-format matrix; stdout carries only the selected format; diagnostics on stderr; ledger only in `json-v2`; exit 0 is threshold-only; QALIS assessments use `json-v2`; legacy limitation documented | QALIS §11, §12, §16 DEV-04 | Exact-key and stats golden tests; clean stdout with warnings; stderr redaction; ledger reconciliation | Legacy JSON users do not see the ledger |
+| S06 | Blocking | **Accept** | Confirmed in upstream code | Exact header rule (5 physical lines, BOM ignored, shebang counts, comment forms); non-header markers reported on stderr; manifest semantics preserved; basename exclusions unchanged; scanner marker moved in M2 as a recorded adaptation; self-scan test kept | QALIS §16 DEV-05, TS-06 | DEV-05 fixture list | Comment-less formats rely on `.pqcignore` |
+| S07 | Should fix | **Accept** | Byte equality across platforms was not portable | M1 differential oracle (see ROADMAP) | ROADMAP M1 | Normalise only absolute root and line endings | None |
+| S08 | Should fix | **Accept** | Dirty trees need content identity | Evidence record adds run ID, time, parameters and examined-content digest; QA-01 restores mode and intensity; QA-02 rejects missing or fabricated provenance | QALIS §4.2, §17 | Schema fixtures | Excluded and secret files are not hashed |
+| S09 | Should fix | **Accept** | Authorisation is not capability | `permitted` and `partial` states; network never probed for detection; delegation does not prove isolation | QALIS §3 | Simulated denied and partial hosts; dated smoke test | Hosted behaviour only by dated checks |
+| S10 | Should fix | **Accept** | Several oracles were imprecise | TS-02 first-line, 64-byte limit; TS-08 same-process binding; TS-09 1 s target, 5 s hard limit, no subprocess on malformed input; TS-10 POSIX and Windows paths on stderr; TS-11 one record per check | QALIS §15A | As listed per TS row | As stated per row |
+| S11 | Should fix | **Accept** | Ownership is not risk; RSA ordering needs a source | `External` removed from tiers and made an owner field; RSA-2048 ordering kept as prioritisation with resource-estimate rationale; IR 8547 rationale removed; policy dates are planning horizons | QALIS §5, §6, §13 | Scenario fixtures; registry citation before republication | RSA-estimate citation pending (M4) |
+| S12 | Should fix | **Accept, transferred** | Test-level detail belongs in the specification | Handoff H-01, H-02 | Part 3 | As listed | Not resolved until 05b defines the tests |
+| S13 | Should fix | **Accept, transferred** | As S12 | Handoff H-03, H-04 | Part 3 | As listed | As S12 |
+| S14 | Should fix | **Accept** | Upstream distribution routes are parity, not Future | All upstream routes and SSH guidance in Core; per-row tier and evidence state in TRACEABILITY; QA-12 distinguishes review from execution | QALIS §1B, §17; TRACEABILITY | No parity claim with required evidence missing | Host and SSH execution only where available |
+| S15 | Should fix | **Partially accept** | Agree on cross-links and on separating suppression from risk acceptance; full exception lifecycle stays Advanced to keep Core light | DEV and fix labels; missing cross-links added; Core suppression metadata with unknown owner and expiry; suppression never equals risk acceptance | QALIS §12, §16; TRACEABILITY | Suppression fixtures | Expiry lifecycle Advanced |
+| S16 | Should fix | **Accept** | Shared contracts must precede parallel work | M1 freezes shared result, evidence, privacy and provenance contract; integration gate before M4; M3 and M4 exits expanded; release blockers completed | ROADMAP | Milestone exit criteria | None |
+| S17 | Suggestion | **Accept** | Keeps Core light | Core identity is rule, path, line and run-local ID; fingerprints Advanced; capability checks lazy; Learn runs none | QALIS §3, §5, §11 | QA-13 | None |
+
+## Part 3: Phase 05b handoff
+
+These requirements are accepted. They are **not resolved** until the engineering specification defines the tests and the named milestone passes them.
+
+| ID | From | Requirement | Acceptance condition | Spec section | Milestone | Release impact |
+| --- | --- | --- | --- | --- | --- | --- |
+| H-01 | S12 | Scanner and report oracles for U05 to U18: default current directory; read-only and no-network; every scope combination; size boundary; manifest false positives; duplicate suppression; negation and supersedes; exact snippet bounds; text and Markdown truncation vs full JSON; `--help`, `--version`, bad arguments; all thresholds and exits | Named test per item against the golden corpus | §6, §15 | M1 (baseline), M2 (adapted) | Blocks parity claim for U05 to U18 |
+| H-02 | S12 | Probe and workflow oracles for U25 to U31: original timeout behaviour; default and optional outcomes; agent-rule files (neither, one, both, import relationship, idempotency); baseline and after test counts; never weakening tests | Named tests; sample-app checks | §6, §7, §15 | M3, M4 | Blocks parity claim for U25 to U31 |
+| H-03 | S13 | Migration sample-app assertions: metadata tamper; algorithm, version and key identifiers; writer switch and rollback; inbound and outbound; blocked fallback; `TODO(pqc)` reconciliation; round-trip; old-data compatibility; wrong key | Executed on the Python and Node sample apps | §6, §15 | M4 | Blocks parity claim for U19 to U24, U28 |
+| H-04 | S13 | Guidance checklists: SSH, JOSE and JWE, external IdP, internal PKI, firmware and boot, provider constraints; per-stack version and unsupported paths for U32 to U41; concrete new-project defaults; obsolete names and do-not-change table for U33 | Source-to-topic checklist reviewed (H), with runtime scenario where available | §6 | M4 | Blocks parity claim for U32 to U41 |
+| H-05 | S01 | Exact OpenSSL output parsing per pinned version, including alert-to-outcome mapping | Parser fixtures per pinned version | §7 | M3 | Blocks probe release |
+| H-06 | S06 | Comment syntax per file class for header markers | Fixture per class | §7 | M2 | Blocks scanner release |
+| H-07 | S08 | `json-v2` and evidence record schemas | Valid and invalid fixtures | §8 | M1 (frozen), M2 and M3 (used) | Blocks both tool releases |
+| H-08 | R20, S11 | Registry entries with primary citations: lattice announcement and review statement; RSA-2048 resource estimate | Entries reviewed (H) | §9 | M4 | Blocks republication of affected guidance |
+
 Prepared with AI assistance.
+

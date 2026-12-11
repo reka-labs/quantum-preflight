@@ -11,42 +11,129 @@ This is the planned sequence, not a release schedule. No executable capability i
 | 02 | Upstream acknowledgement, licence and governance | REKA Labs | Done; operational settings pending | `NOTICE.md`, `docs/GOVERNANCE.md` |
 | 03 | Pinned upstream audit and feature parity contract | haboque | **Done** | PR #1 merged (`c92f1d9`); Linux baseline reproduced: 49 tests on four Python versions |
 | 04 | Extraction of standalone engineering principles | haziqfaris | **Done** (approved) | Private record; public text written independently |
-| 05 | QALIS methodology and traceability | haziqfaris | **In review** (v0.3) | PR #2: `docs/qalis/QALIS.md`, `TRACEABILITY.md`, `REVIEW-RESOLUTION.md` |
-| 05b | Engineering specification, diagrams and implementation handoff (Core only) | haziqfaris | **Next** | Plan: `docs/qalis/SPEC-PLAN.md` |
+| 05 | QALIS methodology and traceability | haziqfaris | **In review** (v0.4, final candidate) | PR #2: `docs/qalis/QALIS.md`, `TRACEABILITY.md`, `REVIEW-RESOLUTION.md` |
+| 05b | Engineering specification (Core), diagrams and implementation handoff | haziqfaris | **Next** | Plan: `docs/qalis/SPEC-PLAN.md`; handoff H-01 to H-08 |
 | 06 | Core implementation: milestones M1 to M4 below | haboque | Planned | Starts after 05b is reviewed |
-| 07 | Advanced features: optional roles, challenge protocol, baseline mode, Assured intensity | Both | Planned | After Core is verified |
-| 08 | Portable onboarding and host compatibility checks beyond Claude Code | haboque | Planned | Dated host evidence |
+| 07 | Advanced features: optional roles, challenge protocol, baseline mode, Assured intensity, automated SSH checks | Both | Planned | After Core is verified |
+| 08 | Portable instructions for hosts beyond the upstream routes | haboque | Planned | Dated host evidence |
 | 09 | Regression, security, interoperability evidence; macOS and Windows real TLS | Both, plus independent reviewers | Planned | |
 | 10 | Official public release and distribution | REKA Labs | Planned | Release blockers below |
 | 11 | Community development, upstream and standards tracking | Everyone | Planned | |
 | 12 | Separate QuantumScout modernisation initiative | REKA Labs and maintainers | Later | Outside this repository |
 
+A methodology merge is not completion of Phase 06 and not release approval.
+
 ## Phase 06 milestone plan
 
-The contributor review proposed three milestones. The order is right: freeze what exists, then make the scanner safe, then make the probe trustworthy. One milestone is added for the policy corrections, the skill instructions and the sample apps, which depend on the first three.
+M2 and M3 run in parallel only after M1 freezes the shared contract. An integration gate closes both before M4.
 
-| | **M1: Freeze the upstream contract** | **M2: Scanner safety and reports** | **M3: Trustworthy TLS probe** | **M4: References, skill and sample apps** |
-| --- | --- | --- | --- | --- |
-| Goal | Bring in the pinned upstream components with provenance and prove nothing changed | Containment, redaction, coverage, suppression and report contracts | Authenticated, policy-based TLS results | Corrected references, skill instructions with capability flags and approvals, executed migration tests |
-| Entry | Engineering specification (Core) reviewed; licence and provenance notes ready | M1 exit | M1 exit (can run in parallel with M2) | M2 and M3 exits; policy registry entries cited |
-| Work | Import MIT components with attribution; pin the 49-test assertion manifest; golden differential corpus for 26 rules and 68 dependency signals; offline tests on Linux, macOS and Windows | TS-01 to TS-06, TS-10, TS-11; DEV-03, DEV-04, DEV-05 with migration notes; legacy JSON golden tests; `json-v2` | TS-07 to TS-09; DEV-02 truth table; `--policy`, `--ca-file`, `--format json`; pinned OpenSSL 3.5 or later in CI | G14 corrections in three reference files; flat policy file; capability evaluator and action catalogue tests; two disposable sample apps (Python, Node); golden `QUANTUM_SAFE.md` |
-| Exit | 49 upstream tests pass unchanged on all three OSes; corpus outputs match upstream byte for byte (before any deviation) | All scanner TS requirements pass; legacy JSON golden tests pass; old-parser test passes | Full loopback matrix passes on Linux; truth-table tests pass for both policies; usage errors exit 2 within the deadline | All U-rows for skill, references and reports have executed or reviewed evidence of the listed type |
-| Artefacts | Provenance notes; assertion manifest; corpus; CI run IDs | Test reports; migration notes; schema | Loopback harness; test certificates (throwaway); CI run IDs | Registry file; sample apps; reports; dated Claude Code smoke test |
-| Blockers | Any upstream test failing or removed | Any canary leak or outside read | Any Pass without verified chain and identity | Any recommendation without a registry entry |
+### M1: Freeze the upstream contract
 
-Not in Phase 06: CBOM export, dependency graphs, runtime monitoring, optional roles, baseline mode, macOS and Windows real TLS, non-Claude host adapters.
+- **Entry:** Core engineering specification reviewed; MIT provenance and attribution notes ready.
+- **Work:**
+  - Import the pinned upstream components unchanged, with attribution.
+  - Run the untouched upstream package in an isolated snapshot on each declared OS and runtime: Linux (pinned image, Python 3.9 provided explicitly, because upstream CI excludes Ubuntu with 3.9), macOS and Windows with Python 3.9 and 3.13.
+  - Build the 49-test assertion manifest (42 scanner, 7 package) and the golden corpus for 26 rules and 68 dependency signals.
+  - Freeze the shared contract: result words, evidence record fields, provenance fields, redaction and privacy rules, and the `json-v2` and probe JSON schema versions (H-07).
+- **Differential oracle:**
+  - **Process:** same fixture tree, arguments, locale and encoding on every OS.
+  - **Legacy JSON is compared parsed:** ordered findings, every field, stats, severity counts, snippets and advice, plus exit codes.
+  - **Text and Markdown are compared as snapshots.**
+  - **Permitted normalisation:** only the absolute root value (and the Markdown root line) and line endings.
+  - **Any other difference fails,** including ordering, counts, snippets, advice, rule IDs or exit codes.
+  - **Raw artefacts are kept** where they contain no secrets.
+- **Exit:**
+  - All 49 upstream tests pass unmodified on every declared OS and runtime.
+  - The differential comparison passes.
+  - The shared contract is frozen and versioned.
+  - No rename or safety adaptation has been applied yet: those are recorded later, one by one, against the assertion manifest.
+- **Artefacts:** provenance notes; assertion manifest; corpus; per-platform outputs; CI run IDs; frozen contract.
+
+### M2: Scanner safety and reports
+
+- **Entry:** M1 exit.
+- **Work:**
+  - Requirements: TS-01 to TS-06, TS-10 and TS-11.
+  - Auxiliary input contract (TS-04), including `os.devnull` and `--no-ignore`.
+  - DEV-03, DEV-04 (format contract) and DEV-05 (header marker), including the scanner's own marker moved as a recorded adaptation.
+  - Core suppression metadata.
+  - Comment syntax per file class (H-06).
+  - Scanner oracles from H-01.
+- **Exit:**
+  - Instrumented containment shows zero outside reads; auxiliary inputs are bounded and fixture-tested.
+  - Canaries are absent on every output surface.
+  - The coverage ledger reconciles, and Partial is never reported as complete.
+  - Legacy JSON golden tests pass, including exact keys and stats, with clean stdout while warnings go to stderr.
+  - `json-v2` schema tests pass.
+  - Marker migration fixtures pass, and `test_self_scan_is_quiet` passes after the adaptation.
+  - Usage errors exit 2 within the deadline.
+- **Blocker:** any canary leak, any outside read, any change to legacy JSON keys or stats semantics.
+
+### M3: Trustworthy TLS probe (parallel with M2 after M1)
+
+- **Entry:** M1 exit, including the frozen shared contract.
+- **Work:**
+  - DEV-02 outcome and exit contract.
+  - TS-07, TS-08, TS-09 and TS-11.
+  - Parser fixtures per pinned OpenSSL version (H-05).
+  - Pinned OpenSSL 3.5 or later in CI.
+  - Throwaway CA and certificates.
+  - Loopback servers only.
+  - Exclusive `--ca-file` as an auxiliary input.
+  - Probe oracles from H-02.
+- **Exit:**
+  - The full truth table passes for both policies.
+  - The Linux loopback integration matrix passes, including wrong identity with other offers timing out.
+  - Process execution is bounded and cleaned up.
+  - Probe JSON is schema-valid and sanitised.
+  - No external hosts are contacted in tests.
+  - A missing required local group exits 2.
+  - No `authenticated` or policy Pass without verified chain and identity.
+  - macOS and Windows real-TLS status recorded as pending.
+- **Blocker:** any unauthenticated or indeterminate Pass.
+
+### Integration gate (after M2 and M3)
+
+Both tools emit records under the same frozen contract. A combined report renders coverage, suppressions and probe results consistently in every format. Privacy and redaction tests pass on the combined output.
+
+### M4: References, skill and sample apps
+
+- **Entry:** integration gate passed; primary citations available for H-08.
+- **Work:**
+  - Flat policy file with primary-source entries, reviewed for citation and scope.
+  - Corrections in `algorithms.md`, `inventory.md` and `report-template.md`.
+  - Skill instructions covering the four-section view, lazy capability flags and the action catalogue.
+  - Capability, approval and refusal fixtures (QA-07).
+  - All upstream distribution routes packaged.
+  - Python and Node disposable sample apps with H-03 assertions, including rollback and compatibility.
+  - Guidance checklists (H-04).
+  - Golden `QUANTUM_SAFE.md`.
+- **Exit:**
+  - Every parity row has its required evidence type actually produced, with review labelled as review.
+  - A dated Claude Code smoke test is recorded.
+  - Refusal tests pass for human-only and never actions.
+  - Sample-app rollback is tested on disposable data.
+  - No recommendation is presented without a current registry entry.
+- **Blocker:** any recommendation without a cited, in-scope entry; any parity row missing its required evidence.
+
+Not in Phase 06: CBOM export, dependency graphs, runtime monitoring, optional roles, baseline mode, automated SSH checks, macOS and Windows real TLS, hosts beyond the upstream routes.
 
 ## Release blockers (Phase 10)
 
-- Every Core requirement has evidence of its listed type, with no skipped required job.
-- Deviations DEV-01 to DEV-05 implemented, tested and documented with migration notes.
-- Independent qualified security review of the scanner, probe and deviations.
-- Known limitations published, including what the tests cannot prove.
+1. **Provenance and licence.** Upstream attribution and copyright notices, the MIT licence and provenance notes are all present and reviewed.
+2. **Clean package.** The release package is free of secrets and confirmed so. Release checksums and install instructions are published for every distribution route.
+3. **Core evidence.** Every Core requirement and parity row has its required evidence type. There are no skipped required jobs and no skip counted as a pass.
+4. **Deviations.** Each one is implemented, tested and documented with a migration note, labelled DEV or fix.
+5. **Open defects.** No unresolved blocking or security-critical finding.
+6. **Support matrix and limitations.** An explicit support matrix (hosts, operating systems, OpenSSL versions) and published known limitations, including what the tests cannot prove.
+7. **Review of host-facing parts.** Review of the skill instructions, host guidance and tool boundaries.
+8. **Independent review.** An independent qualified security review of the release candidate: the tools, the deviations and the skill's safety boundaries. The reviewer must be identified before the final candidate.
 
 ## Open items carried forward
 
 | Item | Owner | Due before |
 | --- | --- | --- |
-| Link the original lattice-research announcement and review-group statement in the policy registry | haziqfaris | M4 |
-| Apply the NIST IR 8547 correction in `algorithms.md`, `inventory.md` and `report-template.md` | haboque | M4 |
-| Independent human security reviewer identified | REKA Labs | Phase 10 |
+| Link and verify the original lattice-research announcement and review-group statement (H-08) | haziqfaris | M4 |
+| Cite a published RSA-2048 quantum resource estimate for the within-tier ranking (H-08) | haziqfaris | M4 |
+| Apply the NIST IR 8547 corrections in three reference files | haboque | M4 |
+| Identify an independent qualified security reviewer | REKA Labs | Before the final release candidate |
