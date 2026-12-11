@@ -504,6 +504,14 @@ _SECRET_KEY = re.compile(
     r"client[_-]?secret|credential|auth[_-]?key|signing[_-]?key|encryption[_-]?key)[\w.-]*)"
     r"((?:\\?[\"'])?\s*[:=]\s*)"
 )
+# Same keys as _SECRET_KEY, anchored on the keyword instead of a leading word run, so one
+# search over a whole file stays linear (NFR-04). It matches a superset of _SECRET_KEY's
+# assignments, so it can only mask more, never less.
+_SECRET_KEY_SCAN = re.compile(
+    r"(?i)(?:secret|passw(?:or)?d|pwd|token|api[_-]?key|private[_-]?key|access[_-]?key|"
+    r"credential|auth[_-]?key|signing[_-]?key|encryption[_-]?key)[\w.-]*"
+    r"(?:\\?[\"'])?\s*[:=]\s*"
+)
 _UNQUOTED = re.compile(r"[^\"'`\s,;}]+")
 _LONG_BLOB = re.compile(r"[A-Za-z0-9+/_=-]{40,}")
 _HEX_BLOB = re.compile(r"\b[0-9a-fA-F]{32,}\b")
@@ -621,20 +629,24 @@ def secret_continuation_lines(lines: List[str], kind: str) -> Set[int]:
     trailing backslash, an open bracket, or a YAML block or plain multi-line scalar. A
     finding on such a line gets a rule-only snippet, because the value cannot be told
     apart from code there (TS-01, R02). Only lines holding a secret-shaped key start a
-    continuation, so other lines are not examined (NFR-04)."""
+    continuation, and they are found with one search over the joined text (NFR-04)."""
     masked: Set[int] = set()
     n_lines = len(lines)
-    i = 0
-    while i < n_lines:
-        line = lines[i]
-        m = None
-        if _SECRET_HINT.search(line):
-            for m in _SECRET_KEY.finditer(line):
-                pass
-        i += 1
-        if m is None:
+    text = "\n".join(lines)
+    last = {}
+    idx, at, line_start = 0, 0, 0
+    for m in _SECRET_KEY_SCAN.finditer(text):
+        idx += text.count("\n", at, m.start())  # matches come in order, so counting is incremental
+        at = m.start()
+        line_start = text.rfind("\n", 0, at) + 1
+        last[idx] = m.end() - line_start  # the last key on each line decides
+    resume = 0
+    for idx in sorted(last):
+        if idx < resume:
             continue
-        state = _continuation_state(line, line[m.end():], kind)
+        line = lines[idx]
+        state = _continuation_state(line, line[last[idx]:], kind)
+        i = idx + 1
         while state is not None and i < n_lines:
             nxt = lines[i]
             if state[0] == "indent":
@@ -654,10 +666,8 @@ def secret_continuation_lines(lines: List[str], kind: str) -> Set[int]:
             else:
                 depth = state[1] + _bracket_delta(nxt)
                 state = ("bracket", depth) if depth > 0 else None
+        resume = i
     return masked
-
-
-_SECRET_HINT = re.compile(r"(?i)secret|passw|pwd|token|key|credential")
 
 
 def _continuation_state(line: str, rest: str, kind: str):

@@ -1,0 +1,28 @@
+{
+  "rounds": 15,
+  "synthetic_files": 1500,
+  "python": "3.13.18",
+  "platform": "Linux-6.18.44-fc-v1523-x86_64-with-glibc2.39",
+  "upstream_legacy": {
+    "median_s": 3.219,
+    "min_s": 2.927,
+    "max_s": 4.271,
+    "stdev_s": 0.371
+  },
+  "adapted_legacy": {
+    "median_s": 4.158,
+    "min_s": 3.792,
+    "max_s": 4.921,
+    "stdev_s": 0.327
+  },
+  "adapted_json_v2": {
+    "median_s": 4.744,
+    "min_s": 4.061,
+    "max_s": 5.514,
+    "stdev_s": 0.376
+  },
+  "ratio_legacy_median": 1.29,
+  "ratio_json_v2_median": 1.47,
+  "paired_ratio_legacy_median": 1.28,
+  "target": "adapted within 1.5x upstream (engineering target, reviewed by a person)"
+}
