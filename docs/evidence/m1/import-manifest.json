@@ -397,7 +397,7 @@
     {
       "path": "skills/quantum-safe/scripts/check_tls.sh",
       "before_sha256": "28f5b9c539f353f74a8cbd7558561feec7ae453c0dd50bbfcee127ab3273fbb1",
-      "after_sha256": "4daa9d9e870a3b08aa04439c92cf29c3d27a1bfc71ed9b76b1d4093027b10353",
+      "after_sha256": "64b96a873dafcddc17fdf5a24082ab8c508583f467c5d51c0cbfd8e4dc686dad",
       "label": "DEV-02; fixes D1, D-TLS; TS-04, TS-07 to TS-11",
       "requirement": "QP-DEV-02, QP-TS-04, QP-TS-07, QP-TS-08, QP-TS-09, QP-TS-10, QP-TS-11, QP-IF-TLS",
       "reason": "M3 trustworthy TLS probe: arguments validated before any subprocess (D1 fixed); chain and identity verification with system trust or exclusively a validated CA file copy; per-offer outcomes with peer-response evidence; exact group and version allowlists; transitional and strict policies; four-step exit procedure matching the reference oracle; 15 s per offer and 90 s total deadlines with no unbounded fallback; interruptible handshakes with child cleanup; probe JSON and error documents; Bash 3.2 compatible. Upstream usage text, offers and exit codes 0, 1, 2 and 3 are kept in meaning; --help still exits 2."
