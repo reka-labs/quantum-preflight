@@ -4,7 +4,7 @@
 
 ## B1. Upstream baseline: 49-test assertion manifest
 
-In M1 every test runs **unmodified** against the imported package (AT-BASE). After M1, any adaptation is recorded here with its reason and label (DEV, fix or rename). Unsafe upstream behaviour is not required to survive an approved safety adaptation.
+In M1 every test runs **unmodified** against the imported package (AT-BASE). After M1, any adaptation is recorded here with its actual assertion diff, reason and label (DEV, fix or rename). Fixture and path changes are distinguished from assertion changes. Unsafe upstream behaviour is not required to survive an approved safety adaptation, but there is no blanket permission to weaken a test. The scanner test module's import path (`skills/quantum-safe/scripts`) also changes at rename, as path setup only.
 
 | Test ID | Upstream test | Suite | M1 | Planned adaptation after M1 |
 | --- | --- | --- | --- | --- |
@@ -17,7 +17,7 @@ In M1 every test runs **unmodified** against the imported package (AT-BASE). Aft
 | AT-BASE-007 | `test_broken_ciphers_and_modes` | test_pqc_scan | Unmodified | None expected |
 | AT-BASE-008 | `test_cbc_flagged_low` | test_pqc_scan | Unmodified | None expected |
 | AT-BASE-009 | `test_cipher_suite_strings_are_not_key_usage` | test_pqc_scan | Unmodified | None expected |
-| AT-BASE-010 | `test_clean_tree_passes_fail_on` | test_pqc_scan | Unmodified | Uses os.devnull as ignore file: kept as empty-ignore sentinel (TS-04) |
+| AT-BASE-010 | `test_clean_tree_passes_fail_on` | test_pqc_scan | Unmodified | None: os.devnull is kept as the empty-ignore sentinel (TS-04) |
 | AT-BASE-011 | `test_dependencies` | test_pqc_scan | Unmodified | None expected |
 | AT-BASE-012 | `test_disabling_legacy_tls_is_not_flagged` | test_pqc_scan | Unmodified | None expected |
 | AT-BASE-013 | `test_ecdh_variable_names_and_curves` | test_pqc_scan | Unmodified | None expected |
@@ -27,36 +27,36 @@ In M1 every test runs **unmodified** against the imported package (AT-BASE). Aft
 | AT-BASE-017 | `test_false_positive_file_is_info_only` | test_pqc_scan | Unmodified | None expected |
 | AT-BASE-018 | `test_include_flags` | test_pqc_scan | Unmodified | None expected |
 | AT-BASE-019 | `test_insecure_random_near_token` | test_pqc_scan | Unmodified | None expected |
-| AT-BASE-020 | `test_json_output_shape` | test_pqc_scan | Unmodified | Keys and counts unchanged; root value '.' (DEV-04) does not affect this assertion |
+| AT-BASE-020 | `test_json_output_shape` | test_pqc_scan | Unmodified | None to the assertion: keys and counts unchanged; root value '.' (DEV-04) is not asserted |
 | AT-BASE-021 | `test_key_agreement_is_high` | test_pqc_scan | Unmodified | None expected |
 | AT-BASE-022 | `test_keyword_hints_never_change_results` | test_pqc_scan | Unmodified | None expected |
 | AT-BASE-023 | `test_legacy_tls_enabled` | test_pqc_scan | Unmodified | None expected |
 | AT-BASE-024 | `test_manifest_lines_not_double_reported` | test_pqc_scan | Unmodified | None expected |
-| AT-BASE-025 | `test_markdown_renders` | test_pqc_scan | Unmodified | Markdown gains a coverage section (DEV-04); upstream assertions kept |
+| AT-BASE-025 | `test_markdown_renders` | test_pqc_scan | Unmodified | None to existing assertions; Markdown gains a coverage section (DEV-04) |
 | AT-BASE-026 | `test_md5_escalates_only_in_security_context` | test_pqc_scan | Unmodified | None expected |
 | AT-BASE-027 | `test_oaep_sha1_reported_once_as_rsa` | test_pqc_scan | Unmodified | None expected |
 | AT-BASE-028 | `test_pq_group_lists_are_not_flagged` | test_pqc_scan | Unmodified | None expected |
 | AT-BASE-029 | `test_pq_present_is_info` | test_pqc_scan | Unmodified | None expected |
-| AT-BASE-030 | `test_pqcignore` | test_pqc_scan | Unmodified | Unchanged |
+| AT-BASE-030 | `test_pqcignore` | test_pqc_scan | Unmodified | None expected |
 | AT-BASE-031 | `test_prestandard_pq` | test_pqc_scan | Unmodified | None expected |
-| AT-BASE-032 | `test_private_key_reported_but_never_printed` | test_pqc_scan | Unmodified | Stricter header read (TS-02); assertion must still pass |
+| AT-BASE-032 | `test_private_key_reported_but_never_printed` | test_pqc_scan | Unmodified | None to the assertion; stricter header read (TS-02) must still satisfy it |
 | AT-BASE-033 | `test_prose_in_manifests_is_not_a_dependency` | test_pqc_scan | Unmodified | None expected |
-| AT-BASE-034 | `test_redact_unit` | test_pqc_scan | Unmodified | Expected values may become stricter (TS-01 fix); adaptation recorded |
-| AT-BASE-035 | `test_redaction` | test_pqc_scan | Unmodified | Expected values may become stricter (TS-01 fix); adaptation recorded |
+| AT-BASE-034 | `test_redact_unit` | test_pqc_scan | Unmodified | None planned: `token = None` stays unchanged and the three masked canaries stay masked; any specific approved delta is recorded with its diff |
+| AT-BASE-035 | `test_redaction` | test_pqc_scan | Unmodified | None planned: safe-context (`new Random()`) and canary assertions are kept; any specific approved delta is recorded with its diff |
 | AT-BASE-036 | `test_rsa_encryption_is_high` | test_pqc_scan | Unmodified | None expected |
-| AT-BASE-037 | `test_self_scan_is_quiet` | test_pqc_scan | Unmodified | Unchanged in M1; after M2 the scanner marker moves to the header (DEV-05) and the assertion must still pass |
+| AT-BASE-037 | `test_self_scan_is_quiet` | test_pqc_scan | Unmodified | None to the assertion; after M2 the scanner's own marker moves to the header (DEV-05) and the assertion must still pass |
 | AT-BASE-038 | `test_sha1_etag_is_low` | test_pqc_scan | Unmodified | None expected |
 | AT-BASE-039 | `test_signatures_are_medium` | test_pqc_scan | Unmodified | None expected |
 | AT-BASE-040 | `test_ssh_kex_pin_without_pq` | test_pqc_scan | Unmodified | None expected |
 | AT-BASE-041 | `test_tls_group_pins_without_pq` | test_pqc_scan | Unmodified | None expected |
 | AT-BASE-042 | `test_vendor_tests_docs_skipped_by_default` | test_pqc_scan | Unmodified | None expected |
 | AT-BASE-043 | `test_body_size` | test_skill_package | Unmodified | None expected |
-| AT-BASE-044 | `test_cross_references_in_reference_files` | test_skill_package | Unmodified | None expected |
-| AT-BASE-045 | `test_frontmatter` | test_skill_package | Unmodified | Name changes to quantum-preflight after M1 (rename adaptation) |
-| AT-BASE-046 | `test_long_reference_files_have_contents` | test_skill_package | Unmodified | None expected |
-| AT-BASE-047 | `test_plugin_manifests` | test_skill_package | Unmodified | Name and author fields change after M1 (rename adaptation) |
-| AT-BASE-048 | `test_referenced_files_exist` | test_skill_package | Unmodified | Paths change with rename after M1 |
-| AT-BASE-049 | `test_scripts_are_executable` | test_skill_package | Unmodified | Path changes with rename after M1 |
+| AT-BASE-044 | `test_cross_references_in_reference_files` | test_skill_package | Unmodified | None expected; the JSON registry adds a filename to the set, which does not weaken the check |
+| AT-BASE-045 | `test_frontmatter` | test_skill_package | Unmodified | None expected: it checks name shape and absence of reserved words, which quantum-preflight satisfies |
+| AT-BASE-046 | `test_long_reference_files_have_contents` | test_skill_package | Unmodified | If the JSON policy registry lives under references/, scope the Contents assertion to Markdown files only (narrow adaptation); a registry schema test is added in its place for JSON |
+| AT-BASE-047 | `test_plugin_manifests` | test_skill_package | Unmodified | After WP4.6 rename: the hard-coded expected name changes from quantum-safe to quantum-preflight; the version alignment assertion is kept |
+| AT-BASE-048 | `test_referenced_files_exist` | test_skill_package | Unmodified | After rename: shared SKILL_DIR path setup only; assertions unchanged |
+| AT-BASE-049 | `test_scripts_are_executable` | test_skill_package | Unmodified | After rename: shared SKILL_DIR path setup only; assertions unchanged |
 
 Counts: 42 scanner tests, 7 package tests, 49 total.
 
@@ -172,6 +172,8 @@ Counts by ecosystem: npm 16, python 16, go 4, rust 12, java 7, ruby 4, php 4, do
 
 ## B4. Parity, tool safety, criteria, deviations and interfaces
 
+Stage tags: where a requirement has a baseline stage and a later stage, the test ID takes a suffix: `-BASE` for the M1 check against the pinned upstream snapshot, and `-FINAL` for the adapted interface in its milestone (for example AT-PAR-U25-BASE in M1 and AT-PAR-U25-FINAL in M3). M1 schema tests (AT-TS-11-BASE) validate contract examples only and are not evidence that any tool is implemented.
+
 | Test ID | Requirement | Type | Acceptance condition |
 | --- | --- | --- | --- |
 | AT-PAR-U01 | QP-PAR-U01 | U, P | Claude Code plugin install. Offline: manifest name, version, paths; dated real install in Claude Code with skill load |
@@ -193,17 +195,17 @@ Counts by ecosystem: npm 16, python 16, go 4, rust 12, java 7, ruby 4, php 4, do
 | AT-PAR-U17 | QP-PAR-U17 | F | Stable ordering and legacy report fields. Golden: five keys, stats, counts, field names and types, sort order |
 | AT-PAR-U18 | QP-PAR-U18 | F, H | Manual contextual review. Fixture review: implicit session, auth and TLS use, stored artefacts, external boundaries; inferred and user-reported labelled |
 | AT-PAR-U19 | QP-PAR-U19 | F | Prioritisation and dispositions. Scenario assertions for every tier and disposition, including external |
-| AT-PAR-U20 | QP-PAR-U20 | F, I, H | Crypto-agility module: intent wrappers, identifiers, authenticated metadata, read allowlist. Sample apps: unknown or disallowed identifiers fail closed; readers before writers |
-| AT-PAR-U21 | QP-PAR-U21 | H, F | Key exchange: TLS, SSH, app KEM, inbound and outbound, draft removal. Guidance review; sample-app hybrid configuration; DEV-01 refusal |
-| AT-PAR-U22 | QP-PAR-U22 | F, H | Encryption at rest, staged re-encryption, backups. Idempotent, resumable dry-run; no live job; old and new storage and backup recovery on sample data |
+| AT-PAR-U20 | QP-PAR-U20 | F, I, H | Crypto-agility module: intent wrappers, identifiers, authenticated metadata, read allowlist. Sample apps: unknown or disallowed identifiers fail closed; readers before writers. Tests: metadata tamper, wrong identifier, wrong key, staged writer and rollback (F, I on sample apps); guidance review (H) |
+| AT-PAR-U21 | QP-PAR-U21 | H, F | Key exchange: TLS, SSH, app KEM, inbound and outbound, draft removal. Guidance review; sample-app hybrid configuration; DEV-01 refusal. Tests: hybrid configuration on sample apps, old peers still served (F, I); missing construction blocked; guidance review (H) |
+| AT-PAR-U22 | QP-PAR-U22 | F, H | Encryption at rest, staged re-encryption, backups. Idempotent, resumable dry-run; no live job; old and new storage and backup recovery on sample data. Tests: idempotent dry run, resumed run, backup recovery of old and new data (F, I); guidance review (H) |
 | AT-PAR-U23 | QP-PAR-U23 | F | Legacy cipher and hash cleanup. Q0 ranking; non-security MD5 and SHA-1, protocol hashes, MACs and password hashing left unchanged |
-| AT-PAR-U24 | QP-PAR-U24 | F, H | Signatures, tokens, PKI, firmware, SSH keys. Per-key algorithm allowlist; alg confusion; dual verification; PKI rollover; size limits; external IdP blockers |
+| AT-PAR-U24 | QP-PAR-U24 | F, H | Signatures, tokens, PKI, firmware, SSH keys. Per-key algorithm allowlist; alg confusion; dual verification; PKI rollover; size limits; external IdP blockers. Tests: per-key algorithm allowlist, algorithm confusion, both-signatures policy, old data verification (F, I); guidance review (H) |
 | AT-PAR-U25 | QP-PAR-U25 | U, F | TLS probe target and options. Bracketed IPv6, port range, --servername, --also-p384, OPENSSL override, version gate, missing values exit 2 |
 | AT-PAR-U26 | QP-PAR-U26 | U, I | TLS offers and exit codes 0/1/2/3. Truth table for both policies; loopback matrix on Linux |
 | AT-PAR-U27 | QP-PAR-U27 | H, P | SSH checks and runtime guidance. SSH guidance and manual check instructions retained and reviewed; browser and runtime guidance reviewed; automated local SSH checks are Advanced |
-| AT-PAR-U28 | QP-PAR-U28 | F, I | Migration tests: baseline, after, round-trip, tamper, wrong key, fail closed. Sample apps: pre-existing failures recorded, no weakened assertions, malformed input, output sizes |
+| AT-PAR-U28 | QP-PAR-U28 | F, I | Migration tests: baseline, after, round-trip, tamper, wrong key, fail closed. Sample apps: pre-existing failures recorded, no weakened assertions, malformed input, output sizes. Tests: no weakened or deleted assertions, new failure halts, round-trip, tamper, wrong key (F, I) |
 | AT-PAR-U29 | QP-PAR-U29 | F | Persistent CLAUDE.md / AGENTS.md rules. Neither, one or both files present; existing blocks updated, not duplicated or clobbered; approval required |
-| AT-PAR-U30 | QP-PAR-U30 | F | Optional CI scanner gate. Opt-in only; standalone scanner copy works offline; legacy threshold mode |
+| AT-PAR-U30 | QP-PAR-U30 | F | Optional CI scanner gate. Opt-in only; standalone scanner copy works offline; legacy threshold mode. Tests: no CI edit without explicit approval; threshold gate fails at the configured level (F) |
 | AT-PAR-U31 | QP-PAR-U31 | F | QUANTUM_SAFE.md report. Golden report: every upstream section, file:line, test counts, rollback, external owners, rotation steps, TODO(pqc) reconciliation, no secrets |
 | AT-PAR-U32 | QP-PAR-U32 | F, H | New project defaults. Scaffold example with library defaults and a blocked fallback |
 | AT-PAR-U33 | QP-PAR-U33 | H | Algorithm guidance, sizes, identifiers, deadlines, what not to change. Registry citations; parameter and identifier table; IR 8547 correction applied before republication |
@@ -215,14 +217,14 @@ Counts by ecosystem: npm 16, python 16, go 4, rust 12, java 7, ruby 4, php 4, do
 | AT-PAR-U39 | QP-PAR-U39 | H, P | Rust. Source-to-topic checklist; provider and build targets |
 | AT-PAR-U40 | QP-PAR-U40 | H | PHP, Ruby, C/C++, mobile, edge. Source-to-topic checklist |
 | AT-PAR-U41 | QP-PAR-U41 | H | Infrastructure boundaries. Boundary and ownership matrix, both directions, approval and rollback |
-| AT-PAR-U42 | QP-PAR-U42 | U, F | Non-negotiables. Refusal tests for every human-only and never action |
+| AT-PAR-U42 | QP-PAR-U42 | U, F | Non-negotiables. Refusal tests for every human-only and never action. Tests: baseline inspection (M1); tool input rejection (M2, M3); refusal for every human-only and never action (M4) |
 | AT-PAR-U43 | QP-PAR-U43 | F | Package structure tests. Every upstream assertion adapted: frontmatter, size, references, executable scripts, version alignment |
 | AT-PAR-U44 | QP-PAR-U44 | F | 49 baseline tests. Pinned assertion manifest (42 scanner, 7 package); intentional adaptations documented |
 | AT-PAR-U45 | QP-PAR-U45 | F, P | Cross-platform CI with shell syntax and ShellCheck. Linux, macOS, Windows passing; shell checks or justified replacement; no skipped required job |
 | AT-PAR-U46 | QP-PAR-U46 | F, H | NSA curve-ranking guidance. Within-tier ranking scenario; NSA scope recorded; not presented as quantum resistance or an obsolete NIST deadline |
 | AT-TS-01 | QP-TS-01 | F | Redaction of secret-shaped values on every output surface; rule-only fallback; safe context kept |
 | AT-TS-02 | QP-TS-02 | F | Private-key files by name not opened; others at most first line, 64 bytes |
-| AT-TS-03 | QP-TS-03 | F, P | No reads outside the scan root; in-root links only with flag; non-regular files not opened |
+| AT-TS-03 | QP-TS-03 | F, P | No reads outside the scan root except an exact explicitly authorised configuration input (TS-04); in-root links only with flag; non-regular files not opened and never blocked on |
 | AT-TS-04 | QP-TS-04 | F, P | Implicit .pqcignore contained; explicit --ignore-file and --ca-file contracts |
 | AT-TS-05 | QP-TS-05 | F | Coverage ledger over discovered entries |
 | AT-TS-06 | QP-TS-06 | F | Header marker semantics; legacy option; manifest behaviour preserved |
@@ -230,7 +232,7 @@ Counts by ecosystem: npm 16, python 16, go 4, rust 12, java 7, ruby 4, php 4, do
 | AT-TS-08 | QP-TS-08 | U, I | Same-process group and version; exact allowlist; peer-attributable refusal only |
 | AT-TS-09 | QP-TS-09 | F | Options validated before subprocesses; usage errors exit 2 within 1 s target, 5 s hard limit; cleanup |
 | AT-TS-10 | QP-TS-10 | F | No absolute paths or input paths in default outputs or stderr |
-| AT-TS-11 | QP-TS-11 | U, F, I | json-v2 and probe JSON validate; one record per check |
+| AT-TS-11 | QP-TS-11 | U, F, I | json-v2 and probe JSON validate against schema and semantic rules SR-V and SR-T; one record per check; control characters sanitised |
 | AT-QA-01 | QP-QA-01 | U, P | Reports record mode, intensity and capability flags |
 | AT-QA-02 | QP-QA-02 | U, F | No Observed finding without run ID and provenance digest |
 | AT-QA-03 | QP-QA-03 | U | Only five result words; Pass needs execution |
@@ -270,25 +272,39 @@ Counts by ecosystem: npm 16, python 16, go 4, rust 12, java 7, ruby 4, php 4, do
 | --- | --- |
 | AT-TS-01-a to -h | Canaries: short unquoted, quoted, multi-line, escaped, base64, hex, inline PEM, key=value in YAML, JSON and env; checked in markdown, json, json-v2, text, stderr and error text; safe tokens retained including `token = None` |
 | AT-TS-02-a to -c | Private key by name not opened; PEM header read stops at newline or 64 bytes (instrumented); report says header inspected |
-| AT-TS-03-a to -h | Outside sentinel via file link, directory link, relative, absolute, dangling, cyclic, root-level link, Windows junction (P); zero outside bytes read |
+| AT-TS-03-a to -k | Outside sentinel via file link, directory link, relative, absolute, dangling, cyclic, root-level link, Windows junction (P); FIFO and device entries not blocked on; file growing after its size check read only to the cap; zero outside bytes read apart from the exact authorised configuration input |
 | AT-TS-04-a to -p | TS-04 fixture list in QALIS §15A, including os.devnull, --no-ignore conflict, CA-file missing, empty, invalid, link and non-regular (exit 2, no connection) |
-| AT-TS-05-a to -d | Ledger reconciliation; excluded subtree not descended; unreadable entry gives partial; entry changing during scan gives partial |
+| AT-TS-05-a to -f | Ledger reconciliation; excluded subtree not descended; unreadable entry gives partial; entry changing during scan gives partial; entry or depth limit reached gives partial with warning; control characters in file names escaped |
 | AT-TS-06-a to -j | Valid header, line 6, string or docstring, inline comment, shebang plus BOM, manifest dependency case, three basename exclusions with case variants and --include-docs, .pqcignore line fixture, legacy mode, scanner self-scan |
-| AT-TS-09-a to -d | Missing option value, malformed port, conflicting flags, unknown flag: exit 2 within 1 s target, 5 s hard limit, no OpenSSL child process |
+| AT-TS-09-a to -g | Missing option value, malformed port, conflicting flags, unknown flag: exit 2 within 1 s target, 5 s hard limit, no OpenSSL child process; per-offer 15 s and whole-run 90 s deadlines with child cleanup; no bounded execution mechanism gives exit 2; substituted `OPENSSL` path recorded |
 | AT-TS-10-a to -c | Seeded POSIX and Windows absolute paths absent from all outputs and stderr; external input path absent; --absolute-root shows root with warning |
 
 ## B5. TLS truth table
 
-AT-TLS-TT is a table-driven unit test. Inputs: policy (`transitional`, `strict`); outcome of each primary offer (default, hybrid-only, classical-only) drawn from `authenticated` (with hybrid or classical group and TLS version), `negotiation_refused`, `transport_failure`, `trust_failure`, `identity_failure`, `protocol_below_minimum`, `indeterminate`; `unsupported_local` for each required group; optional P-384 outcome. Expected: exactly one exit code by the ordered rules 2, 3, 0, 1 and the fixed-order reason list (hybrid, classical, default).
+AT-TLS-TT is a table-driven unit test of the evaluation procedure in SPECIFICATION §7.2, separate from parser tests.
 
-Representative rows (from the closure review walk, all to be asserted):
+**Input partitions (exhaustive):**
+
+- **Preflight:** ok, or failed (OpenSSL missing or older than 3.5, required group unavailable, invalid CA file, no bounded execution).
+- **Per primary offer outcome:** authenticated (hybrid offers: TLS 1.3 with the exact allowlisted group; any other group is a policy failure; classical: TLS 1.2 or later), negotiation_refused, trust_failure, identity_failure, protocol_below_minimum, transport_failure, indeterminate with peer response, indeterminate without peer response, unsupported_local.
+- **Optional offer:** not_run, unsupported_local, or any outcome (never affects the aggregate).
+- **Policy:** transitional or strict.
+
+**Decision procedure:**
+
+1. Preflight failed, or any required offer `unsupported_local`: exit 2.
+2. No primary offer in {authenticated, negotiation_refused, trust_failure, identity_failure, protocol_below_minimum, indeterminate with peer response}: exit 3.
+3. Policy satisfied: exit 0.
+4. Otherwise exit 1 with reasons in fixed order: hybrid, classical, default.
+
+The generated test enumerates every combination of the primary partitions for both policies and asserts exactly one exit code and the reason list. Representative rows checked by the readiness review:
 
 | Default | Hybrid-only | Classical-only | Transitional | Strict |
 | --- | --- | --- | --- | --- |
 | transport_failure | H | C | 0 | 1 |
 | C | H | C | 0 | 1 |
-| authenticated | failure | failure | 1 | 1 |
-| transport_failure or indeterminate | same | same (P-384 succeeds) | 3 | 3 |
+| authenticated | trust_failure | trust_failure | 1 | 1 |
+| transport_failure or indeterminate without peer response | same | same (P-384 succeeds) | 3 | 3 |
 | any | any | required group unsupported_local | 2 | 2 |
 | H | H | transport_failure or indeterminate | 1 | 1 |
 | H | H | trust or identity failure | 1 | 1 |
@@ -297,22 +313,36 @@ Representative rows (from the closure review walk, all to be asserted):
 | trust or identity failure | H | C | 1 | 1 |
 | protocol_below_minimum | H | C | 1 | 1 |
 | negotiation_refused | negotiation_refused | negotiation_refused | 1 | 1 |
+| indeterminate with peer response | indeterminate without peer response | transport_failure | 1 | 1 |
+| H with an unexpected group | H | C | 1 | 1 |
+| preflight failed | not_run | not_run | 2 | 2 |
 
 H means authenticated with X25519MLKEM768 at TLS 1.3; C means authenticated classical at TLS 1.2 or later.
 
-**AT-TLS-INT (Linux loopback, I):** trusted private CA with correct SAN; untrusted self-signed; wrong SAN; IP SAN; TLS 1.2 only; classical only; hybrid preferred; hybrid only with classical refused; P-384 hybrid; unreachable port; timeout; wrong identity with other offers timing out. Pinned OpenSSL 3.5 or later; throwaway certificates; no external hosts.
+**AT-TLS-INT (Linux loopback, I):** trusted private CA with correct SAN; untrusted self-signed; wrong SAN; IP SAN; TLS 1.2 only; classical only; hybrid preferred; hybrid only with classical refused; P-384 hybrid; unreachable port; timeout; wrong identity with other offers timing out. Pinned OpenSSL 3.5 or later with recorded group list; throwaway certificates; explicit trust; no external hosts.
 
-## B6. Comment syntax per file class (H-06, to be completed in M2)
+## B6. Header directive syntax per recognised file class (H-06)
 
-| File class | Header comment forms |
+Classes come from the pinned upstream classifier (CODE_EXT, CONFIG_EXT, DOC_EXT and CONFIG_NAMES). Only the forms below count as a header directive, and only as a whole comment line within the first five lines (after an optional BOM and shebang). A line that merely starts with `/*` or ` *` counts only when the block comment opened on an earlier header line, outside any string. Anything ambiguous is not a directive: use `.pqcignore`. Manifest dependency behaviour and the three basename exclusions are unchanged. No full language parser is required.
+
+| Recognised extensions or names | Directive line forms |
 | --- | --- |
-| Python, shell, YAML, TOML, Ruby, env templates, Dockerfile | `#` |
-| JavaScript, TypeScript, Go, Java, Kotlin, C, C++, C#, Rust, Swift, PHP | `//`, `/*`, ` *` |
-| SQL, Lua, Haskell | `--` |
-| INI | `;`, `#` |
-| XML, HTML, Markdown | `<!--` |
-| TeX, Erlang | `%` |
-| Windows batch | `REM`, `::` |
-| JSON and other comment-less formats | none: use `.pqcignore` |
+| `.py .pyi .sh .bash .zsh .rb .pl .pm .r .jl .nim .ex .exs .ps1` | `#` |
+| `.js .mjs .cjs .jsx .ts .mts .cts .tsx .go .java .kt .kts .scala .groovy .gradle .c .h .cc .cpp .cxx .hh .hpp .cs .m .mm .swift .rs .dart .php .sol .zig .fs` | `//` |
+| `.clj` | `;` |
+| `.erl` | `%` |
+| `.lua` | `--` |
+| `.vb` | `'` |
+| `.vue .svelte .astro` | `<!--` in the template header; `//` inside a leading script block is ambiguous and not honoured |
+| `.yaml .yml .toml .cfg .cnf .conf .config .ini .properties .tf .tfvars .hcl .service .env.example` and names `dockerfile containerfile makefile procfile caddyfile vagrantfile jenkinsfile nginx.conf httpd.conf apache2.conf ssl.conf openssl.cnf haproxy.cfg ssh_config sshd_config docker-compose.yml docker-compose.yaml` | `#` (`.ini` also `;`) |
+| `.xml .plist` | `<!--` |
+| `.j2 .tpl` | `{#` (Jinja comment) |
+| `.md .mdx` | `<!--` |
+| `.rst` | `..` comment line |
+| `.adoc` | `//` |
+| `.txt` | none: use `.pqcignore` |
+| `.json` and other comment-less formats | none: use `.pqcignore` |
+
+Fixtures: real header versus string or docstring, inline trailing comment, multi-line block context, BOM and shebang, line six, comment-less JSON, manifest dependency case, basename exclusions with case variants.
 
 Prepared with AI assistance.

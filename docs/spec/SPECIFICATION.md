@@ -1,6 +1,6 @@
 # Quantum Preflight engineering specification (Core)
 
-**Version 0.1 · Status: Draft for implementation-readiness review · Phase 05b**
+**Version 0.2 · Status: Draft, revised after the implementation-readiness review (V01 to V16) · Phase 05b**
 **Publisher:** REKA Labs · **Licence:** MIT · **Methodology:** [QALIS v1.0](../qalis/QALIS.md)
 
 > Preparation, not promises.
@@ -17,6 +17,7 @@ Where an implementation mechanism is uncertain, this document states the observa
 | [schemas/](schemas/) | Draft JSON schemas (not enforced) |
 | [diagrams/DIAGRAMS.md](diagrams/DIAGRAMS.md) | Architecture and workflow diagrams |
 | [HANDOFF.md](HANDOFF.md) | Implementation handoff for Phase 06 |
+| [appendix/C-REVIEW-RESOLUTION.md](appendix/C-REVIEW-RESOLUTION.md) | Resolution of readiness-review findings V01 to V16 |
 
 ---
 
@@ -27,7 +28,7 @@ Where an implementation mechanism is uncertain, this document states the observa
 **Objectives**
 
 1. Keep every functional capability of the pinned upstream skill (`DrCintas/quantum-safe@bd93c57`), subject to the five approved deviations.
-2. Make the inherited tools safe: no secret leakage, no reads outside the scan root, no unauthenticated TLS success.
+2. Make the inherited tools safer within bounded, tested limits: recognised secrets masked in every output, no reads outside the scan root other than an exact authorised configuration input, no unauthenticated TLS success.
 3. Make every claim traceable to evidence, and every security-critical decision a human one.
 4. Stay usable by a first-time user through four plain sections.
 
@@ -77,7 +78,7 @@ Onboarding and mode selection are drawn in [diagrams/DIAGRAMS.md](diagrams/DIAGR
 | Packaging | PK | Plugin manifests, skill folder, ZIP layout | Distribution routes |
 | Continuous integration | CI | Workflow files and test suites | Baseline, regression, platform matrix |
 
-**No services, databases, daemons or network listeners.** The only network-capable component is the TLS probe, and only toward the target on its command line.
+**No services, databases, daemons or network listeners.** Of the bundled local tools, only the TLS probe makes network connections, and only to the target on its command line. Commands the user approves (tests, builds, package managers) and the host assistant itself are outside this guarantee.
 
 ### 3.2 Boundaries and enforcement
 
@@ -188,6 +189,16 @@ All 46 parity rows (U01 to U46) are Core requirements with IDs `QP-PAR-Uxx` in A
 5. Running the step again never duplicates the block and never changes content outside it.
 6. Every write is an approved change set.
 
+**Content.** The block keeps the full upstream instructions, adapted to the project:
+- the project's crypto module path and supported libraries;
+- algorithm defaults with the policy-registry reference and allowed fallback;
+- fail-closed algorithm and key identifiers, and readers before writers;
+- tests before and after every change;
+- the `TODO(pqc)` convention;
+- no secret handling by agents.
+
+Inherited absolute assurances are corrected to bounded wording. An empty or partial block fails acceptance.
+
 **Failure behaviour:** an unparseable existing file, or an ambiguous import, is reported and left unchanged. The assistant then asks the user what to do.
 
 ### 6.2 `QUANTUM_SAFE.md` (U31)
@@ -204,6 +215,15 @@ QALIS additions, appended without removing anything:
 - limitations
 
 The top heading is worded as a readiness status rather than a claim that the system is quantum-safe (a wording adaptation; section 16).
+
+**Content oracle.** The golden report asserts:
+- every upstream section and its content;
+- inventory entries with location, algorithm, purpose, data lifetime and exposure where known, tier and owner;
+- the decision and policy reference for each change or exception;
+- the QALIS additions;
+- the upstream short user summary (done, blocked with each `TODO(pqc)`, needs the user's action).
+
+Missing evidence is labelled as missing.
 
 **Failure behaviour:** if a required input is missing (for example, no scanner run), the section says so with the reason. It is never filled with inferred content presented as observed.
 
@@ -230,17 +250,17 @@ The assessment workflow is drawn in [diagrams/DIAGRAMS.md](diagrams/DIAGRAMS.md#
 | `--format` | `markdown` | `markdown`, `json`, `text` | Adds `json-v2` |
 | `--include-tests`, `--include-vendor`, `--include-docs` | off | yes | Unchanged |
 | `--fail-on` | `never` | `critical`, `high`, `medium`, `low`, `never` | Unchanged; exit 1 when a finding at or above the level exists |
-| `--max-per-rule` | 40 | positive integer | Unchanged; applies to text and Markdown, not JSON |
+| `--max-per-rule` | 40 | positive integer | Unchanged: text limits per rule; Markdown limits per severity and rule; JSON and `json-v2` are never truncated |
 | `--ignore-file` | `<root>/.pqcignore` | yes | TS-04 explicit input contract |
 | `--no-ignore` | off | new | No ignore entries; conflicts with `--ignore-file` (exit 2) |
 | `--follow-in-root-symlinks` | off | new | DEV-03 |
 | `--absolute-root` | off | new | DEV-04; stderr warning |
 | `--legacy-ignore-marker` | off | new | DEV-05; stderr deprecation warning |
-| `--version`, `--help` | | yes | Unchanged |
+| `--version`, `--help` | | yes | Unchanged (exit 0, as upstream) |
 
 **Exit codes:**
-- **0:** no finding at or above `--fail-on`.
-- **1:** at least one finding at or above `--fail-on`.
+- **0:** `--fail-on never` (the default), whatever the findings; or no non-`info` finding at or above the threshold.
+- **1:** `--fail-on` is not `never` and at least one finding other than `info` is at or above the threshold (`info` never fails the threshold, as upstream).
 - **2:** usage error or local input error. This includes a path that is not a directory, an invalid or conflicting option, or an invalid configuration input.
 
 Exit 0 does not establish complete coverage.
@@ -253,6 +273,7 @@ Exit 0 does not establish complete coverage.
 | --- | --- | --- |
 | `HOST[:PORT]` | port 443 | Hostname, IPv4 or bracketed IPv6; port 1 to 65535; else exit 2 |
 | `--servername NAME` | host | SNI and reference identity; missing value exits 2 promptly (fix D1) |
+| `--help` | | Prints usage and exits 2, as upstream |
 | `--also-p384` | off | Adds the optional `SecP384r1MLKEM1024` offer; informational |
 | `--policy transitional\|strict` | `transitional` | DEV-02 |
 | `--ca-file PATH` | system trust | Exclusive trust anchors; errors exit 2 before connecting |
@@ -265,24 +286,39 @@ Exit 0 does not establish complete coverage.
 
 **Outcomes, policies, exit order (2, 3, 0, 1), reasons and differences from upstream:** exactly as QALIS §16 DEV-02. The full truth table is specified in [Appendix B §B5](appendix/B-ACCEPTANCE-TESTS.md#b5-tls-truth-table).
 
-**Process bounds:**
-- Each handshake has a timeout of 15 seconds, preserving upstream.
-- The whole run has a hard limit.
-- Child processes are terminated on timeout or interrupt.
+**Process bounds (observable deadlines):**
+- Each handshake: 15 seconds, preserving upstream.
+- The whole run, including OpenSSL discovery, version and group preflight, all offers and cleanup: 90 seconds.
+- If no bounded execution mechanism is available, the probe exits 2 as a local capability failure. Upstream's unbounded fallback is removed (fix).
+- On timeout or interrupt, every child process is terminated within the deadline.
 - No subprocess is started when the arguments are invalid.
 
+**Error stream contract:**
+- **Usage errors** (invalid or conflicting arguments) write sanitised stderr only, with no JSON, and exit 2.
+- **Preflight errors** after valid arguments (OpenSSL missing or older than 3.5, required group unavailable, invalid CA file, no bounded execution) write a schema-valid `status: "error"` document when `--format json` was requested, and exit 2. In that document, unavailable metadata is `null` and offers are `not_run` or `unsupported_local`; no target or version is invented.
+
 **Parser contract (H-05):**
-- Version and group come from the same handshake process.
-- Groups are matched exactly against an allowlist.
-- An alert counts as `negotiation_refused` only if it is attributable to the peer's response to the tested offer; anything else is `indeterminate`.
-- Multiple, conflicting or unknown lines yield `indeterminate`.
-- The process exit status is used together with the parsed text.
+- Version, group and process status come from the same handshake process.
+- **Hybrid offers** are `authenticated` only at TLS 1.3 with a group on the exact allowlist (`X25519MLKEM768` for the hybrid-only offer, `SecP384r1MLKEM1024` for the optional offer). Any other group is a policy failure with the reason "unexpected group".
+- **Classical TLS 1.2** is valid evidence when the pinned OpenSSL reports the key-exchange group in its TLS 1.2 form. The absence of the TLS 1.3 group line does not make a TLS 1.2 result indeterminate.
+- **Refusal.** An alert counts as `negotiation_refused` only if it is attributable to the peer's response to the tested offer. A generic alert never establishes a group-specific cause. A timeout after a response is not a refusal.
+- **Peer response.** `peer_response` records separately whether any peer response to the offer was established, so an `indeterminate` result with a peer response is distinguishable from one without.
+- **Ambiguity.** Multiple, conflicting or unknown lines yield `indeterminate`.
+
+**Evaluation procedure (normative; implementation may differ if the results are identical):**
+
+1. If there is a preflight failure, or a required group is `unsupported_local`, exit 2.
+2. Primary reachability holds if any primary offer is `authenticated`, `negotiation_refused`, `trust_failure`, `identity_failure` or `protocol_below_minimum`, or is `indeterminate` with `peer_response: yes`. Without primary reachability, exit 3.
+3. If the selected policy is satisfied, exit 0.
+4. Otherwise exit 1, listing the failed required conditions in the fixed order: hybrid, classical, default.
+
+The optional offer never enters steps 2 to 4. Semantic rules SR-T1 to SR-T6 (section 8.3) apply.
 
 ### 7.3 Redaction (TS-01) and key material (TS-02)
 
 - **Masking.** Secret-shaped values (key names matching secret patterns, PEM blocks, long base64 or hex runs) are masked before any output: stdout formats, stderr, errors and diagnostics.
-- **Value forms covered.** Short, quoted, unquoted, multi-line, escaped and encoded literals.
-- **Values left unchanged.** Language literals such as `None`, `null`, `true` and `false`, and expressions.
+- **Value forms covered.** Short, quoted, unquoted, multi-line, escaped and encoded literals, including literals embedded in expressions.
+- **Values left unchanged.** Only values confidently recognised as non-secret: an unquoted language literal (`None`, `null`, `true`, `false`) or a bare identifier or function call with no string literal. A quoted string such as `"None"` is a literal value and is masked.
 - **Ambiguous spans.** Replaced by a rule-only snippet (`[redacted: rule <id>]`).
 - **Key files.** Files classified as private keys by name are not opened. For other candidate key files, at most the first line (64 bytes maximum, stopping at the first newline) is read to identify a PEM label, and the report says "header inspected".
 
@@ -293,20 +329,33 @@ Exit 0 does not establish complete coverage.
   - Links are not followed by default. `--follow-in-root-symlinks` follows only targets that resolve inside the root, with cycle detection.
   - Non-regular files are not opened.
   - A link at the root itself is resolved once and recorded.
+- **Byte accounting.** Hashing for provenance uses only bytes already read for examination. Header-only inspected files are recorded as metadata without a content hash, and secret-classified files are neither read nor hashed.
 - **Configuration inputs:** exactly as QALIS §15A TS-04. In short:
   - `.pqcignore` is the only implicit input and stays contained.
   - Explicit `--ignore-file` and `--ca-file` are separate inputs with their own error rules.
   - `os.devnull` is treated as empty ignore configuration without opening it.
   - CA-file errors exit 2 with no fallback.
+  - The trust anchors given to OpenSSL are exactly the validated bytes. The recorded CA digest must equal the digest of what OpenSSL received; the mechanism (for example a validated private copy) is an implementation choice.
 
 ### 7.5 Coverage (TS-05) and markers (TS-06)
 
-- **Coverage.** Every discovered entry is classified exactly once: `examined`, `skipped` (reason), `suppressed` (scope and source), `unreadable`, or `excluded_subtree` (reason; descendants not counted). Coverage is `complete` only if no entry is `unreadable` and nothing changed during the scan; otherwise `partial`.
+- **Coverage.** Every discovered entry is classified exactly once: `examined`, `header_inspected`, `skipped` (reason), `suppressed` (scope and source), `unreadable`, `link_not_followed` or `excluded_subtree` (reason; descendants not counted). Coverage is `complete` only if no entry is `unreadable`, nothing changed during the scan and no resource limit was reached; otherwise `partial`.
+- **Resource limits** (bounded, fixed, documented):
+  - files larger than 1.5 MB are skipped, as upstream;
+  - at most the first 1.5 MB of bytes is read even if a file grows after its size check;
+  - at most 500,000 discovered entries and directory depth 100;
+  - reaching any limit records `limits_reached`, makes coverage `partial`, and prints a stderr warning.
+- **Legacy counter semantics.** The six legacy `stats` counters keep their upstream stage meanings:
+  - `files_scanned` counts files whose content entered rule evaluation, including files then suppressed by a marker, as upstream;
+  - the `skipped_*` counters and `env_files_not_read` count the same stages as upstream.
+
+  Entries that no longer reach those stages because of approved changes (links not followed, non-regular files, resource limits) appear only in the `json-v2` ledger. This difference is documented in the DEV-03 and DEV-04 migration notes, and an old-parser test confirms the legacy counters stay valid.
 - **Markers.** Header semantics, the legacy option and fixtures are exactly as QALIS §16 DEV-05. Comment syntax per file class is defined in Appendix B (H-06).
 
 ### 7.6 Privacy (TS-10) and structured results (TS-11)
 
 - **Privacy.** Default outputs and stderr contain no absolute local path (POSIX or Windows forms), no path of an explicit configuration input, and no raw link target. `--absolute-root` is the only exception, and it warns.
+- **Output sanitisation.** Control characters and line breaks from scanned content or file names are escaped in every output and diagnostic field, so scanned data cannot forge report lines or terminal output.
 - **Structured results.** `json-v2` and probe JSON validate against the schemas in `schemas/`.
 
 ## 8. Report and evidence contracts
@@ -335,37 +384,44 @@ Contract: [schemas/legacy-json.schema.json](schemas/legacy-json.schema.json).
 
 ### 8.2 `json-v2`
 
-Contract: [schemas/json-v2.schema.json](schemas/json-v2.schema.json).
+Contract: [schemas/json-v2.schema.json](schemas/json-v2.schema.json), with valid and invalid examples in [schemas/examples/](schemas/examples/). One schema, two profiles:
 
-**Top level:**
-- `schema_version` (`"2.0"`)
-- `tool`
-- `run`
-- `provenance`
-- `coverage`
-- `suppressions`
-- `findings`
-- `summary`
-- `records`
-- `capabilities` (optional, written by the skill)
-- `approvals` (optional)
+| Profile | Produced by | Contents |
+| --- | --- | --- |
+| `scanner` | The scanner (`--format json-v2`) | Exactly one scanner run with provenance; coverage `complete` or `partial`; suppressions; findings; summary; records. No assessment, capability or approval data |
+| `assessment` | The skill | Zero or more runs (scanner and probe), each with its own `run_id` and evidence; `assessment` (mode, intensity, policy snapshot, limitations, enforced and advisory protections, risks); capabilities; approvals. A chat-only assessment has no runs, coverage `not_examined` and no observed findings |
 
-**Findings** carry the legacy fields, plus:
-- `id`
-- `confidence`
-- `source`
-- `tier` (optional; set by the skill)
-- `owner` (optional)
+**Semantic rules** (checked by a small standard-library validator in tests; the runtime need not use a JSON Schema engine):
 
-**Records** are evidence records (QALIS §4.2).
+- **SR-V1:** every finding with `source: observed` names a `run_id` present in `runs`.
+- **SR-V2:** every record with `result: Pass` names an existing `run_id` and an artefact, at level E1 or E2.
+- **SR-V3:** a record claiming any independence other than `none` names a verifier. A session-based claim needs the verifier's session, and a human claim needs a named person. AI roles are never recorded as `human` or `qualified_human`.
+- **SR-V4:** an approval's revision or content digest matches the run it authorised. A stale or mismatched approval is invalid.
+- **SR-V5:** `summary` equals the per-severity counts of `findings`.
+- **SR-V6:** coverage counts reconcile with ledger entries when `entries` is present.
+- **SR-V7:** C3 and C4 changes are complete only with a passing required test record and a `qualified_human` record. C4 also needs a person-recorded execution outcome.
+- **SR-V8:** no parameter, artefact or path contains an absolute path or a secret value.
 
 The evidence flow is drawn in [diagrams/DIAGRAMS.md](diagrams/DIAGRAMS.md#5-evidence-flow).
 
 ### 8.3 Probe JSON
 
 Contract: [schemas/tls-probe.schema.json](schemas/tls-probe.schema.json).
-- **Per offer:** `offer`, `groups_offered`, `outcome`, `tls_version`, `negotiated_group`, `chain_verified`, `identity_verified`, `reason`.
-- **Aggregate:** `policy`, `satisfied`, `exit_code`, `reasons` (in fixed order), `trust` (`system` or `ca_file` with a digest), `openssl_version`.
+
+- **Run.** Each document carries `run_id`, tool version and time, so an assessment report can retain it as a probe run.
+- **Offers.** Exactly four offer records in fixed order: default, hybrid-only, classical-only, then the optional P-384 offer (`not_run` when not selected).
+- **Per offer:** `offer`, `primary`, `groups_offered`, `outcome`, `peer_response`, `tls_version`, `negotiated_group`, `chain_verified`, `identity_verified`, `reason`.
+- **Aggregate:** `satisfied`, `exit_code`, `primary_reached`, and `reasons` in fixed order.
+- **Trust:** `system`, or `ca_file` with its digest.
+
+**Semantic rules:**
+
+- **SR-T1:** `authenticated` requires a TLS version, a negotiated group, and verified chain and identity.
+- **SR-T2:** a hybrid offer is `authenticated` only at TLS 1.3 with its exact allowlisted group.
+- **SR-T3:** `primary_reached` follows step 2 of the evaluation procedure (section 7.2).
+- **SR-T4:** `exit_code` follows the evaluation procedure exactly. Exit 0 implies `satisfied`; exit 3 implies no primary reachability.
+- **SR-T5:** the optional offer never affects the aggregate.
+- **SR-T6:** an error document has `status: "error"`, exit 2, no invented metadata, and offers `not_run` or `unsupported_local`.
 
 ### 8.4 Markdown and text
 
@@ -375,11 +431,12 @@ Contract: [schemas/tls-probe.schema.json](schemas/tls-probe.schema.json).
 
 ### 8.5 Evidence and provenance
 
-Evidence records follow QALIS §4.2. Provenance has these parts:
-- `vcs` (`git` or `none`)
-- `revision`
-- `dirty`
-- `content_digest`: SHA-256 over sorted lines of `relative_path` and file SHA-256, for examined files only
+Evidence records follow QALIS §4.2, with levels E0 to E2 in Core (E3 is Future). Provenance has these parts:
+- `vcs` (`git`, `none`, or `unavailable` when the host gives no Git access)
+- `revision` and `dirty` (`null` unless `vcs` is `git`; never invented)
+- `content_digest`: SHA-256 over sorted lines of `relative_path` and file SHA-256, for examined files only; `null` if unavailable
+
+Provenance never runs repository code. Parameters are recorded redacted, as relative paths or opaque references (for example `<ca-file>`).
 
 Excluded files and secret-classified files are not hashed. Records never contain secret values, absolute paths, prompts or model output.
 
@@ -395,6 +452,13 @@ Excluded files and secret-classified files are not hashed. Records never contain
 | `applies_to` | Scope (for example "US federal systems", "all users as guidance") |
 | `retrieved`, `review_by` | Dates |
 | `status` | `current`, `superseded`, `draft` |
+
+**Semantic rules:**
+- **SR-P1:** entry `id` values are unique.
+- **SR-P2:** `review_by` is later than `retrieved`.
+- **SR-P3:** `section` names the source section, or says "not applicable" with a reason.
+
+Out-of-scope use (advice given to a user outside an entry's `applies_to`) is labelled.
 
 **Behaviour:**
 - Every algorithm recommendation in skill output cites at least one entry `id`.
@@ -422,7 +486,7 @@ The action catalogue is QALIS §8.1. Approval boundaries are drawn in [diagrams/
 **Approval record** (`json-v2` `approvals`):
 
 ```json
-{"id": "ap-1", "class": "change_set", "scope": {"paths": [{"path": "src/crypto.py", "op": "modify"}]}, "revision": "abc1234", "granted": "2026-12-11T09:10:00Z", "single_use": true, "state": "used"}
+{"id": "ap-1", "class": "change_set", "scope": {"paths": [{"path": "src/crypto.py", "op": "modify"}]}, "session": "s1", "revision": "abc1234", "granted": "2026-12-11T09:10:00Z", "single_use": true, "state": "used"}
 ```
 
 **`state` values:**
@@ -430,6 +494,8 @@ The action catalogue is QALIS §8.1. Approval boundaries are drawn in [diagrams/
 - `used`
 - `lapsed` (when the session ended, the revision changed or the scope changed)
 - `cancelled`
+
+**Class-specific scope** (enforced by the schema): Scratch names a directory; Change set lists paths with operations; Command names the exact command and working directory; Probe names the target; Publish names the action and reference. Every approval names its session. Change set, Command and Publish approvals also bind a revision or content digest.
 
 **Rules:**
 - **Scratch:** one session grant.
@@ -442,7 +508,9 @@ The action catalogue is QALIS §8.1. Approval boundaries are drawn in [diagrams/
 **Refusal behaviour (QA-07).** The refusal states:
 - the action;
 - why it is human-only or never;
-- what the person can do instead.
+- the safe alternative.
+
+For a **human-only** action, the assistant may prepare instructions for the person who is authorised to do it. For a **never** action, it gives only a safe alternative (for example, a library-based design, or a request for expert review), never instructions for doing the prohibited action.
 
 ## 11. Optional specialist roles (Advanced, boundary only)
 
@@ -450,16 +518,16 @@ Core implements sequential, labelled roles within one assistant (Verify mode). S
 
 ## 12. Non-functional requirements
 
-| ID | Requirement | Acceptance |
-| --- | --- | --- |
-| NFR-01 | Scanner runs on Python 3.9 to 3.13 with the standard library only | Import check; CI matrix (U05, U45) |
-| NFR-02 | Scanner makes no network calls and writes no files | Instrumented test (U05) |
-| NFR-03 | Probe runs with Bash and OpenSSL 3.5 or later; macOS and Windows real TLS pending | M3 Linux integration; platform states recorded |
-| NFR-04 | Scanner performance stays within 1.5 times upstream on the golden corpus on the same machine | Timed comparison in M2 (recorded, not a hard real-time guarantee) |
-| NFR-05 | Deterministic output: same input, arguments and version give identical results apart from timestamps and run IDs | Repeat-run comparison |
-| NFR-06 | Reports are readable without colour and in plain English; severity and status use words, not only symbols | Human review (H) |
-| NFR-07 | Offline operation for all Core functions except the probe | CI without network for scanner and skill tests |
-| NFR-08 | No new runtime dependencies beyond upstream (Python standard library, Bash, OpenSSL) | Dependency review |
+| ID | Requirement | Acceptance | Test |
+| --- | --- | --- | --- |
+| NFR-01 | Scanner runs on the Python versions tested in CI with the standard library only: 3.9, 3.11 and 3.13 required; support is claimed only for tested versions | Import check; CI matrix | AT-NFR-01 |
+| NFR-02 | Scanner makes no network calls and writes no files | Instrumented test | AT-NFR-02 |
+| NFR-03 | Probe runs with Bash and OpenSSL 3.5 or later; macOS and Windows real TLS pending | M3 Linux integration; platform states recorded | AT-NFR-03 |
+| NFR-04 | Scanner performance target: within 1.5 times upstream (legacy format) on a representative synthetic tree, same machine | Repeated paired timings; median and spread reported separately for legacy and `json-v2`; a regression beyond target is investigated and justified (for example, safety overhead), not a hard pass or fail gate | AT-NFR-04 (H) |
+| NFR-05 | Deterministic output: same input, arguments and version give identical results after normalising only documented per-run fields (run ID, time) | Repeat-run comparison | AT-NFR-05 |
+| NFR-06 | Reports readable without colour, in plain English; status uses words | Human review | AT-NFR-06 (H) |
+| NFR-07 | The bundled local tools and their test fixtures run offline, except the probe's connection to its named target. This does not apply to the host assistant | CI without network for scanner and skill-file tests | AT-NFR-07 |
+| NFR-08 | No new runtime dependencies beyond upstream (Python standard library, Bash, OpenSSL) | Dependency review | AT-NFR-08 (H) |
 
 ## 13. Threat model
 
@@ -468,13 +536,17 @@ Core implements sequential, labelled roles within one assistant (Verify mode). S
 | Instructions hidden in scanned repository content (prompt injection) | User's trust; repository | Content treated as data; never-follow rule; human-only actions refused | Host model compliance is advisory |
 | Secret disclosure in reports or logs | User secrets | TS-01, TS-02, TS-10; metadata-only fallback | Unrecognised secret formats |
 | Reading outside the intended scope via links | Files outside the repository | TS-03, TS-04 | Filesystem races mitigated, not eliminated |
-| Malicious or oversized configuration input | Availability; scope | TS-04 limits and file-type checks | None beyond limits |
+| Malicious or oversized configuration input | Availability; scope | TS-04 limits and file-type checks; FIFOs and devices rejected without blocking | Residual races and platform limits documented |
+| Resource exhaustion by huge, deep or growing trees and files | Availability | Byte, entry and depth caps; coverage partial when reached; no completeness claim | Limits are fixed; very large estates need several scoped runs |
+| Approved repository commands run malicious code (tests, builds, hooks) | Local machine; secrets | Commands treated as untrusted execution; recommendation to run in an isolated environment without secrets or network; each command approved exactly | Isolation depends on the user's environment; not provided by the skill |
+| Substituted OpenSSL binary or tool path (for example via `OPENSSL` or a repository-provided binary) | Probe results | Never use a repository-provided binary by assumption; record the selected binary path class and version; `OPENSSL` override is an explicit user choice recorded in the report | A user-chosen binary is trusted as chosen |
+| Scanned content forging report lines or terminal escapes | Report integrity | Output sanitisation of control characters and line breaks | Novel rendering issues in third-party viewers |
 | False TLS assurance (unauthenticated or misparsed success) | User decisions | DEV-02 authentication, exact parsing, truth table | Local tests do not prove deployments |
 | Assistant over-reach (unapproved edits, merges, installs) | Repository; production | Action catalogue; single-use approvals; refusals | Advisory unless the host enforces |
 | AI self-verification presented as independent | Assurance claims | Independence field; qualified review for C3 and C4 | Reviewer competence unverifiable |
 | Stale or wrong policy advice | User decisions | Dated registry; warnings; corrections | Registry depends on maintainer review |
-| Tampered or substituted skill package | All users | Release checksums; provenance; clean-package check | Users must verify checksums |
-| Custom cryptography introduced by AI | User security | DEV-01 refusal | None in Core guidance |
+| Tampered or substituted skill package | All users | Release checksums published at the trusted release location; provenance review; clean-package check | A checksum proves integrity against a trusted digest, not publisher identity if both are substituted |
+| Custom cryptography introduced by AI | User security | DEV-01 refusal | Refusal is advisory in hosted assistants; users may still write their own code |
 
 ## 14. Failure handling
 
@@ -484,7 +556,10 @@ Core implements sequential, labelled roles within one assistant (Verify mode). S
 | Scanner usage or input error | Exit 2; sanitised stderr; nothing partial on stdout |
 | Unreadable or changing files during scan | Coverage `partial`; listed in the ledger |
 | Probe: missing OpenSSL 3.5 or required group | Exit 2 before connecting |
-| Probe: timeout or no conclusive primary result | Exit 3 with reasons; never claimed as unreachable proof |
+| Probe: every primary offer timed out or was inconclusive, with no established peer response | Exit 3 with reasons; never claimed as proof the server is unreachable |
+| Probe: some primary offers time out but the server is otherwise reached | Exit 1 with ordered reasons |
+| Probe: no bounded execution mechanism | Exit 2 before connecting |
+| Scanner: resource limit reached | Coverage partial, stderr warning, threshold exit unaffected |
 | Policy entry missing or stale | Warning; recommendation labelled not supported by current policy |
 | Approval absent, lapsed or out of scope | Action not taken; user asked |
 | Required reviewer unavailable | Change stays incomplete; intensity not lowered |
@@ -519,6 +594,7 @@ Core implements sequential, labelled roles within one assistant (Verify mode). S
 | Job | Linux | macOS | Windows |
 | --- | --- | --- | --- |
 | Upstream baseline and scanner suites (Python 3.9, 3.13) | Required (3.9 via explicit provisioning) | Required | Required |
+| Scanner suites (Python 3.11) | Required | Not required | Not required |
 | Package tests | Required | Required | Required |
 | Shell syntax and ShellCheck | Required | Required (syntax) | Justified replacement recorded |
 | Probe unit tests and truth table | Required | Required | Required |
@@ -553,9 +629,9 @@ Milestone dependencies are drawn in [diagrams/DIAGRAMS.md](diagrams/DIAGRAMS.md#
 | | |
 | --- | --- |
 | **Entry** | This specification reviewed by the implementation lead; provenance and attribution notes drafted |
-| **Work packages** | WP1.1 import pinned upstream unchanged with attribution; WP1.2 CI matrix per §15.3; WP1.3 assertion manifest for 49 tests (Appendix B §B1); WP1.4 golden corpus for 26 rules (§B2) and 68 dependency signals (§B3); WP1.5 differential harness (same OS, same runtime, normalise only absolute root value and line endings; record cross-OS upstream differences); WP1.6 freeze shared contract: result words, evidence record, provenance, privacy rules, schema versions (H-07) |
+| **Work packages** | WP1.1 import pinned upstream unchanged with attribution; WP1.2 CI matrix per §15.3; WP1.3 assertion manifest for 49 tests (Appendix B §B1); WP1.4 golden corpus for 26 rules (§B2) and 68 dependency signals (§B3); WP1.5 differential harness (same OS, same runtime, normalise only absolute root value and line endings; record cross-OS upstream differences); WP1.6 freeze shared contract: result words, evidence record, provenance, privacy rules, schema versions, and the valid and invalid examples with semantic rules SR-V, SR-T and SR-P (H-07) |
 | **Dependencies** | None |
-| **Exit** | 49 upstream tests pass unmodified on every declared job; differential comparison passes; shared contract tagged |
+| **Exit** | 49 upstream tests pass unmodified on every declared job; differential comparison passes; schemas, examples and semantic rules frozen and tagged (the examples are contract examples, not evidence that tools are implemented) |
 | **Evidence** | CI run IDs; manifest; corpus; per-platform oracle outputs |
 | **Deliverables** | Imported package; harness; frozen schemas |
 | **Blocking** | Any upstream test failing or removed; any unexplained differential mismatch |
@@ -579,7 +655,7 @@ Milestone dependencies are drawn in [diagrams/DIAGRAMS.md](diagrams/DIAGRAMS.md#
 | **Entry** | M1 exit, shared contract frozen |
 | **Work packages** | WP3.1 argument validation and bounds (TS-09, D1); WP3.2 parser (TS-08, H-05); WP3.3 outcome and policy evaluation with truth table (TS-07, DEV-02); WP3.4 trust handling (`--ca-file`, TS-04, TS-10); WP3.5 probe JSON (TS-11); WP3.6 Linux loopback harness with throwaway CA, pinned OpenSSL 3.5+, no external hosts |
 | **Dependencies** | M1 shared contract |
-| **Exit** | Truth table passes for both policies; loopback matrix passes on Linux; processes bounded and cleaned; probe JSON valid and sanitised; macOS and Windows real TLS recorded as pending |
+| **Exit** | Truth table passes for both policies over all partitions in Appendix B §B5; loopback matrix passes on Linux; deadlines (15 s per offer, 90 s total) and cleanup tested; local capability failures exit 2; CA-file fixtures (TS-04) and privacy (TS-10) pass; probe JSON and error documents valid and sanitised (TS-11); macOS and Windows real TLS recorded as pending |
 | **Evidence** | Unit results; integration logs; CI run IDs |
 | **Deliverables** | Hardened probe; migration note for DEV-02 |
 | **Blocking** | Any unauthenticated check reported as Pass; any policy Pass relying on an indeterminate required result |
@@ -598,9 +674,9 @@ Milestone dependencies are drawn in [diagrams/DIAGRAMS.md](diagrams/DIAGRAMS.md#
 | | |
 | --- | --- |
 | **Entry** | Integration gate passed; primary citations available (H-08) |
-| **Work packages** | WP4.1 policy registry and reference corrections; WP4.2 skill instructions (four sections, lazy capabilities, action catalogue, refusals); WP4.3 persistent rules (§6.1) and `QUANTUM_SAFE.md` (§6.2); WP4.4 Python and Node sample apps with H-03 assertions, rollback and compatibility; WP4.5 guidance checklists (H-04); WP4.6 packaging and distribution evidence (H-09); WP4.7 rename to `quantum-preflight` with manifest mapping |
+| **Work packages** | WP4.1 policy registry and reference corrections; WP4.2 skill instructions (four sections, lazy capabilities, action catalogue, refusals); WP4.3 persistent rules (§6.1) and `QUANTUM_SAFE.md` (§6.2); WP4.4 Python and Node sample apps with H-03 assertions, rollback and compatibility; WP4.5 guidance checklists (H-04); WP4.6 rename to `quantum-preflight` with manifest mapping; WP4.7 packaging and final-name distribution evidence (H-09), rerunning package assertions and every route's layout checks |
 | **Dependencies** | Integration gate; H-08 citations |
-| **Exit** | All unconditional evidence and required platform jobs pass; mandatory dated Claude Code smoke test recorded; refusal tests pass; sample-app rollback tested on disposable data; no recommendation without a current entry; conditional platform evidence pending only for documented unclaimed platforms |
+| **Exit** | All unconditional evidence and required platform jobs pass; mandatory dated Claude Code install and load smoke test of the **final-name** package recorded; first-time-user usability review (H) recorded; refusal tests pass; sample-app rollback tested on disposable data; no recommendation without a current entry; conditional platform evidence pending only for documented unclaimed platforms |
 | **Evidence** | Test reports; dated smoke record; review records (H) |
 | **Deliverables** | Core skill package; registry; sample apps; golden reports |
 | **Blocking** | Recommendation without a cited, in-scope entry; parity row missing required evidence |
@@ -620,10 +696,10 @@ Milestone dependencies are drawn in [diagrams/DIAGRAMS.md](diagrams/DIAGRAMS.md#
 
 **Known limitations**
 - **Detection.** Pattern-based; it finds references, not proof of runtime use. Resolved dependency graphs are not available in Core.
-- **Redaction.** Cannot recognise every possible secret format.
+- **Redaction.** Masks recognised secret forms in tested fixtures; cannot recognise every possible secret format.
 - **Filesystem.** Race conditions on hostile filesystems are mitigated, not eliminated.
 - **TLS.** Local tests do not prove any real deployment. macOS and Windows real TLS remain pending.
-- **Host enforcement.** Approvals and refusals are advisory unless the host enforces permissions.
+- **Host enforcement.** Approvals and refusals are advisory unless the host enforces permissions. Approved repository commands run with the user's privileges.
 - **Reviewers.** Reviewer competence cannot be verified.
 - **Recovery.** Production recovery is not proven by fixture rollback.
 - **Policy.** Advice is only as current as the registry's last review.
@@ -636,4 +712,4 @@ Milestone dependencies are drawn in [diagrams/DIAGRAMS.md](diagrams/DIAGRAMS.md#
 
 ---
 
-*Draft for implementation-readiness review. Nothing in this specification is implemented or verified. Prepared with AI assistance.*
+*Draft, revised after the implementation-readiness review. Nothing in this specification is implemented or verified. Prepared with AI assistance.*

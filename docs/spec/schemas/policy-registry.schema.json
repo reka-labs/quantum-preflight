@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/reka-labs/quantum-preflight/docs/spec/schemas/policy-registry.schema.json",
   "title": "Quantum Preflight policy registry",
-  "description": "Draft, not enforced. Flat, versioned, reviewed by a person.",
+  "description": "Draft, frozen at M1. Flat, versioned, reviewed by a person. Semantic rules SR-P1 to SR-P3 in SPECIFICATION \u00a79 apply in addition (unique ids, review_by after retrieved, applicability).",
   "type": "object",
   "required": [
     "registry_version",
@@ -32,7 +32,8 @@
           "applies_to",
           "retrieved",
           "review_by",
-          "status"
+          "status",
+          "section"
         ],
         "properties": {
           "id": {
@@ -53,7 +54,9 @@
             "format": "uri"
           },
           "section": {
-            "type": "string"
+            "type": "string",
+            "minLength": 1,
+            "description": "Section reference, or 'not applicable: <reason>'"
           },
           "requirement": {
             "type": "string"

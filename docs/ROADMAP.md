@@ -12,7 +12,7 @@ This is the planned sequence, not a release schedule. No executable capability i
 | 03 | Pinned upstream audit and feature parity contract | haboque | **Done** | PR #1 merged (`c92f1d9`); Linux baseline reproduced: 49 tests on four Python versions |
 | 04 | Extraction of standalone engineering principles | haziqfaris | **Done** (approved) | Private record; public text written independently |
 | 05 | QALIS methodology and traceability | haziqfaris | **Done** (v1.0 accepted on merge of PR #2) | `docs/qalis/QALIS.md`, `TRACEABILITY.md`, `REVIEW-RESOLUTION.md` |
-| 05b | Engineering specification (Core), diagrams and implementation handoff | haziqfaris | **In review** | `docs/spec/SPECIFICATION.md`, appendices A and B, schemas, diagrams, `docs/spec/HANDOFF.md` |
+| 05b | Engineering specification (Core), diagrams and implementation handoff | haziqfaris | **In review** | `docs/spec/SPECIFICATION.md` (v0.2), appendices A to C, schemas with examples, diagrams, `docs/spec/HANDOFF.md` |
 | 06 | Core implementation: milestones M1 to M4 below | haboque | Planned | Starts after 05b is reviewed |
 | 07 | Advanced features: optional roles, challenge protocol, baseline mode, Assured intensity, automated SSH checks | Both | Planned | After Core is verified |
 | 08 | Portable instructions for hosts beyond the upstream routes | haboque | Planned | Dated host evidence |

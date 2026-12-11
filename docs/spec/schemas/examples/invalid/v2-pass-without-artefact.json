@@ -1,0 +1,81 @@
+{
+  "schema_version": "2.0",
+  "profile": "scanner",
+  "runs": [
+    {
+      "run_id": "r-scan-1",
+      "kind": "scanner",
+      "tool": {
+        "name": "pqc_scan",
+        "version": "2.0.0"
+      },
+      "time": "2026-12-11T09:00:00Z",
+      "parameters": [
+        "--format",
+        "json-v2"
+      ],
+      "provenance": {
+        "vcs": "git",
+        "revision": "abc1234",
+        "dirty": false,
+        "content_digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "config_inputs": [
+          {
+            "kind": "implicit_ignore",
+            "digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          }
+        ]
+      }
+    }
+  ],
+  "coverage": {
+    "status": "complete",
+    "counts": {
+      "examined": 10,
+      "skipped": 2,
+      "suppressed": 0,
+      "unreadable": 0,
+      "excluded_subtree": 1
+    }
+  },
+  "suppressions": [],
+  "findings": [
+    {
+      "rule": "rsa-encryption",
+      "severity": "high",
+      "category": "key-exchange",
+      "title": "RSA encryption",
+      "path": "src/crypto.py",
+      "line": 12,
+      "snippet": "cipher = PKCS1_OAEP.new(key)",
+      "advice": "Migrate to hybrid ML-KEM.",
+      "id": "f-1",
+      "run_id": "r-scan-1",
+      "confidence": "high",
+      "source": "observed"
+    }
+  ],
+  "summary": {
+    "critical": 0,
+    "high": 1,
+    "medium": 0,
+    "low": 0,
+    "info": 0
+  },
+  "records": [
+    {
+      "record_id": "rec-1",
+      "check": "scanner-run",
+      "run_id": "r-scan-1",
+      "time": "2026-12-11T09:00:00Z",
+      "level": "E1",
+      "proves": "component",
+      "maker": {
+        "role": "scout",
+        "session": "s1"
+      },
+      "independence": "none",
+      "result": "Pass"
+    }
+  ]
+}

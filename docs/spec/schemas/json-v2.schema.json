@@ -1,15 +1,14 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/reka-labs/quantum-preflight/docs/spec/schemas/json-v2.schema.json",
-  "title": "Quantum Preflight json-v2 evidence report",
-  "description": "Draft, not enforced. Versioned rich report used by QALIS assessments. Never written to the legacy --format json stream.",
+  "title": "Quantum Preflight json-v2 report",
+  "description": "Draft, frozen at M1. Two profiles of one schema: 'scanner' (standalone scanner output) and 'assessment' (skill-assembled report, possibly combining scanner and probe runs, or none for chat-only). Semantic rules SR-V1 to SR-V8 in SPECIFICATION \u00a78.2 apply in addition. Never written to the legacy --format json stream. Runtime code need not use a JSON Schema engine.",
   "type": "object",
   "additionalProperties": false,
   "required": [
     "schema_version",
-    "tool",
-    "run",
-    "provenance",
+    "profile",
+    "runs",
     "coverage",
     "suppressions",
     "findings",
@@ -20,108 +19,235 @@
     "schema_version": {
       "const": "2.0"
     },
-    "tool": {
-      "type": "object",
-      "required": [
-        "name",
-        "version"
-      ],
-      "properties": {
-        "name": {
-          "type": "string"
-        },
-        "version": {
-          "type": "string"
-        }
-      }
+    "profile": {
+      "enum": [
+        "scanner",
+        "assessment"
+      ]
     },
-    "run": {
-      "type": "object",
-      "required": [
-        "run_id",
-        "time",
-        "parameters"
-      ],
-      "properties": {
-        "run_id": {
-          "type": "string"
-        },
-        "time": {
-          "type": "string",
-          "format": "date-time"
-        },
-        "parameters": {
-          "type": "array",
-          "items": {
+    "runs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "run_id",
+          "kind",
+          "tool",
+          "time",
+          "parameters"
+        ],
+        "properties": {
+          "run_id": {
             "type": "string"
-          }
-        }
-      }
-    },
-    "provenance": {
-      "type": "object",
-      "required": [
-        "vcs",
-        "content_digest"
-      ],
-      "properties": {
-        "vcs": {
-          "enum": [
-            "git",
-            "none"
-          ]
-        },
-        "revision": {
-          "type": "string"
-        },
-        "dirty": {
-          "type": "boolean"
-        },
-        "content_digest": {
-          "type": "string",
-          "pattern": "^sha256:[0-9a-f]{64}$"
-        },
-        "config_inputs": {
-          "type": "array",
-          "items": {
+          },
+          "kind": {
+            "enum": [
+              "scanner",
+              "probe"
+            ]
+          },
+          "tool": {
             "type": "object",
+            "additionalProperties": false,
             "required": [
-              "kind",
-              "digest"
+              "name",
+              "version"
             ],
             "properties": {
-              "kind": {
-                "enum": [
-                  "implicit_ignore",
-                  "explicit_ignore",
-                  "null_ignore",
-                  "ca_file"
-                ]
+              "name": {
+                "type": "string"
               },
-              "digest": {
+              "version": {
                 "type": "string"
               }
             }
+          },
+          "time": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "parameters": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "description": "Redacted, relative or opaque. Never an absolute path or secret value"
+            }
+          },
+          "provenance": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "vcs",
+              "revision",
+              "dirty",
+              "content_digest"
+            ],
+            "properties": {
+              "vcs": {
+                "enum": [
+                  "git",
+                  "none",
+                  "unavailable"
+                ]
+              },
+              "revision": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "dirty": {
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              },
+              "content_digest": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "pattern": "^sha256:[0-9a-f]{64}$",
+                "description": "Over examined bytes only; null when unavailable, never invented"
+              },
+              "config_inputs": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "kind",
+                    "digest"
+                  ],
+                  "properties": {
+                    "kind": {
+                      "enum": [
+                        "implicit_ignore",
+                        "explicit_ignore",
+                        "null_ignore",
+                        "no_ignore",
+                        "ca_file"
+                      ]
+                    },
+                    "digest": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    }
+                  }
+                }
+              }
+            },
+            "allOf": [
+              {
+                "if": {
+                  "properties": {
+                    "vcs": {
+                      "const": "git"
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "revision": {
+                      "type": "string"
+                    },
+                    "dirty": {
+                      "type": "boolean"
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "vcs": {
+                      "enum": [
+                        "none",
+                        "unavailable"
+                      ]
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "revision": {
+                      "const": null
+                    },
+                    "dirty": {
+                      "const": null
+                    }
+                  }
+                }
+              }
+            ]
+          },
+          "probe_result": {
+            "$ref": "tls-probe.schema.json"
           }
-        }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "kind": {
+                  "const": "scanner"
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "provenance"
+              ],
+              "not": {
+                "required": [
+                  "probe_result"
+                ]
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "kind": {
+                  "const": "probe"
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "probe_result"
+              ],
+              "not": {
+                "required": [
+                  "provenance"
+                ]
+              }
+            }
+          }
+        ]
       }
     },
     "coverage": {
       "type": "object",
+      "additionalProperties": false,
       "required": [
         "status",
-        "counts",
-        "entries"
+        "counts"
       ],
       "properties": {
         "status": {
           "enum": [
             "complete",
-            "partial"
+            "partial",
+            "not_examined"
           ]
         },
         "counts": {
           "type": "object",
+          "additionalProperties": false,
           "properties": {
             "examined": {
               "type": "integer",
@@ -145,25 +271,40 @@
             }
           }
         },
+        "limits_reached": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "max_entries",
+              "max_depth",
+              "max_bytes",
+              "time"
+            ]
+          }
+        },
         "entries": {
           "type": "array",
           "items": {
             "type": "object",
+            "additionalProperties": false,
             "required": [
               "path",
               "class"
             ],
             "properties": {
               "path": {
-                "type": "string"
+                "type": "string",
+                "description": "Redacted, relative or opaque. Never an absolute path or secret value"
               },
               "class": {
                 "enum": [
                   "examined",
+                  "header_inspected",
                   "skipped",
                   "suppressed",
                   "unreadable",
-                  "excluded_subtree"
+                  "excluded_subtree",
+                  "link_not_followed"
                 ]
               },
               "reason": {
@@ -172,19 +313,44 @@
             }
           }
         }
-      }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "limits_reached": {
+                "minItems": 1
+              }
+            },
+            "required": [
+              "limits_reached"
+            ]
+          },
+          "then": {
+            "properties": {
+              "status": {
+                "const": "partial"
+              }
+            }
+          }
+        }
+      ]
     },
     "suppressions": {
       "type": "array",
       "items": {
         "type": "object",
+        "additionalProperties": false,
         "required": [
           "scope",
-          "source"
+          "source",
+          "owner",
+          "expiry"
         ],
         "properties": {
           "scope": {
-            "type": "string"
+            "type": "string",
+            "description": "Redacted, relative or opaque. Never an absolute path or secret value"
           },
           "source": {
             "enum": [
@@ -199,12 +365,10 @@
             "type": "string"
           },
           "owner": {
-            "type": "string",
-            "default": "unknown"
+            "type": "string"
           },
           "expiry": {
-            "type": "string",
-            "default": "unknown"
+            "type": "string"
           }
         }
       }
@@ -265,8 +429,11 @@
             "type": "string"
           },
           "id": {
+            "type": "string"
+          },
+          "run_id": {
             "type": "string",
-            "description": "Run-local identifier"
+            "description": "Producing run; required when source is observed"
           },
           "confidence": {
             "enum": [
@@ -294,6 +461,10 @@
           },
           "owner": {
             "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "kind"
+            ],
             "properties": {
               "kind": {
                 "enum": [
@@ -314,8 +485,30 @@
               "leave",
               "external"
             ]
+          },
+          "policy_refs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
           }
-        }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "source": {
+                  "const": "observed"
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "run_id"
+              ]
+            }
+          }
+        ]
       }
     },
     "summary": {
@@ -354,300 +547,830 @@
     "records": {
       "type": "array",
       "items": {
-        "$ref": "#/$defs/record"
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "record_id",
+          "check",
+          "level",
+          "proves",
+          "maker",
+          "independence",
+          "result"
+        ],
+        "properties": {
+          "record_id": {
+            "type": "string"
+          },
+          "check": {
+            "type": "string"
+          },
+          "run_id": {
+            "type": "string"
+          },
+          "time": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "level": {
+            "enum": [
+              "E0",
+              "E1",
+              "E2"
+            ],
+            "description": "E3 is Future and not used in Core"
+          },
+          "proves": {
+            "enum": [
+              "component",
+              "integration",
+              "environment"
+            ]
+          },
+          "maker": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "role",
+              "session"
+            ],
+            "properties": {
+              "role": {
+                "type": "string"
+              },
+              "session": {
+                "type": "string"
+              }
+            }
+          },
+          "verifier": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "role"
+            ],
+            "properties": {
+              "role": {
+                "type": "string"
+              },
+              "session": {
+                "type": "string"
+              },
+              "person": {
+                "type": "string"
+              }
+            }
+          },
+          "independence": {
+            "enum": [
+              "none",
+              "separate_role_same_session",
+              "separate_session",
+              "human",
+              "qualified_human"
+            ]
+          },
+          "result": {
+            "enum": [
+              "Pass",
+              "Fail",
+              "Partial",
+              "Not run",
+              "Unsupported"
+            ]
+          },
+          "reason": {
+            "type": "string",
+            "maxLength": 300
+          },
+          "artefact": {
+            "type": "string",
+            "description": "Redacted, relative or opaque. Never an absolute path or secret value"
+          },
+          "change_class": {
+            "enum": [
+              "C1",
+              "C2",
+              "C3",
+              "C4"
+            ]
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "result": {
+                  "enum": [
+                    "Partial",
+                    "Not run",
+                    "Unsupported",
+                    "Fail"
+                  ]
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "reason"
+              ]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "result": {
+                  "const": "Pass"
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "run_id",
+                "artefact"
+              ],
+              "properties": {
+                "level": {
+                  "enum": [
+                    "E1",
+                    "E2"
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "independence": {
+                  "const": "separate_role_same_session"
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "verifier"
+              ],
+              "properties": {
+                "verifier": {
+                  "required": [
+                    "role",
+                    "session"
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "independence": {
+                  "const": "separate_session"
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "verifier"
+              ],
+              "properties": {
+                "verifier": {
+                  "required": [
+                    "role",
+                    "session"
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "independence": {
+                  "enum": [
+                    "human",
+                    "qualified_human"
+                  ]
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "verifier"
+              ],
+              "properties": {
+                "verifier": {
+                  "required": [
+                    "person"
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "level": {
+                  "const": "E2"
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "verifier"
+              ],
+              "properties": {
+                "independence": {
+                  "not": {
+                    "const": "none"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    "assessment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "mode",
+        "intensity",
+        "policy_snapshot",
+        "limitations",
+        "protections",
+        "risks"
+      ],
+      "properties": {
+        "mode": {
+          "enum": [
+            "learn",
+            "assess",
+            "plan",
+            "migrate",
+            "verify",
+            "maintain"
+          ]
+        },
+        "intensity": {
+          "enum": [
+            "quick",
+            "standard",
+            "assured"
+          ]
+        },
+        "policy_snapshot": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "registry_version",
+            "reviewed"
+          ],
+          "properties": {
+            "registry_version": {
+              "type": "string"
+            },
+            "reviewed": {
+              "type": "string",
+              "format": "date"
+            },
+            "stale_entries": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "protections": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "enforced",
+            "advisory"
+          ],
+          "properties": {
+            "enforced": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "advisory": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "risks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "owner_role",
+              "decision",
+              "reason",
+              "review_date"
+            ],
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "owner_role": {
+                "type": "string"
+              },
+              "decision": {
+                "enum": [
+                  "fix",
+                  "accept",
+                  "defer",
+                  "blocked",
+                  "external"
+                ]
+              },
+              "reason": {
+                "type": "string"
+              },
+              "evidence": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "review_date": {
+                "type": "string",
+                "format": "date"
+              },
+              "accepted_by_person": {
+                "type": "string"
+              }
+            },
+            "if": {
+              "properties": {
+                "decision": {
+                  "const": "accept"
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "accepted_by_person"
+              ]
+            }
+          }
+        }
       }
     },
     "capabilities": {
       "type": "array",
       "items": {
-        "$ref": "#/$defs/capability"
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "flag",
+          "state",
+          "scope",
+          "evidence",
+          "time"
+        ],
+        "properties": {
+          "flag": {
+            "enum": [
+              "read_supplied",
+              "read_repo",
+              "run_commands",
+              "write_files",
+              "network",
+              "delegate"
+            ]
+          },
+          "state": {
+            "enum": [
+              "available",
+              "partial",
+              "permitted",
+              "denied",
+              "not_tested",
+              "unsupported"
+            ]
+          },
+          "scope": {
+            "type": "string"
+          },
+          "evidence": {
+            "type": "string"
+          },
+          "time": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
       }
     },
     "approvals": {
       "type": "array",
       "items": {
-        "$ref": "#/$defs/approval"
-      }
-    }
-  },
-  "$defs": {
-    "record": {
-      "type": "object",
-      "required": [
-        "run_id",
-        "time",
-        "tool",
-        "level",
-        "proves",
-        "maker",
-        "independence",
-        "result"
-      ],
-      "additionalProperties": false,
-      "properties": {
-        "run_id": {
-          "type": "string"
-        },
-        "time": {
-          "type": "string",
-          "format": "date-time"
-        },
-        "tool": {
-          "type": "object",
-          "required": [
-            "name",
-            "version"
-          ],
-          "properties": {
-            "name": {
-              "type": "string"
-            },
-            "version": {
-              "type": "string"
-            },
-            "parameters": {
-              "type": "array",
-              "items": {
-                "type": "string"
-              },
-              "description": "No secrets or absolute paths"
-            }
-          }
-        },
-        "check": {
-          "type": "string"
-        },
-        "level": {
-          "type": "string",
-          "enum": [
-            "E0",
-            "E1",
-            "E2",
-            "E3"
-          ]
-        },
-        "proves": {
-          "type": "string",
-          "enum": [
-            "component",
-            "integration",
-            "environment"
-          ]
-        },
-        "maker": {
-          "type": "object",
-          "required": [
-            "role"
-          ],
-          "properties": {
-            "role": {
-              "type": "string"
-            },
-            "session": {
-              "type": "string"
-            }
-          }
-        },
-        "verifier": {
-          "type": "object",
-          "properties": {
-            "role": {
-              "type": "string"
-            },
-            "session": {
-              "type": "string"
-            },
-            "person": {
-              "type": "string",
-              "description": "Name or role recorded by the user; required for human and qualified_human"
-            }
-          }
-        },
-        "independence": {
-          "type": "string",
-          "enum": [
-            "none",
-            "separate_role_same_session",
-            "separate_session",
-            "human",
-            "qualified_human"
-          ]
-        },
-        "result": {
-          "type": "string",
-          "enum": [
-            "Pass",
-            "Fail",
-            "Partial",
-            "Not run",
-            "Unsupported"
-          ]
-        },
-        "reason": {
-          "type": "string"
-        },
-        "artefact": {
-          "type": "string",
-          "description": "Relative reference; no absolute path"
-        }
-      },
-      "allOf": [
-        {
-          "if": {
-            "properties": {
-              "result": {
-                "enum": [
-                  "Partial",
-                  "Not run",
-                  "Unsupported"
-                ]
-              }
-            }
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "class",
+          "scope",
+          "session",
+          "granted",
+          "single_use",
+          "state"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
           },
-          "then": {
-            "required": [
-              "reason"
+          "class": {
+            "enum": [
+              "scratch",
+              "change_set",
+              "command",
+              "probe",
+              "publish"
+            ]
+          },
+          "scope": {
+            "type": "object"
+          },
+          "session": {
+            "type": "string"
+          },
+          "revision": {
+            "type": "string"
+          },
+          "content_digest": {
+            "type": "string"
+          },
+          "granted": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "single_use": {
+            "type": "boolean"
+          },
+          "state": {
+            "enum": [
+              "granted",
+              "used",
+              "lapsed",
+              "cancelled"
             ]
           }
         },
-        {
-          "if": {
-            "properties": {
-              "independence": {
-                "enum": [
-                  "human",
-                  "qualified_human"
-                ]
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "class": {
+                  "const": "scratch"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "scope": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "directory"
+                  ],
+                  "properties": {
+                    "directory": {
+                      "type": "string",
+                      "description": "Redacted, relative or opaque. Never an absolute path or secret value"
+                    }
+                  }
+                }
               }
             }
           },
-          "then": {
-            "required": [
-              "verifier"
-            ],
+          {
+            "if": {
+              "properties": {
+                "class": {
+                  "const": "change_set"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "scope": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "paths"
+                  ],
+                  "properties": {
+                    "paths": {
+                      "type": "array",
+                      "minItems": 1,
+                      "items": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "required": [
+                          "path",
+                          "op"
+                        ],
+                        "properties": {
+                          "path": {
+                            "type": "string",
+                            "description": "Redacted, relative or opaque. Never an absolute path or secret value"
+                          },
+                          "op": {
+                            "enum": [
+                              "create",
+                              "modify",
+                              "delete"
+                            ]
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "class": {
+                  "const": "command"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "scope": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "command",
+                    "cwd"
+                  ],
+                  "properties": {
+                    "command": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "cwd": {
+                      "type": "string",
+                      "description": "Redacted, relative or opaque. Never an absolute path or secret value"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "class": {
+                  "const": "probe"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "scope": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "target"
+                  ],
+                  "properties": {
+                    "target": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  }
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "class": {
+                  "const": "publish"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "scope": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "action",
+                    "ref"
+                  ],
+                  "properties": {
+                    "action": {
+                      "enum": [
+                        "local_branch",
+                        "commit",
+                        "push_non_default",
+                        "open_pull_request"
+                      ]
+                    },
+                    "ref": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  }
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "class": {
+                  "const": "scratch"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "single_use": {
+                  "const": false
+                }
+              }
+            },
+            "else": {
+              "properties": {
+                "single_use": {
+                  "const": true
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "class": {
+                  "enum": [
+                    "change_set",
+                    "command",
+                    "publish"
+                  ]
+                }
+              }
+            },
+            "then": {
+              "anyOf": [
+                {
+                  "required": [
+                    "revision"
+                  ]
+                },
+                {
+                  "required": [
+                    "content_digest"
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "profile": {
+            "const": "scanner"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "runs": {
+            "minItems": 1,
+            "maxItems": 1,
+            "items": {
+              "properties": {
+                "kind": {
+                  "const": "scanner"
+                }
+              }
+            }
+          },
+          "coverage": {
             "properties": {
-              "verifier": {
-                "required": [
-                  "person"
+              "status": {
+                "enum": [
+                  "complete",
+                  "partial"
                 ]
               }
             }
           }
-        }
-      ]
-    },
-    "capability": {
-      "type": "object",
-      "required": [
-        "flag",
-        "state",
-        "scope",
-        "evidence",
-        "time"
-      ],
-      "properties": {
-        "flag": {
-          "enum": [
-            "read_supplied",
-            "read_repo",
-            "run_commands",
-            "write_files",
-            "network",
-            "delegate"
+        },
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "assessment"
+              ]
+            },
+            {
+              "required": [
+                "capabilities"
+              ]
+            },
+            {
+              "required": [
+                "approvals"
+              ]
+            }
           ]
-        },
-        "state": {
-          "enum": [
-            "available",
-            "partial",
-            "permitted",
-            "denied",
-            "not_tested",
-            "unsupported"
-          ]
-        },
-        "scope": {
-          "type": "string"
-        },
-        "evidence": {
-          "type": "string"
-        },
-        "time": {
-          "type": "string",
-          "format": "date-time"
         }
       }
     },
-    "approval": {
-      "type": "object",
-      "required": [
-        "id",
-        "class",
-        "scope",
-        "granted",
-        "single_use",
-        "state"
-      ],
-      "properties": {
-        "id": {
-          "type": "string"
-        },
-        "class": {
-          "enum": [
-            "scratch",
-            "change_set",
-            "command",
-            "probe",
-            "publish"
-          ]
-        },
-        "scope": {
-          "type": "object"
-        },
-        "revision": {
-          "type": "string"
-        },
-        "granted": {
-          "type": "string",
-          "format": "date-time"
-        },
-        "single_use": {
-          "type": "boolean"
-        },
-        "state": {
-          "enum": [
-            "granted",
-            "used",
-            "lapsed",
-            "cancelled"
-          ]
+    {
+      "if": {
+        "properties": {
+          "profile": {
+            "const": "assessment"
+          }
         }
       },
-      "allOf": [
-        {
-          "if": {
+      "then": {
+        "required": [
+          "assessment",
+          "capabilities"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "runs": {
+            "maxItems": 0
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "coverage": {
             "properties": {
-              "class": {
-                "const": "scratch"
-              }
-            }
-          },
-          "then": {
-            "properties": {
-              "single_use": {
-                "const": false
-              }
-            }
-          },
-          "else": {
-            "properties": {
-              "single_use": {
-                "const": true
+              "status": {
+                "const": "not_examined"
               }
             }
           }
         }
-      ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "coverage": {
+            "properties": {
+              "status": {
+                "const": "not_examined"
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "findings": {
+            "items": {
+              "properties": {
+                "source": {
+                  "enum": [
+                    "inferred",
+                    "user-reported",
+                    "unknown"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
     }
-  }
+  ]
 }

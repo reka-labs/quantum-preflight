@@ -123,7 +123,7 @@ flowchart TD
   v1 --> rec[Evidence record with independence]
   v3 --> rec
   person --> rec
-  rec --> done{Required review present?}
+  rec --> done{Required tests passed, evidence recorded<br/>and required review present?<br/>C4 also: person-recorded outcome}
   done -->|no| inc[Change incomplete]
   done -->|yes| comp[Change complete]
 ```
