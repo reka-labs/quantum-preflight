@@ -32,7 +32,7 @@ Steps for tokens **your service issues and verifies**:
 2. Publish keys via JWKS or config that can hold several algorithms at once.
 3. If the JOSE library supports `ML-DSA-65`: add the new key to verifiers → deploy → switch the signer → keep the old key until all old tokens have expired (max token lifetime + clock skew) → remove it.
 4. If not supported: `TODO(pqc)` at the signer and verifier, and a line in the report naming the library and the version/issue to watch. Don't write a custom JWS implementation.
-5. **Size:** an ML-DSA-65 signature is 3,309 bytes (~4.4 KB base64url). Check cookie limits (~4 KB per cookie), header limits (nginx default `large_client_header_buffers 4 8k`, Node `--max-http-header-size` 16 KB, ALB/CDN limits), and logging that captures headers. Consider opaque session tokens (random ID + server-side lookup) for browser sessions; they're quantum-safe and small.
+5. **Size:** an ML-DSA-65 signature is 3,309 bytes (~4.4 KB base64url). Check cookie limits (~4 KB per cookie), header limits (nginx default `large_client_header_buffers 4 8k`, Node `--max-http-header-size` 16 KB, ALB/CDN limits), and logging that captures headers. Consider opaque session tokens (random ID + server-side lookup) for browser sessions; they don't rely on public-key signatures and stay small.
 
 Tokens from **external identity providers** (Auth0, Okta, Entra ID, Cognito, Google, Keycloak, Firebase): the provider controls the algorithm. Document what they use, ensure your verifier reads `kid`/JWKS dynamically (so a future provider switch to ML-DSA doesn't need a code change beyond a library upgrade), and list it under "outside the repo".
 

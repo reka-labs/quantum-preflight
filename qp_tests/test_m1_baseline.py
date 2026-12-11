@@ -66,7 +66,7 @@ class ImportIntegrity(unittest.TestCase):
     def test_snapshot_is_never_adapted(self):
         pinned = {r["upstream_path"]: r["sha256"] for r in self.m["files"]}
         for name in ("pqc_scan.py", "check_tls.sh"):
-            want = pinned["skills/quantum-safe/scripts/" + name]
+            want = pinned["skills/quantum-safe/scripts/" + name]  # keyed by the upstream path
             self.assertEqual(sha(os.path.join("qp_tests", "baseline", "upstream_snapshot", name), want), want, name)
 
 

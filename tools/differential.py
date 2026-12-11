@@ -31,7 +31,7 @@ def load_json(path):
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.normpath(os.path.join(HERE, ".."))
 SNAPSHOT = os.path.join(REPO, "qp_tests", "baseline", "upstream_snapshot", "pqc_scan.py")
-CANDIDATE = os.path.join(REPO, "skills", "quantum-safe", "scripts", "pqc_scan.py")
+CANDIDATE = os.path.join(REPO, "skills", "quantum-preflight", "scripts", "pqc_scan.py")
 GOLDEN = os.path.join(REPO, "qp_tests", "golden")
 
 INPUTS = {

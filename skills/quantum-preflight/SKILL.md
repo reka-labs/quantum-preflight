@@ -1,15 +1,15 @@
 ---
-name: quantum-safe
-description: Migrates an existing codebase to post-quantum cryptography, or sets up a new project quantum-safe from the start, without breaking it. Inventories RSA/ECDSA/ECDH/X25519/Ed25519/DH/DSA use in code, dependencies, TLS/SSH config, JWTs, signing and stored data, then moves key exchange to hybrid ML-KEM (FIPS 203), signatures to ML-DSA/SLH-DSA (FIPS 204/205), symmetric crypto to AES-256/ChaCha20, and puts everything behind one crypto-agile module. Use when the user asks to make an app quantum-safe, quantum-resistant or post-quantum (PQC/PQ) ready, mentions ML-KEM, Kyber, ML-DSA, Dilithium, CNSA 2.0, NIST IR 8547, "harvest now, decrypt later", a crypto inventory/CBOM, or crypto agility, and when starting a new project that will use TLS, encryption, signing or tokens and the user wants it future-proof.
+name: quantum-preflight
+description: Prepares a codebase for post-quantum cryptography without breaking it, from learning mode to approved changes. Inventories RSA/ECDSA/ECDH/X25519/Ed25519/DH/DSA use in code, dependencies, TLS/SSH config, JWTs, signing and stored data with a coverage record, checks TLS key exchange with authenticated handshakes, and with approval moves key exchange to hybrid ML-KEM (FIPS 203), signatures to ML-DSA/SLH-DSA (FIPS 204/205) and symmetric crypto to AES-256/ChaCha20 behind one crypto-agile module, then writes a QUANTUM_SAFE.md evidence record. Use when the user asks to make an app quantum-safe, quantum-resistant or post-quantum (PQC/PQ) ready, mentions ML-KEM, Kyber, ML-DSA, Dilithium, CNSA 2.0, NIST IR 8547, "harvest now, decrypt later", a crypto inventory/CBOM, or crypto agility, and when starting a new project that will use TLS, encryption, signing or tokens and the user wants it future-proof.
 ---
 
-# Quantum-safe
+# Quantum Preflight
 
-Make a codebase quantum-safe the way a careful senior security engineer would: inventory first, change the riskiest things first, never break the app, never touch live secrets, and leave a written record of what is done and what is not.
+Prepare a codebase for post-quantum cryptography the way a careful senior security engineer would: inventory first, change the riskiest things first, never break the app, never touch live secrets, and leave a written record of what is done and what is not.
 
 The threat in one line: a quantum computer breaks RSA, DH, ECDH, ECDSA, EdDSA and X25519 outright, but only weakens symmetric crypto and hashes. Attackers can record encrypted traffic today and decrypt it later ("harvest now, decrypt later"), so **key exchange and key wrapping are urgent; signatures are important but not retroactive.**
 
-Current context (December 2026): after frontier AI labs disclosed discoveries affecting some cryptography in use, the NSA advisory *Immediate Actions to Push Toward Post-Quantum* (PP-26-4956, 2 Dec 2026) told national-security-system owners to accelerate PQC. Its inventory step flags elliptic curves other than P-384/P-521 for ECDH, ECDSA and EdDSA, and it accepts hybrid key exchange (RFC 10024). The same-day ONCD/NSA/CISA joint statement says the advances are not an immediate, widespread threat, and nothing public shows RSA, ECC or ML-KEM broken. Treat this as a reason to move faster and to rank 256-bit-curve uses (X25519, P-256, Ed25519, secp256k1) above P-384 ones; don't tell users their crypto "is broken".
+Current context (December 2026): after frontier AI labs disclosed discoveries affecting some cryptography in use, the NSA advisory *Immediate Actions to Push Toward Post-Quantum* (PP-26-4956, 2 Dec 2026) told national-security-system owners to accelerate PQC. Its inventory step flags elliptic curves other than P-384/P-521 for ECDH, ECDSA and EdDSA, and it accepts hybrid key exchange (RFC 10024). The same-day ONCD/NSA/CISA joint statement says the advances are not an immediate, widespread threat, and nothing public shows RSA, ECC or ML-KEM broken. On 30 Nov 2026 a theoretical quantum algorithm against the module-lattice problems behind ML-KEM and ML-DSA was published; an independent review group judged it far short of a practical attack at standardised parameters and advised continuing migration (`references/policy-registry.json`, `[cirg-statement-1]`). Treat this as a reason to move faster and to rank 256-bit-curve uses (X25519, P-256, Ed25519, secp256k1) above P-384 ones; don't tell users their crypto "is broken".
 
 ## Non-negotiable rules
 
@@ -159,7 +159,7 @@ Read `references/testing.md`. At minimum:
 
 ### 9. Lock it in
 
-- Add the rules block from `references/agents-rules.md` to the project's `CLAUDE.md` (or `AGENTS.md` if that's what the repo uses; create one if neither exists) so every future change stays quantum-safe.
+- Add the rules block from `references/agents-rules.md` to the project's `CLAUDE.md` (or `AGENTS.md` if that's what the repo uses; create one if neither exists) so every future change follows the same rules.
 - Optionally offer a CI step that runs the scanner with `--fail-on high` (example in `references/testing.md`). Ask before adding CI.
 
 ### 10. Report
@@ -175,7 +175,7 @@ python3 <skill-dir>/scripts/qp_report.py render quantum-preflight-report.json   
 
 ## New projects
 
-Build it quantum-safe from the first commit:
+Build it crypto-agile and post-quantum ready from the first commit:
 
 - Use a runtime whose TLS stack negotiates `X25519MLKEM768` by default, and don't override the group list (see the stack reference for minimum versions). Base images with OpenSSL 3.5+.
 - TLS 1.3 preferred; TLS 1.2 only if a client requires it; never lower.

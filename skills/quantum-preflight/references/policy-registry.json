@@ -157,6 +157,45 @@
       "retrieved": "2026-12-11",
       "review_by": "2027-06-11",
       "status": "current"
+    },
+    {
+      "id": "openssl-3-5",
+      "issuer": "OpenSSL Project",
+      "title": "OpenSSL 3.5 Series Release Notes",
+      "version_or_date": "3.5.0, 8 April 2025 (latest listed: 3.5.10, 1 December 2026)",
+      "url": "https://openssl-library.org/news/openssl-3.5-notes/",
+      "section": "Major changes between OpenSSL 3.4 and OpenSSL 3.5.0",
+      "requirement": "OpenSSL 3.5.0 adds ML-KEM, ML-DSA and SLH-DSA; its default TLS keyshares offer X25519MLKEM768 and X25519, and its default supported groups prefer hybrid PQC groups. The probe needs OpenSSL 3.5 or later locally.",
+      "applies_to": "TLS stacks and base images built on OpenSSL; the local probe",
+      "retrieved": "2026-12-11",
+      "review_by": "2027-06-11",
+      "status": "current"
+    },
+    {
+      "id": "cirg-statement-1",
+      "issuer": "Cryptography Incident Review Group (CIRG)",
+      "title": "Initial Assessment of Anthropic's Findings on Lattice Cryptography",
+      "version_or_date": "Statement 1, 30 November 2026",
+      "url": "https://cirg.org/statements/1/",
+      "section": "Whole statement",
+      "requirement": "Context, not a deadline. A theoretical quantum algorithm against certain module-lattice problems (some Ring-LWE and Module-LWE instances) is far short of compromising ML-KEM or ML-DSA at standardised parameters. The group advises continuing the transition, preferring the highest security level an application supports, hybrids and crypto agility. The original papers are linked from the statement (github.com/anthropics/formal-math, lattices folder); they were not retrieved directly for this entry.",
+      "applies_to": "Anyone weighing whether to delay ML-KEM or ML-DSA adoption",
+      "retrieved": "2026-12-11",
+      "review_by": "2027-06-11",
+      "status": "current"
+    },
+    {
+      "id": "gidney-2025-rsa-2048",
+      "issuer": "Craig Gidney (Google Quantum AI), arXiv:2505.15917",
+      "title": "How to factor 2048 bit RSA integers with less than a million noisy qubits",
+      "version_or_date": "v1, 21 May 2025",
+      "url": "https://arxiv.org/abs/2505.15917",
+      "section": "Abstract",
+      "requirement": "Resource estimate, not a timeline: under stated assumptions (0.1% gate error, 1 microsecond surface-code cycle, 10 microsecond reaction time) a 2048-bit RSA integer could be factored in under a week with under one million noisy qubits, down from 20 million in the 2019 estimate. Used only to rank RSA-2048 above RSA-3072+ within a tier.",
+      "applies_to": "Prioritisation of RSA-2048 within a risk tier",
+      "retrieved": "2026-12-11",
+      "review_by": "2027-06-11",
+      "status": "current"
     }
   ]
 }

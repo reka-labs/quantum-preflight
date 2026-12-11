@@ -1,17 +1,27 @@
 {
-  "name": "quantum-safe",
-  "owner": { "name": "Dr. Alvaro Cintas", "url": "https://github.com/DrCintas" },
+  "name": "quantum-preflight",
+  "owner": {
+    "name": "REKA Labs",
+    "url": "https://github.com/reka-labs"
+  },
   "metadata": {
-    "description": "Post-quantum migration skill for Claude Code and other Agent Skills-compatible agents."
+    "description": "Quantum Preflight: post-quantum readiness skill for Claude Code and other Agent Skills-compatible agents. Preparation, not promises."
   },
   "plugins": [
     {
-      "name": "quantum-safe",
+      "name": "quantum-preflight",
       "source": "./",
-      "description": "Make any codebase quantum-safe: inventory, hybrid ML-KEM key exchange, ML-DSA signatures, crypto agility, tests, and a QUANTUM_SAFE.md report.",
-      "version": "1.0.0",
+      "description": "Inventory, authenticated TLS checks, careful hybrid ML-KEM and ML-DSA changes with approval, crypto agility, tests, and a QUANTUM_SAFE.md evidence record.",
+      "version": "2.0.0-dev",
       "category": "security",
-      "keywords": ["post-quantum", "pqc", "ml-kem", "ml-dsa", "cryptography", "security"]
+      "keywords": [
+        "post-quantum",
+        "pqc",
+        "ml-kem",
+        "ml-dsa",
+        "cryptography",
+        "security"
+      ]
     }
   ]
 }

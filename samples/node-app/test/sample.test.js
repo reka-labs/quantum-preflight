@@ -12,7 +12,7 @@ const { execFileSync, spawnSync } = require('node:child_process');
 const c = require('../lib/crypto');
 const { serverOptions } = require('../lib/tls-config');
 
-const PROBE = path.join(__dirname, '..', '..', '..', 'skills', 'quantum-safe', 'scripts', 'check_tls.sh');
+const PROBE = path.join(__dirname, '..', '..', '..', 'skills', 'quantum-preflight', 'scripts', 'check_tls.sh');
 
 function ring() {
   const r = c.keyring();

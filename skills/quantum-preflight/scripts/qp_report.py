@@ -2,7 +2,7 @@
 # pqc-scan: ignore-file
 """qp_report.py - assemble and render a Quantum Preflight assessment report.
 
-Part of the `quantum-safe` agent skill. Python 3.9+, standard library only. Read-only
+Part of the Quantum Preflight agent skill (derived from the `quantum-safe` skill). Python 3.9+, standard library only. Read-only
 except for the --out file you name.
 
 assemble   Combine one scanner json-v2 document (optional), any number of probe JSON

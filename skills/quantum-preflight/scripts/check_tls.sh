@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # pqc-scan: ignore-file
 # check_tls.sh - authenticated check of hybrid post-quantum TLS key exchange.
-# Part of the `quantum-safe` agent skill. Read-only: opens TLS handshakes, sends no data.
+# Part of the Quantum Preflight agent skill (derived from the `quantum-safe` skill). Read-only: opens TLS handshakes, sends no data.
 #
 # Usage: check_tls.sh HOST[:PORT] [--servername NAME] [--also-p384]
 #                     [--policy transitional|strict] [--ca-file FILE] [--format text|json]

@@ -877,6 +877,23 @@
       "diff": "+                if not fn.endswith(\".md\"):  # Quantum Preflight adaptation: Markdown only (JSON registry has a schema test)\n+                    continue",
       "assertions_changed": "none; the loop now skips non-Markdown files before the unchanged assertIn",
       "reason": "JSON policy registry under references/ (SPEC section 9); replaced by a schema and semantic test for the registry"
+    },
+    {
+      "test": "test_plugin_manifests",
+      "suite": "test_skill_package",
+      "label": "WP4.6 rename (Appendix B section B1)",
+      "diff": "-        self.assertEqual(plugin[\"name\"], \"quantum-safe\")\n+        self.assertEqual(plugin[\"name\"], \"quantum-preflight\")\n-        self.assertEqual(market[\"plugins\"][0][\"name\"], \"quantum-safe\")\n+        self.assertEqual(market[\"plugins\"][0][\"name\"], \"quantum-preflight\")",
+      "assertions_changed": "two expected literals; the version-alignment assertion is unchanged",
+      "reason": "Package renamed to quantum-preflight"
+    },
+    {
+      "test": "test_self_scan_is_quiet",
+      "suite": "test_pqc_scan",
+      "label": "WP4.6 rename (path setup only)",
+      "diff": "-        f, _ = pqc_scan.scan(os.path.join(ROOT, \"skills\", \"quantum-safe\", \"scripts\"))\n+        f, _ = pqc_scan.scan(os.path.join(ROOT, \"skills\", \"quantum-preflight\", \"scripts\"))",
+      "assertions_changed": "none; the scanned directory follows the renamed package",
+      "reason": "Package renamed to quantum-preflight; the assertion still requires no findings for pqc_scan.py (DEV-05 header marker)"
     }
-  ]
+  ],
+  "path_setup": "After WP4.6, tests/test_pqc_scan.py and tests/test_skill_package.py point at skills/quantum-preflight (path setup only)"
 }
