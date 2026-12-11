@@ -25,16 +25,16 @@ except ImportError:
 class Semantic(unittest.TestCase):
     def test_valid_examples_pass_semantic_rules(self):
         for p in glob.glob(os.path.join(EX, "valid", "*.json")):
-            self.assertEqual(cc.check(json.load(open(p, encoding="utf-8")))[1], [], p)
+            self.assertEqual(cc.check(cc.load_json(p))[1], [], p)
 
     def test_semantic_invalid_examples_fail_for_their_rule(self):
-        expected = json.load(open(os.path.join(EX, "invalid", "EXPECTED.json"), encoding="utf-8"))
+        expected = cc.load_json(os.path.join(EX, "invalid", "EXPECTED.json"))
         n = 0
         for name, rules in expected.items():
             rules = rules if isinstance(rules, list) else [rules]
             if rules[0] == "SCHEMA":
                 continue
-            errs = cc.check(json.load(open(os.path.join(EX, "invalid", name), encoding="utf-8")))[1]
+            errs = cc.check(cc.load_json(os.path.join(EX, "invalid", name)))[1]
             got = {e.split(":", 1)[0].split()[-1] for e in errs}
             self.assertIn(rules[0], got, name)
             self.assertTrue(got <= set(rules), (name, got))
@@ -48,7 +48,8 @@ class Semantic(unittest.TestCase):
             self.assertEqual(buf.getvalue(), fh.read().replace("\r\n", "\n"))
 
     def test_truth_table_size(self):
-        rows = list(csv.DictReader(io.StringIO(open(os.path.join(S.REPO, "docs", "spec", "appendix", "B5-tls-truth-table.csv"), encoding="utf-8").read())))
+        with open(os.path.join(S.REPO, "docs", "spec", "appendix", "B5-tls-truth-table.csv"), encoding="utf-8") as fh:
+            rows = list(csv.DictReader(fh))
         self.assertEqual(len(rows), 990)
 
 

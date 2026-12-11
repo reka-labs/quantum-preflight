@@ -31,6 +31,8 @@ M2 and M3 run in parallel only after M1 freezes the shared contract. An integrat
 
 ### M1: Freeze the upstream contract
 
+**Status: exit criteria met** (evidence: [docs/evidence/m1/M1-EVIDENCE.md](evidence/m1/M1-EVIDENCE.md)).
+
 - **Entry:** Core engineering specification reviewed; MIT provenance and attribution notes ready.
 - **Work:**
   - Import the pinned upstream components unchanged, with attribution.

@@ -18,6 +18,11 @@ import json
 import os
 import sys
 
+
+def load_json(path):
+    with open(path, encoding="utf-8") as fh:
+        return json.load(fh)
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.normpath(os.path.join(HERE, ".."))
 SUITES = ("tests/test_pqc_scan.py", "tests/test_skill_package.py")
@@ -27,7 +32,8 @@ OUT = os.path.join(REPO, "docs", "evidence", "m1", "assertion-manifest.json")
 def extract():
     tests = []
     for suite in SUITES:
-        src = open(os.path.join(REPO, suite), encoding="utf-8").read()
+        with open(os.path.join(REPO, suite), encoding="utf-8") as fh:
+            src = fh.read()
         lines = src.splitlines()
         tree = ast.parse(src)
         for cls in [n for n in tree.body if isinstance(n, ast.ClassDef)]:
@@ -54,7 +60,7 @@ def main(argv):
            "assertions": sum(t["assertions"] for t in tests), "entries": tests, "adaptations": []}
     if "--write" in argv:
         if os.path.exists(OUT):
-            doc["adaptations"] = json.load(open(OUT, encoding="utf-8")).get("adaptations", [])
+            doc["adaptations"] = load_json(OUT).get("adaptations", [])
         with open(OUT, "w", encoding="utf-8") as fh:
             json.dump(doc, fh, indent=2)
             fh.write("\n")

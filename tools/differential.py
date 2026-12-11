@@ -23,6 +23,11 @@ import os
 import subprocess
 import sys
 
+
+def load_json(path):
+    with open(path, encoding="utf-8") as fh:
+        return json.load(fh)
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.normpath(os.path.join(HERE, ".."))
 SNAPSHOT = os.path.join(REPO, "qp_tests", "baseline", "upstream_snapshot", "pqc_scan.py")
@@ -107,7 +112,7 @@ def record():
 def golden_differences(detail=False):
     """Compare the snapshot on this platform with the recorded golden outputs."""
     import difflib
-    codes = json.load(open(os.path.join(GOLDEN, "exit-codes.json"), encoding="utf-8"))
+    codes = load_json(os.path.join(GOLDEN, "exit-codes.json"))
     out = []
     for name, root, args in scenarios():
         code, text = run(SNAPSHOT, root, args)

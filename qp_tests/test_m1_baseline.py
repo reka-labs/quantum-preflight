@@ -17,6 +17,11 @@ import build_assertion_manifest
 import differential
 
 
+def load_json(path):
+    with open(path, encoding="utf-8") as fh:
+        return json.load(fh)
+
+
 def sha(path, want=None):
     """SHA-256 of the file. Git checkouts on Windows may convert LF to CRLF in
     text files; if the raw hash differs and the file is text (no NUL byte),
@@ -32,7 +37,7 @@ def sha(path, want=None):
 
 class ImportIntegrity(unittest.TestCase):
     def setUp(self):
-        self.m = json.load(open(os.path.join(S.REPO, "docs", "evidence", "m1", "import-manifest.json"), encoding="utf-8"))
+        self.m = load_json(os.path.join(S.REPO, "docs", "evidence", "m1", "import-manifest.json"))
         self.adapted = {a["path"]: a for a in self.m["adaptations"]}
 
     def test_pinned_commit(self):
@@ -67,7 +72,7 @@ class ImportIntegrity(unittest.TestCase):
 
 class AssertionManifest(unittest.TestCase):
     def test_upstream_assertions_unchanged_or_recorded(self):
-        m = json.load(open(build_assertion_manifest.OUT, encoding="utf-8"))
+        m = load_json(build_assertion_manifest.OUT)
         adapted = {a["test"] for a in m["adaptations"]}
         now = {(t["suite"], t["test"]): t for t in build_assertion_manifest.extract()}
         then = {(t["suite"], t["test"]): t for t in m["entries"]}
@@ -86,7 +91,7 @@ class GoldenCorpus(unittest.TestCase):
         out = subprocess.run([sys.executable, S.SCANNER, S.CORPUS, "--format", "json"],
                              stdout=subprocess.PIPE, check=True).stdout
         cls.findings = json.loads(out.decode("utf-8"))["findings"]
-        cls.expected = json.load(open(os.path.join(S.HERE, "corpus-expected.json"), encoding="utf-8"))
+        cls.expected = load_json(os.path.join(S.HERE, "corpus-expected.json"))
 
     def at(self, path):
         return [f for f in self.findings if f["path"] == path]
