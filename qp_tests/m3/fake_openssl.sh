@@ -9,6 +9,7 @@
 #   FAKE_SLEEP_VERSION, FAKE_SLEEP_LIST, FAKE_SLEEP_X509: delay preflight commands
 # Prepared with AI assistance.
 [ -z "${FAKE_LOG:-}" ] || printf '%s\n' "$*" >> "$FAKE_LOG"
+[ -z "${FAKE_PIDFILE:-}" ] || [ "${1:-}" = s_client ] || echo "$$ $1" >> "$FAKE_PIDFILE.pre"
 case "${1:-}" in version) [ -z "${FAKE_SLEEP_VERSION:-}" ] || sleep "$FAKE_SLEEP_VERSION" ;; list) [ -z "${FAKE_SLEEP_LIST:-}" ] || sleep "$FAKE_SLEEP_LIST" ;; x509) [ -z "${FAKE_SLEEP_X509:-}" ] || sleep "$FAKE_SLEEP_X509" ;; esac
 case "${1:-}" in
   version) echo "${FAKE_VERSION:-OpenSSL 3.5.4 30 Sep 2025 (test stand-in)}"; exit 0 ;;
