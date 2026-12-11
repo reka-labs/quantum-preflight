@@ -5,8 +5,11 @@
 #   FAKE_SLEEP_DEFAULT ... seconds to sleep before answering that offer
 #   FAKE_LOG   file that records each invocation (and the SHA-256 of any -CAfile)
 #   FAKE_VERSION, FAKE_KEMS to simulate old or limited OpenSSL builds
+#   FAKE_RAW_<OFFER>, FAKE_RC_<OFFER>: print this file as the s_client output and exit with that status
+#   FAKE_SLEEP_VERSION, FAKE_SLEEP_LIST, FAKE_SLEEP_X509: delay preflight commands
 # Prepared with AI assistance.
 [ -z "${FAKE_LOG:-}" ] || printf '%s\n' "$*" >> "$FAKE_LOG"
+case "${1:-}" in version) [ -z "${FAKE_SLEEP_VERSION:-}" ] || sleep "$FAKE_SLEEP_VERSION" ;; list) [ -z "${FAKE_SLEEP_LIST:-}" ] || sleep "$FAKE_SLEEP_LIST" ;; x509) [ -z "${FAKE_SLEEP_X509:-}" ] || sleep "$FAKE_SLEEP_X509" ;; esac
 case "${1:-}" in
   version) echo "${FAKE_VERSION:-OpenSSL 3.5.4 30 Sep 2025 (test stand-in)}"; exit 0 ;;
   list) printf '%s\n' "${FAKE_KEMS:-  X25519MLKEM768 @ default
@@ -41,6 +44,10 @@ part="${!part_var:-}"
 nap="${!nap_var:-0}"
 [ -n "${FAKE_PIDFILE:-}" ] && echo $$ >> "$FAKE_PIDFILE"
 [ "$nap" = 0 ] || sleep "$nap"
+raw_var="FAKE_RAW_$offer"; rc_var="FAKE_RC_$offer"
+if [ -n "${!raw_var:-}" ]; then  # synthetic s_client output from a file, with a chosen exit status
+  cat "${!raw_var}"; exit "${!rc_var:-0}"
+fi
 if [ -z "$part" ]; then
   case "$offer" in DEFAULT|HYBRID) part=authenticated_hybrid ;; CLASSICAL) part=authenticated_classical_1.3 ;; P384) part=authenticated_p384 ;; esac
 fi

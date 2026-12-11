@@ -389,7 +389,7 @@
     {
       "path": "skills/quantum-preflight/scripts/pqc_scan.py",
       "before_sha256": "15a7f402b7c43add2edbda04fc98c2c9396ba044512c1974aff83c22ae13e757",
-      "after_sha256": "c0e68ffc57c4cef856e94ad5c67cc52862799b431633e504d05421328b1ece7c",
+      "after_sha256": "7c8373f87a7dd8a64710dbbb7c401f8d004e27ad44b123032bd8e0c1840fdd64",
       "label": "DEV-03, DEV-04, DEV-05; fixes D2, D3, D4, D5; TS-01 to TS-06, TS-09 to TS-11",
       "requirement": "QP-TS-01 to QP-TS-06, QP-TS-09 to QP-TS-11, QP-DEV-03 to QP-DEV-05, QP-IF-SCAN-CLI, QP-IF-JSONV2",
       "reason": "M2 scanner safety and reporting: contained walk with ledger and limits, bounded key-header reads, context-aware redaction, header-only ignore marker (self-marker moved to line 2), explicit configuration inputs, json-v2, coverage output, root shown as '.', sanitised diagnostics. Findings and stats on the golden corpus and the upstream fixture are unchanged (differential allowances A1 to A4)."
@@ -397,7 +397,7 @@
     {
       "path": "skills/quantum-preflight/scripts/check_tls.sh",
       "before_sha256": "28f5b9c539f353f74a8cbd7558561feec7ae453c0dd50bbfcee127ab3273fbb1",
-      "after_sha256": "e8bfe47969bbc4b5306e30fece39ca09da5ce0c3c6d2b7b6ddbc3f19a4f6fa36",
+      "after_sha256": "e0798a53e5c6de8abbb6b4b2553537024084915e6207a0ecdd96cb9d566e7ab2",
       "label": "DEV-02; fixes D1, D-TLS; TS-04, TS-07 to TS-11",
       "requirement": "QP-DEV-02, QP-TS-04, QP-TS-07, QP-TS-08, QP-TS-09, QP-TS-10, QP-TS-11, QP-IF-TLS",
       "reason": "M3 trustworthy TLS probe: arguments validated before any subprocess (D1 fixed); chain and identity verification with system trust or exclusively a validated CA file copy; per-offer outcomes with peer-response evidence; exact group and version allowlists; transitional and strict policies; four-step exit procedure matching the reference oracle; 15 s per offer and 90 s total deadlines with no unbounded fallback; interruptible handshakes with child cleanup; probe JSON and error documents; Bash 3.2 compatible. Upstream usage text, offers and exit codes 0, 1, 2 and 3 are kept in meaning; --help still exits 2."
