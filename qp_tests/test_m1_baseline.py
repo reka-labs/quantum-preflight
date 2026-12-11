@@ -84,6 +84,26 @@ class AssertionManifest(unittest.TestCase):
             self.assertEqual(now[key]["assertion_calls"], t["assertion_calls"], key)
             self.assertEqual(now[key]["source_sha256"], t["source_sha256"], key)
 
+    def test_adapted_methods_match_their_recorded_state(self):
+        """R01: an adapted method is pinned too. Its adaptation records the method's source
+        hash and assertion calls after the approved change, so any later edit to that
+        method fails here until it is recorded again. The upstream inventory in `entries`
+        is never rewritten."""
+        m = load_json(build_assertion_manifest.OUT)
+        now = {(t["suite"], t["test"]): t for t in build_assertion_manifest.extract()}
+        upstream = {(t["suite"], t["test"]): t for t in m["entries"]}
+        for a in m["adaptations"]:
+            key = (a["suite"], a["test"])
+            self.assertIn(key, upstream, "adaptation names an unknown upstream test: %s" % (key,))
+            for k in ("label", "reason", "after_source_sha256", "after_assertion_calls"):
+                self.assertIn(k, a, "%s adaptation needs %s" % (key, k))
+            self.assertEqual(now[key]["source_sha256"], a["after_source_sha256"], key)
+            self.assertEqual(now[key]["assertion_calls"], a["after_assertion_calls"], key)
+            removed = len(upstream[key]["assertion_calls"]) - len(a["after_assertion_calls"])
+            if removed > 0:
+                self.assertTrue(a.get("assertions_removed_reason"),
+                                "%s removes %d upstream assertion(s) without a recorded reason" % (key, removed))
+
 
 class GoldenCorpus(unittest.TestCase):
     @classmethod
