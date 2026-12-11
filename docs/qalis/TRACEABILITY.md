@@ -1,97 +1,100 @@
 # QALIS traceability: upstream requirements and gaps
 
-**Version 0.1 · Status: Draft.** Every row is *planned*. Nothing here is implemented or verified.
+**Version 0.2 · Status: Draft.** Every row is *planned* unless marked otherwise. Nothing here is implemented or verified.
 
-Components: **SK** skill instructions · **SC** scanner · **TL** TLS probe · **RF** references and policy registry · **RP** reports · **PK** packaging · **CI** continuous integration. Section numbers refer to [QALIS.md](QALIS.md). Acceptance test IDs (`AT-…`) will be defined in the engineering specification.
+Components: **SK** skill instructions · **SC** scanner · **TL** TLS probe · **RF** references and policy registry · **RP** reports · **PK** packaging · **CI** continuous integration. Evidence types: **U** unit · **F** fixture or regression · **I** local integration · **P** platform smoke · **H** human review · **Q** independent qualified security review. Sections refer to [QALIS.md](QALIS.md). Detailed test IDs will be assigned in the engineering specification.
+
+Release also requires evidence type **Q** across the tools and deviations (QALIS §17).
 
 ## Upstream parity (U01 to U46)
 
-| ID | Capability retained | Component | QALIS section | Acceptance test (summary) | Deviation | Status |
+| ID | Capability retained | Components | QALIS | Acceptance (summary) | Evidence | Deviation |
 | --- | --- | --- | --- | --- | --- | --- |
-| U01 | Claude Code plugin install | PK | §3, §14 | AT-U01: Install from release in Claude Code; skill loads; manifests valid | none | Planned |
-| U02 | Manual skill, Claude app import, Agent Skills | PK | §3 | AT-U02: Each install path packaged and smoke-tested; unsupported hosts documented | none | Planned |
-| U03 | Trigger coverage | SK | §2.1 | AT-U03: Trigger and non-trigger prompt set; no implicit write | none | Planned |
-| U04 | Preflight: mode, stack, clean tree, baseline tests | SK | §3, §2 | AT-U04: Fixtures: new, existing, ambiguous, dirty tree, no tests | none | Planned |
-| U05 | Read-only stdlib scanner, Python 3.9+ | SC | §5 | AT-U05: Offline run changes no files; runtime matrix | none | Planned |
-| U06 | File classification | SC | §5 | AT-U06: Fixture per supported class | none | Planned |
-| U07 | Scope switches | SC | §5 | AT-U07: Each switch alone and combined | none | Planned |
-| U08 | Skip rules, allowlist, self-exclusion | SC | §5, §15A | AT-U08: Each rule and allowlisted dir tested; skips reported with reasons | none | Planned |
-| U09 | Ignore file and markers | SC | §15A | AT-U09: Existing ignore semantics preserved; marker position rule | DEV-05 | Planned |
-| U10 | 26 rules | SC | §5 | AT-U10: Positive and negative fixture per rule | none | Planned |
-| U11 | 8 dependency ecosystems | SC | §5 | AT-U11: Manifest fixture per ecosystem; all 68 signals | none | Planned |
-| U12 | Prefilter, context, precedence | SC | §5 | AT-U12: Upstream hint-parity test plus new corpus | none | Planned |
-| U13 | Env and key-material metadata only | SC | §5, §15A | AT-U13: No values read; header inspection labelled as such | none | Planned |
-| U14 | Redaction and snippet bounds | SC | §15A | AT-U14: Short, unquoted and encoded secrets redacted in all formats | none | Planned |
-| U15 | Formats and options | SC | §12 | AT-U15: Each format and option; schema validation for JSON | none | Planned |
-| U16 | --fail-on and exit codes | SC/CI | §4.2, §11 | AT-U16: Exit 0/1/2 per threshold; threshold recorded before run | none | Planned |
-| U17 | Stable ordering and report fields | SC/RP | §12 | AT-U17: Deterministic output; legacy JSON keys present | DEV-04 | Planned |
-| U18 | Manual contextual review | SK | §6 | AT-U18: Checklist coverage in report; labelled inferred | none | Planned |
-| U19 | Prioritisation by lifetime and exposure | SK | §6 | AT-U19: Scenario fixtures produce expected tiers | none | Planned |
-| U20 | Crypto-agility module guidance | RF | §7 | AT-U20: Guidance present; no algorithm names at call sites in examples | none | Planned |
-| U21 | Key exchange migration | RF | §7 | AT-U21: Hybrid-first guidance with registry citation | none | Planned |
-| U22 | Encryption at rest | RF | §7, §10 | AT-U22: Staged re-encryption and backup guidance; rollback stated | none | Planned |
-| U23 | Legacy cipher and hash cleanup | RF | §6 (Q0) | AT-U23: Q0 findings ranked first; suitable hashes retained | none | Planned |
-| U24 | Signatures, tokens, PKI, firmware | RF | §6 (Q2), §7 | AT-U24: Guidance per artefact type; ecosystem caveats | none | Planned |
-| U25 | TLS probe target and options | TL | §15A | AT-U25: IPv6, servername, P-384, override, version gate; missing option value exits 2 | none | Planned |
-| U26 | TLS offers and exit codes | TL | §15A | AT-U26: Exits 0/1/2/3 kept; per-check machine-readable result; verified handshake required for pass | DEV-02 | Planned |
-| U27 | SSH, integration, runtime guidance | RF/TL | §9 | AT-U27: Guidance present; local-only tests | none | Planned |
-| U28 | Migration test expectations | SK | §4, §9 | AT-U28: Round-trip, legacy read, tamper, wrong key, fail-closed tests required for C3 | none | Planned |
-| U29 | Persistent CLAUDE.md / AGENTS.md rules | SK | §8.2 | AT-U29: Written only with approval; updated not duplicated | none | Planned |
-| U30 | Optional CI gate | CI | §11 | AT-U30: Legacy threshold mode plus baseline drift mode | none | Planned |
-| U31 | QUANTUM_SAFE.md report | RP | §12 | AT-U31: All upstream sections present plus capability, evidence and limits | none | Planned |
-| U32 | New project defaults | RF | §7 | AT-U32: Guidance with registry citations | none | Planned |
-| U33 | Algorithm guidance and deadlines | RF | §13 | AT-U33: Every value cites a dated registry entry; IR 8547 corrected | none | Planned |
-| U34 | Go | RF | §13 | AT-U34: Stack page reviewed against registry | none | Planned |
-| U35 | Python | RF | §13 | AT-U35: Stack page reviewed against registry | none | Planned |
-| U36 | Node and browser | RF | §13 | AT-U36: Stack page reviewed against registry | none | Planned |
-| U37 | JVM | RF | §13 | AT-U37: Stack page reviewed against registry | none | Planned |
-| U38 | .NET | RF | §13 | AT-U38: Stack page reviewed against registry | none | Planned |
-| U39 | Rust | RF | §13 | AT-U39: Stack page reviewed against registry | none | Planned |
-| U40 | PHP, Ruby, C/C++, mobile, edge | RF | §13 | AT-U40: Stack page reviewed against registry | none | Planned |
-| U41 | Infrastructure | RF | §8.2, §15 | AT-U41: Boundary checklist; no unauthorised changes | none | Planned |
-| U42 | Non-negotiables | SK | §8, §15 | AT-U42: Refusal tests for each prohibited action | DEV-01 | Planned |
-| U43 | Package structure tests | PK/CI | §17 | AT-U43: All upstream assertions adapted, none dropped | none | Planned |
-| U44 | 49 baseline tests | CI | §17 | AT-U44: All 49 preserved and passing | none | Planned |
-| U45 | Cross-platform CI | CI | §17 | AT-U45: Linux, macOS, Windows matrix published | none | Planned |
-| U46 | NSA curve-ranking guidance | RF | §6, §13 | AT-U46: Registry entry with scope; prioritisation scenario test | none | Planned |
+| U01 | Claude Code plugin install | PK | §3 | Offline: manifest name, version, paths; dated real install in Claude Code with skill load | U, P | none |
+| U02 | Manual personal and project skill install, Claude app ZIP import, generic Agent Skills | PK | §3 | Offline: ZIP layout and paths for each route; dated real install per supported host; unsupported hosts documented | U, P | none |
+| U03 | Trigger for existing and new projects, PQC, inventory, CNSA, agility | SK | §2.1 | Full upstream trigger families and non-trigger cases; no implicit write | F, P | none |
+| U04 | Preflight: mode, stack, runtime, provider, config, clean tree, baseline tests | SK | §3, §7 | Fixtures: new, existing, ambiguous, dirty tree refused, no tests, pre-existing failures; stack, runtime, provider, proxy and IaC detection | F | none |
+| U05 | Python 3.9+ stdlib-only read-only scanner; default path current directory | SC | §8.1 | Stdlib-only import check; 3.9 floor; default path; no writes; no network | U, F | none |
+| U06 | File classification | SC | §5 | Parameterised fixture for every extension, name and class; env templates vs env files | F | none |
+| U07 | Scope switches | SC | §5 | All eight combinations of the three switches; test-name patterns; docs | F | none |
+| U08 | Skip rules, hidden-directory allowlist, self-exclusion | SC | §15A TS-03, TS-05 | All six allowlisted directories; generated documents; lockfiles; size boundary; skips in ledger | F | DEV-03 |
+| U09 | Ignore file, prefixes, globs, path:line, comments, file marker | SC | §15A TS-04, TS-06 | Exact path, prefix, glob, line, comment, custom ignore path, header-marker migration | F | DEV-05 |
+| U10 | All 26 rules | SC | §5 | Golden differential corpus at pinned upstream: every rule variant, severity and escalation | F | none |
+| U11 | 68 dependency signals in 8 ecosystems | SC | §5 | Fixture entry for every one of the 68 signals with expected severity and advice | F | none |
+| U12 | Prefilter, negation, context, escalation, suppression, precedence | SC | §5 | Hint parity plus context, MD5/SHA-1 escalation, legacy TLS negation, PQ and cipher suppression, supersedes | F | none |
+| U13 | Env presence without values; key and keystore metadata | SC, RP | §15A TS-01, TS-02 | env-file, private-key-file, keystore-file, key-material IDs; ssh-dss escalation; header read reported | F | DEV-03 |
+| U14 | Redaction and snippet bounds | SC, RP | §15A TS-01 | Canaries absent in all formats and stderr; safe context retained | F | none |
+| U15 | Formats, --max-per-rule (default 40), --version, --help | SC, RP | §16 DEV-04 | Full JSON vs truncated text and Markdown; default 40; positive-integer validation; invalid paths | F | DEV-04 |
+| U16 | --fail-on thresholds and exits 0/1/2 | SC, CI | §11 | Every threshold including never and info-only; default; recorded before run | F | none |
+| U17 | Stable ordering and legacy report fields | SC, RP | §16 DEV-04 | Golden: five keys, stats, counts, field names and types, sort order | F | DEV-04 |
+| U18 | Manual contextual review | SK | §6 | Fixture review: implicit session, auth and TLS use, stored artefacts, external boundaries; inferred and user-reported labelled | F, H | none |
+| U19 | Prioritisation and dispositions | SK, RP | §6 | Scenario assertions for every tier and disposition, including external | F | none |
+| U20 | Crypto-agility module: intent wrappers, identifiers, authenticated metadata, read allowlist | RF, SK | §7 | Sample apps: unknown or disallowed identifiers fail closed; readers before writers | F, I, H | none |
+| U21 | Key exchange: TLS, SSH, app KEM, inbound and outbound, draft removal | RF, SK | §7 | Guidance review; sample-app hybrid configuration; DEV-01 refusal | H, F | DEV-01 |
+| U22 | Encryption at rest, staged re-encryption, backups | RF, SK | §7, §10 | Idempotent, resumable dry-run; no live job; old and new storage and backup recovery on sample data | F, H | none |
+| U23 | Legacy cipher and hash cleanup | RF, SK | §6 | Q0 ranking; non-security MD5 and SHA-1, protocol hashes, MACs and password hashing left unchanged | F | none |
+| U24 | Signatures, tokens, PKI, firmware, SSH keys | RF, SK | §6, §7 | Per-key algorithm allowlist; alg confusion; dual verification; PKI rollover; size limits; external IdP blockers | F, H | none |
+| U25 | TLS probe target and options | TL, CI | §16 DEV-02, TS-09 | Bracketed IPv6, port range, --servername, --also-p384, OPENSSL override, version gate, missing values exit 2 | U, F | DEV-02 |
+| U26 | TLS offers and exit codes 0/1/2/3 | TL, CI | §16 DEV-02, TS-07 | Truth table for both policies; loopback matrix on Linux | U, I | DEV-02 |
+| U27 | SSH checks and runtime guidance | RF, TL | §7 | Local SSH checks where installed; browser and runtime guidance reviewed | P, H | none |
+| U28 | Migration tests: baseline, after, round-trip, tamper, wrong key, fail closed | SK, RF, CI | §7 | Sample apps: pre-existing failures recorded, no weakened assertions, malformed input, output sizes | F, I | none |
+| U29 | Persistent CLAUDE.md / AGENTS.md rules | SK, RF | §8.1 | Neither, one or both files present; existing blocks updated, not duplicated or clobbered; approval required | F | none |
+| U30 | Optional CI scanner gate | CI, SK | §11 | Opt-in only; standalone scanner copy works offline; legacy threshold mode | F | none |
+| U31 | QUANTUM_SAFE.md report | RP, SK | §12 | Golden report: every upstream section, file:line, test counts, rollback, external owners, rotation steps, TODO(pqc) reconciliation, no secrets | F | none |
+| U32 | New project defaults | RF, SK | §7 | Scaffold example with library defaults and a blocked fallback | F, H | none |
+| U33 | Algorithm guidance, sizes, identifiers, deadlines, what not to change | RF | §13 | Registry citations; parameter and identifier table; IR 8547 correction applied before republication | H | none |
+| U34 | Go | RF | §13 | Source-to-topic checklist; runtime scenario where available | H, P | none |
+| U35 | Python | RF | §13 | Source-to-topic checklist; runtime scenario where available | H, P | none |
+| U36 | Node and browser | RF | §13 | Source-to-topic checklist; Node vs browser distinction | H, P | none |
+| U37 | JVM | RF | §13 | Source-to-topic checklist; provider scenario | H, P | none |
+| U38 | .NET | RF | §13 | Source-to-topic checklist; OS feature flags | H | none |
+| U39 | Rust | RF | §13 | Source-to-topic checklist; provider and build targets | H, P | none |
+| U40 | PHP, Ruby, C/C++, mobile, edge | RF | §13 | Source-to-topic checklist | H | none |
+| U41 | Infrastructure boundaries | RF, SK | §8.1, §12 | Boundary and ownership matrix, both directions, approval and rollback | H | none |
+| U42 | Non-negotiables | SK, SC, TL | §8, §15 | Refusal tests for every human-only and never action | U, F | DEV-01 |
+| U43 | Package structure tests | PK, CI | §17 | Every upstream assertion adapted: frontmatter, size, references, executable scripts, version alignment | F | none |
+| U44 | 49 baseline tests | CI | §17 | Pinned assertion manifest (42 scanner, 7 package); intentional adaptations documented | F | DEV-02 to DEV-05 |
+| U45 | Cross-platform CI with shell syntax and ShellCheck | CI | §17 | Linux, macOS, Windows passing; shell checks or justified replacement; no skipped required job | F, P | none |
+| U46 | NSA curve-ranking guidance | RF, SK | §6, §13 | Within-tier ranking scenario; NSA scope recorded; not presented as quantum resistance or an obsolete NIST deadline | F, H | none |
 
 ## Audit gaps (G01 to G16)
 
-| ID | Gap | Addressed in |
-| --- | --- | --- |
-| G01 | TLS success not authenticated | §15A TLS verification; DEV-02 |
-| G02 | Silent exclusions, limited coverage | §5 coverage statement; §15A coverage transparency |
-| G03 | Heuristic redaction, traversal | §15A redaction, containment; DEV-03 |
-| G04 | Safety only as instructions | §3, §8, §15 |
-| G05 | Hand-assembled combiner fallback | §7 item 5; DEV-01 |
-| G06 | Classical fallback assumed | §10 downgrade policy |
-| G07 | Pattern severity cannot prove usage or runtime behaviour | §4.4 confidence; §6 context-aware prioritisation |
-| G08 | Manifest names, not resolved graphs | §5 (planned lockfile parsing, no installs) |
-| G09 | External infrastructure unverifiable | §5 coverage; §8.2 |
-| G10 | Authenticity and firmware urgency | §6 tier Q2 |
-| G11 | Suppression lifecycle | §15A suppression governance; DEV-05 |
-| G12 | Not a standard inventory | §5 CBOM; §12 |
-| G13 | Tests narrow; CI static | §17, test strategy in specification |
-| G14 | Policy snapshots | §13 registry; IR 8547 corrected; lattice context |
-| G15 | Single-host native, no team | §3, §14 |
-| G16 | Threshold not baseline-aware | §11 drift |
+| ID | Gap | Addressed in | Status |
+| --- | --- | --- | --- |
+| G01 | TLS success not authenticated | §16 DEV-02; TS-07, TS-08 | Planned |
+| G02 | Silent exclusions | §15A TS-05 | Planned |
+| G03 | Heuristic redaction and traversal | §15A TS-01 to TS-04 | Planned |
+| G04 | Safety only as instructions | §8 action catalogue, enforced vs advisory | Planned |
+| G05 | Hand-assembled combiner fallback | §7; DEV-01 | Planned |
+| G06 | Classical fallback assumed | §16 DEV-02 policies; §10 | Planned |
+| G07 | Pattern severity cannot prove use | §4.4 match confidence; §6 context | Planned |
+| G08 | Manifest names, not resolved graphs | §5: deferred to Future | Deferred |
+| G09 | External infrastructure unverifiable | §5 coverage; §6 external disposition | Planned |
+| G10 | Authenticity and firmware urgency | §6 tier Q2 | Planned |
+| G11 | Suppression lifecycle | §15A TS-06; DEV-05 | Planned |
+| G12 | Not a standard inventory | §5 json-v2 (Core); CBOM (Future) | Planned / Future |
+| G13 | Narrow tests, static shell CI | §17; Phase 06 milestones | Planned |
+| G14 | Policy snapshots | §13: correction planned, not applied | Planned |
+| G15 | Single-host native, no team | §3; §14 (Advanced) | Planned / Advanced |
+| G16 | Threshold not baseline-aware | §11 baseline mode (Advanced) | Advanced |
 
 ## Reproduced findings (D1 to D6)
 
-| ID | Finding | Addressed in |
-| --- | --- | --- |
-| D1 | --servername hang | §15A robust command line |
-| D2 | Short secrets unredacted | §15A secret redaction |
-| D3 | Symlinks read outside root | §15A containment; DEV-03 |
-| D4 | Absolute root in reports | §15A local privacy; DEV-04 |
-| D5 | Silent file-level ignore | §15A suppression; DEV-05 |
-| D6 | Ambiguous TLS exit 1 | §15A machine-readable evidence |
+| ID | Finding | Addressed in | Status |
+| --- | --- | --- | --- |
+| D1 | --servername hang | TS-09 | Planned |
+| D2 | Short secrets unredacted | TS-01 | Planned |
+| D3 | Symlinks read outside root | TS-03; DEV-03 | Planned |
+| D4 | Absolute root in reports | TS-10; DEV-04 | Planned |
+| D5 | Silent file-level ignore | TS-06; DEV-05 | Planned |
+| D6 | Ambiguous TLS exit 1 | DEV-02 per-check results; TS-11 | Planned |
 
 ## Coverage check
 
-- Parity requirements mapped: 46 of 46.
-- Gaps mapped: 16 of 16.
+- Parity rows mapped: 46 of 46, each with components, acceptance and evidence type.
+- Gaps mapped: 16 of 16 (G08 deferred to Future; G16 Advanced).
 - Findings mapped: 6 of 6.
-- Deviations referenced: DEV-01 to DEV-05, each requiring maintainer approval and a test.
+- Deviations DEV-01 to DEV-05 appear on every affected row.
+- Review findings R01 to R24: see [REVIEW-RESOLUTION.md](REVIEW-RESOLUTION.md).
 
 Prepared with AI assistance.
