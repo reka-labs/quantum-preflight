@@ -88,7 +88,7 @@ ALLOWANCES = {
     "A2": "root shown as '.' instead of the absolute path (DEV-04)",
     "A3": "Markdown: 'Coverage and suppressions' section appended (DEV-04)",
     "A4": "text: final 'coverage:' line appended (DEV-04)",
-    "A5": "snippet masked more strictly: the adapted snippet equals the upstream one with spans replaced by [REDACTED], or is a rule-only snippet (TS-01)",
+    "A5": "snippet masked more strictly: the adapted snippet equals the upstream one with spans replaced by [REDACTED] or [path], or is a rule-only snippet (TS-01, TS-10)",
 }
 
 
@@ -99,8 +99,8 @@ def _snippet_ok(up, ad, used):
     if _re.fullmatch(r"\[redacted: rule [\w-]+\]", ad):
         used.add("A5")
         return True
-    pattern = ".*?".join(_re.escape(part) for part in ad.split("[REDACTED]"))
-    if "[REDACTED]" in ad and _re.fullmatch(pattern, up, _re.S):
+    pattern = ".*?".join(_re.escape(part) for part in _re.split(r"\[REDACTED\]|\[path\]", ad))
+    if ("[REDACTED]" in ad or "[path]" in ad) and _re.fullmatch(pattern, up, _re.S):
         used.add("A5")
         return True
     return False

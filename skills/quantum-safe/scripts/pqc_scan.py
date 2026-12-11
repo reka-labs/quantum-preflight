@@ -49,7 +49,7 @@ import re
 import stat
 import sys
 import uuid
-from typing import Dict, List, Optional, Pattern, Tuple
+from typing import Set, Dict, List, Optional, Pattern, Tuple
 
 __version__ = "2.0.0.dev0"
 
@@ -513,24 +513,36 @@ _DOTTED_REF = re.compile(r"[A-Za-z_$][\w$]*(?:\.[A-Za-z_$][\w$]*)+")
 _CALL_AFTER = re.compile(r"\s*[A-Za-z_$][\w$.]*\s*\(")
 
 
+_SAFE_REF_EXPR = re.compile(
+    r"(?:(?:new|await|typeof|yield)\s+)?(?:self\.|this\.)?[A-Za-z_$][\w$]*"
+    r"(?:\.[A-Za-z_$][\w$]*|\((?:[^()\"'`]|\([^()\"'`]*\))*\))*")
+_END_OF_VALUE = re.compile(r"\s*(?:[,;)\]}]\s*)*(?:(?:#|//)[^\"'`]*)?$")
+_AFTER_LITERAL = re.compile(r"\s*(?:$|[,;)\]}]|#|//|/\*)")
+_ABS_PATH = re.compile(
+    r"(?<![\w.:/\\-])(?:/(?:[^\s\"'`/<>|;,()]+/)+[^\s\"'`<>|;,()]*"
+    r"|/(?:tmp|home|Users|root|var|etc|opt|private|mnt|srv|usr)\b[^\s\"'`<>|;,()]*"
+    r"|[A-Za-z]:[\\/][^\s\"'`<>|;,]*|\\\\[^\s\"'`<>|;,]+)")
+
+
 def _safe_code_value(value: str, rest: str) -> bool:
-    """In source code only: an unquoted value is kept when it is clearly a reference
-    (a call, a dotted reference, or `new X(...)`-style) and no string literal follows on
-    the line. A single bare word cannot be shown to be a reference from one line, so it
-    is masked (TS-01, W05)."""
-    if re.search(r"[\"'`]", rest):
+    """In source code only: the whole value is kept when it is clearly a reference (a
+    call without literal arguments, a dotted reference, or `new X(...)`-style) and nothing
+    but closing punctuation or a comment follows. Anything else is masked to the end of
+    the line (TS-01, R02)."""
+    m = _SAFE_REF_EXPR.match(rest)
+    if not m or not _END_OF_VALUE.match(rest[m.end():]):
         return False
-    if "(" in value:
-        return True
-    if _DOTTED_REF.fullmatch(value):
-        return True
-    return value in _CODE_PREFIX_WORDS and bool(_CALL_AFTER.match(rest[len(value):]))
+    expr = m.group(0)
+    return "(" in expr or "." in expr
 
 
 def _quoted_end(rest: str) -> Optional[int]:
     """Index just past the closing quote of a literal at the start of rest, or None if
     the literal is not closed on this line (ambiguous)."""
-    q = rest[:2] if rest[:1] == "\\" else rest[:1]
+    if rest[:3] in ('"""', "'''"):
+        q = rest[:3]
+    else:
+        q = rest[:2] if rest[:1] == "\\" else rest[:1]
     i, esc = len(q), False
     while i < len(rest):
         if rest.startswith(q, i) and not esc:
@@ -542,8 +554,12 @@ def _quoted_end(rest: str) -> Optional[int]:
 
 
 def _redact(line: str, kind: Optional[str] = None) -> Optional[str]:
-    """Mask secret-shaped values. Returns None when a secret literal is ambiguous (for
-    example not closed on this line); callers then print a rule-only snippet."""
+    """Mask secret-shaped values, failing closed (TS-01, R02). A closed literal is masked;
+    when anything other than closing punctuation or a comment follows it (concatenation,
+    formatting, a second operand), the rest of the line is masked too. An unquoted value
+    is kept only when it is a literal null or boolean in code, or a clear reference;
+    otherwise it is masked to the end of the line. Returns None when a secret literal is
+    not closed on this line; callers then print a rule-only snippet."""
     out, pos = [], 0
     for m in _SECRET_KEY.finditer(line):
         if m.start() < pos:
@@ -551,28 +567,113 @@ def _redact(line: str, kind: Optional[str] = None) -> Optional[str]:
         vstart = m.end()
         out.append(line[pos:vstart])
         rest = line[vstart:]
-        if rest[:1] in "\"'`" or rest[:2] in ("\\\"", "\\'"):
+        if (rest[:1] and rest[:1] in "\"'`") or rest[:2] in ("\\\"", "\\'"):
             end = _quoted_end(rest)
             if end is None:
                 return None
-            q = rest[:2] if rest[:1] == "\\" else rest[:1]
+            q = rest[:3] if rest[:3] in ('"""', "'''") else (rest[:2] if rest[:1] == "\\" else rest[:1])
             out.append(q + "[REDACTED]" + q)
             pos = vstart + end
+            if not _AFTER_LITERAL.match(line[pos:]):
+                out.append(" [REDACTED]")
+                pos = len(line)
+                break
             continue
+        if rest[:1] in "fFrRbBuU" and rest[1:2] in "\"'" or rest[:2].lower() in ("rb", "br", "fr", "rf") and rest[2:3] in "\"'":
+            out.append("[REDACTED]")  # prefixed literal (f-string, raw, bytes): mask the rest
+            pos = len(line)
+            break
         mv = _UNQUOTED.match(rest)
         if not mv:
+            if rest.strip() == "" or rest.lstrip()[:1] in "([{":
+                out.append("[REDACTED]" if rest.strip() else rest)
+                pos = len(line)
+                break
             pos = vstart
             continue
         value = mv.group(0)
-        if value.lower() in _LITERALS or (kind == "code" and _safe_code_value(value, rest)):
-            out.append(value)
-        else:
-            out.append("[REDACTED]")
-        pos = vstart + len(value)
+        tail = rest[len(value):]
+        literal = value.lower() in _LITERALS and kind != "config" and _END_OF_VALUE.match(tail)
+        if literal or (kind == "code" and _safe_code_value(value, rest)):
+            out.append(rest.rstrip("\n"))
+            pos = len(line)
+            break
+        out.append("[REDACTED]")
+        pos = len(line)
+        break
     out.append(line[pos:])
     text = "".join(out)
     text = _LONG_BLOB.sub("[REDACTED]", text)
-    return _HEX_BLOB.sub("[REDACTED]", text)
+    text = _HEX_BLOB.sub("[REDACTED]", text)
+    return _ABS_PATH.sub("[path]", text)
+
+
+_YAML_BLOCK = re.compile(r"[|>][+-]?\d*[+-]?\s*(?:#.*)?$")
+
+
+def _indent(line: str) -> int:
+    return len(line) - len(line.lstrip(" \t"))
+
+
+def secret_continuation_lines(lines: List[str], kind: str) -> Set[int]:
+    """Line numbers (1-based) that continue a secret-valued assignment from an earlier
+    line: an unclosed literal (including triple-quoted strings and template literals), a
+    trailing backslash, an open bracket, or a YAML block or plain multi-line scalar. A
+    finding on such a line gets a rule-only snippet, because the value cannot be told
+    apart from code there (TS-01, R02)."""
+    masked: Set[int] = set()
+    state = None  # ("quote", q) | ("backslash",) | ("bracket", depth) | ("indent", n)
+    for n, line in enumerate(lines, 1):
+        if state is not None:
+            kind_ = state[0]
+            if kind_ == "indent":
+                if line.strip() == "" or _indent(line) > state[1]:
+                    masked.add(n)
+                    continue
+                state = None
+            else:
+                masked.add(n)
+                if kind_ == "quote":
+                    if _close_quote(line, state[1]) is not None:
+                        state = None
+                elif kind_ == "backslash":
+                    if not line.rstrip().endswith("\\"):
+                        state = None
+                elif kind_ == "bracket":
+                    depth = state[1] + _bracket_delta(line)
+                    state = ("bracket", depth) if depth > 0 else None
+                continue
+        m = None
+        for m in _SECRET_KEY.finditer(line):
+            pass
+        if m is None:
+            continue
+        rest = line[m.end():]
+        stripped = rest.strip()
+        q = rest[:3] if rest[:3] in ('"""', "\'\'\'") else rest[:1]
+        if q and q in ('"""', "\'\'\'", '"', "'", "`") and _quoted_end(rest) is None:
+            state = ("quote", q)
+        elif kind == "config" and (stripped == "" or _YAML_BLOCK.match(stripped) or stripped[:1] not in "[{"):
+            state = ("indent", _indent(line))
+        elif line.rstrip().endswith("\\"):
+            state = ("backslash",)
+        elif _bracket_delta(rest) > 0:
+            state = ("bracket", _bracket_delta(rest))
+    return masked
+
+
+def _close_quote(line: str, q: str) -> Optional[int]:
+    i, esc = 0, False
+    while i < len(line):
+        if line.startswith(q, i) and not esc:
+            return i
+        esc = (line[i] == "\\" and not esc)
+        i += 1
+    return None
+
+
+def _bracket_delta(text: str) -> int:
+    return sum(text.count(c) for c in "([{") - sum(text.count(c) for c in ")]}")
 
 
 _CONTROL = re.compile(r"[\x00-\x08\x0b-\x1f\x7f]")
@@ -684,11 +785,19 @@ def load_ignore_input(root: str, ignore_file: Optional[str], no_ignore: bool = F
         path, kind = os.path.join(root, ".pqcignore"), "implicit_ignore"
         try:
             st = os.lstat(path)
-        except OSError:
+        except (FileNotFoundError, NotADirectoryError):
+            # The usual case: no implicit configuration, no entries (upstream behaviour).
             return [], {"kind": kind, "digest": None}
+        except OSError:
+            raise ConfigError(".pqcignore exists but cannot be checked")
         target = os.path.realpath(path)
-        if stat.S_ISLNK(st.st_mode) and not _inside(target, root_real):
-            raise ConfigError(".pqcignore is a link that leaves the scan root")
+        is_link = stat.S_ISLNK(st.st_mode) or bool(
+            getattr(st, "st_file_attributes", 0) & getattr(stat, "FILE_ATTRIBUTE_REPARSE_POINT", 0))
+        if (is_link or os.path.normcase(target) != os.path.normcase(os.path.join(root_real, ".pqcignore"))) \
+                and not _inside(target, root_real):
+            raise ConfigError(".pqcignore resolves outside the scan root")
+        if not (stat.S_ISREG(st.st_mode) or is_link):
+            raise ConfigError(".pqcignore is not a regular file")
         path = target
     else:
         kind = "explicit_ignore"
@@ -738,6 +847,16 @@ def load_ignore_input(root: str, ignore_file: Optional[str], no_ignore: bool = F
 def load_ignore(root: str, ignore_file: Optional[str]) -> List[Tuple[str, Optional[int]]]:
     """Upstream-compatible wrapper."""
     return load_ignore_input(root, ignore_file)[0]
+
+
+def pattern_scope(pattern: str) -> str:
+    """How an ignore pattern is shown in reports (TS-10, R05). Relative patterns are shown
+    as written; an absolute, home-relative, drive or UNC pattern, or one that steps out
+    with '..', is shown only as an opaque digest so no local path is disclosed."""
+    p = pattern.replace("\\", "/")
+    if p.startswith(("/", "~")) or re.match(r"^[A-Za-z]:", p) or "/../" in "/" + p + "/" or _ABS_PATH.search(pattern):
+        return "opaque-pattern:sha256:" + hashlib.sha256(pattern.encode("utf-8", "replace")).hexdigest()[:16]
+    return pattern
 
 
 def is_ignored(rel: str, line: Optional[int], ignores: List[Tuple[str, Optional[int]]]) -> bool:
@@ -806,27 +925,123 @@ def _directive_forms(rel: str) -> Tuple[str, ...]:
     return _DIRECTIVE_BY_EXT.get(os.path.splitext(name)[1], ())
 
 
+_SHELL_EXT = {".sh", ".bash", ".zsh"}
+_YAML_EXT = {".yaml", ".yml"}
+_HEREDOC = re.compile(r"<<-?\s*(['\"]?)([A-Za-z_][\w]*)\1")
+
+
+def _lex_header(lines: List[str], forms: Tuple[str, ...], rel: str) -> bool:
+    """True if the ignore marker sits in a genuine comment in these header lines (DEV-05,
+    R03). Strings (including triple-quoted strings, template literals and literals that
+    continue across lines), heredocs and YAML block scalars are content, not comments. A
+    comment counts only when it starts its line, or is a block comment that began on an
+    earlier header line. Anything the lexer cannot place is treated as content, so it
+    does not suppress findings."""
+    name = os.path.basename(rel).lower()
+    ext = os.path.splitext(name)[1]
+    hashy = "#" in forms
+    slashy = "//" in forms
+    triple = ('"""', "\'\'\'")
+    quotes = triple + (("`",) if slashy or ext in _SHELL_EXT else ()) + ('"', "'")
+    state = None  # None | ("str", q) | ("block",) | ("heredoc", word) | ("yaml", indent)
+    for line in lines:
+        if state and state[0] == "heredoc":
+            if line.strip() == state[1]:
+                state = None
+            continue
+        if state and state[0] == "yaml":
+            if line.strip() == "" or _indent(line) > state[1]:
+                continue
+            state = None
+        first = len(line) - len(line.lstrip())
+        i, code_seen = 0, False
+        while i < len(line):
+            if state and state[0] == "str":
+                j = _close_quote(line[i:], state[1])
+                if j is None:
+                    i = len(line)
+                    break
+                i += j + len(state[1])
+                state, code_seen = None, True
+                continue
+            if state and state[0] == "block":
+                j = line.find("*/", i)
+                seg = line[i:] if j < 0 else line[i:j]
+                if IGNORE_FILE_MARKER in seg and not code_seen:
+                    return True
+                if j < 0:
+                    i = len(line)
+                    break
+                i, state = j + 2, None
+                continue
+            ch = line[i]
+            if slashy and line.startswith("/*", i):
+                if i == first and not code_seen:
+                    state = ("block",)
+                    i += 2
+                    continue
+                j = line.find("*/", i + 2)
+                if j < 0:
+                    state = ("block",)
+                    code_seen = True  # a block comment after code is not a header directive
+                    i = len(line)
+                    break
+                i = j + 2
+                continue
+            if (slashy and line.startswith("//", i)) or (hashy and ch == "#"):
+                if i == first and not code_seen and IGNORE_FILE_MARKER in line[i:]:
+                    return True
+                break
+            if not hashy and not slashy:
+                for f in forms:
+                    if line.startswith(f, i) and i == first and IGNORE_FILE_MARKER in line[i:]:
+                        return True
+            q = next((x for x in quotes if line.startswith(x, i)), None)
+            if q:
+                state, code_seen = ("str", q), True
+                i += len(q)
+                continue
+            if not ch.isspace():
+                code_seen = True
+            i += 1
+        if state and state[0] == "str" and state[1] in ('"', "'") and ext not in _SHELL_EXT | _YAML_EXT \
+                and not line.rstrip().endswith("\\"):
+            state = ("unknown",)  # an unclosed one-line literal: fail closed for the rest
+        if state and state[0] == "unknown":
+            return False
+        if state is None and ext in _SHELL_EXT:
+            h = _HEREDOC.search(line.split("#", 1)[0])
+            if h:
+                state = ("heredoc", h.group(2))
+        if state is None and ext in _YAML_EXT:
+            body = line.split(" #", 1)[0].rstrip()
+            if re.search(r"(?:^|[:\-])\s*[|>][+-]?\d*[+-]?$", body):
+                state = ("yaml", _indent(line))
+    return False
+
+
 def marker_position(text: str, rel: str) -> Optional[str]:
     """'header' if the ignore marker is a comment directive in the first five physical
     lines (BOM ignored, shebang is line 1); 'elsewhere' if the marker text appears but not
-    as a header directive; None if absent (DEV-05)."""
+    as a header directive; None if absent (DEV-05). Comment context is decided by a small
+    lexer, so a marker inside a string, docstring, template literal, heredoc or YAML block
+    is content (R03)."""
     if IGNORE_FILE_MARKER not in text:
         return None
     forms = _directive_forms(rel)
-    in_block = False
-    for n, line in enumerate(text.lstrip("﻿").splitlines()[:5], 1):
-        s = line.strip()
-        opens = "/*" in forms and s.startswith("/*")
-        if IGNORE_FILE_MARKER in s and forms:
-            if any(s.startswith(f) for f in forms if f != "/*") or opens:
-                return "header"
-            if in_block and (s.startswith("*") or s.startswith(IGNORE_FILE_MARKER)):
-                return "header"
-        if opens and "*/" not in s[2:]:
-            in_block = True
-        elif in_block and "*/" in s:
-            in_block = False
-    return "elsewhere"
+    if not forms:
+        return "elsewhere"
+    lines = text.lstrip("\ufeff").splitlines()[:5]
+    if os.path.splitext(rel.lower())[1] in (".md", ".mdx"):
+        fenced, kept = False, []
+        for line in lines:
+            if line.lstrip().startswith(("```", "~~~")):
+                fenced = not fenced
+                kept.append("")
+                continue
+            kept.append("" if fenced else line)
+        lines = kept
+    return "header" if _lex_header(lines, forms, rel) else "elsewhere"
 
 
 class ScanResult:
@@ -884,19 +1099,26 @@ def walk(root_real: str, res: ScanResult, include_tests: bool, include_vendor: b
     stack = [(root_real, "", 0)]
     while stack:
         dirpath, rel_dir, depth = stack.pop()
+        # Enumeration is bounded too (R04): read at most the remaining entry budget plus
+        # one, so a very wide directory is never materialised in full. Within a directory
+        # that overflows, which entries fit depends on the order the OS returns them.
+        budget = MAX_ENTRIES - res.entries
+        overflow = None
         try:
             with os.scandir(dirpath) as it:
-                entries = sorted(it, key=lambda e: e.name)
+                entries = []
+                for e in it:
+                    if len(entries) >= budget:
+                        overflow = e
+                        break
+                    entries.append(e)
+            entries.sort(key=lambda e: e.name)
         except OSError:
             res.note(rel_dir or ".", "unreadable", "directory cannot be listed")
             continue
         subdirs = []
         for e in entries:
             res.entries += 1
-            if res.entries > MAX_ENTRIES:
-                if "max_entries" not in res.limits_reached:
-                    res.limits_reached.append("max_entries")
-                return
             rel = (rel_dir + "/" + e.name) if rel_dir else e.name
             full = os.path.join(dirpath, e.name)
             target = None
@@ -962,6 +1184,20 @@ def walk(root_real: str, res: ScanResult, include_tests: bool, include_vendor: b
                 res.note(rel, "skipped", "test file (use --include-tests)")
                 continue
             yield (target or full), rel, kind
+        if overflow is not None:
+            if "max_entries" not in res.limits_reached:
+                res.limits_reached.append("max_entries")
+            res.entries += 1
+            first = (rel_dir + "/" + overflow.name) if rel_dir else overflow.name
+            try:
+                is_dir = overflow.is_dir(follow_symlinks=False)
+            except OSError:
+                is_dir = False
+            res.note(first, "excluded_subtree" if is_dir else "skipped",
+                     "entry limit reached; this and later entries were not examined")
+            for _, rel_pending, _ in subdirs + stack:
+                res.note(rel_pending, "excluded_subtree", "entry limit reached; directory not walked")
+            return
         for item in reversed(subdirs):
             stack.append(item)
 
@@ -996,10 +1232,20 @@ def read_text(path: str) -> Optional[str]:
 def pem_label(path: str) -> Optional[str]:
     """Return only the PEM/SSH type label from the first line, reading at most 64 bytes and
     stopping at the first newline (TS-02). Never returns key material."""
+    return pem_label_checked(path)[0]
+
+
+def pem_label_checked(path: str) -> Tuple[Optional[str], bool]:
+    """(label, read_ok). read_ok is False when the header could not be read, so the
+    ledger can record the file as unreadable rather than inspected (R04)."""
     try:
         head = _read_first_line(path, HEADER_READ_BYTES)
     except (OSError, ConfigError):
-        return None
+        return None, False
+    return _label_from_head(head), True
+
+
+def _label_from_head(head: bytes) -> Optional[str]:
     text = head.decode("ascii", errors="replace")
     m = re.search(r"-----BEGIN ([A-Z0-9 ]{3,40})-----", text)
     if m:
@@ -1020,10 +1266,11 @@ def keyfile_opens(rel: str) -> bool:
     return name not in PRIVATE_KEY_NAMES and os.path.splitext(name)[1] not in KEY_NOT_OPENED_EXT
 
 
-def scan_keyfile(full: str, rel: str) -> List[Finding]:
+def scan_keyfile(full: str, rel: str, label: Optional[str] = None, read: bool = True) -> List[Finding]:
     name = os.path.basename(rel).lower()
     _, ext = os.path.splitext(name)
-    label = pem_label(full) if keyfile_opens(rel) else None
+    if read:
+        label = pem_label(full) if keyfile_opens(rel) else None
     if name in PRIVATE_KEY_NAMES or (label and "PRIVATE KEY" in label) or ext in {".ppk", ".p8"}:
         return [Finding("private-key-file", "high", "secret", "Private key file in the repository (not read)",
                         rel, None, label or ext or name,
@@ -1104,6 +1351,7 @@ def scan_text(text: str, rel: str, kind: str, marker: str = "header") -> List[Fi
     if pos == "header" or (pos and marker == "legacy"):
         return findings
     lines = text.splitlines()
+    continuation = secret_continuation_lines(lines, kind) if _SECRET_KEY.search(text) else set()
     if kind == "doc":  # opt-in (--include-docs): apply code/config rules to prose and snippets
         applicable = [r for r in RULES if {"code", "config", "doc"} & set(r.applies_to)]
     else:
@@ -1136,6 +1384,8 @@ def scan_text(text: str, rel: str, kind: str, marker: str = "header") -> List[Fi
                 sev = rule.escalate_to
             if rule.redact_match:
                 snippet = m.group(0)
+            elif i in continuation:
+                snippet = "[redacted: rule {}]".format(rule.id)
             else:
                 r = _redact(line, kind)
                 snippet = redact(line, kind=kind) if r is not None else "[redacted: rule {}]".format(rule.id)
@@ -1162,7 +1412,8 @@ def scan_detailed(root: str, include_tests: bool = False, include_vendor: bool =
     res.config_inputs.append(rec)
     source = {"implicit_ignore": "pqcignore", "explicit_ignore": "explicit_ignore_file"}.get(rec["kind"])
     for pattern, line in ignores:
-        res.suppressions.append({"scope": clean(pattern if line is None else "{}:{}".format(pattern, line)),
+        shown = pattern_scope(pattern)
+        res.suppressions.append({"scope": clean(shown if line is None else "{}:{}".format(shown, line)),
                                  "source": source or "pqcignore", "owner": "unknown", "expiry": "unknown"})
     path_ignores = [(p, l) for p, l in ignores if l is None]
     for full, rel, kind in walk(root_real, res, include_tests, include_vendor, include_docs, follow_links):
@@ -1179,11 +1430,16 @@ def scan_detailed(root: str, include_tests: bool = False, include_vendor: bool =
             continue
         if kind == "keyfile":
             res.stats["files_scanned"] += 1
+            label = None
             if keyfile_opens(rel):
-                res.note(rel, "header_inspected", "key file: first line only")
+                label, ok = pem_label_checked(full)
+                if ok:
+                    res.note(rel, "header_inspected", "key file: first line only")
+                else:
+                    res.note(rel, "unreadable", "key file header cannot be read")
             else:
                 res.note(rel, "skipped", "private key or key container (not opened)")
-            res.findings.extend(scan_keyfile(full, rel))
+            res.findings.extend(scan_keyfile(full, rel, label, read=False))
             continue
         text, problem, data = read_text_bounded(full, res)
         if text is None:
@@ -1191,7 +1447,13 @@ def scan_detailed(root: str, include_tests: bool = False, include_vendor: bool =
                 res.note(rel, "unreadable", "cannot be read")
             else:
                 res.stats["skipped_large_or_binary"] += 1
-                res.note(rel, "skipped", "large file" if problem == "large" else "binary file")
+                if problem == "large":
+                    # A text file over the byte limit was not inspected: a limit was reached (R04).
+                    if "max_bytes" not in res.limits_reached:
+                        res.limits_reached.append("max_bytes")
+                    res.note(rel, "skipped", "over the byte limit (not examined)")
+                else:
+                    res.note(rel, "skipped", "binary file")
             continue
         res.stats["files_scanned"] += 1
         pos = marker_position(text, rel)
@@ -1416,8 +1678,23 @@ def _stderr(msg: str):
     sys.stderr.write(clean(msg) + "\n")
 
 
+class _QuietParser(argparse.ArgumentParser):
+    """argparse echoes rejected values in its error messages; those can be local paths or
+    secrets typed by mistake. Errors name the problem without the value (TS-10, R05)."""
+
+    def error(self, message):
+        message = re.sub(r"(invalid choice:)\s*'(?:[^'\\]|\\.)*'", r"\1 [value]", message)
+        message = re.sub(r"(invalid choice:)\s*(?!\[value\])\S+", r"\1 [value]", message)
+        message = re.sub(r"(invalid [\w-]+ value:)\s*'(?:[^'\\]|\\.)*'", r"\1 [value]", message)
+        message = re.sub(r"(unrecognized arguments:).*", r"\1 [values not shown]", message)
+        self.print_usage(sys.stderr)
+        sys.stderr.write(clean("{}: error: {}".format(self.prog, _ABS_PATH.sub("[path]", message))) + "\n")
+        sys.exit(2)
+
+
 def main(argv: Optional[List[str]] = None) -> int:
-    p = argparse.ArgumentParser(description="Read-only inventory of quantum-vulnerable and legacy cryptography.")
+    p = _QuietParser(prog="pqc_scan.py",
+                     description="Read-only inventory of quantum-vulnerable and legacy cryptography.")
     p.add_argument("path", nargs="?", default=".", help="project root (default: .)")
     p.add_argument("--format", choices=["markdown", "json", "json-v2", "text"], default="markdown")
     p.add_argument("--include-tests", action="store_true", help="also scan test dirs/files")
