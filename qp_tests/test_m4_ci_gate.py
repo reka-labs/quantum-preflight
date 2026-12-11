@@ -53,6 +53,12 @@ def documented_step():
     return re.search(r"^\s*run:\s*(.+)$", block, re.M).group(1).strip()
 
 
+def text(*streams):
+    """Decode process output for messages. On Windows the scanner writes text formats in
+    the console code page, so decoding is lenient; the gate itself is judged by exit code."""
+    return b"".join(streams).decode("utf-8", "replace")
+
+
 def tree_digest(root):
     out = {}
     for base, dirs, files in os.walk(root):
@@ -106,11 +112,11 @@ class CIGate(unittest.TestCase):
         self.install_standalone_copy()
         self.add("medium", "low")
         below = self.run_gate(cmd=documented_step())
-        self.assertEqual(below.returncode, 0, below.stderr.decode())
+        self.assertEqual(below.returncode, 0, text(below.stderr))
         self.add("high")
         at = self.run_gate(cmd=documented_step())
-        self.assertEqual(at.returncode, 1, at.stderr.decode())
-        self.assertIn("ecdh-dh", at.stdout.decode())
+        self.assertEqual(at.returncode, 1, text(at.stderr))
+        self.assertIn("ecdh-dh", text(at.stdout))
 
     def test_threshold_matrix(self):
         self.install_standalone_copy()
@@ -138,7 +144,7 @@ class CIGate(unittest.TestCase):
         with open(os.path.join(self.repo, ".pqcignore"), "w", encoding="utf-8") as fh:
             fh.write("{}  # reason: synthetic fixture, accepted for this test\n".format(FIXTURES["high"][0]))
         r = self.run_gate("--fail-on", "high")
-        self.assertEqual(r.returncode, 0, r.stdout.decode() + r.stderr.decode())
+        self.assertEqual(r.returncode, 0, text(r.stdout, r.stderr))
 
     def test_standalone_copy_needs_no_network_module(self):
         with open(SCANNER, encoding="utf-8") as fh:
@@ -161,7 +167,7 @@ class CIGate(unittest.TestCase):
         before = tree_digest(self.repo)
         r = subprocess.run([sys.executable, "-I", SCANNER, self.repo], cwd=self.d, env=self.env,
                            stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=120)
-        self.assertEqual(r.returncode, 0, r.stderr.decode())
+        self.assertEqual(r.returncode, 0, text(r.stderr))
         self.assertEqual(tree_digest(self.repo), before)
         with open(os.path.join(self.repo, ".github", "workflows", "ci.yml"), encoding="utf-8") as fh:
             self.assertEqual(fh.read(), WORKFLOW)

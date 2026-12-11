@@ -98,6 +98,10 @@ No upstream test was weakened. The three adapted upstream methods keep their ass
 | impl/m3-probe | a8dacf0 | 48770236070 (push), 48770250296 (PR) | All jobs passed |
 | impl/m3-probe | 1f197e4 | 48776768082 (push), 48776776333 (PR) | All jobs passed; the OpenSSL 3.5 job now runs the R06 to R08 tests too |
 | impl/ig-m4 | 17a61a3 | 48776796367 (push), 48776803193 (PR) | All 15 jobs passed |
+| impl/ig-m4 | 14f1599 | 48779783600 (push), 48779793269 (PR) | All 15 jobs passed |
+| impl/m2-scanner | b56a362 | 48804615072 (push), 48804624889 (PR) | All jobs passed. In the push run, one macOS job was cancelled after 15 minutes without being assigned a runner and with no steps run; the job was re-run and passed |
+| impl/m3-probe | 93cbf24 | 48805834406 (push), 48805842360 (PR) | All jobs passed |
+| impl/ig-m4 | b543d89 | 48809307233 (push), 48809320865 (PR) | Failed on Windows (both Python versions): two new U30 tests decoded the scanner's console output as UTF-8, and Windows writes it in the console code page. This was a test defect; exit codes were not affected. Fixed in the next commit with lenient decoding for messages only |
 
 Highlights from run 48776796367 at 17a61a3:
 - **OpenSSL 3.5 loopback job** (Alpine, OpenSSL 3.5.10): 50 probe tests OK, including the four real-loopback R06 identity tests. The Go scenario ran 5 OK (Go 1.24.13); the Node end-to-end test gave 3 pass and 0 fail.
