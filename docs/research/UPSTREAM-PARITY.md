@@ -6,8 +6,8 @@ Paths abbreviated: S = skills/quantum-safe; R = S/references; P = S/scripts. Evi
 
 | ID | Upstream evidence | Capability to retain | Acceptance requirement |
 | --- | --- | --- | --- |
-| U01 | README, .claude-plugin manifests | Marketplace/plugin installation, metadata and version | Install from approved release in the supported native coding host; verify correct skill loads; validate manifests |
-| U02 | README, S/SKILL.md | Manual personal/project skill install, native app skill import, generic Agent Skills | Package and validate each supported path; document unavailable hosts |
+| U01 | README, .claude-plugin manifests | Marketplace/plugin installation, metadata and version | Install from approved release in supported Claude Code; verify correct skill loads; validate manifests |
+| U02 | README, S/SKILL.md | Manual personal/project skill install, Claude app import, generic Agent Skills | Package and validate each supported path; document unavailable hosts |
 | U03 | SKILL frontmatter | Trigger for existing/new projects, PQC, inventory, CNSA, agility | Test representative prompts and non-trigger cases; no implicit write permission |
 | U04 | SKILL preflight | Determine mode/stack/runtime/config, clean tree, baseline tests | New/existing/ambiguous, dirty tree and no-tests fixtures |
 | U05 | P/pqc_scan.py | Python 3.9+ stdlib-only read-only scanner; default path current directory | Offline fixture tests with no file changes; supported runtime matrix |
