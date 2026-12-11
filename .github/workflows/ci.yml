@@ -137,6 +137,12 @@ jobs:
             apk add --no-cache bash python3 coreutils procps openssl >/dev/null &&
             cat /etc/alpine-release && openssl version && openssl list -kem-algorithms | grep -i mlkem &&
             QP_OPENSSL_35=/usr/bin/openssl python3 -m unittest test_m3_probe -v'
+      - name: Go guidance scenario (H-04, U34) against the Go crypto/tls defaults
+        run: |
+          docker run --rm -v "$PWD":/w -w /w/qp_tests alpine:3.22@sha256:49340b346798875b5592e5d420241f2f9cfba5f47e62ebb1446a1b34734e898f sh -c '
+            apk add --no-cache bash python3 coreutils procps openssl go >/dev/null &&
+            go version &&
+            QP_OPENSSL_35=/usr/bin/openssl python3 -m unittest test_m4_guidance -v'
       - name: Node sample end to end (probe against a local Node TLS server)
         run: |
           docker run --rm -v "$PWD":/w -w /w/samples/node-app alpine:3.22@sha256:49340b346798875b5592e5d420241f2f9cfba5f47e62ebb1446a1b34734e898f sh -c '

@@ -29,7 +29,7 @@ def docs():
     paths = [os.path.join(SKILL, "SKILL.md")] + glob.glob(os.path.join(SKILL, "references", "**", "*.md"), recursive=True)
     for p in paths:
         with open(p, encoding="utf-8") as fh:
-            yield os.path.relpath(p, SKILL), fh.read()
+            yield os.path.relpath(p, SKILL).replace(os.sep, "/"), fh.read()
 
 
 class Registry(unittest.TestCase):
