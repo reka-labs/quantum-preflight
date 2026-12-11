@@ -252,21 +252,36 @@ class R08DeadlinesAndCA(unittest.TestCase):
     def test_interrupt_during_preflight_cleans_up(self):
         e = {k: v for k, v in os.environ.items() if not k.startswith(("FAKE_", "QP_PROBE"))}
         pidfile = os.path.join(self.d, "pids")
-        e.update({"OPENSSL": m3.FAKE, "FAKE_SLEEP_LIST": "30"})
+        e.update({"OPENSSL": m3.FAKE, "FAKE_SLEEP_LIST": "30", "FAKE_PIDFILE": pidfile})
         p = subprocess.Popen([m3.BASH, S.PROBE, "h:443"], env=e, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
-        time.sleep(1.5)
+        deadline = time.time() + 10
+        while time.time() < deadline and "list" not in _read(pidfile + ".pre"):
+            time.sleep(0.1)
+        self.assertIn("list", _read(pidfile + ".pre"), "preflight did not reach the group check")
         p.send_signal(signal.SIGTERM)
         try:
             p.communicate(timeout=10)
         except subprocess.TimeoutExpired:
             p.kill()
+            p.communicate()
             self.fail("probe did not stop after SIGTERM during preflight")
         self.assertEqual(p.returncode, 143)
         time.sleep(0.5)
-        left = subprocess.run(["pgrep", "-f", "fake_openssl.sh list"], stdout=subprocess.PIPE).stdout.strip()
-        self.assertEqual(left, b"", "preflight child left running")
-        del pidfile
+        pid = int([ln for ln in _read(pidfile + ".pre").splitlines() if ln.endswith(" list")][0].split()[0])
+        try:
+            os.kill(pid, 0)
+            alive = True
+        except OSError:
+            alive = False
+        self.assertFalse(alive, "preflight child left running")
 
+
+def _read(path):
+    try:
+        with open(path) as fh:
+            return fh.read()
+    except OSError:
+        return ""
 
 if __name__ == "__main__":
     unittest.main()
