@@ -11,7 +11,7 @@
 | WP1.3 | Assertion manifest: 49 tests and 106 assertion calls, each with a source hash. Any change fails unless it is recorded as an adaptation | [assertion-manifest.json](assertion-manifest.json); `tools/build_assertion_manifest.py` |
 | WP1.4 | Golden corpus: 28 rule positives covering all 26 rules (including both MD5 and SHA-1 escalations), 26 near-miss negatives, 68 dependency-signal manifests and 8 prose negatives. Expectations come from the rule definitions, not from a scanner run | `qp_tests/corpus/`, `qp_tests/corpus-expected.json`; `tools/build_golden_corpus.py` |
 | WP1.5 | Same-platform differential harness: 36 scenarios (2 inputs, 6 option sets, 3 formats). It normalises only the absolute root and line endings, and decodes output with the child's own stdout encoding. The snapshot's outputs are recorded as golden files | `tools/differential.py`; `qp_tests/golden/` |
-| WP1.6 | Shared contract frozen: 4 schemas, 16 valid and 76 invalid examples, semantic rules SR-V, SR-T and SR-P, and the 990-row truth table, all checked in CI | `docs/spec/schemas/`; `tools/contract_check.py`; tag `contract-v1.0` |
+| WP1.6 | Shared contract frozen at commit a599bbf: 4 schemas, 16 valid and 76 invalid examples, semantic rules SR-V, SR-T and SR-P, and the 990-row truth table, all checked in CI. The annotated tag `contract-v1.0` could not be pushed from the implementation session (see Remaining work) | `docs/spec/schemas/`; `tools/contract_check.py` |
 
 Two further items:
 - **Upstream snapshot:** the pinned scanner and probe are kept byte-identical in `qp_tests/baseline/upstream_snapshot/`, outside the release package. A test fails if the snapshot ever changes.
@@ -112,6 +112,8 @@ None introduced. Upstream defects D1 to D6, UP-01 and UP-02 are tracked for M2 a
 
 ## Remaining work
 
-M2 and M3 may start from the frozen contract. W05, W06 and W08 are scheduled in M2 work packages, and W06 also in M3 (WP3.4).
+M2 and M3 may start from the frozen contract (commit a599bbf).
+
+**Maintainer action pending:** create the annotated tag `contract-v1.0` on a599bbf. The implementation session's git proxy refuses tag pushes and tag creation through the API. W05, W06 and W08 are scheduled in M2 work packages, and W06 also in M3 (WP3.4).
 
 Prepared with AI assistance.
