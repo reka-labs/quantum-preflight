@@ -1,6 +1,6 @@
 # QALIS: Quantum Assurance Layer for Intelligent Systems
 
-**Methodology specification · version 0.4 (final methodology candidate) · Status: Draft (proposed, not implemented)**
+**Methodology specification · version 1.0 · Status: Methodology accepted by maintainers (11 December 2026). Not implemented, not verified, not independently security reviewed, not approved for release.**
 **Publisher:** REKA Labs · **Licence:** MIT · **Applies to:** Quantum Preflight
 
 > Preparation, not promises.
@@ -11,7 +11,7 @@ QALIS draws on REKA's internal engineering practice. It is written to stand on i
 
 > **You must test and verify everything in your own environment.** QALIS is a method, not a certification. Following it does not make a system quantum-safe, compliant or secure. Cryptographic changes can break interoperability, lock out users or lose data. Use qualified human review for anything that matters.
 
-**Review history.** v0.3 resolved contributor findings R01 to R24. v0.4 resolves S01 to S17 from the second review, without changing the architecture: exact TLS outcomes, bounded external configuration input, a complete action catalogue, qualified review for C3 and C4, a per-format output contract and exact ignore-marker semantics. Decisions are recorded in [REVIEW-RESOLUTION.md](REVIEW-RESOLUTION.md). Detailed engineering requirements passed to the engineering specification are listed there under "Phase 05b handoff".
+**Review history.** v0.3 resolved contributor findings R01 to R24. v0.4 resolved S01 to S17 without changing the architecture. v1.0 applies the closure corrections T01 to T06 (wording and contract precision only) and is the accepted methodology. Decisions are recorded in [REVIEW-RESOLUTION.md](REVIEW-RESOLUTION.md). Detailed engineering requirements passed to the engineering specification are listed there under "Phase 05b handoff".
 
 ---
 
@@ -82,7 +82,7 @@ Capabilities are **independent flags**, checked **lazily**: only when a mode nee
 | --- | --- | --- |
 | `read_supplied` | Can read pasted or uploaded content | Content present; record whether it is complete or partial; digest only of content actually available |
 | `read_repo` | Can read repository files | Listing the root and reading one named file within scope |
-| `run_commands` | Can run local commands | Running the bundled scanner's `--version` (never repository code) |
+| `run_commands` | Can run local commands | Running the bundled scanner's `--version`, a trusted read-only metadata check covered by the scope grant (never repository code) |
 | `write_files` | Can write files | An approved scratch write, read-back and removal (section 8) |
 | `network` | Can reach a host | Never probed for detection. `permitted` after the user authorises a target; `available` only after an approved operation actually connected |
 | `delegate` | Can start a separate session | A separate session returns an artefact the first did not produce. Isolation is not proven by this, and the record says so |
@@ -178,7 +178,7 @@ The detailed upstream migration requirements are parity rows U19 to U33.
 | Class | Actions | Approval | Enforcement |
 | --- | --- | --- | --- |
 | **Read** | Read files within the granted scope; run the bundled scanner; read its output | Scope grant only | Scanner reads only within the scan root and its explicit inputs, writes nothing and makes no network calls: **enforced in code** |
-| **Scratch** | Create, use and remove temporary files in one approved scratch directory outside the repository | One approval per session, naming the directory; cleanup is part of the action | **Advisory** (host permissions) |
+| **Scratch** | Create, use and remove temporary files in one approved scratch directory outside the repository | One bounded **session grant** naming the directory, with cleanup included. Commands run in the scratch directory (for example a test harness) need their own Command approval | **Advisory** (host permissions) |
 | **Change set** | Create, modify or delete named repository files (source, configuration, dependency manifests, test fixtures, `CLAUDE.md` or `AGENTS.md` rules, CI configuration, reports) | One approval per change set, listing every path and operation, against a stated revision | **Advisory** |
 | **Command** | Run a named command in the repository (tests, builds, linters); this executes repository code | One approval per exact command string and working directory | **Advisory** |
 | **Probe** | Run the TLS probe against a named target | One approval per target | Probe connects only to the target on its command line: **enforced in code**. Whether a person authorised that target is **advisory**; the probe cannot know |
@@ -188,7 +188,7 @@ The detailed upstream migration requirements are parity rows U19 to U33.
 
 ### 8.2 Approval rules
 
-An approval names the action, its exact scope (paths and operations, command string, target, or directory) and the revision. It is single-use and lapses when the session ends, the revision changes, the scope changes or the user cancels. A change set that touches a path not listed needs a new approval. Human-only and never actions cannot be approved.
+An approval names the action, its exact scope (paths and operations, command string, target, or directory) and the revision. **The scratch approval is one bounded session grant with cleanup included; every change set, command, probe and publish approval is single-use.** All approvals lapse when the session ends, the revision changes, the scope changes or the user cancels. A change set that touches a path not listed needs a new approval. Trusted bundled `--version` and other classified read-only metadata checks are covered by the scope grant. **Delegation (Advanced) requires its own explicitly scoped approval; a delegated session inherits no wider permissions than that scope.** Unknown actions remain denied. Human-only and never actions cannot be approved.
 
 Reports state which protections were **enforced in code** and which were **advisory**. Where the host offers a permission system (for example, tool permissions in Claude Code), the skill recommends a configuration but cannot guarantee it.
 
@@ -217,7 +217,7 @@ Every C2 to C4 step states its rollback first. C3 rollback is tested on disposab
 
 ## 11. Thresholds, identity and drift
 
-**Core:** `--fail-on` behaves exactly as upstream. Findings are identified within a run by rule, relative path, line and a run-local ID. **Exit 0 means the threshold was not reached; it does not mean coverage was complete or that a system is secure.**
+**Core:** `--fail-on` behaves exactly as upstream. Findings are identified within a run by rule, relative path, line and a run-local ID. **Scanner exit 0 or 1 reflects the finding threshold only; exit 2 is a usage or local input error. Neither exit 0 nor the absence of findings establishes complete coverage or that a system is secure.**
 
 **Advanced (baseline mode):** versioned cross-revision fingerprints (rule, normalised relative path, secret-free context digest, collision handling); comparisons across incompatible tool, rule or policy versions report Partial; new, moved, duplicate, resolved, suppressed and expired findings are reported separately; exception expiry.
 
@@ -267,7 +267,7 @@ Evidence types: **U** unit · **F** fixture or regression · **I** local integra
 | TS-01 | **Redaction.** Recognised secret-shaped values are masked before any output surface (every format, stderr, error text, diagnostics), including short, quoted, unquoted, multi-line, escaped and encoded literals and inline PEM; uncertain spans fall back to a rule-only snippet; safe API context is kept | Fixture canaries absent from every surface; expected safe tokens present, including upstream regressions such as `token = None` | F | Cannot recognise every possible secret |
 | TS-02 | **Key material.** Files classified as private keys by name are not opened. Otherwise at most the first line, capped at 64 bytes, is read to identify a PEM label; reading stops at the first newline | Instrumented reads: no byte beyond the first line or 64 bytes; report states "header inspected" | F | Header inspection is a read and is reported |
 | TS-03 | **Scan-tree containment.** Nothing under the scan tree is read outside the root. Links are not followed by default; `--follow-in-root-symlinks` follows only links resolving inside the root, with cycle detection; non-regular files are not opened; a link at the scan root itself is resolved once and recorded | Instrumented access with outside sentinels; dangling, relative, absolute, directory, cyclic and root-level links; Windows junctions | F, P | Check-to-open races on hostile filesystems are mitigated, not proven impossible |
-| TS-04 | **Explicit auxiliary inputs** (`--ignore-file`, `--ca-file`) are separate from the scan tree. See the contract below | Fixtures listed below | F, P | Links in the user's own environment above the named file are accepted and resolved once; residual races documented |
+| TS-04 | **Configuration inputs.** The implicit `.pqcignore` stays contained; explicit `--ignore-file` and `--ca-file` are separately authorised inputs with distinct error rules. See the contract below | Fixtures listed below | F, P | Links in the user's own environment above an explicitly named file are accepted and recorded; residual races documented |
 | TS-05 | **Coverage ledger.** Every discovered entry is classified once: examined, skipped (reason), suppressed (scope), unreadable, or opaque excluded subtree (reason, descendants not counted). Unreadable or changed entries make coverage Partial | Ledger reconciles with discovered fixture entries; excluded subtrees are not descended | F | Covers discovered entries only |
 | TS-06 | **Ignore markers.** Header semantics per DEV-05; basename exclusions and `.pqcignore` behave as upstream | DEV-05 fixture list | F | Formats without comments use `.pqcignore` |
 | TS-07 | **TLS outcomes** follow the DEV-02 contract and truth table | Table-driven unit tests; Linux loopback integration matrix | U, I (Linux, Core); I, P (macOS, Windows, Advanced) | Local servers do not prove any real deployment |
@@ -276,16 +276,42 @@ Evidence types: **U** unit · **F** fixture or regression · **I** local integra
 | TS-10 | **Privacy.** Default outputs and stderr contain no seeded absolute path (POSIX or Windows) and no raw path of external inputs or link targets | Seeded fixtures on all surfaces; `--absolute-root` tested separately | F | Does not ban ordinary words that resemble usernames |
 | TS-11 | **Structured results.** `json-v2` and probe JSON validate against a published schema, with one record per check including Not run and Unsupported | Valid and invalid schema fixtures; golden records | U, F, I (probe) | Legacy JSON keeps its upstream shape |
 
-**Explicit auxiliary input contract (TS-04)**
+**Configuration input contract (TS-04)**
 
-- **Separate from containment.** The scan tree is contained (TS-03). An auxiliary input is a single file the user names on the command line. It is never discovered through the scan tree, never followed from scanned content, and cannot include or reference other paths.
-- **Resolution.** The path is resolved once. If the named path is lexically inside the scan root, its resolved location must also be inside the root, otherwise it is rejected. Outside the root, links in the user's own directory tree are accepted, because they are part of the user's environment rather than scanned content.
-- **File type.** The final target must be a regular file. It is opened without following a final link where the platform allows, and the opened handle is checked to be the same regular file. FIFOs, devices, sockets and directories are never opened.
-- **Empty configuration.** The platform null device (`os.devnull`), as used by the upstream test suite, is recognised by path and treated as empty configuration without being opened. `--no-ignore` is added as the explicit way to request no ignore entries.
-- **Limits.** At most 1 MiB, 10,000 entries and 4,096 characters per line.
-- **Errors.** Exceeding a limit, an unreadable file or a non-regular target is a usage error (exit 2). A missing ignore file keeps upstream behaviour (no entries) and adds a stderr warning. Invalid encoding is replaced as upstream does, with a warning.
-- **Privacy.** Reports identify an auxiliary input as "external ignore file" with a content digest, never its path. Broad patterns (for example `*`) produce a warning and a suppression count.
-- **Fixtures.** Authorised regular file inside and outside the root; absent, unreadable, oversized and over-long-line files; explicit versus default precedence; relative and absolute paths; link at leaf and at ancestor, inside and outside the root; Windows junction; FIFO and device (not opened, no blocking); replacement between check and open; invalid encoding; broad suppression; `os.devnull`; `--no-ignore`.
+*Common rules (ignore file and CA file)*
+
+- **Implicit default.** `<root>/.pqcignore` is the only implicit configuration input, and it stays under scan-root containment (TS-03).
+- **Explicit inputs.** A file named with `--ignore-file` or `--ca-file` is an explicitly authorised auxiliary input with its own scope. It is never discovered through the scan tree, never followed from scanned content, and cannot include or reference other paths.
+- **Resolution.** The path is resolved once. A path lexically inside the root must also resolve inside the root, otherwise it is rejected. Outside the root, links in the user's own directory tree, including ancestor links, are accepted and the resolution is recorded.
+- **File type.** The final target must be a regular file. It is opened without following a final link where the platform allows, and the opened handle is checked to be that regular file. FIFOs, devices, sockets and directories are never opened.
+- **Privacy.** Reports record the input type and a content digest, never its path.
+
+*Ignore configuration only*
+
+- **Empty configuration.** The platform null device (`os.devnull`) is recognised by path and treated as empty without being opened. `--no-ignore` requests no ignore entries. `--no-ignore` together with `--ignore-file` is a usage error (exit 2).
+- **Limits.** At most 1 MiB, 10,000 entries and 4,096 characters per line. Exceeding a limit, an unreadable file or a non-regular target exits 2.
+- **Upstream compatibility.** A missing ignore file means no entries, as upstream does, with a stderr warning. Invalid encoding is replaced as upstream does, with a warning.
+- **Broad patterns.** Patterns such as `*` produce a warning and a suppression count.
+
+*CA file only*
+
+- **Errors.** A missing, empty, invalid, unreadable or non-regular `--ca-file` is a local input error (exit 2), detected before any network connection.
+- **No fallback.** There is no fallback to system trust.
+
+*Fixtures*
+
+- Implicit `.pqcignore`, including a link inside the root.
+- Explicit ignore file inside and outside the root.
+- Absent, unreadable, oversized and over-long-line files.
+- Explicit versus default precedence.
+- Relative and absolute paths.
+- Links at the leaf and at an ancestor, inside and outside the root.
+- Windows junction.
+- FIFO and device, which are not opened and do not block.
+- Replacement between check and open.
+- Invalid encoding and broad suppression.
+- `os.devnull`, `--no-ignore`, and the conflict between `--no-ignore` and `--ignore-file`.
+- CA file: missing, empty, invalid, link and non-regular cases, each exiting 2 with no network attempt.
 
 ## 16. Compatibility contract and intentional deviations
 
@@ -306,36 +332,49 @@ Upstream documents a hand-assembled ML-KEM and X25519 combiner as a last resort.
 | `not_run` | Offer not selected (for example, P-384 without `--also-p384`) |
 | `unsupported_local` | The local OpenSSL cannot offer the required group |
 | `transport_failure` | Name resolution, connection refused, unreachable or timeout before any TLS response |
-| `negotiation_refused` | The peer answered the ClientHello with a TLS alert indicating no acceptable group or parameters (handshake_failure or insufficient_security) |
+| `negotiation_refused` | Evidence that the peer rejected the tested offer (for example, a peer TLS alert in response to that offer's ClientHello with no local error or timeout). The cause is not inferred: an alert alone does not prove a group-specific reason. An alert that cannot be attributed to the peer's response to the tested offer is `indeterminate` |
 | `trust_failure` | The certificate chain did not verify against the configured trust |
 | `identity_failure` | The certificate does not match the reference identity (`--servername` if given, otherwise the host or IP address) |
 | `protocol_below_minimum` | Completed below TLS 1.2, or the hybrid offer completed below TLS 1.3 |
 | `authenticated` | Handshake completed, chain and identity verified; records TLS version and negotiated group |
 | `indeterminate` | Output missing, conflicting or unparseable |
 
-`trust_failure` and `identity_failure` count as **evidence that the server was reached**, even if the handshake did not finish.
+`trust_failure`, `identity_failure`, `negotiation_refused` and `protocol_below_minimum` count as **evidence that the server was reached**, even if the handshake did not finish. `indeterminate` is never counted as authenticated evidence and never as proof that the peer was unreachable.
 
 **Policies** (`--policy`, default `transitional`):
 
 | Policy | Satisfied when |
 | --- | --- |
 | `transitional` | Hybrid-only is `authenticated` with group `X25519MLKEM768` at TLS 1.3; classical-only is `authenticated` at TLS 1.2 or later; and the default offer is not `trust_failure`, `identity_failure` or `protocol_below_minimum` |
-| `strict` | Hybrid-only is `authenticated` with `X25519MLKEM768` at TLS 1.3; the default offer is `authenticated` **and negotiated a hybrid group**; and classical-only is `negotiation_refused`. A classical `transport_failure`, `indeterminate` or any other outcome does **not** prove refusal, so the policy is not satisfied |
+| `strict` | Hybrid-only is `authenticated` with `X25519MLKEM768` at TLS 1.3; the default offer is `authenticated` **and negotiated a hybrid group**; and classical-only is `negotiation_refused`. A classical `transport_failure`, `indeterminate` or any other outcome does **not** prove refusal, so the policy is not satisfied. Strict attests only to the offers tested, not to universal downgrade resistance |
 
-**Optional offer:** the P-384 result is recorded and shown but never changes the exit code, as upstream. Its `unsupported_local` is recorded, not an error.
+**Informational and optional results:** the P-384 result is recorded and shown but never changes the exit code, as upstream; its `unsupported_local` is recorded, not an error. Under `transitional`, a default-offer `transport_failure` or `indeterminate` result is reported as informational, never counts as authenticated evidence and does not override the policy result.
+
+**Reasons:** when the policy is not satisfied, the aggregate reason lists every failed required condition in a fixed order: hybrid offer, classical offer, default offer.
 
 **Exit code** (first matching rule):
 
 | Order | Exit | Condition |
 | --- | --- | --- |
 | 1 | **2** | Usage error; OpenSSL missing or older than 3.5; a required group (`X25519MLKEM768`, `X25519`, `P-256`) is `unsupported_local` |
-| 2 | **3** | No primary offer shows evidence of reaching the server: every primary outcome is `transport_failure` or `indeterminate` (optional P-384 is ignored, as upstream) |
+| 2 | **3** | No conclusive primary outcome establishes that the server was reached: every primary outcome is `transport_failure` or `indeterminate` (optional P-384 is ignored, as upstream). Exit 3 does not prove the server is unreachable; any separately established peer response is reported, and a reached server that fails the policy exits 1 |
 | 3 | **0** | The selected policy is satisfied |
 | 4 | **1** | Anything else: the server was reached but the policy is not satisfied, including any trust or identity failure on a primary offer |
 
-**Differences from upstream, all documented for CI consumers:** certificate chain and identity must verify; trust and identity failures on a primary offer are exit 1 even if a handshake did not complete; a trust or identity failure on the default offer now blocks; a missing required local group is exit 2 instead of a handshake failure; group and version come from the same process result with exact matching; classical success requires TLS 1.2 or later; the `strict` policy is new. **No compatibility option restores unverified success.**
+**Differences from upstream, all documented for CI consumers:**
 
-**Trust:** the system trust store by default. `--ca-file PATH` replaces the system store for that run with the named anchors (exclusive, so results are deterministic); it is an explicit auxiliary input under TS-04.
+- certificate chain and identity must verify;
+- trust and identity failures on a primary offer are exit 1 even if a handshake did not complete;
+- a trust failure, identity failure or below-minimum protocol on the default offer now blocks;
+- an explicit peer refusal on primary offers is exit 1 (upstream gave exit 3 when all three primary attempts failed);
+- a missing required local group is exit 2 instead of a handshake failure;
+- group and version come from the same process result with exact matching;
+- classical success requires TLS 1.2 or later;
+- the `strict` policy is new.
+
+**No compatibility option restores unverified success.**
+
+**Trust:** the system trust store by default. `--ca-file PATH` replaces the system store for that run with the named anchors (exclusive, so results are deterministic). It is an explicit auxiliary input under TS-04: errors exit 2 before any connection, with no fallback to system trust.
 
 **Output:** `--format text` (default, upstream-style lines plus a result line) or `--format json` (one record per offer plus the aggregate). Diagnostics go to stderr.
 
@@ -357,7 +396,7 @@ Links are not followed by default; `--follow-in-root-symlinks` follows only in-r
 | `text` | stdout | Upstream content plus one final `coverage:` summary line |
 | Diagnostics | stderr only | Warnings, deprecations, the `--absolute-root` disclosure warning and a one-line suppression and coverage summary when legacy JSON is selected; all sanitised (TS-01, TS-10) |
 
-Nothing other than the selected format is written to stdout. **Legacy JSON cannot carry the coverage ledger or suppression list**; this limitation is documented, and QALIS assessments use `json-v2`. `--absolute-root` restores the absolute path in `root` and Markdown for local consumers, with a stderr warning. **Exit codes reflect the threshold only** (section 11). **Affects:** U15, U17, D4.
+Nothing other than the selected format is written to stdout. **Legacy JSON cannot carry the coverage ledger or suppression list**; this limitation is documented, and QALIS assessments use `json-v2`. Combined reports never add fields to legacy JSON. `--absolute-root` restores the absolute path in `root` and Markdown for local consumers, with a stderr warning. **Scanner exit 0 or 1 reflects the threshold only; exit 2 is a usage or local input error** (section 11). **Affects:** U15, U16, U17, D4.
 
 ### DEV-05: header ignore marker
 
@@ -416,4 +455,4 @@ Lowercase hyphenated flags. Options restoring older behaviour start with `legacy
 
 ---
 
-*Status: Draft, final methodology candidate. Nothing in this document is implemented or verified. Prepared with AI assistance.*
+*Status: Methodology v1.0, accepted by maintainers. This acceptance is not implementation, verification, independent security review or release approval. Nothing in this document is implemented or verified. Prepared with AI assistance.*

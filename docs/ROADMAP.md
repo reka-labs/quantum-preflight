@@ -11,8 +11,8 @@ This is the planned sequence, not a release schedule. No executable capability i
 | 02 | Upstream acknowledgement, licence and governance | REKA Labs | Done; operational settings pending | `NOTICE.md`, `docs/GOVERNANCE.md` |
 | 03 | Pinned upstream audit and feature parity contract | haboque | **Done** | PR #1 merged (`c92f1d9`); Linux baseline reproduced: 49 tests on four Python versions |
 | 04 | Extraction of standalone engineering principles | haziqfaris | **Done** (approved) | Private record; public text written independently |
-| 05 | QALIS methodology and traceability | haziqfaris | **In review** (v0.4, final candidate) | PR #2: `docs/qalis/QALIS.md`, `TRACEABILITY.md`, `REVIEW-RESOLUTION.md` |
-| 05b | Engineering specification (Core), diagrams and implementation handoff | haziqfaris | **Next** | Plan: `docs/qalis/SPEC-PLAN.md`; handoff H-01 to H-08 |
+| 05 | QALIS methodology and traceability | haziqfaris | **Done** (v1.0 accepted on merge of PR #2) | `docs/qalis/QALIS.md`, `TRACEABILITY.md`, `REVIEW-RESOLUTION.md` |
+| 05b | Engineering specification (Core), diagrams and implementation handoff | haziqfaris | **Next** | Plan: `docs/qalis/SPEC-PLAN.md`; handoff H-01 to H-10 |
 | 06 | Core implementation: milestones M1 to M4 below | haboque | Planned | Starts after 05b is reviewed |
 | 07 | Advanced features: optional roles, challenge protocol, baseline mode, Assured intensity, automated SSH checks | Both | Planned | After Core is verified |
 | 08 | Portable instructions for hosts beyond the upstream routes | haboque | Planned | Dated host evidence |
@@ -36,12 +36,12 @@ M2 and M3 run in parallel only after M1 freezes the shared contract. An integrat
   - Build the 49-test assertion manifest (42 scanner, 7 package) and the golden corpus for 26 rules and 68 dependency signals.
   - Freeze the shared contract: result words, evidence record fields, provenance fields, redaction and privacy rules, and the `json-v2` and probe JSON schema versions (H-07).
 - **Differential oracle:**
-  - **Process:** same fixture tree, arguments, locale and encoding on every OS.
-  - **Legacy JSON is compared parsed:** ordered findings, every field, stats, severity counts, snippets and advice, plus exit codes.
-  - **Text and Markdown are compared as snapshots.**
-  - **Permitted normalisation:** only the absolute root value (and the Markdown root line) and line endings.
-  - **Any other difference fails,** including ordering, counts, snippets, advice, rule IDs or exit codes.
-  - **Raw artefacts are kept** where they contain no secrets.
+  - **What is compared.** The unchanged imported package against the untouched pinned upstream oracle, on the same OS and Python version, with the same fixture tree, arguments, locale and encoding.
+  - **Permitted normalisation.** Only the absolute root value (in JSON `root` and in the Markdown root line, never the files-scanned count or any other value on that line) and line endings.
+  - **What must match.** All other values, ordering and exit codes.
+  - **Cross-platform differences.** Differences between operating systems in upstream's own output (for example, case handling in ignore patterns, or filesystem capabilities) are recorded explicitly. They are not normalised away, and they are not required to disappear before adaptations.
+  - **Corpus.** A common portable corpus runs on every declared job. Platform-specific cases are compared only against the oracle from the same platform.
+  - **Raw artefacts.** Kept where they contain no secrets.
 - **Exit:**
   - All 49 upstream tests pass unmodified on every declared OS and runtime.
   - The differential comparison passes.
@@ -60,7 +60,7 @@ M2 and M3 run in parallel only after M1 freezes the shared contract. An integrat
   - Comment syntax per file class (H-06).
   - Scanner oracles from H-01.
 - **Exit:**
-  - Instrumented containment shows zero outside reads; auxiliary inputs are bounded and fixture-tested.
+  - Instrumented containment shows zero reads outside the root, other than the exact authorised auxiliary input; auxiliary inputs are bounded and fixture-tested.
   - Canaries are absent on every output surface.
   - The coverage ledger reconciles, and Partial is never reported as complete.
   - Legacy JSON golden tests pass, including exact keys and stats, with clean stdout while warnings go to stderr.
@@ -79,7 +79,7 @@ M2 and M3 run in parallel only after M1 freezes the shared contract. An integrat
   - Pinned OpenSSL 3.5 or later in CI.
   - Throwaway CA and certificates.
   - Loopback servers only.
-  - Exclusive `--ca-file` as an auxiliary input.
+  - Exclusive `--ca-file` as an auxiliary input under TS-04 and TS-10: errors exit 2 before any connection, no fallback to system trust.
   - Probe oracles from H-02.
 - **Exit:**
   - The full truth table passes for both policies.
@@ -90,11 +90,11 @@ M2 and M3 run in parallel only after M1 freezes the shared contract. An integrat
   - A missing required local group exits 2.
   - No `authenticated` or policy Pass without verified chain and identity.
   - macOS and Windows real-TLS status recorded as pending.
-- **Blocker:** any unauthenticated or indeterminate Pass.
+- **Blocker:** any unauthenticated check reported as Pass, or any policy Pass that relies on an indeterminate required result.
 
 ### Integration gate (after M2 and M3)
 
-Both tools emit records under the same frozen contract. A combined report renders coverage, suppressions and probe results consistently in every format. Privacy and redaction tests pass on the combined output.
+Both tools emit records under the same frozen contract. A combined rich report (`json-v2`, Markdown) renders the coverage ledger, suppressions and probe results consistently. Legacy JSON remains the exact five-key scanner envelope, with its bounded diagnostics on stderr. Privacy and redaction tests pass on the combined output.
 
 ### M4: References, skill and sample apps
 
@@ -109,8 +109,8 @@ Both tools emit records under the same frozen contract. A combined report render
   - Guidance checklists (H-04).
   - Golden `QUANTUM_SAFE.md`.
 - **Exit:**
-  - Every parity row has its required evidence type actually produced, with review labelled as review.
-  - A dated Claude Code smoke test is recorded.
+  - All unconditional evidence and every required platform job passes. Conditional platform evidence may remain pending only for a documented unsupported or unclaimed platform, and no parity or support claim is made for it. Review evidence is labelled as review, never as runtime success.
+  - A dated Claude Code smoke test is recorded (mandatory).
   - Refusal tests pass for human-only and never actions.
   - Sample-app rollback is tested on disposable data.
   - No recommendation is presented without a current registry entry.

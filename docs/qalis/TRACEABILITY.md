@@ -1,12 +1,12 @@
 # QALIS traceability: upstream requirements and gaps
 
-**Version 0.3 · Status: Draft.** Every row is *planned* unless marked otherwise. Nothing here is implemented or verified.
+**Version 1.0 · Status: accepted with the methodology; every row remains planned.** Every row is *planned* unless marked otherwise. Nothing here is implemented or verified.
 
 Components: **SK** skill instructions · **SC** scanner · **TL** TLS probe · **RF** references and policy registry · **RP** reports · **PK** packaging · **CI** continuous integration. Evidence types: **U** unit · **F** fixture or regression · **I** local integration · **P** platform smoke · **H** human review · **Q** independent qualified security review. Sections refer to [QALIS.md](QALIS.md). Detailed test IDs will be assigned in the engineering specification.
 
 Release also requires evidence type **Q** across the tools and deviations (QALIS §17).
 
-**Tier and evidence state:** *Core required* means Phase 06 must produce the listed evidence before any parity claim for that row. *Platform evidence conditional* means offline evidence is required in Core and host or platform execution is recorded where available, with any missing platform shown as pending, never as passed. *Review evidence* means the required evidence is human review (H) of guidance, labelled as review, not execution. **DEV** marks an intentional semantic change; **fix** marks a defect correction that keeps the intended interface. Detailed oracles for these rows are handed to the engineering specification (REVIEW-RESOLUTION.md, Part 3).
+**Tier and evidence state:** *Core required* means Phase 06 must produce the listed evidence before any parity claim for that row. *Platform evidence conditional* means offline evidence is required in Core and host or platform execution is recorded where available. A missing platform may stay pending only if it is documented as unsupported or unclaimed, and no parity or support claim is made for it; it is never shown as passed. The Claude Code smoke test is mandatory, not conditional. *Review evidence* means the required evidence is human review (H) of guidance, labelled as review, not execution. **DEV** marks an intentional semantic change; **fix** marks a defect correction that keeps the intended interface. Detailed oracles for these rows are handed to the engineering specification (REVIEW-RESOLUTION.md, Part 3).
 
 ## Upstream parity (U01 to U46)
 
@@ -20,14 +20,14 @@ Release also requires evidence type **Q** across the tools and deviations (QALIS
 | U06 | File classification | SC | §5 | Parameterised fixture for every extension, name and class; env templates vs env files | F | none | Core required |
 | U07 | Scope switches | SC | §5 | All eight combinations of the three switches; test-name patterns; docs | F | none | Core required |
 | U08 | Skip rules, hidden-directory allowlist, self-exclusion | SC | §15A TS-03, TS-05 | All six allowlisted directories; generated documents; lockfiles; size boundary; skips in ledger | F | DEV-03; DEV-05 | Core required |
-| U09 | Ignore file, prefixes, globs, path:line, comments, file marker | SC | §15A TS-04, TS-06 | Exact path, prefix, glob, line, comment, custom ignore path, header-marker migration | F | DEV-03 (in-root); DEV-05; TS-04 auxiliary input | Core required |
+| U09 | Ignore file, prefixes, globs, path:line, comments, file marker | SC | §15A TS-04, TS-06 | Exact path, prefix, glob, line, comment, custom ignore path, header-marker migration | F | DEV-03 (in-root); DEV-05; DEV (input contract): TS-04 limits and invalid-input exits | Core required |
 | U10 | All 26 rules | SC | §5 | Golden differential corpus at pinned upstream: every rule variant, severity and escalation | F | none | Core required |
 | U11 | 68 dependency signals in 8 ecosystems | SC | §5 | Fixture entry for every one of the 68 signals with expected severity and advice | F | none | Core required |
 | U12 | Prefilter, negation, context, escalation, suppression, precedence | SC | §5 | Hint parity plus context, MD5/SHA-1 escalation, legacy TLS negation, PQ and cipher suppression, supersedes | F | none | Core required |
 | U13 | Env presence without values; key and keystore metadata | SC, RP | §15A TS-01, TS-02 | env-file, private-key-file, keystore-file, key-material IDs; ssh-dss escalation; header read reported | F | DEV-03; fix: TS-01, TS-02 | Core required |
 | U14 | Redaction and snippet bounds | SC, RP | §15A TS-01 | Canaries absent in all formats and stderr; safe context retained | F | fix: TS-01 | Core required |
 | U15 | Formats, --max-per-rule (default 40), --version, --help | SC, RP | §16 DEV-04 | Full JSON vs truncated text and Markdown; default 40; positive-integer validation; invalid paths | F | DEV-04 (format contract); DEV-05 (stderr notes) | Core required |
-| U16 | --fail-on thresholds and exits 0/1/2 | SC, CI | §11 | Every threshold including never and info-only; default; recorded before run | F | none | Core required |
+| U16 | --fail-on thresholds and exits 0/1/2 | SC, CI | §11 | Every threshold including never and info-only; default; recorded before run | F | DEV (input contract): local input errors exit 2 (TS-04) | Core required |
 | U17 | Stable ordering and legacy report fields | SC, RP | §16 DEV-04 | Golden: five keys, stats, counts, field names and types, sort order | F | DEV-04 (root) | Core required |
 | U18 | Manual contextual review | SK | §6 | Fixture review: implicit session, auth and TLS use, stored artefacts, external boundaries; inferred and user-reported labelled | F, H | none | Core required |
 | U19 | Prioritisation and dispositions | SK, RP | §6 | Scenario assertions for every tier and disposition, including external | F | none | Core required |
@@ -56,7 +56,7 @@ Release also requires evidence type **Q** across the tools and deviations (QALIS
 | U42 | Non-negotiables | SK, SC, TL | §8, §15 | Refusal tests for every human-only and never action | U, F | DEV-01 | Core required |
 | U43 | Package structure tests | PK, CI | §17 | Every upstream assertion adapted: frontmatter, size, references, executable scripts, version alignment | F | none | Core required |
 | U44 | 49 baseline tests | CI, SC, PK | §17 | Pinned assertion manifest (42 scanner, 7 package); intentional adaptations documented | F | DEV-02 to DEV-05 adaptations (owners SC, PK) | Core required |
-| U45 | Cross-platform CI with shell syntax and ShellCheck | CI | §17 | Linux, macOS, Windows passing; shell checks or justified replacement; no skipped required job | F, P | none | Core required; platform evidence conditional |
+| U45 | Cross-platform CI with shell syntax and ShellCheck | CI | §17 | Linux, macOS, Windows passing; shell checks or justified replacement; no skipped required job | F, P | none | Core required: declared scanner and package CI jobs and shell checks on Linux, macOS and Windows are mandatory; real TLS on macOS and Windows is separate, pending Advanced work |
 | U46 | NSA curve-ranking guidance | RF, SK | §6, §13 | Within-tier ranking scenario; NSA scope recorded; not presented as quantum resistance or an obsolete NIST deadline | F, H | none | Core required |
 
 ## Audit gaps (G01 to G16)
@@ -97,7 +97,7 @@ Release also requires evidence type **Q** across the tools and deviations (QALIS
 - Gaps mapped: 16 of 16 (G08 deferred to Future; G16 Advanced).
 - Findings mapped: 6 of 6.
 - Deviations DEV-01 to DEV-05 and fixes appear on every affected row, labelled DEV or fix.
-- Handoff requirements H-01 to H-08 list the detailed oracles for these rows.
+- Handoff requirements H-01 to H-10 list the detailed oracles for these rows.
 - Review findings R01 to R24 and S01 to S17: see [REVIEW-RESOLUTION.md](REVIEW-RESOLUTION.md).
 
 Prepared with AI assistance.

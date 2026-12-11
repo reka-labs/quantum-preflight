@@ -4,7 +4,7 @@
 
 ## Principles for the specification
 
-- Built on the accepted upstream audit, the parity contract (U01 to U46), QALIS v0.4 and the review resolution record (R01 to R24, S01 to S17), including the Phase 05b handoff requirements H-01 to H-08.
+- Built on the accepted upstream audit, the parity contract (U01 to U46), QALIS v1.0 and the review resolution record (R01 to R24, S01 to S17, T01 to T06), including the Phase 05b handoff requirements H-01 to H-10.
 - Every requirement has an ID, a source (parity row, gap, finding or QALIS principle), a measurable acceptance test and a status word.
 - No requirement is written that the implementation phase cannot test.
 - Small enough to read: the core specification stays under about 40 pages, with detail in appendices.
