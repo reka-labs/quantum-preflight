@@ -17,9 +17,13 @@ establish that a tool really ran, that a reviewer is competent, that an
 artefact is authentic, that no secret exists anywhere, or that a real TLS
 deployment is correct.
 
+It also validates structure against the frozen JSON Schemas with a small standard-library
+validator (structural_errors) that implements exactly the keywords those schemas use, so
+the skill can refuse a structurally invalid report without any third-party package (R09).
+
 Usage:
-  qp_contract.py FILE...             check documents (kind from content)
-  qp_contract.py --schemas DIR FILE  also run JSON Schema (development only; needs jsonschema)
+  qp_contract.py FILE...             check structure and semantics (kind from content)
+  qp_contract.py --schemas DIR FILE  also run the jsonschema package (development only)
   qp_contract.py --truth-table       print the B5 truth table as CSV
 
 Prepared with AI assistance.
@@ -204,7 +208,26 @@ def check_v2(doc, rep, canaries=()):
         elif not (run.get("provenance") or {}).get("content_digest"):
             rep.err("SR-V2", "finding %s is observed but run %s has no content digest; "
                     "use source unknown or inferred" % (f["id"], run["run_id"]))
-    # SR-V3 Pass records, SR-V4 independence.
+    # SR-V3 Pass records, SR-V4 independence. A record bound to a tool run must agree with
+    # that run's own result, and a tool run has at most one record (R10).
+    per_run = {}
+    for r in records:
+        if r.get("run_id") in byrun:
+            per_run.setdefault(r["run_id"], []).append(r["record_id"])
+            run = byrun[r["run_id"]]
+            want = {"scanner": "scan", "probe": "probe"}[run["kind"]]
+            if r["kind"] != want:
+                rep.err("SR-V3", "record %s kind %s does not match run kind %s" % (r["record_id"], r["kind"], run["kind"]))
+            elif run["kind"] == "probe":
+                expected = probe_record_result(run["probe_result"])
+                if r["result"] != expected:
+                    rep.err("SR-V3", "record %s says %s but probe run %s gives %s" % (r["record_id"], r["result"],
+                                                                                    run["run_id"], expected))
+            elif r["result"] == "Pass" and doc["coverage"]["status"] != "complete":
+                rep.err("SR-V3", "record %s says Pass but scanner coverage is %s" % (r["record_id"], doc["coverage"]["status"]))
+    for rid, recs in per_run.items():
+        if len(recs) > 1:
+            rep.err("SR-V3", "run %s has more than one record (%s); tool results cannot be restated" % (rid, ", ".join(recs)))
     for r in records:
         if r.get("run_id") and r["run_id"] not in byrun:
             rep.err("SR-V3", "record %s names unknown run" % r["record_id"])
@@ -266,6 +289,15 @@ def check_v2(doc, rep, canaries=()):
         if key in used_targets:
             rep.err("SR-V8", "approvals %s and %s both claim %s %s" % (used_targets[key], a["id"], *key))
         used_targets[key] = a["id"]
+        # The approval's class must match what it was used for (R10).
+        fits = {"probe": ub["kind"] == "run" and target.get("kind") == "probe",
+                "change_set": ub["kind"] == "change",
+                "command": ub["kind"] == "record" and target.get("kind") in ("test", "rollback", "verification", "other")
+                and not target.get("run_id"),
+                "publish": ub["kind"] == "record" and target.get("kind") in ("review", "other") and not target.get("run_id"),
+                "scratch": ub["kind"] == "record" and not target.get("run_id")}[a["class"]]
+        if not fits:
+            rep.err("SR-V8", "approval %s (%s) cannot be used by %s %s" % (a["id"], a["class"], ub["kind"], ub["id"]))
     links = []
     for r in runs:
         if r.get("approval_id"):
@@ -362,6 +394,14 @@ def check_v2(doc, rep, canaries=()):
 
 # ---------------------------------------------------------- registry checks
 
+def probe_record_result(pr):
+    """The record result a completed probe document supports (shared by the report
+    assembler and SR-V3): Pass only when the selected policy is satisfied."""
+    if pr.get("status") != "completed":
+        return "Not run"
+    return {0: "Pass", 1: "Fail", 3: "Partial"}.get(pr["aggregate"]["exit_code"], "Not run")
+
+
 def check_registry(doc, rep):
     for d in _dup([e["id"] for e in doc["entries"]]):
         rep.err("SR-P1", "duplicate entry id %s" % d)
@@ -371,6 +411,176 @@ def check_registry(doc, rep):
         s = e.get("section", "").strip()
         if not s or (s.lower().startswith("not applicable") and len(s) <= len("not applicable:")):
             rep.err("SR-P3", "entry %s needs a section or a not-applicable reason" % e["id"])
+
+
+# --------------------------------------------------- stdlib structural check
+
+SCHEMA_NAMES = ("legacy-json", "json-v2", "tls-probe", "policy-registry")
+BUNDLED_SCHEMAS = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "references", "schemas")
+_SUPPORTED = {"type", "properties", "const", "required", "enum", "if", "then", "else", "additionalProperties",
+              "description", "items", "minimum", "maximum", "allOf", "anyOf", "not", "format", "maxLength",
+              "minLength", "minItems", "maxItems", "pattern", "prefixItems", "contains", "minContains",
+              "maxContains", "$ref", "$schema", "$id", "title"}
+_RFC3339 = re.compile(r"^\d{4}-\d{2}-\d{2}[Tt]\d{2}:\d{2}:\d{2}(\.\d+)?([Zz]|[+-]\d{2}:\d{2})$")
+
+
+def _same(a, b):
+    """JSON equality: booleans are not numbers, and 1 equals 1.0."""
+    if isinstance(a, bool) or isinstance(b, bool):
+        return isinstance(a, bool) and isinstance(b, bool) and a == b
+    if isinstance(a, (int, float)) and isinstance(b, (int, float)):
+        return a == b
+    if isinstance(a, list) and isinstance(b, list):
+        return len(a) == len(b) and all(_same(x, y) for x, y in zip(a, b))
+    if isinstance(a, dict) and isinstance(b, dict):
+        return a.keys() == b.keys() and all(_same(a[k], b[k]) for k in a)
+    return type(a) is type(b) and a == b
+
+
+def _is_type(v, t):
+    return {"null": v is None, "boolean": isinstance(v, bool), "object": isinstance(v, dict),
+            "array": isinstance(v, list), "string": isinstance(v, str),
+            "integer": isinstance(v, int) and not isinstance(v, bool) or (isinstance(v, float) and v.is_integer()),
+            "number": isinstance(v, (int, float)) and not isinstance(v, bool)}[t]
+
+
+def _format_ok(fmt, v):
+    if not isinstance(v, str):
+        return True
+    if fmt == "date-time":
+        if not _RFC3339.match(v):
+            return False
+        try:
+            datetime.datetime.fromisoformat(v.replace("Z", "+00:00").replace("z", "+00:00").replace("t", "T"))
+        except ValueError:
+            return False
+        return True
+    if fmt == "date":
+        try:
+            return bool(re.match(r"^\d{4}-\d{2}-\d{2}$", v)) and bool(datetime.date.fromisoformat(v))
+        except ValueError:
+            return False
+    if fmt == "uri":
+        return bool(re.match(r"^[A-Za-z][A-Za-z0-9+.-]*:[^\s]+$", v))
+    return True
+
+
+class _Validator:
+    def __init__(self, schemas):
+        self.schemas = schemas
+
+    def errors(self, inst, sch, path="", out=None, limit=50):
+        out = [] if out is None else out
+        self._v(inst, sch, path, out, limit)
+        return out
+
+    def ok(self, inst, sch):
+        return not self._v(inst, sch, "", [], 1)
+
+    def _v(self, inst, sch, path, out, limit):
+        if len(out) >= limit:
+            return out
+        if sch is True or sch == {}:
+            return out
+        if sch is False:
+            out.append("%s: not allowed" % (path or "/"))
+            return out
+        unknown = set(sch) - _SUPPORTED
+        if unknown:
+            raise ValueError("unsupported schema keywords %s" % sorted(unknown))
+        add = out.append
+        if "$ref" in sch:
+            name = sch["$ref"].split("/")[-1].replace(".schema.json", "")
+            self._v(inst, self.schemas[name], path, out, limit)
+        if "type" in sch:
+            types = sch["type"] if isinstance(sch["type"], list) else [sch["type"]]
+            if not any(_is_type(inst, t) for t in types):
+                add("%s: expected %s" % (path or "/", "/".join(types)))
+                return out
+        if "const" in sch and not _same(inst, sch["const"]):
+            add("%s: must be %s" % (path or "/", json.dumps(sch["const"])))
+        if "enum" in sch and not any(_same(inst, e) for e in sch["enum"]):
+            add("%s: not one of the allowed values" % (path or "/"))
+        if "format" in sch and not _format_ok(sch["format"], inst):
+            add("%s: not a valid %s" % (path or "/", sch["format"]))
+        if isinstance(inst, str):
+            if "minLength" in sch and len(inst) < sch["minLength"]:
+                add("%s: shorter than %d" % (path or "/", sch["minLength"]))
+            if "maxLength" in sch and len(inst) > sch["maxLength"]:
+                add("%s: longer than %d" % (path or "/", sch["maxLength"]))
+            if "pattern" in sch and not re.search(sch["pattern"], inst):
+                add("%s: does not match the required pattern" % (path or "/"))
+        if _is_type(inst, "number"):
+            if "minimum" in sch and inst < sch["minimum"]:
+                add("%s: below %s" % (path or "/", sch["minimum"]))
+            if "maximum" in sch and inst > sch["maximum"]:
+                add("%s: above %s" % (path or "/", sch["maximum"]))
+        if isinstance(inst, dict):
+            for k in sch.get("required", []):
+                if k not in inst:
+                    add("%s: missing required %s" % (path or "/", k))
+            props = sch.get("properties", {})
+            for k, v in inst.items():
+                if k in props:
+                    self._v(v, props[k], "%s/%s" % (path, k), out, limit)
+                elif "additionalProperties" in sch:
+                    ap = sch["additionalProperties"]
+                    if ap is False:
+                        add("%s: unexpected property %s" % (path or "/", k))
+                    else:
+                        self._v(v, ap, "%s/%s" % (path, k), out, limit)
+        if isinstance(inst, list):
+            if "minItems" in sch and len(inst) < sch["minItems"]:
+                add("%s: fewer than %d items" % (path or "/", sch["minItems"]))
+            if "maxItems" in sch and len(inst) > sch["maxItems"]:
+                add("%s: more than %d items" % (path or "/", sch["maxItems"]))
+            prefix = sch.get("prefixItems", [])
+            for i, item in enumerate(inst):
+                if i < len(prefix):
+                    self._v(item, prefix[i], "%s/%d" % (path, i), out, limit)
+                elif "items" in sch:
+                    self._v(item, sch["items"], "%s/%d" % (path, i), out, limit)
+            if "contains" in sch:
+                n = sum(1 for item in inst if self.ok(item, sch["contains"]))
+                lo, hi = sch.get("minContains", 1), sch.get("maxContains")
+                if n < lo or (hi is not None and n > hi):
+                    add("%s: contains %d matching items (allowed %s to %s)" % (path or "/", n, lo, hi if hi is not None else "any"))
+        for sub in sch.get("allOf", []):
+            self._v(inst, sub, path, out, limit)
+        if "anyOf" in sch and not any(self.ok(inst, sub) for sub in sch["anyOf"]):
+            add("%s: matches none of the allowed forms" % (path or "/"))
+        if "not" in sch and self.ok(inst, sch["not"]):
+            add("%s: matches a forbidden form" % (path or "/"))
+        if "if" in sch:
+            if self.ok(inst, sch["if"]):
+                if "then" in sch:
+                    self._v(inst, sch["then"], path, out, limit)
+            elif "else" in sch:
+                self._v(inst, sch["else"], path, out, limit)
+        return out
+
+
+def load_schemas(schema_dir=None):
+    d = schema_dir or BUNDLED_SCHEMAS
+    return {n: load_json(os.path.join(d, n + ".schema.json")) for n in SCHEMA_NAMES}
+
+
+def structural_errors(doc, kind=None, schemas=None):
+    """Structural validation against the frozen schemas, standard library only (R09).
+    Returns a list of "SCHEMA <path>: <problem>" strings; empty when the document is valid."""
+    kind = kind or kind_of(doc)
+    if kind is None:
+        return ["SCHEMA /: unrecognised document"]
+    schemas = schemas or load_schemas()
+    return ["SCHEMA " + e for e in _Validator(schemas).errors(doc, schemas[kind])]
+
+
+def full_check(doc, kind=None, canaries=()):
+    """Structure first; semantic rules only on a structurally valid document."""
+    errs = structural_errors(doc, kind)
+    if errs:
+        return kind or kind_of(doc), errs
+    return check(doc, canaries)
 
 
 # ------------------------------------------------------------------- driver
@@ -469,6 +679,7 @@ def main(argv):
     for path in argv:
         doc = load_json(path)
         kind, errs = check(doc)
+        errs = (structural_errors(doc, kind) if kind else []) + errs
         if schema_dir and kind:
             errs = schema_errors(schema_dir, doc, kind) + errs
         print("%s %s %s" % ("FAIL" if errs else "OK  ", kind, path))

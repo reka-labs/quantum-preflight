@@ -111,7 +111,7 @@ jobs:
         run: python tools/check_contract_examples.py
       - name: Contract tests (both layers)
         working-directory: qp_tests
-        run: python -m unittest test_m1_contract test_m4_registry -v
+        run: python -m unittest test_m1_contract test_m4_registry test_ig_remediation -v
 
   offline:
     # AT-NFR-07: bundled local tools and fixtures run with networking disabled.

@@ -71,6 +71,7 @@ def probe_run(doc, approval_id):
 def probe_record(doc, session):
     code = doc["aggregate"]["exit_code"]
     result, reason = PROBE_RESULT.get(code, ("Not run", "probe did not complete"))
+    assert result == qp_contract.probe_record_result(doc)
     rec = {"record_id": "rec-" + doc["run"]["run_id"], "kind": "probe",
            "check": "TLS policy {} on {}:{}".format(doc["policy"], doc["target"]["host"], doc["target"]["port"]),
            "run_id": doc["run"]["run_id"], "time": doc["run"]["time"], "level": "E1", "proves": "environment",
@@ -138,6 +139,12 @@ def assemble(meta, scan=None, probes=(), registry=None, as_of=None, warnings=Non
     else:
         coverage = {"status": "not_examined", "counts": {k: 0 for k in qp_contract.CLASSES}, "changed_during_scan": False}
         findings, suppressions = [], []
+    for r in meta.get("records", []):
+        # Tool-derived evidence comes only from tool documents: metadata cannot add, restate
+        # or override a scan or probe result (R10).
+        if r.get("kind") in ("scan", "probe") or r.get("run_id"):
+            raise ValueError("record {} restates tool evidence; scan and probe records come only from the "
+                             "scanner and probe documents".format(r.get("record_id")))
     approvals_for = meta.get("probe_approvals", {})
     for doc in probes:
         if doc.get("status") != "completed":
@@ -288,14 +295,26 @@ def main(argv=None):
             return 1 if stale else 0
         if args.cmd == "assemble":
             registry = _load(args.registry) if args.registry else None
-            report = assemble(_load(args.meta), _load(args.scan) if args.scan else None,
-                              [_load(x) for x in args.probe], registry, as_of, warnings)
+            scan = _load(args.scan) if args.scan else None
+            probes = [_load(x) for x in args.probe]
+            # Inputs are validated (structure, then semantics) before they are combined (R09).
+            inputs = ([("--scan", scan, "json-v2")] if scan is not None else []) + \
+                     [("--probe", d, "tls-probe") for d in probes]
+            bad = []
+            for name, d, kind in inputs:
+                bad += ["{} input: {}".format(name, e) for e in qp_contract.full_check(d, kind)[1]]
+            if bad:
+                for e in bad:
+                    sys.stderr.write("invalid: {}\n".format(qp_contract_clean(e)))
+                return 1
+            report = assemble(_load(args.meta), scan, probes, registry, as_of, warnings)
         else:
             report = _load(args.report)
-    except (OSError, ValueError, KeyError) as exc:
+    except (OSError, ValueError, KeyError, TypeError) as exc:
         sys.stderr.write("error: {}\n".format(qp_contract_clean(str(exc))))
         return 2 if isinstance(exc, OSError) else 1
-    kind, errors = qp_contract.check(report)
+    kind, errors = qp_contract.full_check(report, "json-v2" if isinstance(report, dict) and report.get(
+        "schema_version") == "2.0" else None)
     if kind != "json-v2" or report.get("profile") != "assessment" or errors:
         for e in errors or ["not an assessment report"]:
             sys.stderr.write("invalid: {}\n".format(qp_contract_clean(e)))
@@ -304,8 +323,16 @@ def main(argv=None):
         sys.stderr.write("warning: {}\n".format(qp_contract_clean(w)))
     text = json.dumps(report, indent=2) + "\n" if args.cmd == "assemble" else render(report)
     if args.cmd == "assemble" and args.out:
-        with open(args.out, "w", encoding="utf-8") as fh:
-            fh.write(text)
+        # Written to a temporary file and moved into place only after every check passed,
+        # so an invalid run never creates or replaces the output (R09).
+        tmp = "{}.tmp-{}".format(args.out, os.getpid())
+        try:
+            with open(tmp, "w", encoding="utf-8") as fh:
+                fh.write(text)
+            os.replace(tmp, args.out)
+        finally:
+            if os.path.exists(tmp):
+                os.remove(tmp)
     else:
         sys.stdout.write(text)
     return 0
