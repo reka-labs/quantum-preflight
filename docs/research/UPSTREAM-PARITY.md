@@ -6,14 +6,14 @@ Paths abbreviated: S = skills/quantum-safe; R = S/references; P = S/scripts. Evi
 
 | ID | Upstream evidence | Capability to retain | Acceptance requirement |
 | --- | --- | --- | --- |
-| U01 | README, .claude-plugin manifests | Marketplace/plugin installation, metadata and version | Install from approved release in supported Claude Code; verify correct skill loads; validate manifests |
-| U02 | README, S/SKILL.md | Manual personal/project skill install, Claude app import, generic Agent Skills | Package and validate each supported path; document unavailable hosts |
+| U01 | README, .claude-plugin manifests | Marketplace/plugin installation, metadata and version | Install from approved release in the supported native coding host; verify correct skill loads; validate manifests |
+| U02 | README, S/SKILL.md | Manual personal/project skill install, native app skill import, generic Agent Skills | Package and validate each supported path; document unavailable hosts |
 | U03 | SKILL frontmatter | Trigger for existing/new projects, PQC, inventory, CNSA, agility | Test representative prompts and non-trigger cases; no implicit write permission |
 | U04 | SKILL preflight | Determine mode/stack/runtime/config, clean tree, baseline tests | New/existing/ambiguous, dirty tree and no-tests fixtures |
 | U05 | P/pqc_scan.py | Python 3.9+ stdlib-only read-only scanner; default path current directory | Offline fixture tests with no file changes; supported runtime matrix |
 | U06 | Scanner classify/iter_files | Broad source, config, manifest, key/env recognition | Fixture matrix for every supported class; explicit excluded coverage |
 | U07 | Scanner scope | Default test/vendor/docs skip; --include-tests, --include-vendor, --include-docs | Assert each switch independently and combined |
-| U08 | Scanner skip rules | Hidden/build/dependency dirs, lockfiles, binaries, size cap, generated docs, live env exclusions | Preserve default exclusions where safe; report reasons and unknown scope |
+| U08 | Scanner skip rules | Hidden/build/dependency dirs, lockfiles, binaries, size cap, generated docs, live env exclusions; hidden-directory allowlist: .github, .gitlab, .circleci, .devcontainer, .ssh, .config; self-exclusion of CLAUDE.md, AGENTS.md and QUANTUM_SAFE.md | Preserve default exclusions where safe; test each allowlisted directory and self-excluded document; report reasons and unknown scope |
 | U09 | Scanner ignore | .pqcignore, --ignore-file, glob/path/prefix/path:line, comments, file marker | Match existing legitimate ignore semantics; audited suppression options |
 | U10 | Scanner RULES | All 26 rule IDs and corresponding signals (catalogue below) | Positive/negative fixtures for every ID; document intentional safety corrections |
 | U11 | Scanner manifest | npm, Python, Go, Rust, Java, Ruby, PHP, .NET dependency candidates | Retain all original package signals, with version/context caveats; manifest fixtures |
@@ -49,8 +49,9 @@ Paths abbreviated: S = skills/quantum-safe; R = S/references; P = S/scripts. Evi
 | U41 | R/infrastructure.md | Proxies/web servers, Kubernetes/service mesh, cloud/CDN/LB/KMS, DB/queues/VPN | Boundary-specific checklist, ownership and evidence; no unauthorised infrastructure changes |
 | U42 | SKILL non-negotiables | No custom primitives, live secret access, unapproved writes/deploys; reversible changes, blocked TODOs | Permission/approval tests, secret-safe report, rollback, no fabricated support |
 | U43 | tests/test_skill_package.py | Frontmatter, naming/size, references, executable scripts, plugin manifest version | Adapt upstream structural tests to new package without dropping assertions |
-| U44 | tests/test_pqc_scan.py | Shared multilingual fixture, true/false positives, scopes, redaction, CLI, hints parity, regression tests | Execute and preserve upstream tests; document adaptations, add regression coverage |
+| U44 | tests/test_pqc_scan.py, tests/test_skill_package.py | Fixed upstream baseline: 49 tests (42 scanner tests, 7 package tests); multilingual fixture, true/false positives, scopes, redaction, CLI, hints parity, regression and package checks | Preserve all 49 baseline tests; record reported Linux passes and reproduce outstanding environments; document adaptations and add regression coverage |
 | U45 | .github/workflows/test.yml | Cross-platform Python CI, shell syntax and ShellCheck | Reproduce supported runtime matrix, pin/review dependencies and publish results |
+| U46 | S/SKILL.md, current-context paragraph | NSA PP-26-4956 curve-ranking guidance: rank 256-bit-curve uses (X25519, P-256, Ed25519, secp256k1) above P-384 uses in the applicable advisory context; the advisory flags curves other than P-384/P-521 for ECDH, ECDSA and EdDSA | Verify advisory scope against primary source, record version and applicability, test relative prioritisation in applicable scenarios, and avoid claiming that larger classical curves are quantum-resistant |
 
 ## Rule inventory (U10)
 
@@ -74,4 +75,6 @@ Scanner output is candidate inventory, not a CBOM or proof of readiness. Additio
 
 ## Release evidence
 
-Every U-ID requires an implementation location, test ID, result, runtime and revision. Status vocabulary: planned, implemented-unverified, verified, blocked, intentionally-adjusted (reason and approval). All rows currently planned. Runtime parity is not proven until original tests are reproduced and the enhanced implementation passes equivalent checks. Original documentation and illustrations are not required to be copied verbatim; retain their functional instruction coverage and provenance.
+Every U-ID requires an implementation location, test ID, result, runtime and revision. Status vocabulary: planned, implemented-unverified, verified, blocked, intentionally-adjusted (reason and approval). All rows currently planned. The maintainer's [11 December 2026 reproduction](UPSTREAM-AUDIT.md#reproduction-addendum-11-december-2026) records all 49 baseline tests passing on four Linux Python versions. Runtime parity is not proven until remaining applicable environments are reproduced and the enhanced implementation passes equivalent checks. Original documentation and illustrations are not required to be copied verbatim; retain their functional instruction coverage and provenance.
+
+Prepared with AI assistance.
