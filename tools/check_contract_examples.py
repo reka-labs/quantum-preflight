@@ -23,7 +23,7 @@ EX = os.path.join(SCHEMAS, "examples")
 
 
 def classify(path):
-    doc = json.load(open(path))
+    doc = json.load(open(path, encoding="utf-8"))
     kind, sem = cc.check(doc)
     sch = cc.schema_errors(SCHEMAS, doc, kind)
     return sch, sem
@@ -32,7 +32,7 @@ def classify(path):
 def main():
     from jsonschema import Draft202012Validator
     for n in ("legacy-json", "json-v2", "tls-probe", "policy-registry"):
-        Draft202012Validator.check_schema(json.load(open(os.path.join(SCHEMAS, n + ".schema.json"))))
+        Draft202012Validator.check_schema(json.load(open(os.path.join(SCHEMAS, n + ".schema.json"), encoding="utf-8")))
     print("meta-schema: 4/4 pass")
     bad = 0
     valid = sorted(glob.glob(os.path.join(EX, "valid", "*.json")))
@@ -41,7 +41,7 @@ def main():
         ok = not sch and not sem
         bad += not ok
         print("%s valid   %s%s" % ("OK  " if ok else "FAIL", os.path.basename(p), "" if ok else "  " + "; ".join(sch + sem)[:300]))
-    expected = json.load(open(os.path.join(EX, "invalid", "EXPECTED.json")))
+    expected = json.load(open(os.path.join(EX, "invalid", "EXPECTED.json"), encoding="utf-8"))
     for name, rule in sorted(expected.items()):
         sch, sem = classify(os.path.join(EX, "invalid", name))
         rules = rule if isinstance(rule, list) else [rule]

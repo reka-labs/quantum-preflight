@@ -136,7 +136,7 @@ def load_dependencies():
 def write(rel, content):
     p = os.path.join(ROOT, rel)
     os.makedirs(os.path.dirname(p), exist_ok=True)
-    with open(p, "w", newline="\n") as fh:
+    with open(p, "w", encoding="utf-8", newline="\n") as fh:
         fh.write(content)
 
 
@@ -168,7 +168,7 @@ def main():
             expected["characterised"].append(dict(CHARACTERISED[eco], path=rel, ecosystem=eco))
         else:
             expected["dependency_negative"].append({"path": rel, "ecosystem": eco})
-    with open(os.path.join(ROOT, "..", "corpus-expected.json"), "w") as fh:
+    with open(os.path.join(ROOT, "..", "corpus-expected.json"), "w", encoding="utf-8") as fh:
         json.dump(expected, fh, indent=2)
         fh.write("\n")
     print("rules %d (positives %d, negatives %d); dependency signals %d" % (

@@ -54,8 +54,8 @@ def main(argv):
            "assertions": sum(t["assertions"] for t in tests), "entries": tests, "adaptations": []}
     if "--write" in argv:
         if os.path.exists(OUT):
-            doc["adaptations"] = json.load(open(OUT)).get("adaptations", [])
-        with open(OUT, "w") as fh:
+            doc["adaptations"] = json.load(open(OUT, encoding="utf-8")).get("adaptations", [])
+        with open(OUT, "w", encoding="utf-8") as fh:
             json.dump(doc, fh, indent=2)
             fh.write("\n")
     print("tests %d, assertion calls %d" % (doc["tests"], doc["assertions"]))

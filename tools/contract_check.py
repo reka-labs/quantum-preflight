@@ -398,7 +398,7 @@ def schema_errors(schema_dir, doc, kind):
     from jsonschema import Draft202012Validator, FormatChecker
     from referencing import Registry, Resource
     names = ["legacy-json", "json-v2", "tls-probe", "policy-registry"]
-    schemas = {n: json.load(open(os.path.join(schema_dir, n + ".schema.json"))) for n in names}
+    schemas = {n: json.load(open(os.path.join(schema_dir, n + ".schema.json"), encoding="utf-8")) for n in names}
     res = [(s["$id"], Resource.from_contents(s)) for s in schemas.values()]
     res.append(("tls-probe.schema.json", Resource.from_contents(schemas["tls-probe"])))
     v = Draft202012Validator(schemas[kind], registry=Registry().with_resources(res), format_checker=FormatChecker())
@@ -456,7 +456,7 @@ def main(argv):
         schema_dir, argv = argv[1], argv[2:]
     bad = 0
     for path in argv:
-        doc = json.load(open(path))
+        doc = json.load(open(path, encoding="utf-8"))
         kind, errs = check(doc)
         if schema_dir and kind:
             errs = schema_errors(schema_dir, doc, kind) + errs
