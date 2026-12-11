@@ -196,10 +196,10 @@ Stage tags: where a requirement has a baseline stage and a later stage, the test
 | AT-PAR-U18 | QP-PAR-U18 | F, H | Manual contextual review. Fixture review: implicit session, auth and TLS use, stored artefacts, external boundaries; inferred and user-reported labelled |
 | AT-PAR-U19 | QP-PAR-U19 | F | Prioritisation and dispositions. Scenario assertions for every tier and disposition, including external |
 | AT-PAR-U20 | QP-PAR-U20 | F, I, H | Crypto-agility module: intent wrappers, identifiers, authenticated metadata, read allowlist. Sample apps: unknown or disallowed identifiers fail closed; readers before writers. Tests: metadata tamper, wrong identifier, wrong key, staged writer and rollback (F, I on sample apps); guidance review (H) |
-| AT-PAR-U21 | QP-PAR-U21 | H, F | Key exchange: TLS, SSH, app KEM, inbound and outbound, draft removal. Guidance review; sample-app hybrid configuration; DEV-01 refusal. Tests: hybrid configuration on sample apps, old peers still served (F, I); missing construction blocked; guidance review (H) |
-| AT-PAR-U22 | QP-PAR-U22 | F, H | Encryption at rest, staged re-encryption, backups. Idempotent, resumable dry-run; no live job; old and new storage and backup recovery on sample data. Tests: idempotent dry run, resumed run, backup recovery of old and new data (F, I); guidance review (H) |
+| AT-PAR-U21 | QP-PAR-U21 | F, I, H | Key exchange: TLS, SSH, app KEM, inbound and outbound, draft removal. Guidance review; sample-app hybrid configuration; DEV-01 refusal. Tests: hybrid configuration on sample apps, old peers still served (F, I); missing construction blocked; guidance review (H) |
+| AT-PAR-U22 | QP-PAR-U22 | F, I, H | Encryption at rest, staged re-encryption, backups. Idempotent, resumable dry-run; no live job; old and new storage and backup recovery on sample data. Tests: idempotent dry run, resumed run, backup recovery of old and new data (F, I); guidance review (H) |
 | AT-PAR-U23 | QP-PAR-U23 | F | Legacy cipher and hash cleanup. Q0 ranking; non-security MD5 and SHA-1, protocol hashes, MACs and password hashing left unchanged |
-| AT-PAR-U24 | QP-PAR-U24 | F, H | Signatures, tokens, PKI, firmware, SSH keys. Per-key algorithm allowlist; alg confusion; dual verification; PKI rollover; size limits; external IdP blockers. Tests: per-key algorithm allowlist, algorithm confusion, both-signatures policy, old data verification (F, I); guidance review (H) |
+| AT-PAR-U24 | QP-PAR-U24 | F, I, H | Signatures, tokens, PKI, firmware, SSH keys. Per-key algorithm allowlist; alg confusion; dual verification; PKI rollover; size limits; external IdP blockers. Tests: per-key algorithm allowlist, algorithm confusion, both-signatures policy, old data verification (F, I); guidance review (H) |
 | AT-PAR-U25 | QP-PAR-U25 | U, F | TLS probe target and options. Bracketed IPv6, port range, --servername, --also-p384, OPENSSL override, version gate, missing values exit 2 |
 | AT-PAR-U26 | QP-PAR-U26 | U, I | TLS offers and exit codes 0/1/2/3. Truth table for both policies; loopback matrix on Linux |
 | AT-PAR-U27 | QP-PAR-U27 | H, P | SSH checks and runtime guidance. SSH guidance and manual check instructions retained and reviewed; browser and runtime guidance reviewed; automated local SSH checks are Advanced |
@@ -273,7 +273,9 @@ Stage tags: where a requirement has a baseline stage and a later stage, the test
 | AT-TS-01-a to -h | Canaries: short unquoted, quoted, multi-line, escaped, base64, hex, inline PEM, key=value in YAML, JSON and env; checked in markdown, json, json-v2, text, stderr and error text; safe tokens retained including `token = None` |
 | AT-TS-02-a to -c | Private key by name not opened; PEM header read stops at newline or 64 bytes (instrumented); report says header inspected |
 | AT-TS-03-a to -k | Outside sentinel via file link, directory link, relative, absolute, dangling, cyclic, root-level link, Windows junction (P); FIFO and device entries not blocked on; file growing after its size check read only to the cap; zero outside bytes read apart from the exact authorised configuration input |
-| AT-TS-04-a to -p | TS-04 fixture list in QALIS §15A, including os.devnull, --no-ignore conflict, CA-file missing, empty, invalid, link and non-regular (exit 2, no connection) |
+| AT-TS-04-a to -p | TS-04 fixture list in QALIS §15A, including os.devnull and `--no-ignore` (ignore input only), the `--no-ignore` conflict, and the missing-ignore warning |
+| AT-TS-04-q to -t | CA file accepted: an explicitly named regular file outside the root, reached through a leaf or ancestor link in the user's tree; the resolution is recorded, the digest equals the bytes given to OpenSSL, and the path is never printed |
+| AT-TS-04-u to -z | CA file rejected with exit 2 and no network connection: missing, empty, invalid, unreadable, non-regular (FIFO, device, directory), and a path inside the root whose link escapes it; error document keeps `ca_file` trust with a null digest |
 | AT-TS-05-a to -f | Ledger reconciliation; excluded subtree not descended; unreadable entry gives partial; entry changing during scan gives partial; entry or depth limit reached gives partial with warning; control characters in file names escaped |
 | AT-TS-06-a to -j | Valid header, line 6, string or docstring, inline comment, shebang plus BOM, manifest dependency case, three basename exclusions with case variants and --include-docs, .pqcignore line fixture, legacy mode, scanner self-scan |
 | AT-TS-09-a to -g | Missing option value, malformed port, conflicting flags, unknown flag: exit 2 within 1 s target, 5 s hard limit, no OpenSSL child process; per-offer 15 s and whole-run 90 s deadlines with child cleanup; no bounded execution mechanism gives exit 2; substituted `OPENSSL` path recorded |
@@ -281,49 +283,48 @@ Stage tags: where a requirement has a baseline stage and a later stage, the test
 
 ## B5. TLS truth table
 
-AT-TLS-TT is a table-driven unit test of the evaluation procedure in SPECIFICATION §7.2, separate from parser tests.
+AT-TLS-TT is a table-driven unit test of the evaluation procedure in SPECIFICATION §7.2, separate from parser tests. The reference oracle is `evaluate()` in `tools/contract_check.py`; the implementation's evaluator must give identical exit codes and reason keys for every row of [B5-tls-truth-table.csv](B5-tls-truth-table.csv).
 
-**Input partitions (exhaustive):**
+**Partitions (exhaustive for the procedure):**
 
-- **Preflight:** ok, or failed (OpenSSL missing or older than 3.5, required group unavailable, invalid CA file, no bounded execution).
-- **Per primary offer outcome:** authenticated (hybrid offers: TLS 1.3 with the exact allowlisted group; any other group is a policy failure; classical: TLS 1.2 or later), negotiation_refused, trust_failure, identity_failure, protocol_below_minimum, transport_failure, indeterminate with peer response, indeterminate without peer response, unsupported_local.
-- **Optional offer:** not_run, unsupported_local, or any outcome (never affects the aggregate).
-- **Policy:** transitional or strict.
+- **Default offer (11):** authenticated with a default-hybrid group; authenticated classical at TLS 1.3; authenticated classical at TLS 1.2; indeterminate with peer response yes (including an unexpected group); indeterminate with peer response unknown or no; negotiation_refused; trust_failure; identity_failure; protocol_below_minimum; transport_failure; not_run after the total deadline.
+- **Hybrid-only offer (9):** authenticated with `X25519MLKEM768` at TLS 1.3; indeterminate with peer yes (including an unexpected group); indeterminate without peer response; negotiation_refused; trust_failure; identity_failure; protocol_below_minimum (including hybrid below TLS 1.3); transport_failure; not_run after the deadline.
+- **Classical-only offer (10):** authenticated `X25519` or `P-256` at TLS 1.3; the same at TLS 1.2; and the same eight non-authenticated partitions.
+- **Policy:** transitional, strict. **Preflight failure** and required `unsupported_local` are step 1 (exit 2) and produce error documents, tested separately.
+- **Optional offer:** any outcome; not an input to the procedure.
 
-**Decision procedure:**
+11 x 9 x 10 = 990 combinations, each with both policies. Exit-code distribution from the executed oracle: (transitional 1, strict 1) 946; (3, 3) 27; (0, 1) 16; (1, 0) 1.
 
-1. Preflight failed, or any required offer `unsupported_local`: exit 2.
-2. No primary offer in {authenticated, negotiation_refused, trust_failure, identity_failure, protocol_below_minimum, indeterminate with peer response}: exit 3.
-3. Policy satisfied: exit 0.
-4. Otherwise exit 1 with reasons in fixed order: hybrid, classical, default.
+**Representative rows** (all appear in the CSV; rows 1 to 13 and 15 are those checked in the V and W reviews; row 14 is corrected per W04):
 
-The generated test enumerates every combination of the primary partitions for both policies and asserts exactly one exit code and the reason list. Representative rows checked by the readiness review:
+| # | Default | Hybrid-only | Classical-only | Transitional | Strict |
+| --- | --- | --- | --- | --- | --- |
+| 1 | transport_failure | H | C | 0 | 1 |
+| 2 | C | H | C | 0 | 1 |
+| 3 | H | trust_failure | trust_failure | 1 | 1 |
+| 4 | transport_failure | transport_failure | transport_failure | 3 | 3 |
+| 5 | any | any | required group unsupported_local | 2 | 2 |
+| 6 | H | H | transport_failure | 1 | 1 |
+| 7 | H | H | trust_failure | 1 | 1 |
+| 8 | trust_failure | trust_failure | trust_failure | 1 | 1 |
+| 9 | H | H | negotiation_refused | 1 | 0 |
+| 10 | trust_failure | H | C | 1 | 1 |
+| 11 | protocol_below_minimum | H | C | 1 | 1 |
+| 12 | negotiation_refused | negotiation_refused | negotiation_refused | 1 | 1 |
+| 13 | indeterminate, peer yes | indeterminate, no peer response | transport_failure | 1 | 1 |
+| 14 | H | indeterminate, peer yes (unexpected group) | C | 1 | 1 |
+| 15 | preflight failed | not_run | not_run | 2 | 2 |
+| 16 | indeterminate, no peer response | H | C | 0 | 1 |
+| 17 | not_run (deadline) | H | C | 0 | 1 |
+| 18 | H | H | not_run (deadline) | 1 | 1 |
 
-| Default | Hybrid-only | Classical-only | Transitional | Strict |
-| --- | --- | --- | --- | --- |
-| transport_failure | H | C | 0 | 1 |
-| C | H | C | 0 | 1 |
-| authenticated | trust_failure | trust_failure | 1 | 1 |
-| transport_failure or indeterminate without peer response | same | same (P-384 succeeds) | 3 | 3 |
-| any | any | required group unsupported_local | 2 | 2 |
-| H | H | transport_failure or indeterminate | 1 | 1 |
-| H | H | trust or identity failure | 1 | 1 |
-| trust failure | trust failure | trust failure | 1 | 1 |
-| H | H | negotiation_refused | 1 | 0 |
-| trust or identity failure | H | C | 1 | 1 |
-| protocol_below_minimum | H | C | 1 | 1 |
-| negotiation_refused | negotiation_refused | negotiation_refused | 1 | 1 |
-| indeterminate with peer response | indeterminate without peer response | transport_failure | 1 | 1 |
-| H with an unexpected group | H | C | 1 | 1 |
-| preflight failed | not_run | not_run | 2 | 2 |
-
-H means authenticated with X25519MLKEM768 at TLS 1.3; C means authenticated classical at TLS 1.2 or later.
+H: authenticated `X25519MLKEM768` at TLS 1.3. C: authenticated classical (`X25519` or `P-256`) at TLS 1.2 or later.
 
 **AT-TLS-INT (Linux loopback, I):** trusted private CA with correct SAN; untrusted self-signed; wrong SAN; IP SAN; TLS 1.2 only; classical only; hybrid preferred; hybrid only with classical refused; P-384 hybrid; unreachable port; timeout; wrong identity with other offers timing out. Pinned OpenSSL 3.5 or later with recorded group list; throwaway certificates; explicit trust; no external hosts.
 
 ## B6. Header directive syntax per recognised file class (H-06)
 
-Classes come from the pinned upstream classifier (CODE_EXT, CONFIG_EXT, DOC_EXT and CONFIG_NAMES). Only the forms below count as a header directive, and only as a whole comment line within the first five lines (after an optional BOM and shebang). A line that merely starts with `/*` or ` *` counts only when the block comment opened on an earlier header line, outside any string. Anything ambiguous is not a directive: use `.pqcignore`. Manifest dependency behaviour and the three basename exclusions are unchanged. No full language parser is required.
+Classes come from the pinned upstream classifier (CODE_EXT, CONFIG_EXT, DOC_EXT and CONFIG_NAMES). Only the forms below count as a header directive, and only as a whole comment line within the first five **physical** lines. A BOM is ignored; a shebang counts as line 1 (QALIS DEV-05). A directive may be a standalone line comment, a block comment that opens on that line (for example `/* quantum-safe: ignore-file */`), or a continuation line (` *`) only inside a block comment that opened on an earlier header line, outside any string. Anything ambiguous is not a directive: use `.pqcignore`. Manifest dependency behaviour and the three basename exclusions are unchanged. No full language parser is required.
 
 | Recognised extensions or names | Directive line forms |
 | --- | --- |
@@ -343,6 +344,25 @@ Classes come from the pinned upstream classifier (CODE_EXT, CONFIG_EXT, DOC_EXT 
 | `.txt` | none: use `.pqcignore` |
 | `.json` and other comment-less formats | none: use `.pqcignore` |
 
-Fixtures: real header versus string or docstring, inline trailing comment, multi-line block context, BOM and shebang, line six, comment-less JSON, manifest dependency case, basename exclusions with case variants.
+Every recognised named configuration file (CONFIG_NAMES) and template class has a fixture. A file the classifier does not recognise is out of scope and uses `.pqcignore`; this table does not widen the scanner's scope.
+
+Fixtures: real header versus string or docstring, inline trailing comment, block comment opening on a header line, continuation inside and outside a header block, BOM, shebang as line 1 with the directive on line 5 and line 6, comment-less JSON, manifest dependency case, basename exclusions with case variants.
+
+## B7. Non-functional requirement tests
+
+| Test ID | Requirement | Type | Acceptance |
+| --- | --- | --- | --- |
+| AT-NFR-01 | NFR-01 | U | Scanner imports and the scanner suites pass on every required interpreter job; only tested versions are claimed |
+| AT-NFR-02 | NFR-02 | U | Instrumented run: no socket creation and no file writes outside the test's own temporary output |
+| AT-NFR-03 | NFR-03 | I | Linux loopback matrix passes with the pinned OpenSSL; macOS and Windows real TLS recorded as pending |
+| AT-NFR-04 | NFR-04 | H | Paired timings on the synthetic tree, median and spread for legacy and json-v2, reviewed against the 1.5x target |
+| AT-NFR-05 | NFR-05 | U | Two runs on the same input give identical output after normalising run ID and time only |
+| AT-NFR-06 | NFR-06 | H | Reports read without colour; status uses words |
+| AT-NFR-07 | NFR-07 | U | Scanner and skill-file suites pass in a job with networking disabled |
+| AT-NFR-08 | NFR-08 | H | Dependency review: no runtime dependency beyond the Python standard library, Bash and OpenSSL |
+
+## B8. Report content oracle (W07)
+
+AT-IF-REPORT asserts content, not headings only: every upstream inventory column (location, algorithm, purpose, data lifetime, exposure, severity, status), tier and owner; each risk decision with owner role, reason and review date; verification and rollback evidence per change, tied to the change records (SR-V9); the outside-the-repo and key-rotation sections; and the short user action summary (done, blocked with each `TODO(pqc)`, needs the user's action). Missing evidence is labelled missing.
 
 Prepared with AI assistance.

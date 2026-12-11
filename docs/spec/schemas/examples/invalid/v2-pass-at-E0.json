@@ -31,14 +31,58 @@
   "coverage": {
     "status": "complete",
     "counts": {
-      "examined": 10,
-      "skipped": 2,
-      "suppressed": 0,
+      "examined": 2,
+      "header_inspected": 1,
+      "skipped": 1,
+      "suppressed": 1,
       "unreadable": 0,
+      "link_not_followed": 1,
       "excluded_subtree": 1
-    }
+    },
+    "changed_during_scan": false,
+    "entries": [
+      {
+        "path": "src/crypto.py",
+        "class": "examined"
+      },
+      {
+        "path": "src/app.py",
+        "class": "examined"
+      },
+      {
+        "path": "keys/server.pem",
+        "class": "header_inspected"
+      },
+      {
+        "path": "assets/logo.png",
+        "class": "skipped",
+        "reason": "binary"
+      },
+      {
+        "path": "vendor/legacy.py",
+        "class": "suppressed",
+        "reason": ".pqcignore"
+      },
+      {
+        "path": "docs/link-out",
+        "class": "link_not_followed",
+        "reason": "target outside scan root"
+      },
+      {
+        "path": "node_modules",
+        "class": "excluded_subtree",
+        "reason": "vendor directory"
+      }
+    ]
   },
-  "suppressions": [],
+  "suppressions": [
+    {
+      "scope": "vendor/legacy.py",
+      "source": "pqcignore",
+      "owner": "unknown",
+      "expiry": "unknown"
+    }
+  ],
   "findings": [
     {
       "rule": "rsa-encryption",
@@ -64,8 +108,9 @@
   },
   "records": [
     {
-      "record_id": "rec-1",
-      "check": "scanner-run",
+      "record_id": "rec-scan",
+      "kind": "scan",
+      "check": "scanner run",
       "run_id": "r-scan-1",
       "time": "2026-12-11T09:00:00Z",
       "level": "E0",

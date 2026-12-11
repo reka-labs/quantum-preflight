@@ -1,0 +1,991 @@
+default,hybrid_only,classical_only,transitional_exit,transitional_reasons,strict_exit,strict_reasons
+authenticated_hybrid,authenticated_hybrid,authenticated_classical_1.3,0,,1,classical
+authenticated_hybrid,authenticated_hybrid,authenticated_classical_1.2,0,,1,classical
+authenticated_hybrid,authenticated_hybrid,indeterminate_peer_yes,1,classical,1,classical
+authenticated_hybrid,authenticated_hybrid,indeterminate_peer_unknown,1,classical,1,classical
+authenticated_hybrid,authenticated_hybrid,negotiation_refused,1,classical,0,
+authenticated_hybrid,authenticated_hybrid,trust_failure,1,classical,1,classical
+authenticated_hybrid,authenticated_hybrid,identity_failure,1,classical,1,classical
+authenticated_hybrid,authenticated_hybrid,protocol_below_minimum,1,classical,1,classical
+authenticated_hybrid,authenticated_hybrid,transport_failure,1,classical,1,classical
+authenticated_hybrid,authenticated_hybrid,not_run_deadline,1,classical,1,classical
+authenticated_hybrid,indeterminate_peer_yes,authenticated_classical_1.3,1,hybrid,1,hybrid classical
+authenticated_hybrid,indeterminate_peer_yes,authenticated_classical_1.2,1,hybrid,1,hybrid classical
+authenticated_hybrid,indeterminate_peer_yes,indeterminate_peer_yes,1,hybrid classical,1,hybrid classical
+authenticated_hybrid,indeterminate_peer_yes,indeterminate_peer_unknown,1,hybrid classical,1,hybrid classical
+authenticated_hybrid,indeterminate_peer_yes,negotiation_refused,1,hybrid classical,1,hybrid
+authenticated_hybrid,indeterminate_peer_yes,trust_failure,1,hybrid classical,1,hybrid classical
+authenticated_hybrid,indeterminate_peer_yes,identity_failure,1,hybrid classical,1,hybrid classical
+authenticated_hybrid,indeterminate_peer_yes,protocol_below_minimum,1,hybrid classical,1,hybrid classical
+authenticated_hybrid,indeterminate_peer_yes,transport_failure,1,hybrid classical,1,hybrid classical
+authenticated_hybrid,indeterminate_peer_yes,not_run_deadline,1,hybrid classical,1,hybrid classical
+authenticated_hybrid,indeterminate_peer_unknown,authenticated_classical_1.3,1,hybrid,1,hybrid classical
+authenticated_hybrid,indeterminate_peer_unknown,authenticated_classical_1.2,1,hybrid,1,hybrid classical
+authenticated_hybrid,indeterminate_peer_unknown,indeterminate_peer_yes,1,hybrid classical,1,hybrid classical
+authenticated_hybrid,indeterminate_peer_unknown,indeterminate_peer_unknown,1,hybrid classical,1,hybrid classical
+authenticated_hybrid,indeterminate_peer_unknown,negotiation_refused,1,hybrid classical,1,hybrid
+authenticated_hybrid,indeterminate_peer_unknown,trust_failure,1,hybrid classical,1,hybrid classical
+authenticated_hybrid,indeterminate_peer_unknown,identity_failure,1,hybrid classical,1,hybrid classical
+authenticated_hybrid,indeterminate_peer_unknown,protocol_below_minimum,1,hybrid classical,1,hybrid classical
+authenticated_hybrid,indeterminate_peer_unknown,transport_failure,1,hybrid classical,1,hybrid classical
+authenticated_hybrid,indeterminate_peer_unknown,not_run_deadline,1,hybrid classical,1,hybrid classical
+authenticated_hybrid,negotiation_refused,authenticated_classical_1.3,1,hybrid,1,hybrid classical
+authenticated_hybrid,negotiation_refused,authenticated_classical_1.2,1,hybrid,1,hybrid classical
+authenticated_hybrid,negotiation_refused,indeterminate_peer_yes,1,hybrid classical,1,hybrid classical
+authenticated_hybrid,negotiation_refused,indeterminate_peer_unknown,1,hybrid classical,1,hybrid classical
+authenticated_hybrid,negotiation_refused,negotiation_refused,1,hybrid classical,1,hybrid
+authenticated_hybrid,negotiation_refused,trust_failure,1,hybrid classical,1,hybrid classical
+authenticated_hybrid,negotiation_refused,identity_failure,1,hybrid classical,1,hybrid classical
+authenticated_hybrid,negotiation_refused,protocol_below_minimum,1,hybrid classical,1,hybrid classical
+authenticated_hybrid,negotiation_refused,transport_failure,1,hybrid classical,1,hybrid classical
+authenticated_hybrid,negotiation_refused,not_run_deadline,1,hybrid classical,1,hybrid classical
+authenticated_hybrid,trust_failure,authenticated_classical_1.3,1,hybrid,1,hybrid classical
+authenticated_hybrid,trust_failure,authenticated_classical_1.2,1,hybrid,1,hybrid classical
+authenticated_hybrid,trust_failure,indeterminate_peer_yes,1,hybrid classical,1,hybrid classical
+authenticated_hybrid,trust_failure,indeterminate_peer_unknown,1,hybrid classical,1,hybrid classical
+authenticated_hybrid,trust_failure,negotiation_refused,1,hybrid classical,1,hybrid
+authenticated_hybrid,trust_failure,trust_failure,1,hybrid classical,1,hybrid classical
+authenticated_hybrid,trust_failure,identity_failure,1,hybrid classical,1,hybrid classical
+authenticated_hybrid,trust_failure,protocol_below_minimum,1,hybrid classical,1,hybrid classical
+authenticated_hybrid,trust_failure,transport_failure,1,hybrid classical,1,hybrid classical
+authenticated_hybrid,trust_failure,not_run_deadline,1,hybrid classical,1,hybrid classical
+authenticated_hybrid,identity_failure,authenticated_classical_1.3,1,hybrid,1,hybrid classical
+authenticated_hybrid,identity_failure,authenticated_classical_1.2,1,hybrid,1,hybrid classical
+authenticated_hybrid,identity_failure,indeterminate_peer_yes,1,hybrid classical,1,hybrid classical
+authenticated_hybrid,identity_failure,indeterminate_peer_unknown,1,hybrid classical,1,hybrid classical
+authenticated_hybrid,identity_failure,negotiation_refused,1,hybrid classical,1,hybrid
+authenticated_hybrid,identity_failure,trust_failure,1,hybrid classical,1,hybrid classical
+authenticated_hybrid,identity_failure,identity_failure,1,hybrid classical,1,hybrid classical
+authenticated_hybrid,identity_failure,protocol_below_minimum,1,hybrid classical,1,hybrid classical
+authenticated_hybrid,identity_failure,transport_failure,1,hybrid classical,1,hybrid classical
+authenticated_hybrid,identity_failure,not_run_deadline,1,hybrid classical,1,hybrid classical
+authenticated_hybrid,protocol_below_minimum,authenticated_classical_1.3,1,hybrid,1,hybrid classical
+authenticated_hybrid,protocol_below_minimum,authenticated_classical_1.2,1,hybrid,1,hybrid classical
+authenticated_hybrid,protocol_below_minimum,indeterminate_peer_yes,1,hybrid classical,1,hybrid classical
+authenticated_hybrid,protocol_below_minimum,indeterminate_peer_unknown,1,hybrid classical,1,hybrid classical
+authenticated_hybrid,protocol_below_minimum,negotiation_refused,1,hybrid classical,1,hybrid
+authenticated_hybrid,protocol_below_minimum,trust_failure,1,hybrid classical,1,hybrid classical
+authenticated_hybrid,protocol_below_minimum,identity_failure,1,hybrid classical,1,hybrid classical
+authenticated_hybrid,protocol_below_minimum,protocol_below_minimum,1,hybrid classical,1,hybrid classical
+authenticated_hybrid,protocol_below_minimum,transport_failure,1,hybrid classical,1,hybrid classical
+authenticated_hybrid,protocol_below_minimum,not_run_deadline,1,hybrid classical,1,hybrid classical
+authenticated_hybrid,transport_failure,authenticated_classical_1.3,1,hybrid,1,hybrid classical
+authenticated_hybrid,transport_failure,authenticated_classical_1.2,1,hybrid,1,hybrid classical
+authenticated_hybrid,transport_failure,indeterminate_peer_yes,1,hybrid classical,1,hybrid classical
+authenticated_hybrid,transport_failure,indeterminate_peer_unknown,1,hybrid classical,1,hybrid classical
+authenticated_hybrid,transport_failure,negotiation_refused,1,hybrid classical,1,hybrid
+authenticated_hybrid,transport_failure,trust_failure,1,hybrid classical,1,hybrid classical
+authenticated_hybrid,transport_failure,identity_failure,1,hybrid classical,1,hybrid classical
+authenticated_hybrid,transport_failure,protocol_below_minimum,1,hybrid classical,1,hybrid classical
+authenticated_hybrid,transport_failure,transport_failure,1,hybrid classical,1,hybrid classical
+authenticated_hybrid,transport_failure,not_run_deadline,1,hybrid classical,1,hybrid classical
+authenticated_hybrid,not_run_deadline,authenticated_classical_1.3,1,hybrid,1,hybrid classical
+authenticated_hybrid,not_run_deadline,authenticated_classical_1.2,1,hybrid,1,hybrid classical
+authenticated_hybrid,not_run_deadline,indeterminate_peer_yes,1,hybrid classical,1,hybrid classical
+authenticated_hybrid,not_run_deadline,indeterminate_peer_unknown,1,hybrid classical,1,hybrid classical
+authenticated_hybrid,not_run_deadline,negotiation_refused,1,hybrid classical,1,hybrid
+authenticated_hybrid,not_run_deadline,trust_failure,1,hybrid classical,1,hybrid classical
+authenticated_hybrid,not_run_deadline,identity_failure,1,hybrid classical,1,hybrid classical
+authenticated_hybrid,not_run_deadline,protocol_below_minimum,1,hybrid classical,1,hybrid classical
+authenticated_hybrid,not_run_deadline,transport_failure,1,hybrid classical,1,hybrid classical
+authenticated_hybrid,not_run_deadline,not_run_deadline,1,hybrid classical,1,hybrid classical
+authenticated_classical_1.3,authenticated_hybrid,authenticated_classical_1.3,0,,1,classical default
+authenticated_classical_1.3,authenticated_hybrid,authenticated_classical_1.2,0,,1,classical default
+authenticated_classical_1.3,authenticated_hybrid,indeterminate_peer_yes,1,classical,1,classical default
+authenticated_classical_1.3,authenticated_hybrid,indeterminate_peer_unknown,1,classical,1,classical default
+authenticated_classical_1.3,authenticated_hybrid,negotiation_refused,1,classical,1,default
+authenticated_classical_1.3,authenticated_hybrid,trust_failure,1,classical,1,classical default
+authenticated_classical_1.3,authenticated_hybrid,identity_failure,1,classical,1,classical default
+authenticated_classical_1.3,authenticated_hybrid,protocol_below_minimum,1,classical,1,classical default
+authenticated_classical_1.3,authenticated_hybrid,transport_failure,1,classical,1,classical default
+authenticated_classical_1.3,authenticated_hybrid,not_run_deadline,1,classical,1,classical default
+authenticated_classical_1.3,indeterminate_peer_yes,authenticated_classical_1.3,1,hybrid,1,hybrid classical default
+authenticated_classical_1.3,indeterminate_peer_yes,authenticated_classical_1.2,1,hybrid,1,hybrid classical default
+authenticated_classical_1.3,indeterminate_peer_yes,indeterminate_peer_yes,1,hybrid classical,1,hybrid classical default
+authenticated_classical_1.3,indeterminate_peer_yes,indeterminate_peer_unknown,1,hybrid classical,1,hybrid classical default
+authenticated_classical_1.3,indeterminate_peer_yes,negotiation_refused,1,hybrid classical,1,hybrid default
+authenticated_classical_1.3,indeterminate_peer_yes,trust_failure,1,hybrid classical,1,hybrid classical default
+authenticated_classical_1.3,indeterminate_peer_yes,identity_failure,1,hybrid classical,1,hybrid classical default
+authenticated_classical_1.3,indeterminate_peer_yes,protocol_below_minimum,1,hybrid classical,1,hybrid classical default
+authenticated_classical_1.3,indeterminate_peer_yes,transport_failure,1,hybrid classical,1,hybrid classical default
+authenticated_classical_1.3,indeterminate_peer_yes,not_run_deadline,1,hybrid classical,1,hybrid classical default
+authenticated_classical_1.3,indeterminate_peer_unknown,authenticated_classical_1.3,1,hybrid,1,hybrid classical default
+authenticated_classical_1.3,indeterminate_peer_unknown,authenticated_classical_1.2,1,hybrid,1,hybrid classical default
+authenticated_classical_1.3,indeterminate_peer_unknown,indeterminate_peer_yes,1,hybrid classical,1,hybrid classical default
+authenticated_classical_1.3,indeterminate_peer_unknown,indeterminate_peer_unknown,1,hybrid classical,1,hybrid classical default
+authenticated_classical_1.3,indeterminate_peer_unknown,negotiation_refused,1,hybrid classical,1,hybrid default
+authenticated_classical_1.3,indeterminate_peer_unknown,trust_failure,1,hybrid classical,1,hybrid classical default
+authenticated_classical_1.3,indeterminate_peer_unknown,identity_failure,1,hybrid classical,1,hybrid classical default
+authenticated_classical_1.3,indeterminate_peer_unknown,protocol_below_minimum,1,hybrid classical,1,hybrid classical default
+authenticated_classical_1.3,indeterminate_peer_unknown,transport_failure,1,hybrid classical,1,hybrid classical default
+authenticated_classical_1.3,indeterminate_peer_unknown,not_run_deadline,1,hybrid classical,1,hybrid classical default
+authenticated_classical_1.3,negotiation_refused,authenticated_classical_1.3,1,hybrid,1,hybrid classical default
+authenticated_classical_1.3,negotiation_refused,authenticated_classical_1.2,1,hybrid,1,hybrid classical default
+authenticated_classical_1.3,negotiation_refused,indeterminate_peer_yes,1,hybrid classical,1,hybrid classical default
+authenticated_classical_1.3,negotiation_refused,indeterminate_peer_unknown,1,hybrid classical,1,hybrid classical default
+authenticated_classical_1.3,negotiation_refused,negotiation_refused,1,hybrid classical,1,hybrid default
+authenticated_classical_1.3,negotiation_refused,trust_failure,1,hybrid classical,1,hybrid classical default
+authenticated_classical_1.3,negotiation_refused,identity_failure,1,hybrid classical,1,hybrid classical default
+authenticated_classical_1.3,negotiation_refused,protocol_below_minimum,1,hybrid classical,1,hybrid classical default
+authenticated_classical_1.3,negotiation_refused,transport_failure,1,hybrid classical,1,hybrid classical default
+authenticated_classical_1.3,negotiation_refused,not_run_deadline,1,hybrid classical,1,hybrid classical default
+authenticated_classical_1.3,trust_failure,authenticated_classical_1.3,1,hybrid,1,hybrid classical default
+authenticated_classical_1.3,trust_failure,authenticated_classical_1.2,1,hybrid,1,hybrid classical default
+authenticated_classical_1.3,trust_failure,indeterminate_peer_yes,1,hybrid classical,1,hybrid classical default
+authenticated_classical_1.3,trust_failure,indeterminate_peer_unknown,1,hybrid classical,1,hybrid classical default
+authenticated_classical_1.3,trust_failure,negotiation_refused,1,hybrid classical,1,hybrid default
+authenticated_classical_1.3,trust_failure,trust_failure,1,hybrid classical,1,hybrid classical default
+authenticated_classical_1.3,trust_failure,identity_failure,1,hybrid classical,1,hybrid classical default
+authenticated_classical_1.3,trust_failure,protocol_below_minimum,1,hybrid classical,1,hybrid classical default
+authenticated_classical_1.3,trust_failure,transport_failure,1,hybrid classical,1,hybrid classical default
+authenticated_classical_1.3,trust_failure,not_run_deadline,1,hybrid classical,1,hybrid classical default
+authenticated_classical_1.3,identity_failure,authenticated_classical_1.3,1,hybrid,1,hybrid classical default
+authenticated_classical_1.3,identity_failure,authenticated_classical_1.2,1,hybrid,1,hybrid classical default
+authenticated_classical_1.3,identity_failure,indeterminate_peer_yes,1,hybrid classical,1,hybrid classical default
+authenticated_classical_1.3,identity_failure,indeterminate_peer_unknown,1,hybrid classical,1,hybrid classical default
+authenticated_classical_1.3,identity_failure,negotiation_refused,1,hybrid classical,1,hybrid default
+authenticated_classical_1.3,identity_failure,trust_failure,1,hybrid classical,1,hybrid classical default
+authenticated_classical_1.3,identity_failure,identity_failure,1,hybrid classical,1,hybrid classical default
+authenticated_classical_1.3,identity_failure,protocol_below_minimum,1,hybrid classical,1,hybrid classical default
+authenticated_classical_1.3,identity_failure,transport_failure,1,hybrid classical,1,hybrid classical default
+authenticated_classical_1.3,identity_failure,not_run_deadline,1,hybrid classical,1,hybrid classical default
+authenticated_classical_1.3,protocol_below_minimum,authenticated_classical_1.3,1,hybrid,1,hybrid classical default
+authenticated_classical_1.3,protocol_below_minimum,authenticated_classical_1.2,1,hybrid,1,hybrid classical default
+authenticated_classical_1.3,protocol_below_minimum,indeterminate_peer_yes,1,hybrid classical,1,hybrid classical default
+authenticated_classical_1.3,protocol_below_minimum,indeterminate_peer_unknown,1,hybrid classical,1,hybrid classical default
+authenticated_classical_1.3,protocol_below_minimum,negotiation_refused,1,hybrid classical,1,hybrid default
+authenticated_classical_1.3,protocol_below_minimum,trust_failure,1,hybrid classical,1,hybrid classical default
+authenticated_classical_1.3,protocol_below_minimum,identity_failure,1,hybrid classical,1,hybrid classical default
+authenticated_classical_1.3,protocol_below_minimum,protocol_below_minimum,1,hybrid classical,1,hybrid classical default
+authenticated_classical_1.3,protocol_below_minimum,transport_failure,1,hybrid classical,1,hybrid classical default
+authenticated_classical_1.3,protocol_below_minimum,not_run_deadline,1,hybrid classical,1,hybrid classical default
+authenticated_classical_1.3,transport_failure,authenticated_classical_1.3,1,hybrid,1,hybrid classical default
+authenticated_classical_1.3,transport_failure,authenticated_classical_1.2,1,hybrid,1,hybrid classical default
+authenticated_classical_1.3,transport_failure,indeterminate_peer_yes,1,hybrid classical,1,hybrid classical default
+authenticated_classical_1.3,transport_failure,indeterminate_peer_unknown,1,hybrid classical,1,hybrid classical default
+authenticated_classical_1.3,transport_failure,negotiation_refused,1,hybrid classical,1,hybrid default
+authenticated_classical_1.3,transport_failure,trust_failure,1,hybrid classical,1,hybrid classical default
+authenticated_classical_1.3,transport_failure,identity_failure,1,hybrid classical,1,hybrid classical default
+authenticated_classical_1.3,transport_failure,protocol_below_minimum,1,hybrid classical,1,hybrid classical default
+authenticated_classical_1.3,transport_failure,transport_failure,1,hybrid classical,1,hybrid classical default
+authenticated_classical_1.3,transport_failure,not_run_deadline,1,hybrid classical,1,hybrid classical default
+authenticated_classical_1.3,not_run_deadline,authenticated_classical_1.3,1,hybrid,1,hybrid classical default
+authenticated_classical_1.3,not_run_deadline,authenticated_classical_1.2,1,hybrid,1,hybrid classical default
+authenticated_classical_1.3,not_run_deadline,indeterminate_peer_yes,1,hybrid classical,1,hybrid classical default
+authenticated_classical_1.3,not_run_deadline,indeterminate_peer_unknown,1,hybrid classical,1,hybrid classical default
+authenticated_classical_1.3,not_run_deadline,negotiation_refused,1,hybrid classical,1,hybrid default
+authenticated_classical_1.3,not_run_deadline,trust_failure,1,hybrid classical,1,hybrid classical default
+authenticated_classical_1.3,not_run_deadline,identity_failure,1,hybrid classical,1,hybrid classical default
+authenticated_classical_1.3,not_run_deadline,protocol_below_minimum,1,hybrid classical,1,hybrid classical default
+authenticated_classical_1.3,not_run_deadline,transport_failure,1,hybrid classical,1,hybrid classical default
+authenticated_classical_1.3,not_run_deadline,not_run_deadline,1,hybrid classical,1,hybrid classical default
+authenticated_classical_1.2,authenticated_hybrid,authenticated_classical_1.3,0,,1,classical default
+authenticated_classical_1.2,authenticated_hybrid,authenticated_classical_1.2,0,,1,classical default
+authenticated_classical_1.2,authenticated_hybrid,indeterminate_peer_yes,1,classical,1,classical default
+authenticated_classical_1.2,authenticated_hybrid,indeterminate_peer_unknown,1,classical,1,classical default
+authenticated_classical_1.2,authenticated_hybrid,negotiation_refused,1,classical,1,default
+authenticated_classical_1.2,authenticated_hybrid,trust_failure,1,classical,1,classical default
+authenticated_classical_1.2,authenticated_hybrid,identity_failure,1,classical,1,classical default
+authenticated_classical_1.2,authenticated_hybrid,protocol_below_minimum,1,classical,1,classical default
+authenticated_classical_1.2,authenticated_hybrid,transport_failure,1,classical,1,classical default
+authenticated_classical_1.2,authenticated_hybrid,not_run_deadline,1,classical,1,classical default
+authenticated_classical_1.2,indeterminate_peer_yes,authenticated_classical_1.3,1,hybrid,1,hybrid classical default
+authenticated_classical_1.2,indeterminate_peer_yes,authenticated_classical_1.2,1,hybrid,1,hybrid classical default
+authenticated_classical_1.2,indeterminate_peer_yes,indeterminate_peer_yes,1,hybrid classical,1,hybrid classical default
+authenticated_classical_1.2,indeterminate_peer_yes,indeterminate_peer_unknown,1,hybrid classical,1,hybrid classical default
+authenticated_classical_1.2,indeterminate_peer_yes,negotiation_refused,1,hybrid classical,1,hybrid default
+authenticated_classical_1.2,indeterminate_peer_yes,trust_failure,1,hybrid classical,1,hybrid classical default
+authenticated_classical_1.2,indeterminate_peer_yes,identity_failure,1,hybrid classical,1,hybrid classical default
+authenticated_classical_1.2,indeterminate_peer_yes,protocol_below_minimum,1,hybrid classical,1,hybrid classical default
+authenticated_classical_1.2,indeterminate_peer_yes,transport_failure,1,hybrid classical,1,hybrid classical default
+authenticated_classical_1.2,indeterminate_peer_yes,not_run_deadline,1,hybrid classical,1,hybrid classical default
+authenticated_classical_1.2,indeterminate_peer_unknown,authenticated_classical_1.3,1,hybrid,1,hybrid classical default
+authenticated_classical_1.2,indeterminate_peer_unknown,authenticated_classical_1.2,1,hybrid,1,hybrid classical default
+authenticated_classical_1.2,indeterminate_peer_unknown,indeterminate_peer_yes,1,hybrid classical,1,hybrid classical default
+authenticated_classical_1.2,indeterminate_peer_unknown,indeterminate_peer_unknown,1,hybrid classical,1,hybrid classical default
+authenticated_classical_1.2,indeterminate_peer_unknown,negotiation_refused,1,hybrid classical,1,hybrid default
+authenticated_classical_1.2,indeterminate_peer_unknown,trust_failure,1,hybrid classical,1,hybrid classical default
+authenticated_classical_1.2,indeterminate_peer_unknown,identity_failure,1,hybrid classical,1,hybrid classical default
+authenticated_classical_1.2,indeterminate_peer_unknown,protocol_below_minimum,1,hybrid classical,1,hybrid classical default
+authenticated_classical_1.2,indeterminate_peer_unknown,transport_failure,1,hybrid classical,1,hybrid classical default
+authenticated_classical_1.2,indeterminate_peer_unknown,not_run_deadline,1,hybrid classical,1,hybrid classical default
+authenticated_classical_1.2,negotiation_refused,authenticated_classical_1.3,1,hybrid,1,hybrid classical default
+authenticated_classical_1.2,negotiation_refused,authenticated_classical_1.2,1,hybrid,1,hybrid classical default
+authenticated_classical_1.2,negotiation_refused,indeterminate_peer_yes,1,hybrid classical,1,hybrid classical default
+authenticated_classical_1.2,negotiation_refused,indeterminate_peer_unknown,1,hybrid classical,1,hybrid classical default
+authenticated_classical_1.2,negotiation_refused,negotiation_refused,1,hybrid classical,1,hybrid default
+authenticated_classical_1.2,negotiation_refused,trust_failure,1,hybrid classical,1,hybrid classical default
+authenticated_classical_1.2,negotiation_refused,identity_failure,1,hybrid classical,1,hybrid classical default
+authenticated_classical_1.2,negotiation_refused,protocol_below_minimum,1,hybrid classical,1,hybrid classical default
+authenticated_classical_1.2,negotiation_refused,transport_failure,1,hybrid classical,1,hybrid classical default
+authenticated_classical_1.2,negotiation_refused,not_run_deadline,1,hybrid classical,1,hybrid classical default
+authenticated_classical_1.2,trust_failure,authenticated_classical_1.3,1,hybrid,1,hybrid classical default
+authenticated_classical_1.2,trust_failure,authenticated_classical_1.2,1,hybrid,1,hybrid classical default
+authenticated_classical_1.2,trust_failure,indeterminate_peer_yes,1,hybrid classical,1,hybrid classical default
+authenticated_classical_1.2,trust_failure,indeterminate_peer_unknown,1,hybrid classical,1,hybrid classical default
+authenticated_classical_1.2,trust_failure,negotiation_refused,1,hybrid classical,1,hybrid default
+authenticated_classical_1.2,trust_failure,trust_failure,1,hybrid classical,1,hybrid classical default
+authenticated_classical_1.2,trust_failure,identity_failure,1,hybrid classical,1,hybrid classical default
+authenticated_classical_1.2,trust_failure,protocol_below_minimum,1,hybrid classical,1,hybrid classical default
+authenticated_classical_1.2,trust_failure,transport_failure,1,hybrid classical,1,hybrid classical default
+authenticated_classical_1.2,trust_failure,not_run_deadline,1,hybrid classical,1,hybrid classical default
+authenticated_classical_1.2,identity_failure,authenticated_classical_1.3,1,hybrid,1,hybrid classical default
+authenticated_classical_1.2,identity_failure,authenticated_classical_1.2,1,hybrid,1,hybrid classical default
+authenticated_classical_1.2,identity_failure,indeterminate_peer_yes,1,hybrid classical,1,hybrid classical default
+authenticated_classical_1.2,identity_failure,indeterminate_peer_unknown,1,hybrid classical,1,hybrid classical default
+authenticated_classical_1.2,identity_failure,negotiation_refused,1,hybrid classical,1,hybrid default
+authenticated_classical_1.2,identity_failure,trust_failure,1,hybrid classical,1,hybrid classical default
+authenticated_classical_1.2,identity_failure,identity_failure,1,hybrid classical,1,hybrid classical default
+authenticated_classical_1.2,identity_failure,protocol_below_minimum,1,hybrid classical,1,hybrid classical default
+authenticated_classical_1.2,identity_failure,transport_failure,1,hybrid classical,1,hybrid classical default
+authenticated_classical_1.2,identity_failure,not_run_deadline,1,hybrid classical,1,hybrid classical default
+authenticated_classical_1.2,protocol_below_minimum,authenticated_classical_1.3,1,hybrid,1,hybrid classical default
+authenticated_classical_1.2,protocol_below_minimum,authenticated_classical_1.2,1,hybrid,1,hybrid classical default
+authenticated_classical_1.2,protocol_below_minimum,indeterminate_peer_yes,1,hybrid classical,1,hybrid classical default
+authenticated_classical_1.2,protocol_below_minimum,indeterminate_peer_unknown,1,hybrid classical,1,hybrid classical default
+authenticated_classical_1.2,protocol_below_minimum,negotiation_refused,1,hybrid classical,1,hybrid default
+authenticated_classical_1.2,protocol_below_minimum,trust_failure,1,hybrid classical,1,hybrid classical default
+authenticated_classical_1.2,protocol_below_minimum,identity_failure,1,hybrid classical,1,hybrid classical default
+authenticated_classical_1.2,protocol_below_minimum,protocol_below_minimum,1,hybrid classical,1,hybrid classical default
+authenticated_classical_1.2,protocol_below_minimum,transport_failure,1,hybrid classical,1,hybrid classical default
+authenticated_classical_1.2,protocol_below_minimum,not_run_deadline,1,hybrid classical,1,hybrid classical default
+authenticated_classical_1.2,transport_failure,authenticated_classical_1.3,1,hybrid,1,hybrid classical default
+authenticated_classical_1.2,transport_failure,authenticated_classical_1.2,1,hybrid,1,hybrid classical default
+authenticated_classical_1.2,transport_failure,indeterminate_peer_yes,1,hybrid classical,1,hybrid classical default
+authenticated_classical_1.2,transport_failure,indeterminate_peer_unknown,1,hybrid classical,1,hybrid classical default
+authenticated_classical_1.2,transport_failure,negotiation_refused,1,hybrid classical,1,hybrid default
+authenticated_classical_1.2,transport_failure,trust_failure,1,hybrid classical,1,hybrid classical default
+authenticated_classical_1.2,transport_failure,identity_failure,1,hybrid classical,1,hybrid classical default
+authenticated_classical_1.2,transport_failure,protocol_below_minimum,1,hybrid classical,1,hybrid classical default
+authenticated_classical_1.2,transport_failure,transport_failure,1,hybrid classical,1,hybrid classical default
+authenticated_classical_1.2,transport_failure,not_run_deadline,1,hybrid classical,1,hybrid classical default
+authenticated_classical_1.2,not_run_deadline,authenticated_classical_1.3,1,hybrid,1,hybrid classical default
+authenticated_classical_1.2,not_run_deadline,authenticated_classical_1.2,1,hybrid,1,hybrid classical default
+authenticated_classical_1.2,not_run_deadline,indeterminate_peer_yes,1,hybrid classical,1,hybrid classical default
+authenticated_classical_1.2,not_run_deadline,indeterminate_peer_unknown,1,hybrid classical,1,hybrid classical default
+authenticated_classical_1.2,not_run_deadline,negotiation_refused,1,hybrid classical,1,hybrid default
+authenticated_classical_1.2,not_run_deadline,trust_failure,1,hybrid classical,1,hybrid classical default
+authenticated_classical_1.2,not_run_deadline,identity_failure,1,hybrid classical,1,hybrid classical default
+authenticated_classical_1.2,not_run_deadline,protocol_below_minimum,1,hybrid classical,1,hybrid classical default
+authenticated_classical_1.2,not_run_deadline,transport_failure,1,hybrid classical,1,hybrid classical default
+authenticated_classical_1.2,not_run_deadline,not_run_deadline,1,hybrid classical,1,hybrid classical default
+indeterminate_peer_yes,authenticated_hybrid,authenticated_classical_1.3,0,,1,classical default
+indeterminate_peer_yes,authenticated_hybrid,authenticated_classical_1.2,0,,1,classical default
+indeterminate_peer_yes,authenticated_hybrid,indeterminate_peer_yes,1,classical,1,classical default
+indeterminate_peer_yes,authenticated_hybrid,indeterminate_peer_unknown,1,classical,1,classical default
+indeterminate_peer_yes,authenticated_hybrid,negotiation_refused,1,classical,1,default
+indeterminate_peer_yes,authenticated_hybrid,trust_failure,1,classical,1,classical default
+indeterminate_peer_yes,authenticated_hybrid,identity_failure,1,classical,1,classical default
+indeterminate_peer_yes,authenticated_hybrid,protocol_below_minimum,1,classical,1,classical default
+indeterminate_peer_yes,authenticated_hybrid,transport_failure,1,classical,1,classical default
+indeterminate_peer_yes,authenticated_hybrid,not_run_deadline,1,classical,1,classical default
+indeterminate_peer_yes,indeterminate_peer_yes,authenticated_classical_1.3,1,hybrid,1,hybrid classical default
+indeterminate_peer_yes,indeterminate_peer_yes,authenticated_classical_1.2,1,hybrid,1,hybrid classical default
+indeterminate_peer_yes,indeterminate_peer_yes,indeterminate_peer_yes,1,hybrid classical,1,hybrid classical default
+indeterminate_peer_yes,indeterminate_peer_yes,indeterminate_peer_unknown,1,hybrid classical,1,hybrid classical default
+indeterminate_peer_yes,indeterminate_peer_yes,negotiation_refused,1,hybrid classical,1,hybrid default
+indeterminate_peer_yes,indeterminate_peer_yes,trust_failure,1,hybrid classical,1,hybrid classical default
+indeterminate_peer_yes,indeterminate_peer_yes,identity_failure,1,hybrid classical,1,hybrid classical default
+indeterminate_peer_yes,indeterminate_peer_yes,protocol_below_minimum,1,hybrid classical,1,hybrid classical default
+indeterminate_peer_yes,indeterminate_peer_yes,transport_failure,1,hybrid classical,1,hybrid classical default
+indeterminate_peer_yes,indeterminate_peer_yes,not_run_deadline,1,hybrid classical,1,hybrid classical default
+indeterminate_peer_yes,indeterminate_peer_unknown,authenticated_classical_1.3,1,hybrid,1,hybrid classical default
+indeterminate_peer_yes,indeterminate_peer_unknown,authenticated_classical_1.2,1,hybrid,1,hybrid classical default
+indeterminate_peer_yes,indeterminate_peer_unknown,indeterminate_peer_yes,1,hybrid classical,1,hybrid classical default
+indeterminate_peer_yes,indeterminate_peer_unknown,indeterminate_peer_unknown,1,hybrid classical,1,hybrid classical default
+indeterminate_peer_yes,indeterminate_peer_unknown,negotiation_refused,1,hybrid classical,1,hybrid default
+indeterminate_peer_yes,indeterminate_peer_unknown,trust_failure,1,hybrid classical,1,hybrid classical default
+indeterminate_peer_yes,indeterminate_peer_unknown,identity_failure,1,hybrid classical,1,hybrid classical default
+indeterminate_peer_yes,indeterminate_peer_unknown,protocol_below_minimum,1,hybrid classical,1,hybrid classical default
+indeterminate_peer_yes,indeterminate_peer_unknown,transport_failure,1,hybrid classical,1,hybrid classical default
+indeterminate_peer_yes,indeterminate_peer_unknown,not_run_deadline,1,hybrid classical,1,hybrid classical default
+indeterminate_peer_yes,negotiation_refused,authenticated_classical_1.3,1,hybrid,1,hybrid classical default
+indeterminate_peer_yes,negotiation_refused,authenticated_classical_1.2,1,hybrid,1,hybrid classical default
+indeterminate_peer_yes,negotiation_refused,indeterminate_peer_yes,1,hybrid classical,1,hybrid classical default
+indeterminate_peer_yes,negotiation_refused,indeterminate_peer_unknown,1,hybrid classical,1,hybrid classical default
+indeterminate_peer_yes,negotiation_refused,negotiation_refused,1,hybrid classical,1,hybrid default
+indeterminate_peer_yes,negotiation_refused,trust_failure,1,hybrid classical,1,hybrid classical default
+indeterminate_peer_yes,negotiation_refused,identity_failure,1,hybrid classical,1,hybrid classical default
+indeterminate_peer_yes,negotiation_refused,protocol_below_minimum,1,hybrid classical,1,hybrid classical default
+indeterminate_peer_yes,negotiation_refused,transport_failure,1,hybrid classical,1,hybrid classical default
+indeterminate_peer_yes,negotiation_refused,not_run_deadline,1,hybrid classical,1,hybrid classical default
+indeterminate_peer_yes,trust_failure,authenticated_classical_1.3,1,hybrid,1,hybrid classical default
+indeterminate_peer_yes,trust_failure,authenticated_classical_1.2,1,hybrid,1,hybrid classical default
+indeterminate_peer_yes,trust_failure,indeterminate_peer_yes,1,hybrid classical,1,hybrid classical default
+indeterminate_peer_yes,trust_failure,indeterminate_peer_unknown,1,hybrid classical,1,hybrid classical default
+indeterminate_peer_yes,trust_failure,negotiation_refused,1,hybrid classical,1,hybrid default
+indeterminate_peer_yes,trust_failure,trust_failure,1,hybrid classical,1,hybrid classical default
+indeterminate_peer_yes,trust_failure,identity_failure,1,hybrid classical,1,hybrid classical default
+indeterminate_peer_yes,trust_failure,protocol_below_minimum,1,hybrid classical,1,hybrid classical default
+indeterminate_peer_yes,trust_failure,transport_failure,1,hybrid classical,1,hybrid classical default
+indeterminate_peer_yes,trust_failure,not_run_deadline,1,hybrid classical,1,hybrid classical default
+indeterminate_peer_yes,identity_failure,authenticated_classical_1.3,1,hybrid,1,hybrid classical default
+indeterminate_peer_yes,identity_failure,authenticated_classical_1.2,1,hybrid,1,hybrid classical default
+indeterminate_peer_yes,identity_failure,indeterminate_peer_yes,1,hybrid classical,1,hybrid classical default
+indeterminate_peer_yes,identity_failure,indeterminate_peer_unknown,1,hybrid classical,1,hybrid classical default
+indeterminate_peer_yes,identity_failure,negotiation_refused,1,hybrid classical,1,hybrid default
+indeterminate_peer_yes,identity_failure,trust_failure,1,hybrid classical,1,hybrid classical default
+indeterminate_peer_yes,identity_failure,identity_failure,1,hybrid classical,1,hybrid classical default
+indeterminate_peer_yes,identity_failure,protocol_below_minimum,1,hybrid classical,1,hybrid classical default
+indeterminate_peer_yes,identity_failure,transport_failure,1,hybrid classical,1,hybrid classical default
+indeterminate_peer_yes,identity_failure,not_run_deadline,1,hybrid classical,1,hybrid classical default
+indeterminate_peer_yes,protocol_below_minimum,authenticated_classical_1.3,1,hybrid,1,hybrid classical default
+indeterminate_peer_yes,protocol_below_minimum,authenticated_classical_1.2,1,hybrid,1,hybrid classical default
+indeterminate_peer_yes,protocol_below_minimum,indeterminate_peer_yes,1,hybrid classical,1,hybrid classical default
+indeterminate_peer_yes,protocol_below_minimum,indeterminate_peer_unknown,1,hybrid classical,1,hybrid classical default
+indeterminate_peer_yes,protocol_below_minimum,negotiation_refused,1,hybrid classical,1,hybrid default
+indeterminate_peer_yes,protocol_below_minimum,trust_failure,1,hybrid classical,1,hybrid classical default
+indeterminate_peer_yes,protocol_below_minimum,identity_failure,1,hybrid classical,1,hybrid classical default
+indeterminate_peer_yes,protocol_below_minimum,protocol_below_minimum,1,hybrid classical,1,hybrid classical default
+indeterminate_peer_yes,protocol_below_minimum,transport_failure,1,hybrid classical,1,hybrid classical default
+indeterminate_peer_yes,protocol_below_minimum,not_run_deadline,1,hybrid classical,1,hybrid classical default
+indeterminate_peer_yes,transport_failure,authenticated_classical_1.3,1,hybrid,1,hybrid classical default
+indeterminate_peer_yes,transport_failure,authenticated_classical_1.2,1,hybrid,1,hybrid classical default
+indeterminate_peer_yes,transport_failure,indeterminate_peer_yes,1,hybrid classical,1,hybrid classical default
+indeterminate_peer_yes,transport_failure,indeterminate_peer_unknown,1,hybrid classical,1,hybrid classical default
+indeterminate_peer_yes,transport_failure,negotiation_refused,1,hybrid classical,1,hybrid default
+indeterminate_peer_yes,transport_failure,trust_failure,1,hybrid classical,1,hybrid classical default
+indeterminate_peer_yes,transport_failure,identity_failure,1,hybrid classical,1,hybrid classical default
+indeterminate_peer_yes,transport_failure,protocol_below_minimum,1,hybrid classical,1,hybrid classical default
+indeterminate_peer_yes,transport_failure,transport_failure,1,hybrid classical,1,hybrid classical default
+indeterminate_peer_yes,transport_failure,not_run_deadline,1,hybrid classical,1,hybrid classical default
+indeterminate_peer_yes,not_run_deadline,authenticated_classical_1.3,1,hybrid,1,hybrid classical default
+indeterminate_peer_yes,not_run_deadline,authenticated_classical_1.2,1,hybrid,1,hybrid classical default
+indeterminate_peer_yes,not_run_deadline,indeterminate_peer_yes,1,hybrid classical,1,hybrid classical default
+indeterminate_peer_yes,not_run_deadline,indeterminate_peer_unknown,1,hybrid classical,1,hybrid classical default
+indeterminate_peer_yes,not_run_deadline,negotiation_refused,1,hybrid classical,1,hybrid default
+indeterminate_peer_yes,not_run_deadline,trust_failure,1,hybrid classical,1,hybrid classical default
+indeterminate_peer_yes,not_run_deadline,identity_failure,1,hybrid classical,1,hybrid classical default
+indeterminate_peer_yes,not_run_deadline,protocol_below_minimum,1,hybrid classical,1,hybrid classical default
+indeterminate_peer_yes,not_run_deadline,transport_failure,1,hybrid classical,1,hybrid classical default
+indeterminate_peer_yes,not_run_deadline,not_run_deadline,1,hybrid classical,1,hybrid classical default
+indeterminate_peer_unknown,authenticated_hybrid,authenticated_classical_1.3,0,,1,classical default
+indeterminate_peer_unknown,authenticated_hybrid,authenticated_classical_1.2,0,,1,classical default
+indeterminate_peer_unknown,authenticated_hybrid,indeterminate_peer_yes,1,classical,1,classical default
+indeterminate_peer_unknown,authenticated_hybrid,indeterminate_peer_unknown,1,classical,1,classical default
+indeterminate_peer_unknown,authenticated_hybrid,negotiation_refused,1,classical,1,default
+indeterminate_peer_unknown,authenticated_hybrid,trust_failure,1,classical,1,classical default
+indeterminate_peer_unknown,authenticated_hybrid,identity_failure,1,classical,1,classical default
+indeterminate_peer_unknown,authenticated_hybrid,protocol_below_minimum,1,classical,1,classical default
+indeterminate_peer_unknown,authenticated_hybrid,transport_failure,1,classical,1,classical default
+indeterminate_peer_unknown,authenticated_hybrid,not_run_deadline,1,classical,1,classical default
+indeterminate_peer_unknown,indeterminate_peer_yes,authenticated_classical_1.3,1,hybrid,1,hybrid classical default
+indeterminate_peer_unknown,indeterminate_peer_yes,authenticated_classical_1.2,1,hybrid,1,hybrid classical default
+indeterminate_peer_unknown,indeterminate_peer_yes,indeterminate_peer_yes,1,hybrid classical,1,hybrid classical default
+indeterminate_peer_unknown,indeterminate_peer_yes,indeterminate_peer_unknown,1,hybrid classical,1,hybrid classical default
+indeterminate_peer_unknown,indeterminate_peer_yes,negotiation_refused,1,hybrid classical,1,hybrid default
+indeterminate_peer_unknown,indeterminate_peer_yes,trust_failure,1,hybrid classical,1,hybrid classical default
+indeterminate_peer_unknown,indeterminate_peer_yes,identity_failure,1,hybrid classical,1,hybrid classical default
+indeterminate_peer_unknown,indeterminate_peer_yes,protocol_below_minimum,1,hybrid classical,1,hybrid classical default
+indeterminate_peer_unknown,indeterminate_peer_yes,transport_failure,1,hybrid classical,1,hybrid classical default
+indeterminate_peer_unknown,indeterminate_peer_yes,not_run_deadline,1,hybrid classical,1,hybrid classical default
+indeterminate_peer_unknown,indeterminate_peer_unknown,authenticated_classical_1.3,1,hybrid,1,hybrid classical default
+indeterminate_peer_unknown,indeterminate_peer_unknown,authenticated_classical_1.2,1,hybrid,1,hybrid classical default
+indeterminate_peer_unknown,indeterminate_peer_unknown,indeterminate_peer_yes,1,hybrid classical,1,hybrid classical default
+indeterminate_peer_unknown,indeterminate_peer_unknown,indeterminate_peer_unknown,3,hybrid classical,3,hybrid classical default
+indeterminate_peer_unknown,indeterminate_peer_unknown,negotiation_refused,1,hybrid classical,1,hybrid default
+indeterminate_peer_unknown,indeterminate_peer_unknown,trust_failure,1,hybrid classical,1,hybrid classical default
+indeterminate_peer_unknown,indeterminate_peer_unknown,identity_failure,1,hybrid classical,1,hybrid classical default
+indeterminate_peer_unknown,indeterminate_peer_unknown,protocol_below_minimum,1,hybrid classical,1,hybrid classical default
+indeterminate_peer_unknown,indeterminate_peer_unknown,transport_failure,3,hybrid classical,3,hybrid classical default
+indeterminate_peer_unknown,indeterminate_peer_unknown,not_run_deadline,3,hybrid classical,3,hybrid classical default
+indeterminate_peer_unknown,negotiation_refused,authenticated_classical_1.3,1,hybrid,1,hybrid classical default
+indeterminate_peer_unknown,negotiation_refused,authenticated_classical_1.2,1,hybrid,1,hybrid classical default
+indeterminate_peer_unknown,negotiation_refused,indeterminate_peer_yes,1,hybrid classical,1,hybrid classical default
+indeterminate_peer_unknown,negotiation_refused,indeterminate_peer_unknown,1,hybrid classical,1,hybrid classical default
+indeterminate_peer_unknown,negotiation_refused,negotiation_refused,1,hybrid classical,1,hybrid default
+indeterminate_peer_unknown,negotiation_refused,trust_failure,1,hybrid classical,1,hybrid classical default
+indeterminate_peer_unknown,negotiation_refused,identity_failure,1,hybrid classical,1,hybrid classical default
+indeterminate_peer_unknown,negotiation_refused,protocol_below_minimum,1,hybrid classical,1,hybrid classical default
+indeterminate_peer_unknown,negotiation_refused,transport_failure,1,hybrid classical,1,hybrid classical default
+indeterminate_peer_unknown,negotiation_refused,not_run_deadline,1,hybrid classical,1,hybrid classical default
+indeterminate_peer_unknown,trust_failure,authenticated_classical_1.3,1,hybrid,1,hybrid classical default
+indeterminate_peer_unknown,trust_failure,authenticated_classical_1.2,1,hybrid,1,hybrid classical default
+indeterminate_peer_unknown,trust_failure,indeterminate_peer_yes,1,hybrid classical,1,hybrid classical default
+indeterminate_peer_unknown,trust_failure,indeterminate_peer_unknown,1,hybrid classical,1,hybrid classical default
+indeterminate_peer_unknown,trust_failure,negotiation_refused,1,hybrid classical,1,hybrid default
+indeterminate_peer_unknown,trust_failure,trust_failure,1,hybrid classical,1,hybrid classical default
+indeterminate_peer_unknown,trust_failure,identity_failure,1,hybrid classical,1,hybrid classical default
+indeterminate_peer_unknown,trust_failure,protocol_below_minimum,1,hybrid classical,1,hybrid classical default
+indeterminate_peer_unknown,trust_failure,transport_failure,1,hybrid classical,1,hybrid classical default
+indeterminate_peer_unknown,trust_failure,not_run_deadline,1,hybrid classical,1,hybrid classical default
+indeterminate_peer_unknown,identity_failure,authenticated_classical_1.3,1,hybrid,1,hybrid classical default
+indeterminate_peer_unknown,identity_failure,authenticated_classical_1.2,1,hybrid,1,hybrid classical default
+indeterminate_peer_unknown,identity_failure,indeterminate_peer_yes,1,hybrid classical,1,hybrid classical default
+indeterminate_peer_unknown,identity_failure,indeterminate_peer_unknown,1,hybrid classical,1,hybrid classical default
+indeterminate_peer_unknown,identity_failure,negotiation_refused,1,hybrid classical,1,hybrid default
+indeterminate_peer_unknown,identity_failure,trust_failure,1,hybrid classical,1,hybrid classical default
+indeterminate_peer_unknown,identity_failure,identity_failure,1,hybrid classical,1,hybrid classical default
+indeterminate_peer_unknown,identity_failure,protocol_below_minimum,1,hybrid classical,1,hybrid classical default
+indeterminate_peer_unknown,identity_failure,transport_failure,1,hybrid classical,1,hybrid classical default
+indeterminate_peer_unknown,identity_failure,not_run_deadline,1,hybrid classical,1,hybrid classical default
+indeterminate_peer_unknown,protocol_below_minimum,authenticated_classical_1.3,1,hybrid,1,hybrid classical default
+indeterminate_peer_unknown,protocol_below_minimum,authenticated_classical_1.2,1,hybrid,1,hybrid classical default
+indeterminate_peer_unknown,protocol_below_minimum,indeterminate_peer_yes,1,hybrid classical,1,hybrid classical default
+indeterminate_peer_unknown,protocol_below_minimum,indeterminate_peer_unknown,1,hybrid classical,1,hybrid classical default
+indeterminate_peer_unknown,protocol_below_minimum,negotiation_refused,1,hybrid classical,1,hybrid default
+indeterminate_peer_unknown,protocol_below_minimum,trust_failure,1,hybrid classical,1,hybrid classical default
+indeterminate_peer_unknown,protocol_below_minimum,identity_failure,1,hybrid classical,1,hybrid classical default
+indeterminate_peer_unknown,protocol_below_minimum,protocol_below_minimum,1,hybrid classical,1,hybrid classical default
+indeterminate_peer_unknown,protocol_below_minimum,transport_failure,1,hybrid classical,1,hybrid classical default
+indeterminate_peer_unknown,protocol_below_minimum,not_run_deadline,1,hybrid classical,1,hybrid classical default
+indeterminate_peer_unknown,transport_failure,authenticated_classical_1.3,1,hybrid,1,hybrid classical default
+indeterminate_peer_unknown,transport_failure,authenticated_classical_1.2,1,hybrid,1,hybrid classical default
+indeterminate_peer_unknown,transport_failure,indeterminate_peer_yes,1,hybrid classical,1,hybrid classical default
+indeterminate_peer_unknown,transport_failure,indeterminate_peer_unknown,3,hybrid classical,3,hybrid classical default
+indeterminate_peer_unknown,transport_failure,negotiation_refused,1,hybrid classical,1,hybrid default
+indeterminate_peer_unknown,transport_failure,trust_failure,1,hybrid classical,1,hybrid classical default
+indeterminate_peer_unknown,transport_failure,identity_failure,1,hybrid classical,1,hybrid classical default
+indeterminate_peer_unknown,transport_failure,protocol_below_minimum,1,hybrid classical,1,hybrid classical default
+indeterminate_peer_unknown,transport_failure,transport_failure,3,hybrid classical,3,hybrid classical default
+indeterminate_peer_unknown,transport_failure,not_run_deadline,3,hybrid classical,3,hybrid classical default
+indeterminate_peer_unknown,not_run_deadline,authenticated_classical_1.3,1,hybrid,1,hybrid classical default
+indeterminate_peer_unknown,not_run_deadline,authenticated_classical_1.2,1,hybrid,1,hybrid classical default
+indeterminate_peer_unknown,not_run_deadline,indeterminate_peer_yes,1,hybrid classical,1,hybrid classical default
+indeterminate_peer_unknown,not_run_deadline,indeterminate_peer_unknown,3,hybrid classical,3,hybrid classical default
+indeterminate_peer_unknown,not_run_deadline,negotiation_refused,1,hybrid classical,1,hybrid default
+indeterminate_peer_unknown,not_run_deadline,trust_failure,1,hybrid classical,1,hybrid classical default
+indeterminate_peer_unknown,not_run_deadline,identity_failure,1,hybrid classical,1,hybrid classical default
+indeterminate_peer_unknown,not_run_deadline,protocol_below_minimum,1,hybrid classical,1,hybrid classical default
+indeterminate_peer_unknown,not_run_deadline,transport_failure,3,hybrid classical,3,hybrid classical default
+indeterminate_peer_unknown,not_run_deadline,not_run_deadline,3,hybrid classical,3,hybrid classical default
+negotiation_refused,authenticated_hybrid,authenticated_classical_1.3,0,,1,classical default
+negotiation_refused,authenticated_hybrid,authenticated_classical_1.2,0,,1,classical default
+negotiation_refused,authenticated_hybrid,indeterminate_peer_yes,1,classical,1,classical default
+negotiation_refused,authenticated_hybrid,indeterminate_peer_unknown,1,classical,1,classical default
+negotiation_refused,authenticated_hybrid,negotiation_refused,1,classical,1,default
+negotiation_refused,authenticated_hybrid,trust_failure,1,classical,1,classical default
+negotiation_refused,authenticated_hybrid,identity_failure,1,classical,1,classical default
+negotiation_refused,authenticated_hybrid,protocol_below_minimum,1,classical,1,classical default
+negotiation_refused,authenticated_hybrid,transport_failure,1,classical,1,classical default
+negotiation_refused,authenticated_hybrid,not_run_deadline,1,classical,1,classical default
+negotiation_refused,indeterminate_peer_yes,authenticated_classical_1.3,1,hybrid,1,hybrid classical default
+negotiation_refused,indeterminate_peer_yes,authenticated_classical_1.2,1,hybrid,1,hybrid classical default
+negotiation_refused,indeterminate_peer_yes,indeterminate_peer_yes,1,hybrid classical,1,hybrid classical default
+negotiation_refused,indeterminate_peer_yes,indeterminate_peer_unknown,1,hybrid classical,1,hybrid classical default
+negotiation_refused,indeterminate_peer_yes,negotiation_refused,1,hybrid classical,1,hybrid default
+negotiation_refused,indeterminate_peer_yes,trust_failure,1,hybrid classical,1,hybrid classical default
+negotiation_refused,indeterminate_peer_yes,identity_failure,1,hybrid classical,1,hybrid classical default
+negotiation_refused,indeterminate_peer_yes,protocol_below_minimum,1,hybrid classical,1,hybrid classical default
+negotiation_refused,indeterminate_peer_yes,transport_failure,1,hybrid classical,1,hybrid classical default
+negotiation_refused,indeterminate_peer_yes,not_run_deadline,1,hybrid classical,1,hybrid classical default
+negotiation_refused,indeterminate_peer_unknown,authenticated_classical_1.3,1,hybrid,1,hybrid classical default
+negotiation_refused,indeterminate_peer_unknown,authenticated_classical_1.2,1,hybrid,1,hybrid classical default
+negotiation_refused,indeterminate_peer_unknown,indeterminate_peer_yes,1,hybrid classical,1,hybrid classical default
+negotiation_refused,indeterminate_peer_unknown,indeterminate_peer_unknown,1,hybrid classical,1,hybrid classical default
+negotiation_refused,indeterminate_peer_unknown,negotiation_refused,1,hybrid classical,1,hybrid default
+negotiation_refused,indeterminate_peer_unknown,trust_failure,1,hybrid classical,1,hybrid classical default
+negotiation_refused,indeterminate_peer_unknown,identity_failure,1,hybrid classical,1,hybrid classical default
+negotiation_refused,indeterminate_peer_unknown,protocol_below_minimum,1,hybrid classical,1,hybrid classical default
+negotiation_refused,indeterminate_peer_unknown,transport_failure,1,hybrid classical,1,hybrid classical default
+negotiation_refused,indeterminate_peer_unknown,not_run_deadline,1,hybrid classical,1,hybrid classical default
+negotiation_refused,negotiation_refused,authenticated_classical_1.3,1,hybrid,1,hybrid classical default
+negotiation_refused,negotiation_refused,authenticated_classical_1.2,1,hybrid,1,hybrid classical default
+negotiation_refused,negotiation_refused,indeterminate_peer_yes,1,hybrid classical,1,hybrid classical default
+negotiation_refused,negotiation_refused,indeterminate_peer_unknown,1,hybrid classical,1,hybrid classical default
+negotiation_refused,negotiation_refused,negotiation_refused,1,hybrid classical,1,hybrid default
+negotiation_refused,negotiation_refused,trust_failure,1,hybrid classical,1,hybrid classical default
+negotiation_refused,negotiation_refused,identity_failure,1,hybrid classical,1,hybrid classical default
+negotiation_refused,negotiation_refused,protocol_below_minimum,1,hybrid classical,1,hybrid classical default
+negotiation_refused,negotiation_refused,transport_failure,1,hybrid classical,1,hybrid classical default
+negotiation_refused,negotiation_refused,not_run_deadline,1,hybrid classical,1,hybrid classical default
+negotiation_refused,trust_failure,authenticated_classical_1.3,1,hybrid,1,hybrid classical default
+negotiation_refused,trust_failure,authenticated_classical_1.2,1,hybrid,1,hybrid classical default
+negotiation_refused,trust_failure,indeterminate_peer_yes,1,hybrid classical,1,hybrid classical default
+negotiation_refused,trust_failure,indeterminate_peer_unknown,1,hybrid classical,1,hybrid classical default
+negotiation_refused,trust_failure,negotiation_refused,1,hybrid classical,1,hybrid default
+negotiation_refused,trust_failure,trust_failure,1,hybrid classical,1,hybrid classical default
+negotiation_refused,trust_failure,identity_failure,1,hybrid classical,1,hybrid classical default
+negotiation_refused,trust_failure,protocol_below_minimum,1,hybrid classical,1,hybrid classical default
+negotiation_refused,trust_failure,transport_failure,1,hybrid classical,1,hybrid classical default
+negotiation_refused,trust_failure,not_run_deadline,1,hybrid classical,1,hybrid classical default
+negotiation_refused,identity_failure,authenticated_classical_1.3,1,hybrid,1,hybrid classical default
+negotiation_refused,identity_failure,authenticated_classical_1.2,1,hybrid,1,hybrid classical default
+negotiation_refused,identity_failure,indeterminate_peer_yes,1,hybrid classical,1,hybrid classical default
+negotiation_refused,identity_failure,indeterminate_peer_unknown,1,hybrid classical,1,hybrid classical default
+negotiation_refused,identity_failure,negotiation_refused,1,hybrid classical,1,hybrid default
+negotiation_refused,identity_failure,trust_failure,1,hybrid classical,1,hybrid classical default
+negotiation_refused,identity_failure,identity_failure,1,hybrid classical,1,hybrid classical default
+negotiation_refused,identity_failure,protocol_below_minimum,1,hybrid classical,1,hybrid classical default
+negotiation_refused,identity_failure,transport_failure,1,hybrid classical,1,hybrid classical default
+negotiation_refused,identity_failure,not_run_deadline,1,hybrid classical,1,hybrid classical default
+negotiation_refused,protocol_below_minimum,authenticated_classical_1.3,1,hybrid,1,hybrid classical default
+negotiation_refused,protocol_below_minimum,authenticated_classical_1.2,1,hybrid,1,hybrid classical default
+negotiation_refused,protocol_below_minimum,indeterminate_peer_yes,1,hybrid classical,1,hybrid classical default
+negotiation_refused,protocol_below_minimum,indeterminate_peer_unknown,1,hybrid classical,1,hybrid classical default
+negotiation_refused,protocol_below_minimum,negotiation_refused,1,hybrid classical,1,hybrid default
+negotiation_refused,protocol_below_minimum,trust_failure,1,hybrid classical,1,hybrid classical default
+negotiation_refused,protocol_below_minimum,identity_failure,1,hybrid classical,1,hybrid classical default
+negotiation_refused,protocol_below_minimum,protocol_below_minimum,1,hybrid classical,1,hybrid classical default
+negotiation_refused,protocol_below_minimum,transport_failure,1,hybrid classical,1,hybrid classical default
+negotiation_refused,protocol_below_minimum,not_run_deadline,1,hybrid classical,1,hybrid classical default
+negotiation_refused,transport_failure,authenticated_classical_1.3,1,hybrid,1,hybrid classical default
+negotiation_refused,transport_failure,authenticated_classical_1.2,1,hybrid,1,hybrid classical default
+negotiation_refused,transport_failure,indeterminate_peer_yes,1,hybrid classical,1,hybrid classical default
+negotiation_refused,transport_failure,indeterminate_peer_unknown,1,hybrid classical,1,hybrid classical default
+negotiation_refused,transport_failure,negotiation_refused,1,hybrid classical,1,hybrid default
+negotiation_refused,transport_failure,trust_failure,1,hybrid classical,1,hybrid classical default
+negotiation_refused,transport_failure,identity_failure,1,hybrid classical,1,hybrid classical default
+negotiation_refused,transport_failure,protocol_below_minimum,1,hybrid classical,1,hybrid classical default
+negotiation_refused,transport_failure,transport_failure,1,hybrid classical,1,hybrid classical default
+negotiation_refused,transport_failure,not_run_deadline,1,hybrid classical,1,hybrid classical default
+negotiation_refused,not_run_deadline,authenticated_classical_1.3,1,hybrid,1,hybrid classical default
+negotiation_refused,not_run_deadline,authenticated_classical_1.2,1,hybrid,1,hybrid classical default
+negotiation_refused,not_run_deadline,indeterminate_peer_yes,1,hybrid classical,1,hybrid classical default
+negotiation_refused,not_run_deadline,indeterminate_peer_unknown,1,hybrid classical,1,hybrid classical default
+negotiation_refused,not_run_deadline,negotiation_refused,1,hybrid classical,1,hybrid default
+negotiation_refused,not_run_deadline,trust_failure,1,hybrid classical,1,hybrid classical default
+negotiation_refused,not_run_deadline,identity_failure,1,hybrid classical,1,hybrid classical default
+negotiation_refused,not_run_deadline,protocol_below_minimum,1,hybrid classical,1,hybrid classical default
+negotiation_refused,not_run_deadline,transport_failure,1,hybrid classical,1,hybrid classical default
+negotiation_refused,not_run_deadline,not_run_deadline,1,hybrid classical,1,hybrid classical default
+trust_failure,authenticated_hybrid,authenticated_classical_1.3,1,default,1,classical default
+trust_failure,authenticated_hybrid,authenticated_classical_1.2,1,default,1,classical default
+trust_failure,authenticated_hybrid,indeterminate_peer_yes,1,classical default,1,classical default
+trust_failure,authenticated_hybrid,indeterminate_peer_unknown,1,classical default,1,classical default
+trust_failure,authenticated_hybrid,negotiation_refused,1,classical default,1,default
+trust_failure,authenticated_hybrid,trust_failure,1,classical default,1,classical default
+trust_failure,authenticated_hybrid,identity_failure,1,classical default,1,classical default
+trust_failure,authenticated_hybrid,protocol_below_minimum,1,classical default,1,classical default
+trust_failure,authenticated_hybrid,transport_failure,1,classical default,1,classical default
+trust_failure,authenticated_hybrid,not_run_deadline,1,classical default,1,classical default
+trust_failure,indeterminate_peer_yes,authenticated_classical_1.3,1,hybrid default,1,hybrid classical default
+trust_failure,indeterminate_peer_yes,authenticated_classical_1.2,1,hybrid default,1,hybrid classical default
+trust_failure,indeterminate_peer_yes,indeterminate_peer_yes,1,hybrid classical default,1,hybrid classical default
+trust_failure,indeterminate_peer_yes,indeterminate_peer_unknown,1,hybrid classical default,1,hybrid classical default
+trust_failure,indeterminate_peer_yes,negotiation_refused,1,hybrid classical default,1,hybrid default
+trust_failure,indeterminate_peer_yes,trust_failure,1,hybrid classical default,1,hybrid classical default
+trust_failure,indeterminate_peer_yes,identity_failure,1,hybrid classical default,1,hybrid classical default
+trust_failure,indeterminate_peer_yes,protocol_below_minimum,1,hybrid classical default,1,hybrid classical default
+trust_failure,indeterminate_peer_yes,transport_failure,1,hybrid classical default,1,hybrid classical default
+trust_failure,indeterminate_peer_yes,not_run_deadline,1,hybrid classical default,1,hybrid classical default
+trust_failure,indeterminate_peer_unknown,authenticated_classical_1.3,1,hybrid default,1,hybrid classical default
+trust_failure,indeterminate_peer_unknown,authenticated_classical_1.2,1,hybrid default,1,hybrid classical default
+trust_failure,indeterminate_peer_unknown,indeterminate_peer_yes,1,hybrid classical default,1,hybrid classical default
+trust_failure,indeterminate_peer_unknown,indeterminate_peer_unknown,1,hybrid classical default,1,hybrid classical default
+trust_failure,indeterminate_peer_unknown,negotiation_refused,1,hybrid classical default,1,hybrid default
+trust_failure,indeterminate_peer_unknown,trust_failure,1,hybrid classical default,1,hybrid classical default
+trust_failure,indeterminate_peer_unknown,identity_failure,1,hybrid classical default,1,hybrid classical default
+trust_failure,indeterminate_peer_unknown,protocol_below_minimum,1,hybrid classical default,1,hybrid classical default
+trust_failure,indeterminate_peer_unknown,transport_failure,1,hybrid classical default,1,hybrid classical default
+trust_failure,indeterminate_peer_unknown,not_run_deadline,1,hybrid classical default,1,hybrid classical default
+trust_failure,negotiation_refused,authenticated_classical_1.3,1,hybrid default,1,hybrid classical default
+trust_failure,negotiation_refused,authenticated_classical_1.2,1,hybrid default,1,hybrid classical default
+trust_failure,negotiation_refused,indeterminate_peer_yes,1,hybrid classical default,1,hybrid classical default
+trust_failure,negotiation_refused,indeterminate_peer_unknown,1,hybrid classical default,1,hybrid classical default
+trust_failure,negotiation_refused,negotiation_refused,1,hybrid classical default,1,hybrid default
+trust_failure,negotiation_refused,trust_failure,1,hybrid classical default,1,hybrid classical default
+trust_failure,negotiation_refused,identity_failure,1,hybrid classical default,1,hybrid classical default
+trust_failure,negotiation_refused,protocol_below_minimum,1,hybrid classical default,1,hybrid classical default
+trust_failure,negotiation_refused,transport_failure,1,hybrid classical default,1,hybrid classical default
+trust_failure,negotiation_refused,not_run_deadline,1,hybrid classical default,1,hybrid classical default
+trust_failure,trust_failure,authenticated_classical_1.3,1,hybrid default,1,hybrid classical default
+trust_failure,trust_failure,authenticated_classical_1.2,1,hybrid default,1,hybrid classical default
+trust_failure,trust_failure,indeterminate_peer_yes,1,hybrid classical default,1,hybrid classical default
+trust_failure,trust_failure,indeterminate_peer_unknown,1,hybrid classical default,1,hybrid classical default
+trust_failure,trust_failure,negotiation_refused,1,hybrid classical default,1,hybrid default
+trust_failure,trust_failure,trust_failure,1,hybrid classical default,1,hybrid classical default
+trust_failure,trust_failure,identity_failure,1,hybrid classical default,1,hybrid classical default
+trust_failure,trust_failure,protocol_below_minimum,1,hybrid classical default,1,hybrid classical default
+trust_failure,trust_failure,transport_failure,1,hybrid classical default,1,hybrid classical default
+trust_failure,trust_failure,not_run_deadline,1,hybrid classical default,1,hybrid classical default
+trust_failure,identity_failure,authenticated_classical_1.3,1,hybrid default,1,hybrid classical default
+trust_failure,identity_failure,authenticated_classical_1.2,1,hybrid default,1,hybrid classical default
+trust_failure,identity_failure,indeterminate_peer_yes,1,hybrid classical default,1,hybrid classical default
+trust_failure,identity_failure,indeterminate_peer_unknown,1,hybrid classical default,1,hybrid classical default
+trust_failure,identity_failure,negotiation_refused,1,hybrid classical default,1,hybrid default
+trust_failure,identity_failure,trust_failure,1,hybrid classical default,1,hybrid classical default
+trust_failure,identity_failure,identity_failure,1,hybrid classical default,1,hybrid classical default
+trust_failure,identity_failure,protocol_below_minimum,1,hybrid classical default,1,hybrid classical default
+trust_failure,identity_failure,transport_failure,1,hybrid classical default,1,hybrid classical default
+trust_failure,identity_failure,not_run_deadline,1,hybrid classical default,1,hybrid classical default
+trust_failure,protocol_below_minimum,authenticated_classical_1.3,1,hybrid default,1,hybrid classical default
+trust_failure,protocol_below_minimum,authenticated_classical_1.2,1,hybrid default,1,hybrid classical default
+trust_failure,protocol_below_minimum,indeterminate_peer_yes,1,hybrid classical default,1,hybrid classical default
+trust_failure,protocol_below_minimum,indeterminate_peer_unknown,1,hybrid classical default,1,hybrid classical default
+trust_failure,protocol_below_minimum,negotiation_refused,1,hybrid classical default,1,hybrid default
+trust_failure,protocol_below_minimum,trust_failure,1,hybrid classical default,1,hybrid classical default
+trust_failure,protocol_below_minimum,identity_failure,1,hybrid classical default,1,hybrid classical default
+trust_failure,protocol_below_minimum,protocol_below_minimum,1,hybrid classical default,1,hybrid classical default
+trust_failure,protocol_below_minimum,transport_failure,1,hybrid classical default,1,hybrid classical default
+trust_failure,protocol_below_minimum,not_run_deadline,1,hybrid classical default,1,hybrid classical default
+trust_failure,transport_failure,authenticated_classical_1.3,1,hybrid default,1,hybrid classical default
+trust_failure,transport_failure,authenticated_classical_1.2,1,hybrid default,1,hybrid classical default
+trust_failure,transport_failure,indeterminate_peer_yes,1,hybrid classical default,1,hybrid classical default
+trust_failure,transport_failure,indeterminate_peer_unknown,1,hybrid classical default,1,hybrid classical default
+trust_failure,transport_failure,negotiation_refused,1,hybrid classical default,1,hybrid default
+trust_failure,transport_failure,trust_failure,1,hybrid classical default,1,hybrid classical default
+trust_failure,transport_failure,identity_failure,1,hybrid classical default,1,hybrid classical default
+trust_failure,transport_failure,protocol_below_minimum,1,hybrid classical default,1,hybrid classical default
+trust_failure,transport_failure,transport_failure,1,hybrid classical default,1,hybrid classical default
+trust_failure,transport_failure,not_run_deadline,1,hybrid classical default,1,hybrid classical default
+trust_failure,not_run_deadline,authenticated_classical_1.3,1,hybrid default,1,hybrid classical default
+trust_failure,not_run_deadline,authenticated_classical_1.2,1,hybrid default,1,hybrid classical default
+trust_failure,not_run_deadline,indeterminate_peer_yes,1,hybrid classical default,1,hybrid classical default
+trust_failure,not_run_deadline,indeterminate_peer_unknown,1,hybrid classical default,1,hybrid classical default
+trust_failure,not_run_deadline,negotiation_refused,1,hybrid classical default,1,hybrid default
+trust_failure,not_run_deadline,trust_failure,1,hybrid classical default,1,hybrid classical default
+trust_failure,not_run_deadline,identity_failure,1,hybrid classical default,1,hybrid classical default
+trust_failure,not_run_deadline,protocol_below_minimum,1,hybrid classical default,1,hybrid classical default
+trust_failure,not_run_deadline,transport_failure,1,hybrid classical default,1,hybrid classical default
+trust_failure,not_run_deadline,not_run_deadline,1,hybrid classical default,1,hybrid classical default
+identity_failure,authenticated_hybrid,authenticated_classical_1.3,1,default,1,classical default
+identity_failure,authenticated_hybrid,authenticated_classical_1.2,1,default,1,classical default
+identity_failure,authenticated_hybrid,indeterminate_peer_yes,1,classical default,1,classical default
+identity_failure,authenticated_hybrid,indeterminate_peer_unknown,1,classical default,1,classical default
+identity_failure,authenticated_hybrid,negotiation_refused,1,classical default,1,default
+identity_failure,authenticated_hybrid,trust_failure,1,classical default,1,classical default
+identity_failure,authenticated_hybrid,identity_failure,1,classical default,1,classical default
+identity_failure,authenticated_hybrid,protocol_below_minimum,1,classical default,1,classical default
+identity_failure,authenticated_hybrid,transport_failure,1,classical default,1,classical default
+identity_failure,authenticated_hybrid,not_run_deadline,1,classical default,1,classical default
+identity_failure,indeterminate_peer_yes,authenticated_classical_1.3,1,hybrid default,1,hybrid classical default
+identity_failure,indeterminate_peer_yes,authenticated_classical_1.2,1,hybrid default,1,hybrid classical default
+identity_failure,indeterminate_peer_yes,indeterminate_peer_yes,1,hybrid classical default,1,hybrid classical default
+identity_failure,indeterminate_peer_yes,indeterminate_peer_unknown,1,hybrid classical default,1,hybrid classical default
+identity_failure,indeterminate_peer_yes,negotiation_refused,1,hybrid classical default,1,hybrid default
+identity_failure,indeterminate_peer_yes,trust_failure,1,hybrid classical default,1,hybrid classical default
+identity_failure,indeterminate_peer_yes,identity_failure,1,hybrid classical default,1,hybrid classical default
+identity_failure,indeterminate_peer_yes,protocol_below_minimum,1,hybrid classical default,1,hybrid classical default
+identity_failure,indeterminate_peer_yes,transport_failure,1,hybrid classical default,1,hybrid classical default
+identity_failure,indeterminate_peer_yes,not_run_deadline,1,hybrid classical default,1,hybrid classical default
+identity_failure,indeterminate_peer_unknown,authenticated_classical_1.3,1,hybrid default,1,hybrid classical default
+identity_failure,indeterminate_peer_unknown,authenticated_classical_1.2,1,hybrid default,1,hybrid classical default
+identity_failure,indeterminate_peer_unknown,indeterminate_peer_yes,1,hybrid classical default,1,hybrid classical default
+identity_failure,indeterminate_peer_unknown,indeterminate_peer_unknown,1,hybrid classical default,1,hybrid classical default
+identity_failure,indeterminate_peer_unknown,negotiation_refused,1,hybrid classical default,1,hybrid default
+identity_failure,indeterminate_peer_unknown,trust_failure,1,hybrid classical default,1,hybrid classical default
+identity_failure,indeterminate_peer_unknown,identity_failure,1,hybrid classical default,1,hybrid classical default
+identity_failure,indeterminate_peer_unknown,protocol_below_minimum,1,hybrid classical default,1,hybrid classical default
+identity_failure,indeterminate_peer_unknown,transport_failure,1,hybrid classical default,1,hybrid classical default
+identity_failure,indeterminate_peer_unknown,not_run_deadline,1,hybrid classical default,1,hybrid classical default
+identity_failure,negotiation_refused,authenticated_classical_1.3,1,hybrid default,1,hybrid classical default
+identity_failure,negotiation_refused,authenticated_classical_1.2,1,hybrid default,1,hybrid classical default
+identity_failure,negotiation_refused,indeterminate_peer_yes,1,hybrid classical default,1,hybrid classical default
+identity_failure,negotiation_refused,indeterminate_peer_unknown,1,hybrid classical default,1,hybrid classical default
+identity_failure,negotiation_refused,negotiation_refused,1,hybrid classical default,1,hybrid default
+identity_failure,negotiation_refused,trust_failure,1,hybrid classical default,1,hybrid classical default
+identity_failure,negotiation_refused,identity_failure,1,hybrid classical default,1,hybrid classical default
+identity_failure,negotiation_refused,protocol_below_minimum,1,hybrid classical default,1,hybrid classical default
+identity_failure,negotiation_refused,transport_failure,1,hybrid classical default,1,hybrid classical default
+identity_failure,negotiation_refused,not_run_deadline,1,hybrid classical default,1,hybrid classical default
+identity_failure,trust_failure,authenticated_classical_1.3,1,hybrid default,1,hybrid classical default
+identity_failure,trust_failure,authenticated_classical_1.2,1,hybrid default,1,hybrid classical default
+identity_failure,trust_failure,indeterminate_peer_yes,1,hybrid classical default,1,hybrid classical default
+identity_failure,trust_failure,indeterminate_peer_unknown,1,hybrid classical default,1,hybrid classical default
+identity_failure,trust_failure,negotiation_refused,1,hybrid classical default,1,hybrid default
+identity_failure,trust_failure,trust_failure,1,hybrid classical default,1,hybrid classical default
+identity_failure,trust_failure,identity_failure,1,hybrid classical default,1,hybrid classical default
+identity_failure,trust_failure,protocol_below_minimum,1,hybrid classical default,1,hybrid classical default
+identity_failure,trust_failure,transport_failure,1,hybrid classical default,1,hybrid classical default
+identity_failure,trust_failure,not_run_deadline,1,hybrid classical default,1,hybrid classical default
+identity_failure,identity_failure,authenticated_classical_1.3,1,hybrid default,1,hybrid classical default
+identity_failure,identity_failure,authenticated_classical_1.2,1,hybrid default,1,hybrid classical default
+identity_failure,identity_failure,indeterminate_peer_yes,1,hybrid classical default,1,hybrid classical default
+identity_failure,identity_failure,indeterminate_peer_unknown,1,hybrid classical default,1,hybrid classical default
+identity_failure,identity_failure,negotiation_refused,1,hybrid classical default,1,hybrid default
+identity_failure,identity_failure,trust_failure,1,hybrid classical default,1,hybrid classical default
+identity_failure,identity_failure,identity_failure,1,hybrid classical default,1,hybrid classical default
+identity_failure,identity_failure,protocol_below_minimum,1,hybrid classical default,1,hybrid classical default
+identity_failure,identity_failure,transport_failure,1,hybrid classical default,1,hybrid classical default
+identity_failure,identity_failure,not_run_deadline,1,hybrid classical default,1,hybrid classical default
+identity_failure,protocol_below_minimum,authenticated_classical_1.3,1,hybrid default,1,hybrid classical default
+identity_failure,protocol_below_minimum,authenticated_classical_1.2,1,hybrid default,1,hybrid classical default
+identity_failure,protocol_below_minimum,indeterminate_peer_yes,1,hybrid classical default,1,hybrid classical default
+identity_failure,protocol_below_minimum,indeterminate_peer_unknown,1,hybrid classical default,1,hybrid classical default
+identity_failure,protocol_below_minimum,negotiation_refused,1,hybrid classical default,1,hybrid default
+identity_failure,protocol_below_minimum,trust_failure,1,hybrid classical default,1,hybrid classical default
+identity_failure,protocol_below_minimum,identity_failure,1,hybrid classical default,1,hybrid classical default
+identity_failure,protocol_below_minimum,protocol_below_minimum,1,hybrid classical default,1,hybrid classical default
+identity_failure,protocol_below_minimum,transport_failure,1,hybrid classical default,1,hybrid classical default
+identity_failure,protocol_below_minimum,not_run_deadline,1,hybrid classical default,1,hybrid classical default
+identity_failure,transport_failure,authenticated_classical_1.3,1,hybrid default,1,hybrid classical default
+identity_failure,transport_failure,authenticated_classical_1.2,1,hybrid default,1,hybrid classical default
+identity_failure,transport_failure,indeterminate_peer_yes,1,hybrid classical default,1,hybrid classical default
+identity_failure,transport_failure,indeterminate_peer_unknown,1,hybrid classical default,1,hybrid classical default
+identity_failure,transport_failure,negotiation_refused,1,hybrid classical default,1,hybrid default
+identity_failure,transport_failure,trust_failure,1,hybrid classical default,1,hybrid classical default
+identity_failure,transport_failure,identity_failure,1,hybrid classical default,1,hybrid classical default
+identity_failure,transport_failure,protocol_below_minimum,1,hybrid classical default,1,hybrid classical default
+identity_failure,transport_failure,transport_failure,1,hybrid classical default,1,hybrid classical default
+identity_failure,transport_failure,not_run_deadline,1,hybrid classical default,1,hybrid classical default
+identity_failure,not_run_deadline,authenticated_classical_1.3,1,hybrid default,1,hybrid classical default
+identity_failure,not_run_deadline,authenticated_classical_1.2,1,hybrid default,1,hybrid classical default
+identity_failure,not_run_deadline,indeterminate_peer_yes,1,hybrid classical default,1,hybrid classical default
+identity_failure,not_run_deadline,indeterminate_peer_unknown,1,hybrid classical default,1,hybrid classical default
+identity_failure,not_run_deadline,negotiation_refused,1,hybrid classical default,1,hybrid default
+identity_failure,not_run_deadline,trust_failure,1,hybrid classical default,1,hybrid classical default
+identity_failure,not_run_deadline,identity_failure,1,hybrid classical default,1,hybrid classical default
+identity_failure,not_run_deadline,protocol_below_minimum,1,hybrid classical default,1,hybrid classical default
+identity_failure,not_run_deadline,transport_failure,1,hybrid classical default,1,hybrid classical default
+identity_failure,not_run_deadline,not_run_deadline,1,hybrid classical default,1,hybrid classical default
+protocol_below_minimum,authenticated_hybrid,authenticated_classical_1.3,1,default,1,classical default
+protocol_below_minimum,authenticated_hybrid,authenticated_classical_1.2,1,default,1,classical default
+protocol_below_minimum,authenticated_hybrid,indeterminate_peer_yes,1,classical default,1,classical default
+protocol_below_minimum,authenticated_hybrid,indeterminate_peer_unknown,1,classical default,1,classical default
+protocol_below_minimum,authenticated_hybrid,negotiation_refused,1,classical default,1,default
+protocol_below_minimum,authenticated_hybrid,trust_failure,1,classical default,1,classical default
+protocol_below_minimum,authenticated_hybrid,identity_failure,1,classical default,1,classical default
+protocol_below_minimum,authenticated_hybrid,protocol_below_minimum,1,classical default,1,classical default
+protocol_below_minimum,authenticated_hybrid,transport_failure,1,classical default,1,classical default
+protocol_below_minimum,authenticated_hybrid,not_run_deadline,1,classical default,1,classical default
+protocol_below_minimum,indeterminate_peer_yes,authenticated_classical_1.3,1,hybrid default,1,hybrid classical default
+protocol_below_minimum,indeterminate_peer_yes,authenticated_classical_1.2,1,hybrid default,1,hybrid classical default
+protocol_below_minimum,indeterminate_peer_yes,indeterminate_peer_yes,1,hybrid classical default,1,hybrid classical default
+protocol_below_minimum,indeterminate_peer_yes,indeterminate_peer_unknown,1,hybrid classical default,1,hybrid classical default
+protocol_below_minimum,indeterminate_peer_yes,negotiation_refused,1,hybrid classical default,1,hybrid default
+protocol_below_minimum,indeterminate_peer_yes,trust_failure,1,hybrid classical default,1,hybrid classical default
+protocol_below_minimum,indeterminate_peer_yes,identity_failure,1,hybrid classical default,1,hybrid classical default
+protocol_below_minimum,indeterminate_peer_yes,protocol_below_minimum,1,hybrid classical default,1,hybrid classical default
+protocol_below_minimum,indeterminate_peer_yes,transport_failure,1,hybrid classical default,1,hybrid classical default
+protocol_below_minimum,indeterminate_peer_yes,not_run_deadline,1,hybrid classical default,1,hybrid classical default
+protocol_below_minimum,indeterminate_peer_unknown,authenticated_classical_1.3,1,hybrid default,1,hybrid classical default
+protocol_below_minimum,indeterminate_peer_unknown,authenticated_classical_1.2,1,hybrid default,1,hybrid classical default
+protocol_below_minimum,indeterminate_peer_unknown,indeterminate_peer_yes,1,hybrid classical default,1,hybrid classical default
+protocol_below_minimum,indeterminate_peer_unknown,indeterminate_peer_unknown,1,hybrid classical default,1,hybrid classical default
+protocol_below_minimum,indeterminate_peer_unknown,negotiation_refused,1,hybrid classical default,1,hybrid default
+protocol_below_minimum,indeterminate_peer_unknown,trust_failure,1,hybrid classical default,1,hybrid classical default
+protocol_below_minimum,indeterminate_peer_unknown,identity_failure,1,hybrid classical default,1,hybrid classical default
+protocol_below_minimum,indeterminate_peer_unknown,protocol_below_minimum,1,hybrid classical default,1,hybrid classical default
+protocol_below_minimum,indeterminate_peer_unknown,transport_failure,1,hybrid classical default,1,hybrid classical default
+protocol_below_minimum,indeterminate_peer_unknown,not_run_deadline,1,hybrid classical default,1,hybrid classical default
+protocol_below_minimum,negotiation_refused,authenticated_classical_1.3,1,hybrid default,1,hybrid classical default
+protocol_below_minimum,negotiation_refused,authenticated_classical_1.2,1,hybrid default,1,hybrid classical default
+protocol_below_minimum,negotiation_refused,indeterminate_peer_yes,1,hybrid classical default,1,hybrid classical default
+protocol_below_minimum,negotiation_refused,indeterminate_peer_unknown,1,hybrid classical default,1,hybrid classical default
+protocol_below_minimum,negotiation_refused,negotiation_refused,1,hybrid classical default,1,hybrid default
+protocol_below_minimum,negotiation_refused,trust_failure,1,hybrid classical default,1,hybrid classical default
+protocol_below_minimum,negotiation_refused,identity_failure,1,hybrid classical default,1,hybrid classical default
+protocol_below_minimum,negotiation_refused,protocol_below_minimum,1,hybrid classical default,1,hybrid classical default
+protocol_below_minimum,negotiation_refused,transport_failure,1,hybrid classical default,1,hybrid classical default
+protocol_below_minimum,negotiation_refused,not_run_deadline,1,hybrid classical default,1,hybrid classical default
+protocol_below_minimum,trust_failure,authenticated_classical_1.3,1,hybrid default,1,hybrid classical default
+protocol_below_minimum,trust_failure,authenticated_classical_1.2,1,hybrid default,1,hybrid classical default
+protocol_below_minimum,trust_failure,indeterminate_peer_yes,1,hybrid classical default,1,hybrid classical default
+protocol_below_minimum,trust_failure,indeterminate_peer_unknown,1,hybrid classical default,1,hybrid classical default
+protocol_below_minimum,trust_failure,negotiation_refused,1,hybrid classical default,1,hybrid default
+protocol_below_minimum,trust_failure,trust_failure,1,hybrid classical default,1,hybrid classical default
+protocol_below_minimum,trust_failure,identity_failure,1,hybrid classical default,1,hybrid classical default
+protocol_below_minimum,trust_failure,protocol_below_minimum,1,hybrid classical default,1,hybrid classical default
+protocol_below_minimum,trust_failure,transport_failure,1,hybrid classical default,1,hybrid classical default
+protocol_below_minimum,trust_failure,not_run_deadline,1,hybrid classical default,1,hybrid classical default
+protocol_below_minimum,identity_failure,authenticated_classical_1.3,1,hybrid default,1,hybrid classical default
+protocol_below_minimum,identity_failure,authenticated_classical_1.2,1,hybrid default,1,hybrid classical default
+protocol_below_minimum,identity_failure,indeterminate_peer_yes,1,hybrid classical default,1,hybrid classical default
+protocol_below_minimum,identity_failure,indeterminate_peer_unknown,1,hybrid classical default,1,hybrid classical default
+protocol_below_minimum,identity_failure,negotiation_refused,1,hybrid classical default,1,hybrid default
+protocol_below_minimum,identity_failure,trust_failure,1,hybrid classical default,1,hybrid classical default
+protocol_below_minimum,identity_failure,identity_failure,1,hybrid classical default,1,hybrid classical default
+protocol_below_minimum,identity_failure,protocol_below_minimum,1,hybrid classical default,1,hybrid classical default
+protocol_below_minimum,identity_failure,transport_failure,1,hybrid classical default,1,hybrid classical default
+protocol_below_minimum,identity_failure,not_run_deadline,1,hybrid classical default,1,hybrid classical default
+protocol_below_minimum,protocol_below_minimum,authenticated_classical_1.3,1,hybrid default,1,hybrid classical default
+protocol_below_minimum,protocol_below_minimum,authenticated_classical_1.2,1,hybrid default,1,hybrid classical default
+protocol_below_minimum,protocol_below_minimum,indeterminate_peer_yes,1,hybrid classical default,1,hybrid classical default
+protocol_below_minimum,protocol_below_minimum,indeterminate_peer_unknown,1,hybrid classical default,1,hybrid classical default
+protocol_below_minimum,protocol_below_minimum,negotiation_refused,1,hybrid classical default,1,hybrid default
+protocol_below_minimum,protocol_below_minimum,trust_failure,1,hybrid classical default,1,hybrid classical default
+protocol_below_minimum,protocol_below_minimum,identity_failure,1,hybrid classical default,1,hybrid classical default
+protocol_below_minimum,protocol_below_minimum,protocol_below_minimum,1,hybrid classical default,1,hybrid classical default
+protocol_below_minimum,protocol_below_minimum,transport_failure,1,hybrid classical default,1,hybrid classical default
+protocol_below_minimum,protocol_below_minimum,not_run_deadline,1,hybrid classical default,1,hybrid classical default
+protocol_below_minimum,transport_failure,authenticated_classical_1.3,1,hybrid default,1,hybrid classical default
+protocol_below_minimum,transport_failure,authenticated_classical_1.2,1,hybrid default,1,hybrid classical default
+protocol_below_minimum,transport_failure,indeterminate_peer_yes,1,hybrid classical default,1,hybrid classical default
+protocol_below_minimum,transport_failure,indeterminate_peer_unknown,1,hybrid classical default,1,hybrid classical default
+protocol_below_minimum,transport_failure,negotiation_refused,1,hybrid classical default,1,hybrid default
+protocol_below_minimum,transport_failure,trust_failure,1,hybrid classical default,1,hybrid classical default
+protocol_below_minimum,transport_failure,identity_failure,1,hybrid classical default,1,hybrid classical default
+protocol_below_minimum,transport_failure,protocol_below_minimum,1,hybrid classical default,1,hybrid classical default
+protocol_below_minimum,transport_failure,transport_failure,1,hybrid classical default,1,hybrid classical default
+protocol_below_minimum,transport_failure,not_run_deadline,1,hybrid classical default,1,hybrid classical default
+protocol_below_minimum,not_run_deadline,authenticated_classical_1.3,1,hybrid default,1,hybrid classical default
+protocol_below_minimum,not_run_deadline,authenticated_classical_1.2,1,hybrid default,1,hybrid classical default
+protocol_below_minimum,not_run_deadline,indeterminate_peer_yes,1,hybrid classical default,1,hybrid classical default
+protocol_below_minimum,not_run_deadline,indeterminate_peer_unknown,1,hybrid classical default,1,hybrid classical default
+protocol_below_minimum,not_run_deadline,negotiation_refused,1,hybrid classical default,1,hybrid default
+protocol_below_minimum,not_run_deadline,trust_failure,1,hybrid classical default,1,hybrid classical default
+protocol_below_minimum,not_run_deadline,identity_failure,1,hybrid classical default,1,hybrid classical default
+protocol_below_minimum,not_run_deadline,protocol_below_minimum,1,hybrid classical default,1,hybrid classical default
+protocol_below_minimum,not_run_deadline,transport_failure,1,hybrid classical default,1,hybrid classical default
+protocol_below_minimum,not_run_deadline,not_run_deadline,1,hybrid classical default,1,hybrid classical default
+transport_failure,authenticated_hybrid,authenticated_classical_1.3,0,,1,classical default
+transport_failure,authenticated_hybrid,authenticated_classical_1.2,0,,1,classical default
+transport_failure,authenticated_hybrid,indeterminate_peer_yes,1,classical,1,classical default
+transport_failure,authenticated_hybrid,indeterminate_peer_unknown,1,classical,1,classical default
+transport_failure,authenticated_hybrid,negotiation_refused,1,classical,1,default
+transport_failure,authenticated_hybrid,trust_failure,1,classical,1,classical default
+transport_failure,authenticated_hybrid,identity_failure,1,classical,1,classical default
+transport_failure,authenticated_hybrid,protocol_below_minimum,1,classical,1,classical default
+transport_failure,authenticated_hybrid,transport_failure,1,classical,1,classical default
+transport_failure,authenticated_hybrid,not_run_deadline,1,classical,1,classical default
+transport_failure,indeterminate_peer_yes,authenticated_classical_1.3,1,hybrid,1,hybrid classical default
+transport_failure,indeterminate_peer_yes,authenticated_classical_1.2,1,hybrid,1,hybrid classical default
+transport_failure,indeterminate_peer_yes,indeterminate_peer_yes,1,hybrid classical,1,hybrid classical default
+transport_failure,indeterminate_peer_yes,indeterminate_peer_unknown,1,hybrid classical,1,hybrid classical default
+transport_failure,indeterminate_peer_yes,negotiation_refused,1,hybrid classical,1,hybrid default
+transport_failure,indeterminate_peer_yes,trust_failure,1,hybrid classical,1,hybrid classical default
+transport_failure,indeterminate_peer_yes,identity_failure,1,hybrid classical,1,hybrid classical default
+transport_failure,indeterminate_peer_yes,protocol_below_minimum,1,hybrid classical,1,hybrid classical default
+transport_failure,indeterminate_peer_yes,transport_failure,1,hybrid classical,1,hybrid classical default
+transport_failure,indeterminate_peer_yes,not_run_deadline,1,hybrid classical,1,hybrid classical default
+transport_failure,indeterminate_peer_unknown,authenticated_classical_1.3,1,hybrid,1,hybrid classical default
+transport_failure,indeterminate_peer_unknown,authenticated_classical_1.2,1,hybrid,1,hybrid classical default
+transport_failure,indeterminate_peer_unknown,indeterminate_peer_yes,1,hybrid classical,1,hybrid classical default
+transport_failure,indeterminate_peer_unknown,indeterminate_peer_unknown,3,hybrid classical,3,hybrid classical default
+transport_failure,indeterminate_peer_unknown,negotiation_refused,1,hybrid classical,1,hybrid default
+transport_failure,indeterminate_peer_unknown,trust_failure,1,hybrid classical,1,hybrid classical default
+transport_failure,indeterminate_peer_unknown,identity_failure,1,hybrid classical,1,hybrid classical default
+transport_failure,indeterminate_peer_unknown,protocol_below_minimum,1,hybrid classical,1,hybrid classical default
+transport_failure,indeterminate_peer_unknown,transport_failure,3,hybrid classical,3,hybrid classical default
+transport_failure,indeterminate_peer_unknown,not_run_deadline,3,hybrid classical,3,hybrid classical default
+transport_failure,negotiation_refused,authenticated_classical_1.3,1,hybrid,1,hybrid classical default
+transport_failure,negotiation_refused,authenticated_classical_1.2,1,hybrid,1,hybrid classical default
+transport_failure,negotiation_refused,indeterminate_peer_yes,1,hybrid classical,1,hybrid classical default
+transport_failure,negotiation_refused,indeterminate_peer_unknown,1,hybrid classical,1,hybrid classical default
+transport_failure,negotiation_refused,negotiation_refused,1,hybrid classical,1,hybrid default
+transport_failure,negotiation_refused,trust_failure,1,hybrid classical,1,hybrid classical default
+transport_failure,negotiation_refused,identity_failure,1,hybrid classical,1,hybrid classical default
+transport_failure,negotiation_refused,protocol_below_minimum,1,hybrid classical,1,hybrid classical default
+transport_failure,negotiation_refused,transport_failure,1,hybrid classical,1,hybrid classical default
+transport_failure,negotiation_refused,not_run_deadline,1,hybrid classical,1,hybrid classical default
+transport_failure,trust_failure,authenticated_classical_1.3,1,hybrid,1,hybrid classical default
+transport_failure,trust_failure,authenticated_classical_1.2,1,hybrid,1,hybrid classical default
+transport_failure,trust_failure,indeterminate_peer_yes,1,hybrid classical,1,hybrid classical default
+transport_failure,trust_failure,indeterminate_peer_unknown,1,hybrid classical,1,hybrid classical default
+transport_failure,trust_failure,negotiation_refused,1,hybrid classical,1,hybrid default
+transport_failure,trust_failure,trust_failure,1,hybrid classical,1,hybrid classical default
+transport_failure,trust_failure,identity_failure,1,hybrid classical,1,hybrid classical default
+transport_failure,trust_failure,protocol_below_minimum,1,hybrid classical,1,hybrid classical default
+transport_failure,trust_failure,transport_failure,1,hybrid classical,1,hybrid classical default
+transport_failure,trust_failure,not_run_deadline,1,hybrid classical,1,hybrid classical default
+transport_failure,identity_failure,authenticated_classical_1.3,1,hybrid,1,hybrid classical default
+transport_failure,identity_failure,authenticated_classical_1.2,1,hybrid,1,hybrid classical default
+transport_failure,identity_failure,indeterminate_peer_yes,1,hybrid classical,1,hybrid classical default
+transport_failure,identity_failure,indeterminate_peer_unknown,1,hybrid classical,1,hybrid classical default
+transport_failure,identity_failure,negotiation_refused,1,hybrid classical,1,hybrid default
+transport_failure,identity_failure,trust_failure,1,hybrid classical,1,hybrid classical default
+transport_failure,identity_failure,identity_failure,1,hybrid classical,1,hybrid classical default
+transport_failure,identity_failure,protocol_below_minimum,1,hybrid classical,1,hybrid classical default
+transport_failure,identity_failure,transport_failure,1,hybrid classical,1,hybrid classical default
+transport_failure,identity_failure,not_run_deadline,1,hybrid classical,1,hybrid classical default
+transport_failure,protocol_below_minimum,authenticated_classical_1.3,1,hybrid,1,hybrid classical default
+transport_failure,protocol_below_minimum,authenticated_classical_1.2,1,hybrid,1,hybrid classical default
+transport_failure,protocol_below_minimum,indeterminate_peer_yes,1,hybrid classical,1,hybrid classical default
+transport_failure,protocol_below_minimum,indeterminate_peer_unknown,1,hybrid classical,1,hybrid classical default
+transport_failure,protocol_below_minimum,negotiation_refused,1,hybrid classical,1,hybrid default
+transport_failure,protocol_below_minimum,trust_failure,1,hybrid classical,1,hybrid classical default
+transport_failure,protocol_below_minimum,identity_failure,1,hybrid classical,1,hybrid classical default
+transport_failure,protocol_below_minimum,protocol_below_minimum,1,hybrid classical,1,hybrid classical default
+transport_failure,protocol_below_minimum,transport_failure,1,hybrid classical,1,hybrid classical default
+transport_failure,protocol_below_minimum,not_run_deadline,1,hybrid classical,1,hybrid classical default
+transport_failure,transport_failure,authenticated_classical_1.3,1,hybrid,1,hybrid classical default
+transport_failure,transport_failure,authenticated_classical_1.2,1,hybrid,1,hybrid classical default
+transport_failure,transport_failure,indeterminate_peer_yes,1,hybrid classical,1,hybrid classical default
+transport_failure,transport_failure,indeterminate_peer_unknown,3,hybrid classical,3,hybrid classical default
+transport_failure,transport_failure,negotiation_refused,1,hybrid classical,1,hybrid default
+transport_failure,transport_failure,trust_failure,1,hybrid classical,1,hybrid classical default
+transport_failure,transport_failure,identity_failure,1,hybrid classical,1,hybrid classical default
+transport_failure,transport_failure,protocol_below_minimum,1,hybrid classical,1,hybrid classical default
+transport_failure,transport_failure,transport_failure,3,hybrid classical,3,hybrid classical default
+transport_failure,transport_failure,not_run_deadline,3,hybrid classical,3,hybrid classical default
+transport_failure,not_run_deadline,authenticated_classical_1.3,1,hybrid,1,hybrid classical default
+transport_failure,not_run_deadline,authenticated_classical_1.2,1,hybrid,1,hybrid classical default
+transport_failure,not_run_deadline,indeterminate_peer_yes,1,hybrid classical,1,hybrid classical default
+transport_failure,not_run_deadline,indeterminate_peer_unknown,3,hybrid classical,3,hybrid classical default
+transport_failure,not_run_deadline,negotiation_refused,1,hybrid classical,1,hybrid default
+transport_failure,not_run_deadline,trust_failure,1,hybrid classical,1,hybrid classical default
+transport_failure,not_run_deadline,identity_failure,1,hybrid classical,1,hybrid classical default
+transport_failure,not_run_deadline,protocol_below_minimum,1,hybrid classical,1,hybrid classical default
+transport_failure,not_run_deadline,transport_failure,3,hybrid classical,3,hybrid classical default
+transport_failure,not_run_deadline,not_run_deadline,3,hybrid classical,3,hybrid classical default
+not_run_deadline,authenticated_hybrid,authenticated_classical_1.3,0,,1,classical default
+not_run_deadline,authenticated_hybrid,authenticated_classical_1.2,0,,1,classical default
+not_run_deadline,authenticated_hybrid,indeterminate_peer_yes,1,classical,1,classical default
+not_run_deadline,authenticated_hybrid,indeterminate_peer_unknown,1,classical,1,classical default
+not_run_deadline,authenticated_hybrid,negotiation_refused,1,classical,1,default
+not_run_deadline,authenticated_hybrid,trust_failure,1,classical,1,classical default
+not_run_deadline,authenticated_hybrid,identity_failure,1,classical,1,classical default
+not_run_deadline,authenticated_hybrid,protocol_below_minimum,1,classical,1,classical default
+not_run_deadline,authenticated_hybrid,transport_failure,1,classical,1,classical default
+not_run_deadline,authenticated_hybrid,not_run_deadline,1,classical,1,classical default
+not_run_deadline,indeterminate_peer_yes,authenticated_classical_1.3,1,hybrid,1,hybrid classical default
+not_run_deadline,indeterminate_peer_yes,authenticated_classical_1.2,1,hybrid,1,hybrid classical default
+not_run_deadline,indeterminate_peer_yes,indeterminate_peer_yes,1,hybrid classical,1,hybrid classical default
+not_run_deadline,indeterminate_peer_yes,indeterminate_peer_unknown,1,hybrid classical,1,hybrid classical default
+not_run_deadline,indeterminate_peer_yes,negotiation_refused,1,hybrid classical,1,hybrid default
+not_run_deadline,indeterminate_peer_yes,trust_failure,1,hybrid classical,1,hybrid classical default
+not_run_deadline,indeterminate_peer_yes,identity_failure,1,hybrid classical,1,hybrid classical default
+not_run_deadline,indeterminate_peer_yes,protocol_below_minimum,1,hybrid classical,1,hybrid classical default
+not_run_deadline,indeterminate_peer_yes,transport_failure,1,hybrid classical,1,hybrid classical default
+not_run_deadline,indeterminate_peer_yes,not_run_deadline,1,hybrid classical,1,hybrid classical default
+not_run_deadline,indeterminate_peer_unknown,authenticated_classical_1.3,1,hybrid,1,hybrid classical default
+not_run_deadline,indeterminate_peer_unknown,authenticated_classical_1.2,1,hybrid,1,hybrid classical default
+not_run_deadline,indeterminate_peer_unknown,indeterminate_peer_yes,1,hybrid classical,1,hybrid classical default
+not_run_deadline,indeterminate_peer_unknown,indeterminate_peer_unknown,3,hybrid classical,3,hybrid classical default
+not_run_deadline,indeterminate_peer_unknown,negotiation_refused,1,hybrid classical,1,hybrid default
+not_run_deadline,indeterminate_peer_unknown,trust_failure,1,hybrid classical,1,hybrid classical default
+not_run_deadline,indeterminate_peer_unknown,identity_failure,1,hybrid classical,1,hybrid classical default
+not_run_deadline,indeterminate_peer_unknown,protocol_below_minimum,1,hybrid classical,1,hybrid classical default
+not_run_deadline,indeterminate_peer_unknown,transport_failure,3,hybrid classical,3,hybrid classical default
+not_run_deadline,indeterminate_peer_unknown,not_run_deadline,3,hybrid classical,3,hybrid classical default
+not_run_deadline,negotiation_refused,authenticated_classical_1.3,1,hybrid,1,hybrid classical default
+not_run_deadline,negotiation_refused,authenticated_classical_1.2,1,hybrid,1,hybrid classical default
+not_run_deadline,negotiation_refused,indeterminate_peer_yes,1,hybrid classical,1,hybrid classical default
+not_run_deadline,negotiation_refused,indeterminate_peer_unknown,1,hybrid classical,1,hybrid classical default
+not_run_deadline,negotiation_refused,negotiation_refused,1,hybrid classical,1,hybrid default
+not_run_deadline,negotiation_refused,trust_failure,1,hybrid classical,1,hybrid classical default
+not_run_deadline,negotiation_refused,identity_failure,1,hybrid classical,1,hybrid classical default
+not_run_deadline,negotiation_refused,protocol_below_minimum,1,hybrid classical,1,hybrid classical default
+not_run_deadline,negotiation_refused,transport_failure,1,hybrid classical,1,hybrid classical default
+not_run_deadline,negotiation_refused,not_run_deadline,1,hybrid classical,1,hybrid classical default
+not_run_deadline,trust_failure,authenticated_classical_1.3,1,hybrid,1,hybrid classical default
+not_run_deadline,trust_failure,authenticated_classical_1.2,1,hybrid,1,hybrid classical default
+not_run_deadline,trust_failure,indeterminate_peer_yes,1,hybrid classical,1,hybrid classical default
+not_run_deadline,trust_failure,indeterminate_peer_unknown,1,hybrid classical,1,hybrid classical default
+not_run_deadline,trust_failure,negotiation_refused,1,hybrid classical,1,hybrid default
+not_run_deadline,trust_failure,trust_failure,1,hybrid classical,1,hybrid classical default
+not_run_deadline,trust_failure,identity_failure,1,hybrid classical,1,hybrid classical default
+not_run_deadline,trust_failure,protocol_below_minimum,1,hybrid classical,1,hybrid classical default
+not_run_deadline,trust_failure,transport_failure,1,hybrid classical,1,hybrid classical default
+not_run_deadline,trust_failure,not_run_deadline,1,hybrid classical,1,hybrid classical default
+not_run_deadline,identity_failure,authenticated_classical_1.3,1,hybrid,1,hybrid classical default
+not_run_deadline,identity_failure,authenticated_classical_1.2,1,hybrid,1,hybrid classical default
+not_run_deadline,identity_failure,indeterminate_peer_yes,1,hybrid classical,1,hybrid classical default
+not_run_deadline,identity_failure,indeterminate_peer_unknown,1,hybrid classical,1,hybrid classical default
+not_run_deadline,identity_failure,negotiation_refused,1,hybrid classical,1,hybrid default
+not_run_deadline,identity_failure,trust_failure,1,hybrid classical,1,hybrid classical default
+not_run_deadline,identity_failure,identity_failure,1,hybrid classical,1,hybrid classical default
+not_run_deadline,identity_failure,protocol_below_minimum,1,hybrid classical,1,hybrid classical default
+not_run_deadline,identity_failure,transport_failure,1,hybrid classical,1,hybrid classical default
+not_run_deadline,identity_failure,not_run_deadline,1,hybrid classical,1,hybrid classical default
+not_run_deadline,protocol_below_minimum,authenticated_classical_1.3,1,hybrid,1,hybrid classical default
+not_run_deadline,protocol_below_minimum,authenticated_classical_1.2,1,hybrid,1,hybrid classical default
+not_run_deadline,protocol_below_minimum,indeterminate_peer_yes,1,hybrid classical,1,hybrid classical default
+not_run_deadline,protocol_below_minimum,indeterminate_peer_unknown,1,hybrid classical,1,hybrid classical default
+not_run_deadline,protocol_below_minimum,negotiation_refused,1,hybrid classical,1,hybrid default
+not_run_deadline,protocol_below_minimum,trust_failure,1,hybrid classical,1,hybrid classical default
+not_run_deadline,protocol_below_minimum,identity_failure,1,hybrid classical,1,hybrid classical default
+not_run_deadline,protocol_below_minimum,protocol_below_minimum,1,hybrid classical,1,hybrid classical default
+not_run_deadline,protocol_below_minimum,transport_failure,1,hybrid classical,1,hybrid classical default
+not_run_deadline,protocol_below_minimum,not_run_deadline,1,hybrid classical,1,hybrid classical default
+not_run_deadline,transport_failure,authenticated_classical_1.3,1,hybrid,1,hybrid classical default
+not_run_deadline,transport_failure,authenticated_classical_1.2,1,hybrid,1,hybrid classical default
+not_run_deadline,transport_failure,indeterminate_peer_yes,1,hybrid classical,1,hybrid classical default
+not_run_deadline,transport_failure,indeterminate_peer_unknown,3,hybrid classical,3,hybrid classical default
+not_run_deadline,transport_failure,negotiation_refused,1,hybrid classical,1,hybrid default
+not_run_deadline,transport_failure,trust_failure,1,hybrid classical,1,hybrid classical default
+not_run_deadline,transport_failure,identity_failure,1,hybrid classical,1,hybrid classical default
+not_run_deadline,transport_failure,protocol_below_minimum,1,hybrid classical,1,hybrid classical default
+not_run_deadline,transport_failure,transport_failure,3,hybrid classical,3,hybrid classical default
+not_run_deadline,transport_failure,not_run_deadline,3,hybrid classical,3,hybrid classical default
+not_run_deadline,not_run_deadline,authenticated_classical_1.3,1,hybrid,1,hybrid classical default
+not_run_deadline,not_run_deadline,authenticated_classical_1.2,1,hybrid,1,hybrid classical default
+not_run_deadline,not_run_deadline,indeterminate_peer_yes,1,hybrid classical,1,hybrid classical default
+not_run_deadline,not_run_deadline,indeterminate_peer_unknown,3,hybrid classical,3,hybrid classical default
+not_run_deadline,not_run_deadline,negotiation_refused,1,hybrid classical,1,hybrid default
+not_run_deadline,not_run_deadline,trust_failure,1,hybrid classical,1,hybrid classical default
+not_run_deadline,not_run_deadline,identity_failure,1,hybrid classical,1,hybrid classical default
+not_run_deadline,not_run_deadline,protocol_below_minimum,1,hybrid classical,1,hybrid classical default
+not_run_deadline,not_run_deadline,transport_failure,3,hybrid classical,3,hybrid classical default
+not_run_deadline,not_run_deadline,not_run_deadline,3,hybrid classical,3,hybrid classical default

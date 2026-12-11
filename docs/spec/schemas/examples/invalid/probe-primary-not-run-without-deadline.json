@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "run": {
-    "run_id": "r-probe-1",
+    "run_id": "r-probe-8",
     "tool_version": "2.0.0",
     "time": "2026-12-11T09:00:00Z"
   },
@@ -12,7 +12,8 @@
   },
   "openssl_version": "OpenSSL 3.5.4",
   "trust": {
-    "kind": "ca_file"
+    "kind": "ca_file",
+    "digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
   },
   "policy": "transitional",
   "offers": [
@@ -42,12 +43,9 @@
       "offer": "classical_only",
       "primary": true,
       "groups_offered": "X25519:P-256",
-      "outcome": "authenticated",
-      "peer_response": "yes",
-      "tls_version": "TLSv1.3",
-      "negotiated_group": "X25519",
-      "chain_verified": true,
-      "identity_verified": true
+      "outcome": "not_run",
+      "peer_response": "no",
+      "reason": "skipped"
     },
     {
       "offer": "p384_hybrid",
@@ -59,9 +57,11 @@
     }
   ],
   "aggregate": {
-    "satisfied": true,
-    "exit_code": 0,
+    "satisfied": false,
+    "exit_code": 1,
     "primary_reached": "yes",
-    "reasons": []
+    "reasons": [
+      "classical: not run before the total deadline"
+    ]
   }
 }

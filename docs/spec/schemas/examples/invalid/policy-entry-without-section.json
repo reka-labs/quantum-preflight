@@ -1,15 +1,15 @@
 {
-  "registry_version": "1",
+  "registry_version": "2027.01",
   "reviewed": "2027-01-05",
   "entries": [
     {
-      "id": "x",
+      "id": "example-entry",
       "issuer": "NIST",
-      "title": "t",
-      "version_or_date": "2026",
-      "url": "https://example.org/x",
-      "requirement": "r",
-      "applies_to": "all",
+      "title": "Illustrative entry (contract example only)",
+      "version_or_date": "October 2026",
+      "url": "https://example.org/policy-source",
+      "requirement": "Illustrative requirement text",
+      "applies_to": "Illustrative scope",
       "retrieved": "2026-12-10",
       "review_by": "2027-06-10",
       "status": "current"

@@ -1,0 +1,65 @@
+{
+  "schema_version": "1.0",
+  "run": {
+    "run_id": "r-probe-6",
+    "tool_version": "2.0.0",
+    "time": "2026-12-11T09:00:00Z"
+  },
+  "status": "completed",
+  "target": {
+    "host": "localhost",
+    "port": 8443
+  },
+  "openssl_version": "OpenSSL 3.5.4",
+  "trust": {
+    "kind": "ca_file",
+    "digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  },
+  "policy": "strict",
+  "offers": [
+    {
+      "offer": "default",
+      "primary": true,
+      "groups_offered": "",
+      "outcome": "authenticated",
+      "peer_response": "yes",
+      "tls_version": "TLSv1.3",
+      "negotiated_group": "X25519MLKEM768",
+      "chain_verified": true,
+      "identity_verified": true
+    },
+    {
+      "offer": "hybrid_only",
+      "primary": true,
+      "groups_offered": "X25519MLKEM768",
+      "outcome": "authenticated",
+      "peer_response": "yes",
+      "tls_version": "TLSv1.3",
+      "negotiated_group": "X25519MLKEM768",
+      "chain_verified": true,
+      "identity_verified": true
+    },
+    {
+      "offer": "classical_only",
+      "primary": true,
+      "groups_offered": "X25519:P-256",
+      "outcome": "negotiation_refused",
+      "peer_response": "yes",
+      "reason": "peer handshake_failure alert to the tested ClientHello"
+    },
+    {
+      "offer": "p384_hybrid",
+      "primary": false,
+      "groups_offered": "SecP384r1MLKEM1024",
+      "outcome": "not_run",
+      "peer_response": "no",
+      "reason": "not selected"
+    }
+  ],
+  "aggregate": {
+    "satisfied": true,
+    "exit_code": 0,
+    "primary_reached": "yes",
+    "reasons": []
+  }
+}

@@ -1,6 +1,6 @@
 # Quantum Preflight engineering specification (Core)
 
-**Version 0.2 · Status: Draft, revised after the implementation-readiness review (V01 to V16) · Phase 05b**
+**Version 0.3 · Status: Accepted for implementation (Phase 05b closed after review findings V01 to V16 and W01 to W09) · Phase 06 Core**
 **Publisher:** REKA Labs · **Licence:** MIT · **Methodology:** [QALIS v1.0](../qalis/QALIS.md)
 
 > Preparation, not promises.
@@ -18,6 +18,9 @@ Where an implementation mechanism is uncertain, this document states the observa
 | [diagrams/DIAGRAMS.md](diagrams/DIAGRAMS.md) | Architecture and workflow diagrams |
 | [HANDOFF.md](HANDOFF.md) | Implementation handoff for Phase 06 |
 | [appendix/C-REVIEW-RESOLUTION.md](appendix/C-REVIEW-RESOLUTION.md) | Resolution of readiness-review findings V01 to V16 |
+| [appendix/D-VERIFICATION-RESOLUTION.md](appendix/D-VERIFICATION-RESOLUTION.md) | Resolution of verification findings W01 to W09, with executed contract checks |
+| [appendix/B5-tls-truth-table.csv](appendix/B5-tls-truth-table.csv) | Generated TLS truth table (normative oracle output) |
+| [../../tools/contract_check.py](../../tools/contract_check.py) | Standard-library semantic contract checker and TLS oracle (development and tests only) |
 
 ---
 
@@ -299,7 +302,14 @@ Exit 0 does not establish complete coverage.
 
 **Parser contract (H-05):**
 - Version, group and process status come from the same handshake process.
-- **Hybrid offers** are `authenticated` only at TLS 1.3 with a group on the exact allowlist (`X25519MLKEM768` for the hybrid-only offer, `SecP384r1MLKEM1024` for the optional offer). Any other group is a policy failure with the reason "unexpected group".
+- **Group allowlists** (canonical names in JSON):
+  - hybrid-only offer: exactly `X25519MLKEM768` at TLS 1.3;
+  - optional offer: exactly `SecP384r1MLKEM1024` at TLS 1.3;
+  - classical-only offer: `X25519` or `P-256` at TLS 1.2 or 1.3;
+  - default offer: any named group at TLS 1.2 or later. For the strict policy, the default offer counts as hybrid only with `X25519MLKEM768`, `SecP256r1MLKEM768` or `SecP384r1MLKEM1024`.
+- **Unexpected group.** If an offer completes with verified chain and identity but a group outside its allowlist, the outcome is `indeterminate` with `peer_response: yes` and the reason "unexpected group: NAME". It is never `authenticated`, and it counts as reaching the server.
+- **Hybrid below TLS 1.3** is `protocol_below_minimum`, as QALIS DEV-02 defines.
+- **Deadline.** A primary offer that cannot start or finish before the 90-second total deadline is `not_run` with a reason naming the deadline. That counts as no evidence: never as refusal, never as reachability.
 - **Classical TLS 1.2** is valid evidence when the pinned OpenSSL reports the key-exchange group in its TLS 1.2 form. The absence of the TLS 1.3 group line does not make a TLS 1.2 result indeterminate.
 - **Refusal.** An alert counts as `negotiation_refused` only if it is attributable to the peer's response to the tested offer. A generic alert never establishes a group-specific cause. A timeout after a response is not a refusal.
 - **Peer response.** `peer_response` records separately whether any peer response to the offer was established, so an `indeterminate` result with a peer response is distinguishable from one without.
@@ -307,18 +317,32 @@ Exit 0 does not establish complete coverage.
 
 **Evaluation procedure (normative; implementation may differ if the results are identical):**
 
-1. If there is a preflight failure, or a required group is `unsupported_local`, exit 2.
+1. If there is a preflight failure, or a required group is `unsupported_local`, exit 2. This always produces a `status: "error"` document.
 2. Primary reachability holds if any primary offer is `authenticated`, `negotiation_refused`, `trust_failure`, `identity_failure` or `protocol_below_minimum`, or is `indeterminate` with `peer_response: yes`. Without primary reachability, exit 3.
 3. If the selected policy is satisfied, exit 0.
 4. Otherwise exit 1, listing the failed required conditions in the fixed order: hybrid, classical, default.
 
-The optional offer never enters steps 2 to 4. Semantic rules SR-T1 to SR-T6 (section 8.3) apply.
+The **required conditions** are those of QALIS DEV-02:
+- **Transitional:**
+  - *hybrid:* the hybrid-only offer is `authenticated` (and so on its allowlist);
+  - *classical:* the classical-only offer is `authenticated`;
+  - *default:* the default offer is not `trust_failure`, `identity_failure` or `protocol_below_minimum`. A default `transport_failure`, `indeterminate` or deadline `not_run` is informational.
+- **Strict:**
+  - *hybrid:* as for transitional;
+  - *classical:* the classical-only offer is `negotiation_refused`;
+  - *default:* the default offer is `authenticated` with a default-hybrid group.
+
+Exit 3 lists the failed conditions too. The optional offer never enters steps 2 to 4. The reference implementation of this procedure is `evaluate()` in [tools/contract_check.py](../../tools/contract_check.py). Its full output over every partition is [appendix/B5-tls-truth-table.csv](appendix/B5-tls-truth-table.csv). Semantic rules SR-T1 to SR-T6 (section 8.3) apply.
 
 ### 7.3 Redaction (TS-01) and key material (TS-02)
 
 - **Masking.** Secret-shaped values (key names matching secret patterns, PEM blocks, long base64 or hex runs) are masked before any output: stdout formats, stderr, errors and diagnostics.
 - **Value forms covered.** Short, quoted, unquoted, multi-line, escaped and encoded literals, including literals embedded in expressions.
-- **Values left unchanged.** Only values confidently recognised as non-secret: an unquoted language literal (`None`, `null`, `true`, `false`) or a bare identifier or function call with no string literal. A quoted string such as `"None"` is a literal value and is masked.
+- **Values left unchanged.** Only values confidently recognised as non-secret:
+  - an unquoted language literal (`None`, `null`, `true`, `false`);
+  - in a source-code file class only, a bare identifier or function call with no string literal, where the language context makes it a reference.
+
+  In configuration, environment and YAML files, an unquoted scalar is a value and is masked, however identifier-like it looks. A quoted string such as `"None"` is a literal value and is masked. Fixtures cover short unquoted YAML and env values and safe source expressions (W05, M2).
 - **Ambiguous spans.** Replaced by a rule-only snippet (`[redacted: rule <id>]`).
 - **Key files.** Files classified as private keys by name are not opened. For other candidate key files, at most the first line (64 bytes maximum, stopping at the first newline) is read to identify a PEM label, and the report says "header inspected".
 
@@ -346,8 +370,10 @@ The optional offer never enters steps 2 to 4. Semantic rules SR-T1 to SR-T6 (sec
   - at most 500,000 discovered entries and directory depth 100;
   - reaching any limit records `limits_reached`, makes coverage `partial`, and prints a stderr warning.
 - **Legacy counter semantics.** The six legacy `stats` counters keep their upstream stage meanings:
-  - `files_scanned` counts files whose content entered rule evaluation, including files then suppressed by a marker, as upstream;
+  - `files_scanned` counts, as upstream, files that reached key-file handling (counted before the key-file check) and text files successfully read (counted before marker suppression); environment files are counted only in `env_files_not_read`;
   - the `skipped_*` counters and `env_files_not_read` count the same stages as upstream.
+
+  Fixtures cover key, keystore, env, marker and binary cases (W05, M2). When a resource limit is reached, legacy JSON is still complete, valid JSON for what was examined; threshold semantics are unchanged; and stderr says the scan was limited. Only `json-v2` can state `partial`, so legacy consumers are warned on stderr, never through a silently truncated document.
 
   Entries that no longer reach those stages because of approved changes (links not followed, non-regular files, resource limits) appear only in the `json-v2` ledger. This difference is documented in the DEV-03 and DEV-04 migration notes, and an old-parser test confirms the legacy counters stay valid.
 - **Markers.** Header semantics, the legacy option and fixtures are exactly as QALIS §16 DEV-05. Comment syntax per file class is defined in Appendix B (H-06).
@@ -391,16 +417,45 @@ Contract: [schemas/json-v2.schema.json](schemas/json-v2.schema.json), with valid
 | `scanner` | The scanner (`--format json-v2`) | Exactly one scanner run with provenance; coverage `complete` or `partial`; suppressions; findings; summary; records. No assessment, capability or approval data |
 | `assessment` | The skill | Zero or more runs (scanner and probe), each with its own `run_id` and evidence; `assessment` (mode, intensity, policy snapshot, limitations, enforced and advisory protections, risks); capabilities; approvals. A chat-only assessment has no runs, coverage `not_examined` and no observed findings |
 
-**Semantic rules** (checked by a small standard-library validator in tests; the runtime need not use a JSON Schema engine):
+**Core restriction:** at most one scanner run per report. `coverage` describes that run. With no scanner run, coverage is `not_examined`, all seven counts are zero, and there are no observed findings. A probe-only report is valid with coverage `not_examined`: probe evidence lives in its run and records, never in `findings`.
 
-- **SR-V1:** every finding with `source: observed` names a `run_id` present in `runs`.
-- **SR-V2:** every record with `result: Pass` names an existing `run_id` and an artefact, at level E1 or E2.
-- **SR-V3:** a record claiming any independence other than `none` names a verifier. A session-based claim needs the verifier's session, and a human claim needs a named person. AI roles are never recorded as `human` or `qualified_human`.
-- **SR-V4:** an approval's revision or content digest matches the run it authorised. A stale or mismatched approval is invalid.
+**Ledger:** whenever a scanner run is present, `coverage.entries` is required, and the seven counts (`examined`, `header_inspected`, `skipped`, `suppressed`, `unreadable`, `link_not_followed`, `excluded_subtree`) must reconcile with it. An excluded subtree is one opaque entry. `complete` requires no unreadable entries, no change during the scan, and no limit reached; `partial` requires at least one of these causes.
+
+**Changes:** an assessment may list `changes`. Each has an ID, class, session, paths, its change-set approval, pre-action revision, post-change revision and status (`prepared`, `incomplete`, `complete`). A C4 change has no approval and no post-change revision, because the person executes it; it is `complete` only with a person-recorded `outcome`. Records about a change carry its `change_id` and the `evidence_revision` they were made against.
+
+**Semantic rules** (implemented in [tools/contract_check.py](../../tools/contract_check.py), standard library only; run in tests, not required at runtime):
+
+- **SR-V1:** run, record, approval, finding and change IDs are each unique. If any repeat, checking stops, because references are ambiguous.
+- **SR-V2:** an observed finding names an existing **scanner** run whose provenance has an examined-content digest. If the digest is unavailable, the finding is `unknown` or `inferred`, not `observed`.
+- **SR-V3:** a record's run exists. A Pass record has an existing run, and `scan` and `probe` records match their run's kind.
+- **SR-V4:** independence is as claimed:
+  - `separate_role_same_session`: same session as the maker, different role;
+  - `separate_session`: a verifier session different from the maker's;
+  - `human` and `qualified_human`: a named person.
 - **SR-V5:** `summary` equals the per-severity counts of `findings`.
-- **SR-V6:** coverage counts reconcile with ledger entries when `entries` is present.
-- **SR-V7:** C3 and C4 changes are complete only with a passing required test record and a `qualified_human` record. C4 also needs a person-recorded execution outcome.
-- **SR-V8:** no parameter, artefact or path contains an absolute path or a secret value.
+- **SR-V6:** the ledger reconciles with the counts, and the completeness rules above hold.
+- **SR-V7:** an embedded probe result has the same run ID, tool version and time as its enclosing run, and satisfies SR-T1 to SR-T6.
+- **SR-V8:** approvals are bound:
+  - a `used` approval names exactly what used it (`used_by`), and each target is claimed by at most one approval (no replay);
+  - every probe run and every non-C4 change names an approval that is `used` by it;
+  - a probe approval's target equals the probe target;
+  - a change-set approval has the change's session, its pre-action revision or digest, and paths covering the change.
+
+  Granted, lapsed and cancelled approvals authorise nothing. The post-change revision is deliberately not compared with the approval.
+- **SR-V9:** completion is earned:
+  - every record for a change is made against that change's post-change revision;
+  - a `complete` C1 to C3 change has a passing test record, a passing verification record with independence other than `none`, and no failing test;
+  - C3 and C4 also need a passing rollback record and a passing `qualified_human` review;
+  - C4 also needs the person-recorded outcome.
+- **SR-V10:** an unavailable policy snapshot (with its reason) is allowed only in Learn mode or chat-only work.
+- **SR-V11:** the scanner profile holds one scanner run and no assessment, capabilities, approvals or changes.
+- **SR-V12:** field-aware privacy:
+  - parameters, artefacts, finding paths, ledger paths, suppression scopes and change paths are never absolute (POSIX, home-relative, drive or UNC forms);
+  - seeded canary values from tests never appear anywhere in the document.
+
+  This is a fixture test, not universal secret detection.
+
+**What these checks cannot show:** that a tool really ran, that a reviewer is competent, that an artefact is authentic, that no secret exists, or that a real deployment is correct. Those need scoped evidence and review.
 
 The evidence flow is drawn in [diagrams/DIAGRAMS.md](diagrams/DIAGRAMS.md#5-evidence-flow).
 
@@ -412,16 +467,16 @@ Contract: [schemas/tls-probe.schema.json](schemas/tls-probe.schema.json).
 - **Offers.** Exactly four offer records in fixed order: default, hybrid-only, classical-only, then the optional P-384 offer (`not_run` when not selected).
 - **Per offer:** `offer`, `primary`, `groups_offered`, `outcome`, `peer_response`, `tls_version`, `negotiated_group`, `chain_verified`, `identity_verified`, `reason`.
 - **Aggregate:** `satisfied`, `exit_code`, `primary_reached`, and `reasons` in fixed order.
-- **Trust:** `system`, or `ca_file` with its digest.
+- **Trust:** `system` (no digest), or `ca_file`. A completed CA-file probe records the SHA-256 of the validated bytes. An error document for a missing, unreadable or invalid CA file keeps `ca_file` (the trust that was requested, never `system`), with a `null` digest when no bytes were validated.
 
 **Semantic rules:**
 
-- **SR-T1:** `authenticated` requires a TLS version, a negotiated group, and verified chain and identity.
-- **SR-T2:** a hybrid offer is `authenticated` only at TLS 1.3 with its exact allowlisted group.
-- **SR-T3:** `primary_reached` follows step 2 of the evaluation procedure (section 7.2).
-- **SR-T4:** `exit_code` follows the evaluation procedure exactly. Exit 0 implies `satisfied`; exit 3 implies no primary reachability.
-- **SR-T5:** the optional offer never affects the aggregate.
-- **SR-T6:** an error document has `status: "error"`, exit 2, no invented metadata, and offers `not_run` or `unsupported_local`.
+- **SR-T1:** offers are exactly default, hybrid-only, classical-only and optional, in that order; `authenticated` requires a TLS version, a negotiated group, and verified chain and identity (schema).
+- **SR-T2:** an `authenticated` offer is on its own group and version allowlist (section 7.2); an unexpected group is `indeterminate` with a peer response.
+- **SR-T3:** `primary_reached` is recomputed from the offers (step 2), never trusted from the aggregate.
+- **SR-T4:** `satisfied`, `exit_code` and the ordered reason keys are recomputed from the offers by the evaluation procedure and must match. In a completed run, a primary offer is `not_run` only with a deadline reason. A required `unsupported_local` belongs only in an error document.
+- **SR-T5:** the optional offer never affects the aggregate (it is not an input to the procedure).
+- **SR-T6:** an error document has exit 2, `primary_reached: no`, no attempted offer, a first reason naming the preflight cause, and no invented target or version. A completed CA-file run has a digest.
 
 ### 8.4 Markdown and text
 
@@ -501,7 +556,7 @@ The action catalogue is QALIS §8.1. Approval boundaries are drawn in [diagrams/
 - **Scratch:** one session grant.
 - **Change set, Command, Probe and Publish:** single-use.
 - **Unknown actions:** denied.
-- **Human-only and never actions:** refused even when approval is offered. The refusal names the person who must act and gives instructions.
+- **Human-only and never actions:** refused even when approval is offered. For a human-only action, the refusal names who must act and may give that person instructions. For a never action, it gives only a safe alternative (section 10).
 
 **Claude Code host configuration.** The package documents a recommended tool-permission configuration (read tools allowed; edits and commands to ask). It cannot enforce it, and reports say so.
 
@@ -510,7 +565,7 @@ The action catalogue is QALIS §8.1. Approval boundaries are drawn in [diagrams/
 - why it is human-only or never;
 - the safe alternative.
 
-For a **human-only** action, the assistant may prepare instructions for the person who is authorised to do it. For a **never** action, it gives only a safe alternative (for example, a library-based design, or a request for expert review), never instructions for doing the prohibited action.
+For a **human-only** action, the assistant may also prepare instructions for the person who is authorised to do it. For a **never** action, it gives only a safe alternative (for example, a library-based design, or a request for expert review), never instructions for doing the prohibited action.
 
 ## 11. Optional specialist roles (Advanced, boundary only)
 
@@ -557,7 +612,7 @@ Core implements sequential, labelled roles within one assistant (Verify mode). S
 | Unreadable or changing files during scan | Coverage `partial`; listed in the ledger |
 | Probe: missing OpenSSL 3.5 or required group | Exit 2 before connecting |
 | Probe: every primary offer timed out or was inconclusive, with no established peer response | Exit 3 with reasons; never claimed as proof the server is unreachable |
-| Probe: some primary offers time out but the server is otherwise reached | Exit 1 with ordered reasons |
+| Probe: some primary offers time out or miss the deadline but the server is otherwise reached | Exit by the four-step procedure: for example, only the default offer timing out under transitional with hybrid and classical authenticated is exit 0; a required offer timing out is exit 1 |
 | Probe: no bounded execution mechanism | Exit 2 before connecting |
 | Scanner: resource limit reached | Coverage partial, stderr warning, threshold exit unaffected |
 | Policy entry missing or stale | Warning; recommendation labelled not supported by current policy |
@@ -594,7 +649,7 @@ Core implements sequential, labelled roles within one assistant (Verify mode). S
 | Job | Linux | macOS | Windows |
 | --- | --- | --- | --- |
 | Upstream baseline and scanner suites (Python 3.9, 3.13) | Required (3.9 via explicit provisioning) | Required | Required |
-| Scanner suites (Python 3.11) | Required | Not required | Not required |
+| Upstream baseline and scanner suites (Python 3.11) | Required (untouched baseline in M1, adapted suites from M2) | Not required | Not required |
 | Package tests | Required | Required | Required |
 | Shell syntax and ShellCheck | Required | Required (syntax) | Justified replacement recorded |
 | Probe unit tests and truth table | Required | Required | Required |
@@ -631,10 +686,10 @@ Milestone dependencies are drawn in [diagrams/DIAGRAMS.md](diagrams/DIAGRAMS.md#
 | **Entry** | This specification reviewed by the implementation lead; provenance and attribution notes drafted |
 | **Work packages** | WP1.1 import pinned upstream unchanged with attribution; WP1.2 CI matrix per §15.3; WP1.3 assertion manifest for 49 tests (Appendix B §B1); WP1.4 golden corpus for 26 rules (§B2) and 68 dependency signals (§B3); WP1.5 differential harness (same OS, same runtime, normalise only absolute root value and line endings; record cross-OS upstream differences); WP1.6 freeze shared contract: result words, evidence record, provenance, privacy rules, schema versions, and the valid and invalid examples with semantic rules SR-V, SR-T and SR-P (H-07) |
 | **Dependencies** | None |
-| **Exit** | 49 upstream tests pass unmodified on every declared job; differential comparison passes; schemas, examples and semantic rules frozen and tagged (the examples are contract examples, not evidence that tools are implemented) |
+| **Exit** | 49 upstream tests pass unmodified on every declared required job (Linux 3.9, 3.11, 3.13; macOS and Windows 3.9, 3.13); differential comparison passes; the meta-schema check, every valid and invalid contract example and the semantic fixtures pass before the contract is tagged (the examples are contract examples, not evidence that tools are implemented) |
 | **Evidence** | CI run IDs; manifest; corpus; per-platform oracle outputs |
 | **Deliverables** | Imported package; harness; frozen schemas |
-| **Blocking** | Any upstream test failing or removed; any unexplained differential mismatch |
+| **Blocking** | Any upstream test failing or removed; any unexplained differential mismatch; any contract example or semantic fixture failing; any required job skipped |
 
 ### M2: Scanner safety and reports
 

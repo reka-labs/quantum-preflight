@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "run": {
-    "run_id": "r-probe-1",
+    "run_id": "r-probe-3",
     "tool_version": "2.0.0",
     "time": "2026-12-11T09:00:00Z"
   },
@@ -54,12 +54,11 @@
   ],
   "aggregate": {
     "satisfied": false,
-    "exit_code": 3,
+    "exit_code": 1,
     "primary_reached": "yes",
     "reasons": [
-      "hybrid: no conclusive result",
-      "classical: transport failure",
-      "default: transport failure"
+      "hybrid: x",
+      "classical: y"
     ]
   }
 }

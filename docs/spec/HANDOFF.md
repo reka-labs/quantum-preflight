@@ -28,17 +28,17 @@
 | WP | Work package | Requirements | Tests | Depends on |
 | --- | --- | --- | --- | --- |
 | WP1.1 | Import pinned upstream unchanged with attribution and provenance notes | QP-PAR-U01 to U46 (baseline) | AT-BASE-001 to 049 | Specification reviewed |
-| WP1.2 | CI matrix (Linux, macOS, Windows; Python 3.9 and 3.13; shell checks) | QP-PAR-U44, U45 | AT-PAR-U44, U45 | WP1.1 |
+| WP1.2 | CI matrix per SPEC §15.3 (Linux 3.9, 3.11, 3.13; macOS and Windows 3.9, 3.13; shell checks) | QP-PAR-U44, U45 | AT-PAR-U44, U45 | WP1.1 |
 | WP1.3 | Assertion manifest | QP-PAR-U44 | Appendix B §B1 | WP1.1 |
 | WP1.4 | Golden corpus: 26 rules, 68 dependency signals | QP-PAR-U10, U11, U12 | AT-RULE-*, AT-DEP-* | WP1.1 |
 | WP1.5 | Differential harness: same OS and runtime; normalise only absolute root value and line endings; record cross-OS upstream differences | H-01 | AT-PAR-U05 to U17 (BASE) | WP1.2, WP1.3, WP1.4 |
-| WP1.6 | Freeze shared contract: schemas, valid and invalid examples, semantic rules SR-V, SR-T, SR-P (contract examples, not tool evidence) | QP-IF-JSONV2, QP-TS-11, H-07 | AT-IF-JSONV2-BASE, AT-TS-11-BASE | WP1.1; M1 exit dependency, not an implemented-tool dependency |
+| WP1.6 | Freeze shared contract: schemas, valid and invalid examples, semantic rules SR-V, SR-T, SR-P via `tools/contract_check.py`, truth table (contract examples, not tool evidence). Tag only when `tools/check_contract_examples.py` passes in CI | QP-IF-JSONV2, QP-TS-11, H-07 | AT-IF-JSONV2-BASE, AT-TS-11-BASE | WP1.1; M1 exit dependency, not an implemented-tool dependency |
 | WP2.1 | Containment, resource caps, non-blocking rejection of FIFOs and devices | QP-TS-03, QP-DEV-03 | AT-TS-03-* | M1 |
-| WP2.2 | Configuration inputs | QP-TS-04, H-10 | AT-TS-04-* | M1 |
-| WP2.3 | Redaction and key headers | QP-TS-01, QP-TS-02 | AT-TS-01-*, AT-TS-02-* | M1 |
+| WP2.2 | Configuration inputs, including the W06 accepted and rejected CA link cases (shared with WP3.4) | QP-TS-04, H-10 | AT-TS-04-* | M1 |
+| WP2.3 | Redaction and key headers, including the W05 context rule for bare identifiers | QP-TS-01, QP-TS-02 | AT-TS-01-*, AT-TS-02-* | M1 |
 | WP2.4 | Coverage ledger | QP-TS-05 | AT-TS-05-* | WP2.1 |
-| WP2.5 | Header markers and self-marker adaptation | QP-TS-06, QP-DEV-05, H-06 | AT-TS-06-*, AT-BASE (self-scan) | M1 |
-| WP2.6 | Output contract, `json-v2`, stderr, privacy | QP-DEV-04, QP-IF-LEGACY-JSON, QP-TS-10, QP-TS-11 | AT-DEV-04, AT-IF-LEGACY-JSON, AT-TS-10-* | WP2.1 to WP2.5 |
+| WP2.5 | Header markers and self-marker adaptation, per Appendix B §B6 (W08) | QP-TS-06, QP-DEV-05, H-06 | AT-TS-06-*, AT-BASE (self-scan) | M1 |
+| WP2.6 | Output contract, `json-v2`, stderr, privacy, legacy counter stages and truthful limited output (W05) | QP-DEV-04, QP-IF-LEGACY-JSON, QP-TS-10, QP-TS-11 | AT-DEV-04, AT-IF-LEGACY-JSON, AT-TS-10-* | WP2.1 to WP2.5 |
 | WP2.7 | Scanner oracles | H-01 | AT-PAR-U05 to U17 (FINAL) | WP2.6 |
 | WP3.1 | Probe argument validation, deadlines (15 s per offer, 90 s total), no unbounded fallback (fix D1) | QP-TS-09 | AT-TS-09-* | M1 |
 | WP3.2 | Parser | QP-TS-08, H-05 | AT-TS-08 | M1 |

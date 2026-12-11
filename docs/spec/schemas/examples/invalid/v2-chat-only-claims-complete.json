@@ -4,7 +4,16 @@
   "runs": [],
   "coverage": {
     "status": "complete",
-    "counts": {}
+    "counts": {
+      "examined": 0,
+      "header_inspected": 0,
+      "skipped": 0,
+      "suppressed": 0,
+      "unreadable": 0,
+      "link_not_followed": 0,
+      "excluded_subtree": 0
+    },
+    "changed_during_scan": false
   },
   "suppressions": [],
   "findings": [
@@ -34,8 +43,9 @@
     "mode": "learn",
     "intensity": "quick",
     "policy_snapshot": {
-      "registry_version": "2027.01",
-      "reviewed": "2027-01-05"
+      "registry_version": null,
+      "reviewed": null,
+      "unavailable_reason": "registry not available in this host"
     },
     "limitations": [
       "Pattern-based detection"

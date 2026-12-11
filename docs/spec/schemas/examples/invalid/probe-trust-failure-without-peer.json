@@ -45,7 +45,7 @@
       "groups_offered": "X25519:P-256",
       "outcome": "trust_failure",
       "peer_response": "no",
-      "reason": "chain not verified"
+      "reason": "chain"
     },
     {
       "offer": "p384_hybrid",
@@ -57,11 +57,9 @@
     }
   ],
   "aggregate": {
-    "satisfied": false,
-    "exit_code": 1,
+    "satisfied": true,
+    "exit_code": 0,
     "primary_reached": "yes",
-    "reasons": [
-      "classical: trust failure"
-    ]
+    "reasons": []
   }
 }

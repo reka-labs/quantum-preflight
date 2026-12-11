@@ -186,6 +186,9 @@
           },
           "probe_result": {
             "$ref": "tls-probe.schema.json"
+          },
+          "approval_id": {
+            "type": "string"
           }
         },
         "allOf": [
@@ -226,6 +229,20 @@
                 ]
               }
             }
+          },
+          {
+            "if": {
+              "properties": {
+                "kind": {
+                  "const": "probe"
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "approval_id"
+              ]
+            }
           }
         ]
       }
@@ -235,7 +252,8 @@
       "additionalProperties": false,
       "required": [
         "status",
-        "counts"
+        "counts",
+        "changed_during_scan"
       ],
       "properties": {
         "status": {
@@ -248,8 +266,21 @@
         "counts": {
           "type": "object",
           "additionalProperties": false,
+          "required": [
+            "examined",
+            "header_inspected",
+            "skipped",
+            "suppressed",
+            "unreadable",
+            "link_not_followed",
+            "excluded_subtree"
+          ],
           "properties": {
             "examined": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "header_inspected": {
               "type": "integer",
               "minimum": 0
             },
@@ -262,6 +293,10 @@
               "minimum": 0
             },
             "unreadable": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "link_not_followed": {
               "type": "integer",
               "minimum": 0
             },
@@ -303,15 +338,40 @@
                   "skipped",
                   "suppressed",
                   "unreadable",
-                  "excluded_subtree",
-                  "link_not_followed"
+                  "link_not_followed",
+                  "excluded_subtree"
                 ]
               },
               "reason": {
                 "type": "string"
               }
-            }
+            },
+            "allOf": [
+              {
+                "if": {
+                  "properties": {
+                    "class": {
+                      "enum": [
+                        "skipped",
+                        "suppressed",
+                        "unreadable",
+                        "link_not_followed",
+                        "excluded_subtree"
+                      ]
+                    }
+                  }
+                },
+                "then": {
+                  "required": [
+                    "reason"
+                  ]
+                }
+              }
+            ]
           }
+        },
+        "changed_during_scan": {
+          "type": "boolean"
         }
       },
       "allOf": [
@@ -332,6 +392,92 @@
                 "const": "partial"
               }
             }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "complete"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "counts": {
+                "properties": {
+                  "unreadable": {
+                    "const": 0
+                  }
+                }
+              },
+              "changed_during_scan": {
+                "const": false
+              },
+              "limits_reached": {
+                "maxItems": 0
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "not_examined"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "counts": {
+                "properties": {
+                  "examined": {
+                    "const": 0
+                  },
+                  "header_inspected": {
+                    "const": 0
+                  },
+                  "skipped": {
+                    "const": 0
+                  },
+                  "suppressed": {
+                    "const": 0
+                  },
+                  "unreadable": {
+                    "const": 0
+                  },
+                  "link_not_followed": {
+                    "const": 0
+                  },
+                  "excluded_subtree": {
+                    "const": 0
+                  }
+                }
+              },
+              "changed_during_scan": {
+                "const": false
+              }
+            },
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "entries"
+                  ]
+                },
+                {
+                  "required": [
+                    "limits_reached"
+                  ]
+                }
+              ]
+            }
+          },
+          "else": {
+            "required": [
+              "entries"
+            ]
           }
         }
       ]
@@ -551,6 +697,7 @@
         "additionalProperties": false,
         "required": [
           "record_id",
+          "kind",
           "check",
           "level",
           "proves",
@@ -654,6 +801,24 @@
               "C3",
               "C4"
             ]
+          },
+          "kind": {
+            "enum": [
+              "scan",
+              "probe",
+              "test",
+              "rollback",
+              "verification",
+              "review",
+              "other"
+            ]
+          },
+          "change_id": {
+            "type": "string"
+          },
+          "evidence_revision": {
+            "type": "string",
+            "description": "Revision or content digest of the evidence the record was made against"
           }
         },
         "allOf": [
@@ -787,6 +952,18 @@
                 }
               }
             }
+          },
+          {
+            "if": {
+              "required": [
+                "change_id"
+              ]
+            },
+            "then": {
+              "required": [
+                "evidence_revision"
+              ]
+            }
           }
         ]
       }
@@ -816,9 +993,9 @@
         "intensity": {
           "enum": [
             "quick",
-            "standard",
-            "assured"
-          ]
+            "standard"
+          ],
+          "description": "Core intensities only. Assured is Advanced and not part of the Core contract"
         },
         "policy_snapshot": {
           "type": "object",
@@ -829,10 +1006,16 @@
           ],
           "properties": {
             "registry_version": {
-              "type": "string"
+              "type": [
+                "string",
+                "null"
+              ]
             },
             "reviewed": {
-              "type": "string",
+              "type": [
+                "string",
+                "null"
+              ],
               "format": "date"
             },
             "stale_entries": {
@@ -840,6 +1023,42 @@
               "items": {
                 "type": "string"
               }
+            },
+            "unavailable_reason": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "if": {
+            "properties": {
+              "registry_version": {
+                "const": null
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "unavailable_reason"
+            ],
+            "properties": {
+              "reviewed": {
+                "const": null
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "registry_version": {
+                "type": "string"
+              },
+              "reviewed": {
+                "type": "string"
+              }
+            },
+            "not": {
+              "required": [
+                "unavailable_reason"
+              ]
             }
           }
         },
@@ -1031,6 +1250,26 @@
               "lapsed",
               "cancelled"
             ]
+          },
+          "used_by": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "kind",
+              "id"
+            ],
+            "properties": {
+              "kind": {
+                "enum": [
+                  "run",
+                  "change",
+                  "record"
+                ]
+              },
+              "id": {
+                "type": "string"
+              }
+            }
           }
         },
         "allOf": [
@@ -1248,6 +1487,191 @@
                 }
               ]
             }
+          },
+          {
+            "if": {
+              "properties": {
+                "state": {
+                  "const": "used"
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "used_by"
+              ]
+            },
+            "else": {
+              "not": {
+                "required": [
+                  "used_by"
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    "changes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "change_id",
+          "class",
+          "session",
+          "paths",
+          "approval_id",
+          "pre_revision",
+          "post_revision",
+          "status"
+        ],
+        "properties": {
+          "change_id": {
+            "type": "string"
+          },
+          "class": {
+            "enum": [
+              "C1",
+              "C2",
+              "C3",
+              "C4"
+            ]
+          },
+          "session": {
+            "type": "string"
+          },
+          "paths": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string"
+            }
+          },
+          "approval_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "pre_revision": {
+            "type": "string"
+          },
+          "post_revision": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "status": {
+            "enum": [
+              "prepared",
+              "incomplete",
+              "complete"
+            ]
+          },
+          "outcome": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "recorded_by_person",
+              "result",
+              "time"
+            ],
+            "properties": {
+              "recorded_by_person": {
+                "type": "string",
+                "minLength": 1
+              },
+              "result": {
+                "enum": [
+                  "Pass",
+                  "Fail"
+                ]
+              },
+              "time": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "note": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "class": {
+                  "const": "C4"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "approval_id": {
+                  "const": null
+                },
+                "post_revision": {
+                  "const": null
+                }
+              },
+              "description": "C4 is prepared only; the person executes"
+            },
+            "else": {
+              "properties": {
+                "approval_id": {
+                  "type": "string"
+                }
+              },
+              "not": {
+                "required": [
+                  "outcome"
+                ]
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "class": {
+                  "const": "C4"
+                },
+                "status": {
+                  "const": "complete"
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "outcome"
+              ]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "class": {
+                  "enum": [
+                    "C1",
+                    "C2",
+                    "C3"
+                  ]
+                },
+                "status": {
+                  "const": "complete"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "post_revision": {
+                  "type": "string"
+                }
+              }
+            }
           }
         ]
       }
@@ -1302,6 +1726,11 @@
               "required": [
                 "approvals"
               ]
+            },
+            {
+              "required": [
+                "changes"
+              ]
             }
           ]
         }
@@ -1323,32 +1752,30 @@
       }
     },
     {
-      "if": {
-        "properties": {
-          "runs": {
-            "maxItems": 0
-          }
-        }
-      },
-      "then": {
-        "properties": {
-          "coverage": {
+      "properties": {
+        "runs": {
+          "contains": {
             "properties": {
-              "status": {
-                "const": "not_examined"
+              "kind": {
+                "const": "scanner"
               }
             }
-          }
+          },
+          "minContains": 0,
+          "maxContains": 1
         }
-      }
+      },
+      "description": "Core restriction: at most one scanner run per report; coverage describes that run"
     },
     {
       "if": {
         "properties": {
-          "coverage": {
-            "properties": {
-              "status": {
-                "const": "not_examined"
+          "runs": {
+            "contains": {
+              "properties": {
+                "kind": {
+                  "const": "scanner"
+                }
               }
             }
           }
@@ -1356,6 +1783,27 @@
       },
       "then": {
         "properties": {
+          "coverage": {
+            "properties": {
+              "status": {
+                "enum": [
+                  "complete",
+                  "partial"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "coverage": {
+            "properties": {
+              "status": {
+                "const": "not_examined"
+              }
+            }
+          },
           "findings": {
             "items": {
               "properties": {

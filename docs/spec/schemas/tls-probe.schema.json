@@ -110,22 +110,45 @@
           ]
         },
         "digest": {
-          "type": "string",
+          "type": [
+            "string",
+            "null"
+          ],
           "pattern": "^sha256:[0-9a-f]{64}$"
         }
       },
-      "if": {
-        "properties": {
-          "kind": {
-            "const": "ca_file"
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "system"
+              }
+            }
+          },
+          "then": {
+            "not": {
+              "required": [
+                "digest"
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "ca_file"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "digest"
+            ]
           }
         }
-      },
-      "then": {
-        "required": [
-          "digest"
-        ]
-      }
+      ]
     },
     "policy": {
       "enum": [
@@ -961,8 +984,59 @@
               },
               "satisfied": {
                 "const": false
+              },
+              "primary_reached": {
+                "const": "no"
+              },
+              "reasons": {
+                "minItems": 1
               }
             }
+          },
+          "offers": {
+            "items": false,
+            "prefixItems": [
+              {
+                "properties": {
+                  "outcome": {
+                    "enum": [
+                      "not_run",
+                      "unsupported_local"
+                    ]
+                  }
+                }
+              },
+              {
+                "properties": {
+                  "outcome": {
+                    "enum": [
+                      "not_run",
+                      "unsupported_local"
+                    ]
+                  }
+                }
+              },
+              {
+                "properties": {
+                  "outcome": {
+                    "enum": [
+                      "not_run",
+                      "unsupported_local"
+                    ]
+                  }
+                }
+              },
+              {
+                "properties": {
+                  "outcome": {
+                    "enum": [
+                      "not_run",
+                      "unsupported_local"
+                    ]
+                  }
+                }
+              }
+            ]
           }
         }
       }
@@ -993,6 +1067,53 @@
                 ]
               }
             }
+          },
+          "trust": {
+            "if": {
+              "properties": {
+                "kind": {
+                  "const": "ca_file"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "digest": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "offers": {
+            "prefixItems": [
+              {
+                "not": {
+                  "properties": {
+                    "outcome": {
+                      "const": "unsupported_local"
+                    }
+                  }
+                }
+              },
+              {
+                "not": {
+                  "properties": {
+                    "outcome": {
+                      "const": "unsupported_local"
+                    }
+                  }
+                }
+              },
+              {
+                "not": {
+                  "properties": {
+                    "outcome": {
+                      "const": "unsupported_local"
+                    }
+                  }
+                }
+              }
+            ]
           }
         },
         "not": {
