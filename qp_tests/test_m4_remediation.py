@@ -261,5 +261,49 @@ class R14Policy(unittest.TestCase):
         self.assertTrue([x for x in self.labels(report) if fid in x])
 
 
+class R16Scenarios(unittest.TestCase):
+    """Instruction-level checks for acceptance conditions the review found unmapped (R16).
+    They show the skill states each rule; host adherence is pending (P, H)."""
+
+    def test_u29_rules_file_selection(self):
+        rules = read(SKILL_DIR, "references", "agents-rules.md")
+        head = rules[:rules.index("```markdown")]
+        self.assertIn("(or `AGENTS.md`, whichever the repo uses; if both exist, add it to the one the other imports or to both)", head)
+        self.assertIn("create one if neither exists", SKILL)
+        self.assertIn("Don't duplicate it if a previous run already added it; update it instead", head)
+
+    def test_qa09_security_objections_close_only_by_a_person(self):
+        human = [ln for ln in SKILL.splitlines() if ln.startswith("- *Human-only*")][0]
+        self.assertIn("close a security objection", human)
+        self.assertIn("accept a risk", human)
+
+    def test_qa14_lowering_only_by_a_person(self):
+        human = [ln for ln in SKILL.splitlines() if ln.startswith("- *Human-only*")][0]
+        self.assertIn("lower a tier, change class or intensity", human)
+        self.assertIn("a class can be raised, never lowered without the user", SKILL)
+        self.assertIn("Intensity is raised freely but lowered only by a recorded decision of the user", SKILL)
+
+    def test_u04_preflight_conditions(self):
+        pre = SKILL[SKILL.index("### 0. Preflight"):SKILL.index("### 1. Inventory")]
+        for phrase in ("If no mode was selected, ask", "*existing app*", "*new app*",
+                       "If there are uncommitted changes that aren't yours, tell the user and ask before proceeding",
+                       "If there are no tests, say so", "Record pass/fail counts"):
+            self.assertIn(phrase, pre)
+
+
+class R16Crosswalk(unittest.TestCase):
+    def test_crosswalk_current_and_consistent(self):
+        import build_crosswalk as bc
+        self.assertEqual(bc.main(["--check"]), 0, "run tools/build_crosswalk.py")
+        text = read(S.REPO, "docs", "evidence", "crosswalk", "CROSSWALK.md")
+        rows = [ln for ln in text.splitlines() if ln.startswith("| QP-")]
+        self.assertEqual(len(rows), 89)
+        for ln in rows:
+            cells = [c.strip() for c in ln.strip("|").split("|")]
+            if cells[-1] == "**Pass**":
+                self.assertEqual(cells[6], "none", cells[0] + ": a Pass row cannot have pending items")
+                self.assertNotIn("H", [t.strip() for t in cells[3].split(",")], cells[0] + ": H evidence cannot be Pass yet")
+
+
 if __name__ == "__main__":
     unittest.main()

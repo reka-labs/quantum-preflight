@@ -620,46 +620,58 @@ def secret_continuation_lines(lines: List[str], kind: str) -> Set[int]:
     line: an unclosed literal (including triple-quoted strings and template literals), a
     trailing backslash, an open bracket, or a YAML block or plain multi-line scalar. A
     finding on such a line gets a rule-only snippet, because the value cannot be told
-    apart from code there (TS-01, R02)."""
+    apart from code there (TS-01, R02). Only lines holding a secret-shaped key start a
+    continuation, so other lines are not examined (NFR-04)."""
     masked: Set[int] = set()
-    state = None  # ("quote", q) | ("backslash",) | ("bracket", depth) | ("indent", n)
-    for n, line in enumerate(lines, 1):
-        if state is not None:
-            kind_ = state[0]
-            if kind_ == "indent":
-                if line.strip() == "" or _indent(line) > state[1]:
-                    masked.add(n)
-                    continue
-                state = None
-            else:
-                masked.add(n)
-                if kind_ == "quote":
-                    if _close_quote(line, state[1]) is not None:
-                        state = None
-                elif kind_ == "backslash":
-                    if not line.rstrip().endswith("\\"):
-                        state = None
-                elif kind_ == "bracket":
-                    depth = state[1] + _bracket_delta(line)
-                    state = ("bracket", depth) if depth > 0 else None
-                continue
+    n_lines = len(lines)
+    i = 0
+    while i < n_lines:
+        line = lines[i]
         m = None
-        for m in _SECRET_KEY.finditer(line):
-            pass
+        if _SECRET_HINT.search(line):
+            for m in _SECRET_KEY.finditer(line):
+                pass
+        i += 1
         if m is None:
             continue
-        rest = line[m.end():]
-        stripped = rest.strip()
-        q = rest[:3] if rest[:3] in ('"""', "\'\'\'") else rest[:1]
-        if q and q in ('"""', "\'\'\'", '"', "'", "`") and _quoted_end(rest) is None:
-            state = ("quote", q)
-        elif kind == "config" and (stripped == "" or _YAML_BLOCK.match(stripped) or stripped[:1] not in "[{"):
-            state = ("indent", _indent(line))
-        elif line.rstrip().endswith("\\"):
-            state = ("backslash",)
-        elif _bracket_delta(rest) > 0:
-            state = ("bracket", _bracket_delta(rest))
+        state = _continuation_state(line, line[m.end():], kind)
+        while state is not None and i < n_lines:
+            nxt = lines[i]
+            if state[0] == "indent":
+                if nxt.strip() == "" or _indent(nxt) > state[1]:
+                    masked.add(i + 1)
+                    i += 1
+                    continue
+                break
+            masked.add(i + 1)
+            i += 1
+            if state[0] == "quote":
+                if _close_quote(nxt, state[1]) is not None:
+                    state = None
+            elif state[0] == "backslash":
+                if not nxt.rstrip().endswith("\\"):
+                    state = None
+            else:
+                depth = state[1] + _bracket_delta(nxt)
+                state = ("bracket", depth) if depth > 0 else None
     return masked
+
+
+_SECRET_HINT = re.compile(r"(?i)secret|passw|pwd|token|key|credential")
+
+
+def _continuation_state(line: str, rest: str, kind: str):
+    stripped = rest.strip()
+    q = rest[:3] if rest[:3] in ('"""', "\'\'\'") else rest[:1]
+    if q and q in ('"""', "\'\'\'", '"', "'", "`") and _quoted_end(rest) is None:
+        return ("quote", q)
+    if kind == "config" and (stripped == "" or _YAML_BLOCK.match(stripped) or stripped[:1] not in "[{"):
+        return ("indent", _indent(line))
+    if line.rstrip().endswith("\\"):
+        return ("backslash",)
+    if _bracket_delta(rest) > 0:
+        return ("bracket", _bracket_delta(rest))
+    return None
 
 
 def _close_quote(line: str, q: str) -> Optional[int]:
@@ -683,6 +695,15 @@ def clean(s: str) -> str:
     """Escape control characters and line breaks so scanned data cannot forge output lines."""
     s = s.replace("\r", "\\r").replace("\n", "\\n")
     return _CONTROL.sub(lambda m: "\\x%02x" % ord(m.group(0)), s)
+
+
+def _finish_snippet(out: Optional[str], rule_id: str, max_len: int = 180) -> str:
+    if out is None:
+        return "[redacted: rule {}]".format(rule_id)
+    out = clean(out).strip()
+    if len(out) > max_len:
+        out = out[: max_len - 1] + "…"
+    return out
 
 
 def redact(line: str, max_len: int = 180, kind: Optional[str] = None) -> str:
@@ -1387,8 +1408,7 @@ def scan_text(text: str, rel: str, kind: str, marker: str = "header") -> List[Fi
             elif i in continuation:
                 snippet = "[redacted: rule {}]".format(rule.id)
             else:
-                r = _redact(line, kind)
-                snippet = redact(line, kind=kind) if r is not None else "[redacted: rule {}]".format(rule.id)
+                snippet = _finish_snippet(_redact(line, kind), rule.id)
             hits.append(Finding(rule.id, sev, rule.category, rule.title, rel, i, snippet, rule.advice))
         if len(hits) > 1:
             ids = {h.rule for h in hits}

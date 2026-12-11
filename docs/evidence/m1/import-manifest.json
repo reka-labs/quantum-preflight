@@ -389,7 +389,7 @@
     {
       "path": "skills/quantum-preflight/scripts/pqc_scan.py",
       "before_sha256": "15a7f402b7c43add2edbda04fc98c2c9396ba044512c1974aff83c22ae13e757",
-      "after_sha256": "7c8373f87a7dd8a64710dbbb7c401f8d004e27ad44b123032bd8e0c1840fdd64",
+      "after_sha256": "e136443d2bd7085edc3af6b877122a7ec883ae1d9bf535f8b59145714dde3436",
       "label": "DEV-03, DEV-04, DEV-05; fixes D2, D3, D4, D5; TS-01 to TS-06, TS-09 to TS-11",
       "requirement": "QP-TS-01 to QP-TS-06, QP-TS-09 to QP-TS-11, QP-DEV-03 to QP-DEV-05, QP-IF-SCAN-CLI, QP-IF-JSONV2",
       "reason": "M2 scanner safety and reporting: contained walk with ledger and limits, bounded key-header reads, context-aware redaction, header-only ignore marker (self-marker moved to line 2), explicit configuration inputs, json-v2, coverage output, root shown as '.', sanitised diagnostics. Findings and stats on the golden corpus and the upstream fixture are unchanged (differential allowances A1 to A4)."
