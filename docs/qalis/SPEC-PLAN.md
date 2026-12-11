@@ -1,6 +1,6 @@
 # Plan for the Quantum Preflight engineering specification
 
-**Status: Draft plan for review.** The specification itself is the next deliverable. The specification will be published as the *Quantum Preflight engineering specification*.
+**Status: plan delivered.** The specification is in [docs/spec/](../spec/SPECIFICATION.md). The specification will be published as the *Quantum Preflight engineering specification*.
 
 ## Principles for the specification
 
@@ -36,7 +36,7 @@
 ## Deliverables in the same pull request
 
 - `docs/spec/SPECIFICATION.md` (sections 1 to 18)
-- `docs/spec/schemas/` with the legacy JSON contract and the `json-v2` schema only (draft, not enforced)
+- `docs/spec/schemas/` with four draft schemas: legacy JSON contract, `json-v2` (including evidence, capability and approval records), probe JSON and policy registry
 - `docs/spec/diagrams/` (architecture, workflow, evidence flow, approval flow)
 - `docs/spec/HANDOFF.md` for the implementation lead: order of work, first milestones, test fixtures to build first
 

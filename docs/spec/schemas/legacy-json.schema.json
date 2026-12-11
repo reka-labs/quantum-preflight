@@ -1,0 +1,149 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/reka-labs/quantum-preflight/docs/spec/schemas/legacy-json.schema.json",
+  "title": "Quantum Preflight scanner legacy JSON (frozen upstream contract)",
+  "description": "Draft, not enforced. Exactly the five upstream top-level keys. root is '.' by default (DEV-04) and absolute only with --absolute-root.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "root",
+    "stats",
+    "summary",
+    "findings"
+  ],
+  "properties": {
+    "version": {
+      "type": "string"
+    },
+    "root": {
+      "type": "string"
+    },
+    "stats": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "files_scanned",
+        "skipped_test_dirs",
+        "skipped_test_files",
+        "skipped_vendor_dirs",
+        "skipped_large_or_binary",
+        "env_files_not_read"
+      ],
+      "properties": {
+        "files_scanned": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "skipped_test_dirs": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "skipped_test_files": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "skipped_vendor_dirs": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "skipped_large_or_binary": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "env_files_not_read": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "critical",
+        "high",
+        "medium",
+        "low",
+        "info"
+      ],
+      "properties": {
+        "critical": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "high": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "medium": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "low": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "info": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "rule",
+          "severity",
+          "category",
+          "title",
+          "path",
+          "line",
+          "snippet",
+          "advice"
+        ],
+        "properties": {
+          "rule": {
+            "type": "string"
+          },
+          "severity": {
+            "type": "string",
+            "enum": [
+              "critical",
+              "high",
+              "medium",
+              "low",
+              "info"
+            ]
+          },
+          "category": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "path": {
+            "type": "string",
+            "description": "Relative to the scan root"
+          },
+          "line": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "snippet": {
+            "type": "string",
+            "description": "Redacted"
+          },
+          "advice": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

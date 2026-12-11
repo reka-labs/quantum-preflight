@@ -1,0 +1,653 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/reka-labs/quantum-preflight/docs/spec/schemas/json-v2.schema.json",
+  "title": "Quantum Preflight json-v2 evidence report",
+  "description": "Draft, not enforced. Versioned rich report used by QALIS assessments. Never written to the legacy --format json stream.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "tool",
+    "run",
+    "provenance",
+    "coverage",
+    "suppressions",
+    "findings",
+    "summary",
+    "records"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "2.0"
+    },
+    "tool": {
+      "type": "object",
+      "required": [
+        "name",
+        "version"
+      ],
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        }
+      }
+    },
+    "run": {
+      "type": "object",
+      "required": [
+        "run_id",
+        "time",
+        "parameters"
+      ],
+      "properties": {
+        "run_id": {
+          "type": "string"
+        },
+        "time": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "parameters": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "required": [
+        "vcs",
+        "content_digest"
+      ],
+      "properties": {
+        "vcs": {
+          "enum": [
+            "git",
+            "none"
+          ]
+        },
+        "revision": {
+          "type": "string"
+        },
+        "dirty": {
+          "type": "boolean"
+        },
+        "content_digest": {
+          "type": "string",
+          "pattern": "^sha256:[0-9a-f]{64}$"
+        },
+        "config_inputs": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "kind",
+              "digest"
+            ],
+            "properties": {
+              "kind": {
+                "enum": [
+                  "implicit_ignore",
+                  "explicit_ignore",
+                  "null_ignore",
+                  "ca_file"
+                ]
+              },
+              "digest": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "coverage": {
+      "type": "object",
+      "required": [
+        "status",
+        "counts",
+        "entries"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "complete",
+            "partial"
+          ]
+        },
+        "counts": {
+          "type": "object",
+          "properties": {
+            "examined": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "skipped": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "suppressed": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "unreadable": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "excluded_subtree": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        },
+        "entries": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "path",
+              "class"
+            ],
+            "properties": {
+              "path": {
+                "type": "string"
+              },
+              "class": {
+                "enum": [
+                  "examined",
+                  "skipped",
+                  "suppressed",
+                  "unreadable",
+                  "excluded_subtree"
+                ]
+              },
+              "reason": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "suppressions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "scope",
+          "source"
+        ],
+        "properties": {
+          "scope": {
+            "type": "string"
+          },
+          "source": {
+            "enum": [
+              "header_marker",
+              "legacy_marker",
+              "pqcignore",
+              "explicit_ignore_file",
+              "basename_exclusion"
+            ]
+          },
+          "reason": {
+            "type": "string"
+          },
+          "owner": {
+            "type": "string",
+            "default": "unknown"
+          },
+          "expiry": {
+            "type": "string",
+            "default": "unknown"
+          }
+        }
+      }
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "rule",
+          "severity",
+          "category",
+          "title",
+          "path",
+          "line",
+          "snippet",
+          "advice",
+          "id",
+          "confidence",
+          "source"
+        ],
+        "properties": {
+          "rule": {
+            "type": "string"
+          },
+          "severity": {
+            "type": "string",
+            "enum": [
+              "critical",
+              "high",
+              "medium",
+              "low",
+              "info"
+            ]
+          },
+          "category": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "path": {
+            "type": "string",
+            "description": "Relative to the scan root"
+          },
+          "line": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "snippet": {
+            "type": "string",
+            "description": "Redacted"
+          },
+          "advice": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string",
+            "description": "Run-local identifier"
+          },
+          "confidence": {
+            "enum": [
+              "high",
+              "medium",
+              "low"
+            ]
+          },
+          "source": {
+            "enum": [
+              "observed",
+              "inferred",
+              "user-reported",
+              "unknown"
+            ]
+          },
+          "tier": {
+            "enum": [
+              "Q0",
+              "Q1",
+              "Q2",
+              "Q3",
+              "Q4"
+            ]
+          },
+          "owner": {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "enum": [
+                  "self",
+                  "external"
+                ]
+              },
+              "party": {
+                "type": "string"
+              }
+            }
+          },
+          "disposition": {
+            "enum": [
+              "migrate",
+              "hybrid",
+              "agile-wait",
+              "leave",
+              "external"
+            ]
+          }
+        }
+      }
+    },
+    "summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "critical",
+        "high",
+        "medium",
+        "low",
+        "info"
+      ],
+      "properties": {
+        "critical": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "high": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "medium": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "low": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "info": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "records": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/record"
+      }
+    },
+    "capabilities": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/capability"
+      }
+    },
+    "approvals": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/approval"
+      }
+    }
+  },
+  "$defs": {
+    "record": {
+      "type": "object",
+      "required": [
+        "run_id",
+        "time",
+        "tool",
+        "level",
+        "proves",
+        "maker",
+        "independence",
+        "result"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "run_id": {
+          "type": "string"
+        },
+        "time": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "tool": {
+          "type": "object",
+          "required": [
+            "name",
+            "version"
+          ],
+          "properties": {
+            "name": {
+              "type": "string"
+            },
+            "version": {
+              "type": "string"
+            },
+            "parameters": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "No secrets or absolute paths"
+            }
+          }
+        },
+        "check": {
+          "type": "string"
+        },
+        "level": {
+          "type": "string",
+          "enum": [
+            "E0",
+            "E1",
+            "E2",
+            "E3"
+          ]
+        },
+        "proves": {
+          "type": "string",
+          "enum": [
+            "component",
+            "integration",
+            "environment"
+          ]
+        },
+        "maker": {
+          "type": "object",
+          "required": [
+            "role"
+          ],
+          "properties": {
+            "role": {
+              "type": "string"
+            },
+            "session": {
+              "type": "string"
+            }
+          }
+        },
+        "verifier": {
+          "type": "object",
+          "properties": {
+            "role": {
+              "type": "string"
+            },
+            "session": {
+              "type": "string"
+            },
+            "person": {
+              "type": "string",
+              "description": "Name or role recorded by the user; required for human and qualified_human"
+            }
+          }
+        },
+        "independence": {
+          "type": "string",
+          "enum": [
+            "none",
+            "separate_role_same_session",
+            "separate_session",
+            "human",
+            "qualified_human"
+          ]
+        },
+        "result": {
+          "type": "string",
+          "enum": [
+            "Pass",
+            "Fail",
+            "Partial",
+            "Not run",
+            "Unsupported"
+          ]
+        },
+        "reason": {
+          "type": "string"
+        },
+        "artefact": {
+          "type": "string",
+          "description": "Relative reference; no absolute path"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "result": {
+                "enum": [
+                  "Partial",
+                  "Not run",
+                  "Unsupported"
+                ]
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "reason"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "independence": {
+                "enum": [
+                  "human",
+                  "qualified_human"
+                ]
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "verifier"
+            ],
+            "properties": {
+              "verifier": {
+                "required": [
+                  "person"
+                ]
+              }
+            }
+          }
+        }
+      ]
+    },
+    "capability": {
+      "type": "object",
+      "required": [
+        "flag",
+        "state",
+        "scope",
+        "evidence",
+        "time"
+      ],
+      "properties": {
+        "flag": {
+          "enum": [
+            "read_supplied",
+            "read_repo",
+            "run_commands",
+            "write_files",
+            "network",
+            "delegate"
+          ]
+        },
+        "state": {
+          "enum": [
+            "available",
+            "partial",
+            "permitted",
+            "denied",
+            "not_tested",
+            "unsupported"
+          ]
+        },
+        "scope": {
+          "type": "string"
+        },
+        "evidence": {
+          "type": "string"
+        },
+        "time": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    },
+    "approval": {
+      "type": "object",
+      "required": [
+        "id",
+        "class",
+        "scope",
+        "granted",
+        "single_use",
+        "state"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "class": {
+          "enum": [
+            "scratch",
+            "change_set",
+            "command",
+            "probe",
+            "publish"
+          ]
+        },
+        "scope": {
+          "type": "object"
+        },
+        "revision": {
+          "type": "string"
+        },
+        "granted": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "single_use": {
+          "type": "boolean"
+        },
+        "state": {
+          "enum": [
+            "granted",
+            "used",
+            "lapsed",
+            "cancelled"
+          ]
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "class": {
+                "const": "scratch"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "single_use": {
+                "const": false
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "single_use": {
+                "const": true
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

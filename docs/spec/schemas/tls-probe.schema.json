@@ -1,0 +1,165 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/reka-labs/quantum-preflight/docs/spec/schemas/tls-probe.schema.json",
+  "title": "Quantum Preflight TLS probe JSON",
+  "description": "Draft, not enforced. Semantics in QALIS \u00a716 DEV-02.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "target",
+    "openssl_version",
+    "trust",
+    "policy",
+    "offers",
+    "aggregate"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "target": {
+      "type": "object",
+      "required": [
+        "host",
+        "port"
+      ],
+      "properties": {
+        "host": {
+          "type": "string"
+        },
+        "port": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 65535
+        },
+        "servername": {
+          "type": "string"
+        }
+      }
+    },
+    "openssl_version": {
+      "type": "string"
+    },
+    "trust": {
+      "type": "object",
+      "required": [
+        "kind"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "system",
+            "ca_file"
+          ]
+        },
+        "digest": {
+          "type": "string"
+        }
+      }
+    },
+    "policy": {
+      "enum": [
+        "transitional",
+        "strict"
+      ]
+    },
+    "offers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "offer",
+          "primary",
+          "groups_offered",
+          "outcome"
+        ],
+        "properties": {
+          "offer": {
+            "enum": [
+              "default",
+              "hybrid_only",
+              "classical_only",
+              "p384_hybrid"
+            ]
+          },
+          "primary": {
+            "type": "boolean"
+          },
+          "groups_offered": {
+            "type": "string"
+          },
+          "outcome": {
+            "enum": [
+              "not_run",
+              "unsupported_local",
+              "transport_failure",
+              "negotiation_refused",
+              "trust_failure",
+              "identity_failure",
+              "protocol_below_minimum",
+              "authenticated",
+              "indeterminate"
+            ]
+          },
+          "tls_version": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "negotiated_group": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "chain_verified": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "identity_verified": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "reason": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "aggregate": {
+      "type": "object",
+      "required": [
+        "satisfied",
+        "exit_code",
+        "reasons"
+      ],
+      "properties": {
+        "satisfied": {
+          "type": "boolean"
+        },
+        "exit_code": {
+          "enum": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        "reasons": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Failed required conditions in fixed order: hybrid, classical, default"
+        }
+      }
+    }
+  }
+}
