@@ -6,6 +6,8 @@ inputs with the same interpreter, and compares exit codes and stdout. The only
 normalisation is the one SPECIFICATION section 17 allows:
   - the absolute scan-root value is replaced by <ROOT>;
   - CRLF line endings become LF.
+Output bytes are decoded with the encoding the child process used (see
+child_encoding); that is reading, not normalising.
 
 `record` writes the snapshot's outputs to qp_tests/golden/ so cross-platform
 upstream differences can be seen; `compare` checks candidate against snapshot.
@@ -49,9 +51,26 @@ def scenarios():
                 yield "%s.%s.%s" % (iname, oname, fmt), root, ["--format", fmt] + opts
 
 
+_CHILD_ENCODING = None
+
+
+def child_encoding():
+    """Encoding a child Python uses for piped stdout on this platform.
+
+    Upstream writes text and Markdown in that encoding (UTF-8 on Linux and
+    macOS; the ANSI code page, for example cp1252, on Windows). Decoding with it
+    reads the bytes the way they were written; it is not a content change.
+    Recorded as cross-OS upstream difference UP-02."""
+    global _CHILD_ENCODING
+    if _CHILD_ENCODING is None:
+        p = subprocess.run([sys.executable, "-c", "import sys; print(sys.stdout.encoding)"], stdout=subprocess.PIPE)
+        _CHILD_ENCODING = p.stdout.decode("ascii").strip() or "utf-8"
+    return _CHILD_ENCODING
+
+
 def run(script, root, args):
     p = subprocess.run([sys.executable, script, root] + args, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
-    out = p.stdout.decode("utf-8", "replace").replace("\r\n", "\n")
+    out = p.stdout.decode(child_encoding(), "replace").replace("\r\n", "\n")
     absroot = os.path.abspath(root)
     out = out.replace(json.dumps(absroot)[1:-1], "<ROOT>").replace(absroot, "<ROOT>")
     return p.returncode, out
