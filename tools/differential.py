@@ -85,16 +85,21 @@ def record():
     print("recorded %d scenarios" % len(codes))
 
 
-def golden_differences():
+def golden_differences(detail=False):
     """Compare the snapshot on this platform with the recorded golden outputs."""
+    import difflib
     codes = json.load(open(os.path.join(GOLDEN, "exit-codes.json")))
     out = []
     for name, root, args in scenarios():
         code, text = run(SNAPSHOT, root, args)
         with open(os.path.join(GOLDEN, name + ".out"), newline="") as fh:
-            want = fh.read()
+            want = fh.read().replace("\r\n", "\n")
         if code != codes[name] or text != want:
-            out.append(name)
+            if not detail:
+                out.append(name)
+                continue
+            d = list(difflib.unified_diff(want.splitlines(), text.splitlines(), "golden", "this platform", n=0, lineterm=""))
+            out.append("%s (exit %s, golden %s)\n%s" % (name, code, codes[name], "\n".join(d[:12])))
     return out
 
 

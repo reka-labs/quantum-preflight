@@ -17,9 +17,17 @@ import build_assertion_manifest
 import differential
 
 
-def sha(path):
+def sha(path, want=None):
+    """SHA-256 of the file. Git checkouts on Windows may convert LF to CRLF in
+    text files; if the raw hash differs and the file is text (no NUL byte),
+    the LF-normalised content is compared instead. Binary files are never
+    normalised."""
     with open(os.path.join(S.REPO, path), "rb") as fh:
-        return hashlib.sha256(fh.read()).hexdigest()
+        data = fh.read()
+    raw = hashlib.sha256(data).hexdigest()
+    if want is None or raw == want or b"\x00" in data:
+        return raw
+    return hashlib.sha256(data.replace(b"\r\n", b"\n")).hexdigest()
 
 
 class ImportIntegrity(unittest.TestCase):
@@ -38,11 +46,11 @@ class ImportIntegrity(unittest.TestCase):
             if path in self.adapted:
                 a = self.adapted[path]
                 self.assertEqual(a["before_sha256"], rec["sha256"], path)
-                self.assertEqual(sha(path), a["after_sha256"], "%s changed again after its recorded adaptation" % path)
+                self.assertEqual(sha(path, a["after_sha256"]), a["after_sha256"], "%s changed again after its recorded adaptation" % path)
                 for k in ("label", "reason", "requirement"):
                     self.assertTrue(a.get(k), "%s adaptation needs %s" % (path, k))
             else:
-                self.assertEqual(sha(path), rec["sha256"], "%s differs from the pinned upstream without a recorded adaptation" % path)
+                self.assertEqual(sha(path, rec["sha256"]), rec["sha256"], "%s differs from the pinned upstream without a recorded adaptation" % path)
 
     @unittest.skipIf(os.name == "nt", "POSIX file modes")
     def test_executable_bits(self):
@@ -53,8 +61,8 @@ class ImportIntegrity(unittest.TestCase):
     def test_snapshot_is_never_adapted(self):
         pinned = {r["upstream_path"]: r["sha256"] for r in self.m["files"]}
         for name in ("pqc_scan.py", "check_tls.sh"):
-            got = sha(os.path.join("qp_tests", "baseline", "upstream_snapshot", name))
-            self.assertEqual(got, pinned["skills/quantum-safe/scripts/" + name], name)
+            want = pinned["skills/quantum-safe/scripts/" + name]
+            self.assertEqual(sha(os.path.join("qp_tests", "baseline", "upstream_snapshot", name), want), want, name)
 
 
 class AssertionManifest(unittest.TestCase):
@@ -119,7 +127,8 @@ class Differential(unittest.TestCase):
                              differential.run(differential.CANDIDATE, root, args), name)
 
     def test_snapshot_matches_recorded_golden(self):
-        self.assertEqual(differential.golden_differences(), [])
+        diffs = differential.golden_differences(detail=True)
+        self.assertEqual(diffs, [], "\n".join(d for d in diffs)[:4000])
 
 
 if __name__ == "__main__":
