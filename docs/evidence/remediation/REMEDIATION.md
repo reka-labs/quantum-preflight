@@ -93,7 +93,18 @@ No upstream test was weakened. The three adapted upstream methods keep their ass
 | impl/m2-scanner | 1556cda | 48765532976 (push), 48765542251 (PR) | All jobs passed. A second PR run, 48765544158, had one macOS job cancelled before any step failed; no test failed |
 | impl/m3-probe | 1161571 | 48767381104 | Failed: the new interrupt test called `pgrep`, which the slim containers lack. Fixed in a8dacf0 |
 | impl/m3-probe | a8dacf0 | 48770236070 (push), 48770250296 (PR) | All jobs passed |
-| impl/ig-m4 | final head | see the PR #7 reply | Recorded there against the exact commit |
+| impl/m3-probe | 1f197e4 | 48776768082 (push), 48776776333 (PR) | All jobs passed; the OpenSSL 3.5 job now runs the R06 to R08 tests too |
+| impl/ig-m4 | 17a61a3 | 48776796367 (push), 48776803193 (PR) | All 15 jobs passed |
+
+Highlights from run 48776796367 at 17a61a3:
+- **OpenSSL 3.5 loopback job** (Alpine, OpenSSL 3.5.10): 50 probe tests OK, including the four real-loopback R06 identity tests. The Go scenario ran 5 OK (Go 1.24.13); the Node end-to-end test gave 3 pass and 0 fail.
+- **Shared contract job** (jsonschema 4.26.0): 32 tests OK, including example parity and the seeded mutation parity test.
+- **Baseline jobs:** upstream 49 OK and Quantum Preflight 234 OK on Linux (21 skipped), macOS with Python 3.9 (21 skipped) and Windows (77 skipped). The two non-root tests (R05 inaccessible `.pqcignore`, TS-05 unreadable file) ran and passed on Linux and macOS.
+- **Skips are Not run in that job:**
+  - loopback and Go tests without OpenSSL 3.5 (these run in the loopback job);
+  - jsonschema parity without the package (this runs in the contract job);
+  - on Windows, the Bash probe and POSIX-only cases.
+- **Offline job** (`--network none`): 49 and 234 OK (23 skipped).
 
 **NFR-04 (AT-NFR-04, engineering target, reviewed by a person):** paired timings, adapted against the pinned upstream snapshot. The run used 1,500 synthetic files plus the corpus, 15 rounds, on Linux with Python 3.13.
 
