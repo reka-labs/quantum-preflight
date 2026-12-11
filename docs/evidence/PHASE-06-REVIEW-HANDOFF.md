@@ -93,7 +93,7 @@ Every Core requirement mapped to M1 through M4 has automated evidence at the lev
 
 - DEV-01: the assistant never assembles a cryptographic construction, even with approval. A hybrid without a library is *Blocked: requires expert cryptographic design*. The upstream hybrid KEM recipe is retained only as collapsed provenance text.
 - DEV-02: Pass needs a verified chain and identity. A timeout is `transport_failure` or `indeterminate`, never a refusal. An unexpected group is `indeterminate`. An optional offer is never aggregated.
-- DEV-03: symlinks and junctions are not followed by default. The opt-in follows targets inside the root only. Containment is checked against both the lexical root and the resolved root.
+- DEV-03: symlinks and junctions are not followed by default. The opt-in follows targets inside the root only. An external ignore-file path is checked against both the lexical root and the resolved root (this caught the macOS `/var` alias in M2).
 - DEV-04 and DEV-05: the legacy JSON root stays `"."`. Ignore markers count only as comments within the first five lines.
 - `--ca-file`: trust is exclusive (`-no-CApath -no-CAstore`) and the digest covers the exact bytes given to OpenSSL. The path is never printed.
 - An explicit `OPENSSL` is never replaced by another binary.
