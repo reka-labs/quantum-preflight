@@ -46,14 +46,25 @@ def scan():
 
 
 def annotations(doc):
+    """Classification from the evidence actually available (R12). Data lifetime is unknown,
+    no TLS peer was checked and no context was confirmed, so nothing is Q4/leave and a
+    reference to a post-quantum algorithm is not treated as verified readiness:
+    - AES-128 accepted on read for older records: not a practical quantum risk, but the
+      lifetime is unknown and CNSA 2.0 requires AES-256; the code is agile (algorithm IDs,
+      AES-256 writes, a staged re-encryption job): Q3, agile-wait.
+    - TLS settings listing X25519MLKEM768 first: classical fallback remains and the
+      deployment is Not run: Q3, agile-wait, citing the TLS hybrid group and ML-KEM entries.
+    - ML-DSA-65 used alongside Ed25519: the classical signature remains for old verifiers:
+      Q3, agile-wait, citing ML-DSA."""
     ann = {}
     for f in doc["findings"]:
         if f["rule"] == "aes-128":
-            ann[f["id"]] = {"tier": "Q1", "owner": {"kind": "self"}, "disposition": "agile-wait",
-                            "policy_refs": ["nsa-cnsa-2-faq"]}
+            refs = ["nsa-cnsa-2-faq"]
         elif f["rule"] == "pq-present":
-            ann[f["id"]] = {"tier": "Q0", "owner": {"kind": "self"}, "disposition": "leave",
-                            "policy_refs": ["nist-fips-204", "ietf-rfc-10024"] if "tls" in f["path"] else ["nist-fips-204"]}
+            refs = ["ietf-rfc-10024", "nist-fips-203"] if "tls" in f["path"] else ["nist-fips-204"]
+        else:
+            continue
+        ann[f["id"]] = {"tier": "Q3", "owner": {"kind": "self"}, "disposition": "agile-wait", "policy_refs": refs}
     return ann
 
 
@@ -92,7 +103,7 @@ _Last updated: {date} · Mode: assessment of the disposable sample applications 
 
 - **Key exchange:** the Node sample's TLS settings list `X25519MLKEM768` first with `X25519` and `P-256` as classical fallback (`node-app/lib/tls-config.js:7`). Deployment: Not run, no probe target was authorised.
 - **Data at rest:** both samples write AES-256-GCM envelopes and still read AES-128-GCM (`a128gcm`) for older records (`python-app/qp_sample/crypto.py:42`).
-- **Signatures:** the Python sample signs with Ed25519 and ML-DSA-65 during the transition (`python-app/qp_sample/crypto.py:43`).
+- **Signatures:** the Python sample signs with Ed25519 and ML-DSA-65 during the transition (`python-app/qp_sample/crypto.py:43`). The sample tests exercise both; no deployment was checked.
 - **Broken-today fixes:** none found.
 - **Agility:** every envelope carries a format version, algorithm ID and key ID; readers use an allowlist and unknown IDs fail closed.
 - **Coverage:** {coverage} ({examined} files examined, {excluded} subtrees excluded by default).
@@ -102,6 +113,8 @@ _Last updated: {date} · Mode: assessment of the disposable sample applications 
 Not claimed: no deployment, certificate or peer was checked, and nothing here is a security review.
 
 ## Inventory
+
+Data lifetime is unknown for every row (no owner was asked), so it is treated as long. Tiers follow QALIS section 6: none is Q0 (nothing is broken now) and none is Q4 (no context was confirmed).
 
 | # | Location | What | Category | Lifetime | Exposure | Severity | Tier | Owner | Source | Decision | Status |
 |---|---|---|---|---|---|---|---|---|---|---|---|
@@ -118,6 +131,7 @@ Tests: Python sample 15 passed / 0 failed; Node sample 3 passed / 0 failed (run 
 | What | Where | Why | Unblocked by |
 |---|---|---|---|
 | Ed25519 signatures alongside ML-DSA-65 | `python-app/qp_sample/crypto.py:43` | Old verifiers still need them during the transition | Every verifier accepting ML-DSA-65 `[nist-fips-204]` |
+| Classical TLS groups after `X25519MLKEM768` | `node-app/lib/tls-config.js:7` | Clients without hybrid support; deployment Not run | Probe of an authorised target `[ietf-rfc-10024]` |
 | AES-128-GCM accepted on read | `python-app/qp_sample/crypto.py:42`, `node-app/lib/crypto.js:7` | Older records; new writes use AES-256-GCM | The staged re-encryption job finishing |
 
 There is no `TODO(pqc)` in the samples.
@@ -153,7 +167,7 @@ None: the samples hold only throwaway keys generated in memory by their tests.
 
 ## References
 
-- FIPS 203 / 204 / 205 `[nist-fips-203]` `[nist-fips-204]` `[nist-fips-205]`; NIST IR 8547 (final, Oct 2026) `[nist-ir-8547]`; NSA CNSA 2.0 `[nsa-cnsa-2-faq]`; RFC 10024 `[ietf-rfc-10024]`
+- FIPS 203 (ML-KEM) `[nist-fips-203]`, FIPS 204 (ML-DSA) `[nist-fips-204]`; NSA CNSA 2.0 (AES-256) `[nsa-cnsa-2-faq]`; RFC 10024 (TLS hybrid groups) `[ietf-rfc-10024]`
 - Policy registry {registry}, reviewed {reviewed} (`references/policy-registry.json`)
 - pyca/cryptography 51.0.1; Node with OpenSSL 3.5
 
@@ -164,7 +178,7 @@ Prepared with AI assistance.
 def inventory(report):
     rows = []
     for n, f in enumerate(report["findings"], 1):
-        rows.append("| {} | `{}:{}` | {} | {} | unknown | internal | {} | {} | {} | {} | {} | {} |".format(
+        rows.append("| {} | `{}:{}` | {} | {} | unknown | unknown | {} | {} | {} | {} | {} | {} |".format(
             n, f["path"], f["line"], qp_report._md(f["title"]), f["category"], f["severity"], f.get("tier", ""),
             f.get("owner", {}).get("kind", ""), f["source"], f.get("disposition", ""),
             "policy " + ", ".join("`[%s]`" % r for r in f.get("policy_refs", []))))

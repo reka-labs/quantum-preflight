@@ -2,7 +2,7 @@
 """Build the distributable skill archive (WP4.7, QP-IF-DIST).
 
 Writes dist/quantum-preflight-skill-<version>.zip with a single top folder
-`quantum-preflight/` (SKILL.md, references/, scripts/), suitable for the Claude app
+`quantum-preflight/` (SKILL.md, LICENSE, NOTICE.md, references/, scripts/), suitable for the Claude app
 upload route and for manual copies into ~/.claude/skills/ or .claude/skills/. Entries are
 sorted with fixed timestamps, so the same sources give the same archive bytes; the
 SHA-256 goes to dist/SHA256SUMS. Python bytecode is excluded; executable bits are kept.
@@ -39,6 +39,9 @@ def files():
 
 
 def build(out_dir):
+    for required in ("LICENSE", "NOTICE.md"):  # MIT notice and attribution travel with every copy (R13)
+        if not os.path.isfile(os.path.join(SKILL, required)):
+            raise SystemExit("skills/quantum-preflight/%s is missing; the archive would drop the licence" % required)
     with open(os.path.join(REPO, ".claude-plugin", "plugin.json"), encoding="utf-8") as fh:
         version = json.load(fh)["version"]
     os.makedirs(out_dir, exist_ok=True)

@@ -405,7 +405,7 @@
     {
       "path": "skills/quantum-preflight/SKILL.md",
       "before_sha256": "40ec903b9e9efa4dbb476244a58b85ef529034dbb3a884ef1f614af55f07eff3",
-      "after_sha256": "af4bae97a6428295d6ac4119ef11b3e326ad3b888c29f0429d73cde801524de1",
+      "after_sha256": "2ca76b42b444e4fba3b91623eba84d4bd73c4a39010597ae513670f3276aefc2",
       "label": "WP4.2 instructions; WP4.6 rename; DEV-01",
       "requirement": "QP-IF-CAP, QP-IF-APPROVAL, QP-QA-01 to QP-QA-16, QP-PAR-U43",
       "reason": "QALIS operating section (modes, capability detection, action catalogue, human-only and never actions, evidence and claims, policy registry); DEV-01 wording in rule 1 and step 4; json-v2, probe and qp_report usage; name quantum-preflight. Upstream workflow steps 0 to 10 are kept."
@@ -429,7 +429,7 @@
     {
       "path": "skills/quantum-preflight/references/algorithms.md",
       "before_sha256": "29282605473411136bdce83939a141aef0d557a10f5d18189143dbca57b3e7f3",
-      "after_sha256": "17982aed0843d3d10fa327c3806133113c26aecdb4a8d828a7167b9dd4bd479c",
+      "after_sha256": "60e38126ea61b9dc7253ac9b9777b70a2ad4689abaf61ef163f1941bb7244e88",
       "label": "WP4.1 reference corrections",
       "requirement": "QP-IF-POLICY, QP-PAR-U33",
       "reason": "NIST IR 8547 timeline corrected (same dates at any classical strength); every policy statement cites a registry entry."
@@ -453,7 +453,7 @@
     {
       "path": "skills/quantum-preflight/references/agents-rules.md",
       "before_sha256": "847fbb03b0178a88f92423fa29f80ed5a6e0ec05e8abbcb2f485fb96fe962dd0",
-      "after_sha256": "75190cd688336e290efab60e6c7f2a70694a1e5e594964b68659d8c744afd529",
+      "after_sha256": "52ea384df42c9b361724306d92beba8f7dfbf519000fe71de54139f359ce224e",
       "label": "WP4.3 rules",
       "requirement": "QP-IF-RULES",
       "reason": "Rules added for DEV-01, approvals, human-only actions, untrusted content and bounded claims; heading kept for idempotent updates."
@@ -497,6 +497,14 @@
       "label": "WP4.7 packaging",
       "requirement": "QP-IF-DIST",
       "reason": "Adds dist/ so locally built skill archives are not committed. Upstream entries unchanged."
+    },
+    {
+      "path": "skills/quantum-preflight/references/infrastructure.md",
+      "before_sha256": "256146de42720090b05f3dd6fedd27d96dc0eb5cc39bbbf30a6e65b551c04ca2",
+      "after_sha256": "a9fb982501f8a5d3db379e3c4baa318fd2dedbd344bd95f364c7cf81abbb545d",
+      "label": "R11 human-only actions",
+      "requirement": "QALIS action catalogue (human-only); review finding R11",
+      "reason": "One sentence allowed infrastructure changes if the user asked, contradicting the human-only list; now a person does them and the assistant writes the steps."
     }
   ]
 }

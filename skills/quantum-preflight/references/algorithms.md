@@ -98,7 +98,7 @@ These look like "crypto to migrate" but changing them adds risk without quantum 
 - **Password hashing** (argon2id, scrypt, bcrypt, PBKDF2). Never replace with a plain hash.
 - **SHA-256 inside fixed protocols:** git object IDs, AWS SigV4, OAuth PKCE `S256`, Stripe/GitHub/Slack webhook HMACs, TLS cipher suites, Subresource Integrity, Docker digests, package lockfile integrity hashes, blockchain formats. The other side expects SHA-256.
 - **Non-security hashes:** cache keys, ETags, content dedup, sharding, checksums for corruption detection. MD5/SHA-1 here is not a vulnerability. Note it; don't break it (a cache key change can invalidate a production cache or change URLs).
-- **HMAC-SHA-256 / HS256 JWTs.** Symmetric; already quantum-resistant if the key is ≥ 256 bits.
+- **HMAC-SHA-256 / HS256 JWTs.** Symmetric, so Shor's algorithm does not apply; with keys of at least 256 bits they are not a quantum migration priority under current analysis.
 - **Third-party protocols you don't control** (a payment provider's RSA-signed callbacks, a partner's SFTP keys). Document; don't change unilaterally.
 - **Public WebPKI certificates.** No PQ certs from public CAs for browsers yet. Keep RSA/ECDSA; `TODO(pqc)`.
 - **Test vectors and fixtures** that intentionally use classical algorithms to test legacy paths.

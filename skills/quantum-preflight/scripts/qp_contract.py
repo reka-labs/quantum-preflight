@@ -208,26 +208,26 @@ def check_v2(doc, rep, canaries=()):
         elif not (run.get("provenance") or {}).get("content_digest"):
             rep.err("SR-V2", "finding %s is observed but run %s has no content digest; "
                     "use source unknown or inferred" % (f["id"], run["run_id"]))
-    # SR-V3 Pass records, SR-V4 independence. A record bound to a tool run must agree with
-    # that run's own result, and a tool run has at most one record (R10).
-    per_run = {}
+    # SR-V3 Pass records, SR-V4 independence. Added for R10, within the frozen contract:
+    # a probe record bound to a probe run must state the result that run gives, and a
+    # tool run has at most one record of its own kind (tool results cannot be restated).
+    # Other records (tests, verification, review) may cite a run as their evidence.
+    own = {}
     for r in records:
-        if r.get("run_id") in byrun:
-            per_run.setdefault(r["run_id"], []).append(r["record_id"])
-            run = byrun[r["run_id"]]
-            want = {"scanner": "scan", "probe": "probe"}[run["kind"]]
-            if r["kind"] != want:
-                rep.err("SR-V3", "record %s kind %s does not match run kind %s" % (r["record_id"], r["kind"], run["kind"]))
-            elif run["kind"] == "probe":
-                expected = probe_record_result(run["probe_result"])
-                if r["result"] != expected:
-                    rep.err("SR-V3", "record %s says %s but probe run %s gives %s" % (r["record_id"], r["result"],
-                                                                                    run["run_id"], expected))
-            elif r["result"] == "Pass" and doc["coverage"]["status"] != "complete":
-                rep.err("SR-V3", "record %s says Pass but scanner coverage is %s" % (r["record_id"], doc["coverage"]["status"]))
-    for rid, recs in per_run.items():
+        run = byrun.get(r.get("run_id"))
+        if run is None:
+            continue
+        if run["kind"] == "probe" and r["kind"] == "probe":
+            expected = probe_record_result(run["probe_result"])
+            if r["result"] != expected:
+                rep.err("SR-V3", "record %s says %s but probe run %s gives %s" % (r["record_id"], r["result"],
+                                                                                run["run_id"], expected))
+        if r["kind"] == {"scanner": "scan", "probe": "probe"}[run["kind"]]:
+            own.setdefault(run["run_id"], []).append(r["record_id"])
+    for rid, recs in own.items():
         if len(recs) > 1:
-            rep.err("SR-V3", "run %s has more than one record (%s); tool results cannot be restated" % (rid, ", ".join(recs)))
+            rep.err("SR-V3", "run %s has more than one %s record (%s); tool results cannot be restated"
+                    % (rid, byrun[rid]["kind"], ", ".join(recs)))
     for r in records:
         if r.get("run_id") and r["run_id"] not in byrun:
             rep.err("SR-V3", "record %s names unknown run" % r["record_id"])

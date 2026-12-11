@@ -98,7 +98,7 @@ Libraries: Go `golang.org/x/crypto/ssh` supports `mlkem768x25519-sha256` in rece
 
 ## Safety when editing infrastructure
 
-- Only edit config **files in the repo**. Never SSH into servers, run `kubectl apply`, `terraform apply`, or change cloud resources unless the user explicitly asked.
+- Only edit config **files in the repo**, with a Change set approval. Never SSH into servers, run `kubectl apply` or `terraform apply`, or change cloud resources: those are human-only, even if asked. Write the steps for a person instead.
 - Never edit an `sshd_config` that would be deployed without a classical fallback; a locked-out admin can't fix it.
 - Validate syntax where a tool exists (`nginx -t`, `apachectl configtest`, `haproxy -c -f`, `sshd -t`, `terraform validate`), using the right binary version.
 - Put rollback steps in the report next to each infra change.

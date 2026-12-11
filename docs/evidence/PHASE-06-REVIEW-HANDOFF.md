@@ -97,7 +97,7 @@ Every Core requirement mapped to M1 through M4 has automated evidence at the lev
 - DEV-04 and DEV-05: the legacy JSON root stays `"."`. Ignore markers count only as comments within the first five lines.
 - `--ca-file`: trust is exclusive (`-no-CApath -no-CAstore`) and the digest covers the exact bytes given to OpenSSL. The path is never printed.
 - An explicit `OPENSSL` is never replaced by another binary.
-- `qp_report.py` makes the following guarantees:
+- `qp_report.py` is designed to enforce the following (tested properties, not guarantees):
   - it refuses probe error documents;
   - scanner fields are never changed, and annotations may set only tier, owner, disposition and policy_refs;
   - the summary is recomputed;

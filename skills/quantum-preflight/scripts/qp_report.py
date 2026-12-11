@@ -28,9 +28,15 @@ Usage
 meta JSON (written by the assistant):
   {"assessment": {...}, "capabilities": [...], "approvals": [...], "records": [...],
    "changes": [...], "session": "s1", "probe_approvals": {"<probe run_id>": "<approval id>"},
-   "annotations": {"<finding id>": {"tier": "Q2", "owner": {"kind": "self"},
-                                    "disposition": "hybrid", "policy_refs": ["nist-ir-8547"]}}}
+   "annotations": {"<finding id>": {"tier": "Q1", "owner": {"kind": "self"},
+                                    "disposition": "hybrid", "policy_refs": ["nist-ir-8547"]}},
+   "context_confirmations": {"<finding id>": "<review or verification record id>"}}
   Annotations add only those four fields to existing findings; scanner fields are never changed.
+  Tier and disposition must fit QALIS section 6: Q0 migrate (broken now only), Q1 hybrid or
+  migrate, Q2 migrate or agile-wait, Q3 agile-wait, Q4 leave (only with a context
+  confirmation); an external owner keeps its tier with disposition external. A migration
+  decision (migrate, hybrid, agile-wait) without a current policy reference is labelled
+  "not supported by current policy". meta's policy_snapshot must match the registry used.
 
 Exit codes
   0  report assembled (or rendered) and the contract checks pass
@@ -99,12 +105,22 @@ def entry_problems(registry, as_of):
     return out
 
 
+DECISIONS = ("migrate", "hybrid", "agile-wait")  # migration decisions: policy-dependent (R14)
+
+
 def policy_labels(findings, registry, as_of):
-    """Return (warnings, limitations) for findings whose policy references are not current."""
+    """Return (warnings, limitations) for findings whose policy references are not current.
+    A raw scanner observation needs no reference. A migration decision (an annotated
+    disposition of migrate, hybrid or agile-wait) is policy-dependent: without a current
+    reference it is labelled "not supported by current policy" (R14)."""
     ids = {e["id"] for e in registry.get("entries", [])}
     problems = entry_problems(registry, as_of)
     warnings, limits = [], []
     for f in findings:
+        if f.get("disposition") in DECISIONS and not f.get("policy_refs"):
+            why = "decision {} cites no policy entry".format(f["disposition"])
+            warnings.append("finding {}: {}".format(f["id"], why))
+            limits.append("Finding {}: {} ({}).".format(f["id"], NOT_SUPPORTED, why))
         for ref in f.get("policy_refs", []):
             why = "entry {} is not in registry {}".format(ref, registry.get("registry_version")) if ref not in ids \
                 else problems.get(ref)
@@ -112,6 +128,41 @@ def policy_labels(findings, registry, as_of):
                 warnings.append("finding {} cites {}: {}".format(f["id"], ref, why))
                 limits.append("Finding {}: {} ({}).".format(f["id"], NOT_SUPPORTED, why))
     return warnings, limits
+
+
+TIER_DISPOSITIONS = {"Q0": ("migrate",), "Q1": ("hybrid", "migrate"), "Q2": ("migrate", "agile-wait"),
+                     "Q3": ("agile-wait",), "Q4": ("leave",)}
+BROKEN_NOW = frozenset({"weak-hash-md5", "weak-hash-sha1", "weak-cipher-des", "weak-cipher-rc4", "ecb-mode",
+                        "cbc-unauthenticated", "legacy-tls", "jwt-alg-none", "ssh-dss", "insecure-random",
+                        "private-key-inline", "prestandard-pq"})
+
+
+def check_tiers(findings, confirmations, records):
+    """QALIS section 6 (R12): the disposition fits the tier; an external owner keeps its tier
+    with disposition external; Q0 means broken now; Q4 (leave) needs a recorded context
+    confirmation; a reference to an algorithm is never treated as verified readiness."""
+    recs = {r["record_id"]: r for r in records}
+    for f in findings:
+        tier, disp, owner = f.get("tier"), f.get("disposition"), (f.get("owner") or {}).get("kind")
+        if not (tier or disp or owner):
+            continue
+        fid = f["id"]
+        if owner == "external" and disp not in (None, "external"):
+            raise ValueError("finding {}: an external owner needs disposition external".format(fid))
+        if owner != "external" and disp == "external":
+            raise ValueError("finding {}: disposition external needs an external owner".format(fid))
+        if tier and disp and owner != "external" and disp not in TIER_DISPOSITIONS[tier]:
+            raise ValueError("finding {}: disposition {} does not fit tier {}".format(fid, disp, tier))
+        observed = f.get("source") == "observed"
+        if tier == "Q0" and observed and f["rule"] not in BROKEN_NOW:
+            raise ValueError("finding {}: Q0 means broken now, and {} is not".format(fid, f["rule"]))
+        if f.get("rule") == "pq-present" and tier in ("Q0", "Q4"):
+            raise ValueError("finding {}: a reference to a post-quantum algorithm is not verified readiness".format(fid))
+        if tier == "Q4" or disp == "leave":
+            rid = confirmations.get(fid)
+            if not rid or rid not in recs or recs[rid]["kind"] not in ("review", "verification"):
+                raise ValueError("finding {}: Q4 or leave needs a recorded context confirmation "
+                                 "(context_confirmations -> a review or verification record)".format(fid))
 
 
 def annotate(findings, annotations):
@@ -155,7 +206,13 @@ def assemble(meta, scan=None, probes=(), registry=None, as_of=None, warnings=Non
     # The assistant may add inferred or user-reported findings; observed ones come only from runs.
     findings = [dict(f) for f in findings] + [f for f in meta.get("findings", []) if f.get("source") != "observed"]
     annotate(findings, meta.get("annotations", {}))
+    check_tiers(findings, meta.get("context_confirmations", {}), meta.get("records", []))
     if registry is not None:
+        snap = meta["assessment"].get("policy_snapshot") or {}
+        if snap.get("registry_version") is not None and (snap.get("registry_version"), snap.get("reviewed")) != (
+                registry.get("registry_version"), registry.get("reviewed")):
+            raise ValueError("policy_snapshot {} does not match the registry used ({}, reviewed {})".format(
+                snap.get("registry_version"), registry.get("registry_version"), registry.get("reviewed")))
         found, limits = policy_labels(findings, registry, as_of or datetime.date.today().isoformat())
         if limits:
             meta = dict(meta, assessment=dict(meta["assessment"],

@@ -33,7 +33,7 @@ def meta(probe_run_ids):
     return {
         "session": "s1",
         "assessment": {"mode": "assess", "intensity": "standard",
-                       "policy_snapshot": {"registry_version": "2027.01", "reviewed": "2027-01-05"},
+                       "policy_snapshot": {"registry_version": "2026.12", "reviewed": "2026-12-11"},
                        "limitations": ["Pattern-based detection"],
                        "protections": {"enforced": ["scanner read-only"], "advisory": ["approvals"]}, "risks": []},
         "capabilities": [{"flag": "read_repo", "state": "available", "scope": "repository root",

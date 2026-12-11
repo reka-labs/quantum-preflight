@@ -6,7 +6,7 @@ _Last updated: 2026-12-11 · Mode: assessment of the disposable sample applicati
 
 - **Key exchange:** the Node sample's TLS settings list `X25519MLKEM768` first with `X25519` and `P-256` as classical fallback (`node-app/lib/tls-config.js:7`). Deployment: Not run, no probe target was authorised.
 - **Data at rest:** both samples write AES-256-GCM envelopes and still read AES-128-GCM (`a128gcm`) for older records (`python-app/qp_sample/crypto.py:42`).
-- **Signatures:** the Python sample signs with Ed25519 and ML-DSA-65 during the transition (`python-app/qp_sample/crypto.py:43`).
+- **Signatures:** the Python sample signs with Ed25519 and ML-DSA-65 during the transition (`python-app/qp_sample/crypto.py:43`). The sample tests exercise both; no deployment was checked.
 - **Broken-today fixes:** none found.
 - **Agility:** every envelope carries a format version, algorithm ID and key ID; readers use an allowlist and unknown IDs fail closed.
 - **Coverage:** complete (6 files examined, 2 subtrees excluded by default).
@@ -17,18 +17,20 @@ Not claimed: no deployment, certificate or peer was checked, and nothing here is
 
 ## Inventory
 
+Data lifetime is unknown for every row (no owner was asked), so it is treated as long. Tiers follow QALIS section 6: none is Q0 (nothing is broken now) and none is Q4 (no context was confirmed).
+
 | # | Location | What | Category | Lifetime | Exposure | Severity | Tier | Owner | Source | Decision | Status |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 1 | `node-app/lib/crypto.js:7` | AES-128 (fine today; AES-256 for new/long-lived data, CNSA 2.0) | symmetric | unknown | internal | low | Q1 | self | observed | agile-wait | policy `[nsa-cnsa-2-faq]` |
-| 2 | `python-app/qp_sample/crypto.py:23` | AES-128 (fine today; AES-256 for new/long-lived data, CNSA 2.0) | symmetric | unknown | internal | low | Q1 | self | observed | agile-wait | policy `[nsa-cnsa-2-faq]` |
-| 3 | `python-app/qp_sample/crypto.py:42` | AES-128 (fine today; AES-256 for new/long-lived data, CNSA 2.0) | symmetric | unknown | internal | low | Q1 | self | observed | agile-wait | policy `[nsa-cnsa-2-faq]` |
-| 4 | `node-app/lib/tls-config.js:1` | Post-quantum algorithm already referenced | pq | unknown | internal | info | Q0 | self | observed | leave | policy `[nist-fips-204]`, `[ietf-rfc-10024]` |
-| 5 | `node-app/lib/tls-config.js:7` | Post-quantum algorithm already referenced | pq | unknown | internal | info | Q0 | self | observed | leave | policy `[nist-fips-204]`, `[ietf-rfc-10024]` |
-| 6 | `python-app/qp_sample/crypto.py:5` | Post-quantum algorithm already referenced | pq | unknown | internal | info | Q0 | self | observed | leave | policy `[nist-fips-204]` |
-| 7 | `python-app/qp_sample/crypto.py:20` | Post-quantum algorithm already referenced | pq | unknown | internal | info | Q0 | self | observed | leave | policy `[nist-fips-204]` |
-| 8 | `python-app/qp_sample/crypto.py:24` | Post-quantum algorithm already referenced | pq | unknown | internal | info | Q0 | self | observed | leave | policy `[nist-fips-204]` |
-| 9 | `python-app/qp_sample/crypto.py:43` | Post-quantum algorithm already referenced | pq | unknown | internal | info | Q0 | self | observed | leave | policy `[nist-fips-204]` |
-| 10 | `python-app/qp_sample/crypto.py:58` | Post-quantum algorithm already referenced | pq | unknown | internal | info | Q0 | self | observed | leave | policy `[nist-fips-204]` |
+| 1 | `node-app/lib/crypto.js:7` | AES-128 (fine today; AES-256 for new/long-lived data, CNSA 2.0) | symmetric | unknown | unknown | low | Q3 | self | observed | agile-wait | policy `[nsa-cnsa-2-faq]` |
+| 2 | `python-app/qp_sample/crypto.py:23` | AES-128 (fine today; AES-256 for new/long-lived data, CNSA 2.0) | symmetric | unknown | unknown | low | Q3 | self | observed | agile-wait | policy `[nsa-cnsa-2-faq]` |
+| 3 | `python-app/qp_sample/crypto.py:42` | AES-128 (fine today; AES-256 for new/long-lived data, CNSA 2.0) | symmetric | unknown | unknown | low | Q3 | self | observed | agile-wait | policy `[nsa-cnsa-2-faq]` |
+| 4 | `node-app/lib/tls-config.js:1` | Post-quantum algorithm already referenced | pq | unknown | unknown | info | Q3 | self | observed | agile-wait | policy `[ietf-rfc-10024]`, `[nist-fips-203]` |
+| 5 | `node-app/lib/tls-config.js:7` | Post-quantum algorithm already referenced | pq | unknown | unknown | info | Q3 | self | observed | agile-wait | policy `[ietf-rfc-10024]`, `[nist-fips-203]` |
+| 6 | `python-app/qp_sample/crypto.py:5` | Post-quantum algorithm already referenced | pq | unknown | unknown | info | Q3 | self | observed | agile-wait | policy `[nist-fips-204]` |
+| 7 | `python-app/qp_sample/crypto.py:20` | Post-quantum algorithm already referenced | pq | unknown | unknown | info | Q3 | self | observed | agile-wait | policy `[nist-fips-204]` |
+| 8 | `python-app/qp_sample/crypto.py:24` | Post-quantum algorithm already referenced | pq | unknown | unknown | info | Q3 | self | observed | agile-wait | policy `[nist-fips-204]` |
+| 9 | `python-app/qp_sample/crypto.py:43` | Post-quantum algorithm already referenced | pq | unknown | unknown | info | Q3 | self | observed | agile-wait | policy `[nist-fips-204]` |
+| 10 | `python-app/qp_sample/crypto.py:58` | Post-quantum algorithm already referenced | pq | unknown | unknown | info | Q3 | self | observed | agile-wait | policy `[nist-fips-204]` |
 
 ## What changed
 
@@ -41,6 +43,7 @@ Tests: Python sample 15 passed / 0 failed; Node sample 3 passed / 0 failed (run 
 | What | Where | Why | Unblocked by |
 |---|---|---|---|
 | Ed25519 signatures alongside ML-DSA-65 | `python-app/qp_sample/crypto.py:43` | Old verifiers still need them during the transition | Every verifier accepting ML-DSA-65 `[nist-fips-204]` |
+| Classical TLS groups after `X25519MLKEM768` | `node-app/lib/tls-config.js:7` | Clients without hybrid support; deployment Not run | Probe of an authorised target `[ietf-rfc-10024]` |
 | AES-128-GCM accepted on read | `python-app/qp_sample/crypto.py:42`, `node-app/lib/crypto.js:7` | Older records; new writes use AES-256-GCM | The staged re-encryption job finishing |
 
 There is no `TODO(pqc)` in the samples.
@@ -87,7 +90,7 @@ None.
 
 | Record | Kind | Check | Result | Level | Independence |
 |---|---|---|---|---|---|
-| rec-scan-42d9f0df163e | scan | scanner run | Pass | E1 | none |
+| rec-scan-eed9775cff3f | scan | scanner run | Pass | E1 | none |
 
 ### Limitations
 
@@ -111,7 +114,7 @@ None.
 
 ## References
 
-- FIPS 203 / 204 / 205 `[nist-fips-203]` `[nist-fips-204]` `[nist-fips-205]`; NIST IR 8547 (final, Oct 2026) `[nist-ir-8547]`; NSA CNSA 2.0 `[nsa-cnsa-2-faq]`; RFC 10024 `[ietf-rfc-10024]`
+- FIPS 203 (ML-KEM) `[nist-fips-203]`, FIPS 204 (ML-DSA) `[nist-fips-204]`; NSA CNSA 2.0 (AES-256) `[nsa-cnsa-2-faq]`; RFC 10024 (TLS hybrid groups) `[ietf-rfc-10024]`
 - Policy registry 2026.12, reviewed 2026-12-11 (`references/policy-registry.json`)
 - pyca/cryptography 51.0.1; Node with OpenSSL 3.5
 

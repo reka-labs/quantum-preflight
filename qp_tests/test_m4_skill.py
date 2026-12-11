@@ -88,8 +88,9 @@ class Refusals(unittest.TestCase):
         self.assertRegex(self.work, r"A refusal states the action, why it is human-only or never, and the safe alternative")
 
     def test_unknown_actions_denied_and_approvals_single_use(self):
-        self.assertIn("Anything not listed below is denied until you ask", self.work)
-        self.assertIn("Unknown actions are denied", self.work)
+        # R11: an unknown action is classified first; approval alone is not enough.
+        self.assertIn("Classify an action before doing it; if it fits none of them, it is denied", self.work)
+        self.assertIn("Unknown actions are denied until they are classified", self.work)
         self.assertRegex(self.work, r"Approvals are single-use \(Scratch lasts the session\)")
         for cls in ("Read", "Scratch", "Change set", "Command", "Probe", "Publish"):
             self.assertRegex(self.work, r"\n\| %s \|" % cls)
@@ -133,7 +134,7 @@ class Conversation(unittest.TestCase):
         desc = re.search(r"^description: (.*)$", fm, re.M).group(1)
         self.assertLessEqual(len(desc), 1024)
         self.assertLessEqual(len(SKILL.splitlines()), 500)
-        self.assertNotRegex(SKILL, r"(?i)\b(is|are|now) quantum-safe\b|\bguarantee")
+        self.assertNotRegex(SKILL, r"(?i)\b(is|are|now) quantum-safe\b|(?<!not a )\bguarantee|\bguaranteed\b")
 
 
 class RulesBlock(unittest.TestCase):
@@ -229,9 +230,11 @@ class PolicyLabels(unittest.TestCase):
         fid = next(iter(meta["annotations"]))
         meta["annotations"][fid]["policy_refs"] = ["no-such-entry", "nist-fips-206-status"]
         reg = copy.deepcopy(REGISTRY)
-        reg["entries"][0]["status"] = "superseded"
+        cited = {r for a in meta["annotations"].values() for r in a.get("policy_refs", [])}
+        unused = next(e for e in reg["entries"] if e["id"] not in cited and e["status"] == "current")
+        unused["status"] = "superseded"
         other = [k for k in meta["annotations"] if k != fid][0]
-        meta["annotations"][other]["policy_refs"] = [reg["entries"][0]["id"]]
+        meta["annotations"][other]["policy_refs"] = [unused["id"]]
         report, warnings = self.assemble(meta, reg)
         text = " ".join(warnings)
         for why in ("not in registry", "is draft", "is superseded"):
