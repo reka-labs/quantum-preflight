@@ -1,0 +1,72 @@
+{
+  "schema_version": "2.0",
+  "profile": "assessment",
+  "runs": [],
+  "coverage": {
+    "status": "not_examined",
+    "counts": {
+      "examined": 0,
+      "header_inspected": 0,
+      "skipped": 0,
+      "suppressed": 0,
+      "unreadable": 0,
+      "link_not_followed": 0,
+      "excluded_subtree": 0
+    },
+    "changed_during_scan": false
+  },
+  "suppressions": [],
+  "findings": [
+    {
+      "rule": "rsa-encryption",
+      "severity": "high",
+      "category": "key-exchange",
+      "title": "RSA encryption",
+      "path": "src/crypto.py",
+      "line": 12,
+      "snippet": "cipher = PKCS1_OAEP.new(key)",
+      "advice": "Migrate to hybrid ML-KEM.",
+      "id": "f-u1",
+      "confidence": "low",
+      "source": "user-reported"
+    }
+  ],
+  "summary": {
+    "critical": 0,
+    "high": 1,
+    "medium": 0,
+    "low": 0,
+    "info": 0
+  },
+  "records": [],
+  "assessment": {
+    "mode": "learn",
+    "intensity": "quick",
+    "policy_snapshot": {
+      "registry_version": null,
+      "reviewed": null,
+      "unavailable_reason": "registry not available in this host"
+    },
+    "limitations": [
+      "Pattern-based detection"
+    ],
+    "protections": {
+      "enforced": [
+        "scanner read-only"
+      ],
+      "advisory": [
+        "approvals"
+      ]
+    },
+    "risks": []
+  },
+  "capabilities": [
+    {
+      "flag": "read_repo",
+      "state": "unsupported",
+      "scope": "none",
+      "evidence": "chat only",
+      "time": "2026-12-11T09:00:00Z"
+    }
+  ]
+}

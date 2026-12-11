@@ -1,0 +1,190 @@
+{
+  "schema_version": "2.0",
+  "profile": "assessment",
+  "runs": [
+    {
+      "run_id": "r-probe-1",
+      "kind": "probe",
+      "tool": {
+        "name": "check_tls",
+        "version": "2.0.0"
+      },
+      "time": "2026-12-11T09:00:00Z",
+      "parameters": [
+        "--policy",
+        "transitional",
+        "--ca-file",
+        "<ca-file>"
+      ],
+      "approval_id": "ap-probe",
+      "probe_result": {
+        "schema_version": "1.0",
+        "run": {
+          "run_id": "r-probe-1",
+          "tool_version": "2.0.0",
+          "time": "2026-12-11T09:00:00Z"
+        },
+        "status": "completed",
+        "target": {
+          "host": "localhost",
+          "port": 8443
+        },
+        "openssl_version": "OpenSSL 3.5.4",
+        "trust": {
+          "kind": "ca_file",
+          "digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "policy": "transitional",
+        "offers": [
+          {
+            "offer": "default",
+            "primary": true,
+            "groups_offered": "",
+            "outcome": "authenticated",
+            "peer_response": "yes",
+            "tls_version": "TLSv1.3",
+            "negotiated_group": "X25519MLKEM768",
+            "chain_verified": true,
+            "identity_verified": true
+          },
+          {
+            "offer": "hybrid_only",
+            "primary": true,
+            "groups_offered": "X25519MLKEM768",
+            "outcome": "authenticated",
+            "peer_response": "yes",
+            "tls_version": "TLSv1.3",
+            "negotiated_group": "X25519MLKEM768",
+            "chain_verified": true,
+            "identity_verified": true
+          },
+          {
+            "offer": "classical_only",
+            "primary": true,
+            "groups_offered": "X25519:P-256",
+            "outcome": "authenticated",
+            "peer_response": "yes",
+            "tls_version": "TLSv1.3",
+            "negotiated_group": "X25519",
+            "chain_verified": true,
+            "identity_verified": true
+          },
+          {
+            "offer": "p384_hybrid",
+            "primary": false,
+            "groups_offered": "SecP384r1MLKEM1024",
+            "outcome": "not_run",
+            "peer_response": "no",
+            "reason": "not selected"
+          }
+        ],
+        "aggregate": {
+          "satisfied": true,
+          "exit_code": 0,
+          "primary_reached": "yes",
+          "reasons": []
+        }
+      }
+    }
+  ],
+  "coverage": {
+    "status": "not_examined",
+    "counts": {
+      "examined": 0,
+      "header_inspected": 0,
+      "skipped": 0,
+      "suppressed": 0,
+      "unreadable": 0,
+      "link_not_followed": 0,
+      "excluded_subtree": 0
+    },
+    "changed_during_scan": false
+  },
+  "suppressions": [],
+  "findings": [],
+  "summary": {
+    "critical": 0,
+    "high": 0,
+    "medium": 0,
+    "low": 0,
+    "info": 0
+  },
+  "records": [
+    {
+      "record_id": "rec-probe",
+      "kind": "probe",
+      "check": "TLS policy transitional",
+      "run_id": "r-probe-1",
+      "time": "2026-12-11T09:00:00Z",
+      "level": "E1",
+      "proves": "environment",
+      "maker": {
+        "role": "scout",
+        "session": "s1"
+      },
+      "independence": "none",
+      "result": "Pass",
+      "artefact": "reports/tls.json"
+    }
+  ],
+  "assessment": {
+    "mode": "assess",
+    "intensity": "standard",
+    "policy_snapshot": {
+      "registry_version": "2027.01",
+      "reviewed": "2027-01-05"
+    },
+    "limitations": [
+      "Pattern-based detection"
+    ],
+    "protections": {
+      "enforced": [
+        "scanner read-only"
+      ],
+      "advisory": [
+        "approvals"
+      ]
+    },
+    "risks": []
+  },
+  "capabilities": [
+    {
+      "flag": "read_repo",
+      "state": "available",
+      "scope": "repository root",
+      "evidence": "listed root; read README.md",
+      "time": "2026-12-11T09:00:00Z"
+    },
+    {
+      "flag": "run_commands",
+      "state": "available",
+      "scope": "bundled scanner",
+      "evidence": "--version ran",
+      "time": "2026-12-11T09:00:00Z"
+    },
+    {
+      "flag": "network",
+      "state": "permitted",
+      "scope": "localhost:8443",
+      "evidence": "user authorised target",
+      "time": "2026-12-11T09:00:00Z"
+    }
+  ],
+  "approvals": [
+    {
+      "id": "ap-probe",
+      "class": "probe",
+      "scope": {
+        "target": "localhost:8443"
+      },
+      "session": "s1",
+      "granted": "2026-12-11T09:00:00Z",
+      "single_use": true,
+      "state": "used",
+      "used_by": {
+        "kind": "run",
+        "id": "r-probe-1"
+      }
+    }
+  ]
+}

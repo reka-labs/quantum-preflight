@@ -1,0 +1,64 @@
+{
+  "schema_version": "1.0",
+  "run": {
+    "run_id": "r-probe-4",
+    "tool_version": "2.0.0",
+    "time": "2026-12-11T09:00:00Z"
+  },
+  "status": "completed",
+  "target": {
+    "host": "localhost",
+    "port": 8443
+  },
+  "openssl_version": "OpenSSL 3.5.4",
+  "trust": {
+    "kind": "system"
+  },
+  "policy": "transitional",
+  "offers": [
+    {
+      "offer": "default",
+      "primary": true,
+      "groups_offered": "",
+      "outcome": "transport_failure",
+      "peer_response": "no",
+      "reason": "connection timed out"
+    },
+    {
+      "offer": "hybrid_only",
+      "primary": true,
+      "groups_offered": "X25519MLKEM768",
+      "outcome": "indeterminate",
+      "peer_response": "yes",
+      "reason": "peer alert not attributable to the tested offer"
+    },
+    {
+      "offer": "classical_only",
+      "primary": true,
+      "groups_offered": "X25519:P-256",
+      "outcome": "transport_failure",
+      "peer_response": "no",
+      "reason": "connection timed out"
+    },
+    {
+      "offer": "p384_hybrid",
+      "primary": false,
+      "groups_offered": "SecP384r1MLKEM1024",
+      "outcome": "authenticated",
+      "peer_response": "yes",
+      "tls_version": "TLSv1.3",
+      "negotiated_group": "SecP384r1MLKEM1024",
+      "chain_verified": true,
+      "identity_verified": true
+    }
+  ],
+  "aggregate": {
+    "satisfied": false,
+    "exit_code": 1,
+    "primary_reached": "yes",
+    "reasons": [
+      "hybrid: indeterminate with peer response",
+      "classical: transport failure"
+    ]
+  }
+}

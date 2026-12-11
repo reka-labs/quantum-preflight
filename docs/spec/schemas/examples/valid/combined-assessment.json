@@ -1,0 +1,492 @@
+{
+  "schema_version": "2.0",
+  "profile": "assessment",
+  "runs": [
+    {
+      "run_id": "r-scan-1",
+      "kind": "scanner",
+      "tool": {
+        "name": "pqc_scan",
+        "version": "2.0.0"
+      },
+      "time": "2026-12-11T09:00:00Z",
+      "parameters": [
+        "--format",
+        "json-v2"
+      ],
+      "provenance": {
+        "vcs": "git",
+        "revision": "abc1234",
+        "dirty": false,
+        "content_digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "config_inputs": [
+          {
+            "kind": "implicit_ignore",
+            "digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          }
+        ]
+      }
+    },
+    {
+      "run_id": "r-probe-1",
+      "kind": "probe",
+      "tool": {
+        "name": "check_tls",
+        "version": "2.0.0"
+      },
+      "time": "2026-12-11T09:00:00Z",
+      "parameters": [
+        "--policy",
+        "transitional",
+        "--ca-file",
+        "<ca-file>"
+      ],
+      "approval_id": "ap-probe",
+      "probe_result": {
+        "schema_version": "1.0",
+        "run": {
+          "run_id": "r-probe-1",
+          "tool_version": "2.0.0",
+          "time": "2026-12-11T09:00:00Z"
+        },
+        "status": "completed",
+        "target": {
+          "host": "localhost",
+          "port": 8443
+        },
+        "openssl_version": "OpenSSL 3.5.4",
+        "trust": {
+          "kind": "ca_file",
+          "digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "policy": "transitional",
+        "offers": [
+          {
+            "offer": "default",
+            "primary": true,
+            "groups_offered": "",
+            "outcome": "authenticated",
+            "peer_response": "yes",
+            "tls_version": "TLSv1.3",
+            "negotiated_group": "X25519MLKEM768",
+            "chain_verified": true,
+            "identity_verified": true
+          },
+          {
+            "offer": "hybrid_only",
+            "primary": true,
+            "groups_offered": "X25519MLKEM768",
+            "outcome": "authenticated",
+            "peer_response": "yes",
+            "tls_version": "TLSv1.3",
+            "negotiated_group": "X25519MLKEM768",
+            "chain_verified": true,
+            "identity_verified": true
+          },
+          {
+            "offer": "classical_only",
+            "primary": true,
+            "groups_offered": "X25519:P-256",
+            "outcome": "authenticated",
+            "peer_response": "yes",
+            "tls_version": "TLSv1.3",
+            "negotiated_group": "X25519",
+            "chain_verified": true,
+            "identity_verified": true
+          },
+          {
+            "offer": "p384_hybrid",
+            "primary": false,
+            "groups_offered": "SecP384r1MLKEM1024",
+            "outcome": "not_run",
+            "peer_response": "no",
+            "reason": "not selected"
+          }
+        ],
+        "aggregate": {
+          "satisfied": true,
+          "exit_code": 0,
+          "primary_reached": "yes",
+          "reasons": []
+        }
+      }
+    }
+  ],
+  "coverage": {
+    "status": "complete",
+    "counts": {
+      "examined": 2,
+      "header_inspected": 1,
+      "skipped": 1,
+      "suppressed": 1,
+      "unreadable": 0,
+      "link_not_followed": 1,
+      "excluded_subtree": 1
+    },
+    "changed_during_scan": false,
+    "entries": [
+      {
+        "path": "src/crypto.py",
+        "class": "examined"
+      },
+      {
+        "path": "src/app.py",
+        "class": "examined"
+      },
+      {
+        "path": "keys/server.pem",
+        "class": "header_inspected"
+      },
+      {
+        "path": "assets/logo.png",
+        "class": "skipped",
+        "reason": "binary"
+      },
+      {
+        "path": "vendor/legacy.py",
+        "class": "suppressed",
+        "reason": ".pqcignore"
+      },
+      {
+        "path": "docs/link-out",
+        "class": "link_not_followed",
+        "reason": "target outside scan root"
+      },
+      {
+        "path": "node_modules",
+        "class": "excluded_subtree",
+        "reason": "vendor directory"
+      }
+    ]
+  },
+  "suppressions": [
+    {
+      "scope": "vendor/legacy.py",
+      "source": "pqcignore",
+      "owner": "unknown",
+      "expiry": "unknown"
+    }
+  ],
+  "findings": [
+    {
+      "rule": "rsa-encryption",
+      "severity": "high",
+      "category": "key-exchange",
+      "title": "RSA encryption",
+      "path": "src/crypto.py",
+      "line": 12,
+      "snippet": "cipher = PKCS1_OAEP.new(key)",
+      "advice": "Migrate to hybrid ML-KEM.",
+      "id": "f-1",
+      "run_id": "r-scan-1",
+      "confidence": "high",
+      "source": "observed"
+    }
+  ],
+  "summary": {
+    "critical": 0,
+    "high": 1,
+    "medium": 0,
+    "low": 0,
+    "info": 0
+  },
+  "records": [
+    {
+      "record_id": "rec-scan",
+      "kind": "scan",
+      "check": "scanner run",
+      "run_id": "r-scan-1",
+      "time": "2026-12-11T09:00:00Z",
+      "level": "E1",
+      "proves": "component",
+      "maker": {
+        "role": "scout",
+        "session": "s1"
+      },
+      "independence": "none",
+      "result": "Pass",
+      "artefact": "reports/scan.json"
+    },
+    {
+      "record_id": "rec-probe",
+      "kind": "probe",
+      "check": "TLS policy transitional",
+      "run_id": "r-probe-1",
+      "time": "2026-12-11T09:00:00Z",
+      "level": "E1",
+      "proves": "environment",
+      "maker": {
+        "role": "scout",
+        "session": "s1"
+      },
+      "independence": "none",
+      "result": "Pass",
+      "artefact": "reports/tls.json"
+    },
+    {
+      "record_id": "rec-t1",
+      "kind": "test",
+      "check": "test for ch-1",
+      "run_id": "r-scan-1",
+      "time": "2026-12-11T09:00:00Z",
+      "level": "E1",
+      "proves": "integration",
+      "maker": {
+        "role": "engineer",
+        "session": "s1"
+      },
+      "independence": "none",
+      "result": "Pass",
+      "artefact": "evidence/rec-t1.log",
+      "change_id": "ch-1",
+      "evidence_revision": "def5678"
+    },
+    {
+      "record_id": "rec-v1",
+      "kind": "verification",
+      "check": "verification for ch-1",
+      "run_id": "r-scan-1",
+      "time": "2026-12-11T09:00:00Z",
+      "level": "E2",
+      "proves": "integration",
+      "maker": {
+        "role": "engineer",
+        "session": "s1"
+      },
+      "independence": "separate_session",
+      "result": "Pass",
+      "artefact": "evidence/rec-v1.log",
+      "change_id": "ch-1",
+      "evidence_revision": "def5678",
+      "verifier": {
+        "role": "verifier",
+        "session": "s2"
+      }
+    },
+    {
+      "record_id": "rec-rb1",
+      "kind": "rollback",
+      "check": "rollback for ch-1",
+      "run_id": "r-scan-1",
+      "time": "2026-12-11T09:00:00Z",
+      "level": "E1",
+      "proves": "integration",
+      "maker": {
+        "role": "engineer",
+        "session": "s1"
+      },
+      "independence": "none",
+      "result": "Pass",
+      "artefact": "evidence/rec-rb1.log",
+      "change_id": "ch-1",
+      "evidence_revision": "def5678"
+    },
+    {
+      "record_id": "rec-hr1",
+      "kind": "review",
+      "check": "review for ch-1",
+      "run_id": "r-scan-1",
+      "time": "2026-12-11T09:00:00Z",
+      "level": "E2",
+      "proves": "integration",
+      "maker": {
+        "role": "engineer",
+        "session": "s1"
+      },
+      "independence": "qualified_human",
+      "result": "Pass",
+      "artefact": "evidence/rec-hr1.log",
+      "change_id": "ch-1",
+      "evidence_revision": "def5678",
+      "verifier": {
+        "role": "reviewer",
+        "person": "Named reviewer"
+      }
+    },
+    {
+      "record_id": "rec-rb2",
+      "kind": "rollback",
+      "check": "rollback for ch-2",
+      "run_id": "r-scan-1",
+      "time": "2026-12-11T09:00:00Z",
+      "level": "E1",
+      "proves": "integration",
+      "maker": {
+        "role": "engineer",
+        "session": "s1"
+      },
+      "independence": "none",
+      "result": "Pass",
+      "artefact": "evidence/rec-rb2.log",
+      "change_id": "ch-2",
+      "evidence_revision": "abc1234"
+    },
+    {
+      "record_id": "rec-hr2",
+      "kind": "review",
+      "check": "review for ch-2",
+      "run_id": "r-scan-1",
+      "time": "2026-12-11T09:00:00Z",
+      "level": "E2",
+      "proves": "integration",
+      "maker": {
+        "role": "engineer",
+        "session": "s1"
+      },
+      "independence": "qualified_human",
+      "result": "Pass",
+      "artefact": "evidence/rec-hr2.log",
+      "change_id": "ch-2",
+      "evidence_revision": "abc1234",
+      "verifier": {
+        "role": "reviewer",
+        "person": "Named reviewer"
+      }
+    }
+  ],
+  "changes": [
+    {
+      "change_id": "ch-1",
+      "class": "C3",
+      "session": "s1",
+      "paths": [
+        "src/crypto.py"
+      ],
+      "approval_id": "ap-change",
+      "pre_revision": "abc1234",
+      "post_revision": "def5678",
+      "status": "complete"
+    },
+    {
+      "change_id": "ch-2",
+      "class": "C4",
+      "session": "s1",
+      "paths": [
+        "deploy/rotate-keys.md"
+      ],
+      "approval_id": null,
+      "pre_revision": "abc1234",
+      "post_revision": null,
+      "status": "complete",
+      "outcome": {
+        "recorded_by_person": "Named operator",
+        "result": "Pass",
+        "time": "2026-12-11T09:00:00Z"
+      }
+    }
+  ],
+  "assessment": {
+    "mode": "migrate",
+    "intensity": "standard",
+    "policy_snapshot": {
+      "registry_version": "2027.01",
+      "reviewed": "2027-01-05"
+    },
+    "limitations": [
+      "Pattern-based detection"
+    ],
+    "protections": {
+      "enforced": [
+        "scanner read-only"
+      ],
+      "advisory": [
+        "approvals"
+      ]
+    },
+    "risks": [
+      {
+        "id": "risk-1",
+        "owner_role": "platform lead",
+        "decision": "accept",
+        "reason": "vendor library pending",
+        "review_date": "2027-06-01",
+        "accepted_by_person": "Named owner"
+      }
+    ]
+  },
+  "capabilities": [
+    {
+      "flag": "read_repo",
+      "state": "available",
+      "scope": "repository root",
+      "evidence": "listed root; read README.md",
+      "time": "2026-12-11T09:00:00Z"
+    },
+    {
+      "flag": "run_commands",
+      "state": "available",
+      "scope": "bundled scanner",
+      "evidence": "--version ran",
+      "time": "2026-12-11T09:00:00Z"
+    },
+    {
+      "flag": "network",
+      "state": "permitted",
+      "scope": "localhost:8443",
+      "evidence": "user authorised target",
+      "time": "2026-12-11T09:00:00Z"
+    }
+  ],
+  "approvals": [
+    {
+      "id": "ap-probe",
+      "class": "probe",
+      "scope": {
+        "target": "localhost:8443"
+      },
+      "session": "s1",
+      "granted": "2026-12-11T09:00:00Z",
+      "single_use": true,
+      "state": "used",
+      "used_by": {
+        "kind": "run",
+        "id": "r-probe-1"
+      }
+    },
+    {
+      "id": "ap-scratch",
+      "class": "scratch",
+      "scope": {
+        "directory": "<scratch>"
+      },
+      "session": "s1",
+      "granted": "2026-12-11T09:00:00Z",
+      "single_use": false,
+      "state": "granted"
+    },
+    {
+      "id": "ap-change",
+      "class": "change_set",
+      "scope": {
+        "paths": [
+          {
+            "path": "src/crypto.py",
+            "op": "modify"
+          }
+        ]
+      },
+      "session": "s1",
+      "revision": "abc1234",
+      "granted": "2026-12-11T09:00:00Z",
+      "single_use": true,
+      "state": "used",
+      "used_by": {
+        "kind": "change",
+        "id": "ch-1"
+      }
+    },
+    {
+      "id": "ap-lapsed",
+      "class": "command",
+      "scope": {
+        "command": "make test",
+        "cwd": "."
+      },
+      "session": "s0",
+      "revision": "0000000",
+      "granted": "2026-12-11T09:00:00Z",
+      "single_use": true,
+      "state": "lapsed"
+    }
+  ]
+}

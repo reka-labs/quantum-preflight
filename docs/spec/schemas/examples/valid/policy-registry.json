@@ -1,0 +1,19 @@
+{
+  "registry_version": "2027.01",
+  "reviewed": "2027-01-05",
+  "entries": [
+    {
+      "id": "example-entry",
+      "issuer": "NIST",
+      "title": "Illustrative entry (contract example only)",
+      "version_or_date": "October 2026",
+      "url": "https://example.org/policy-source",
+      "section": "4.1",
+      "requirement": "Illustrative requirement text",
+      "applies_to": "Illustrative scope",
+      "retrieved": "2026-12-10",
+      "review_by": "2027-06-10",
+      "status": "current"
+    }
+  ]
+}

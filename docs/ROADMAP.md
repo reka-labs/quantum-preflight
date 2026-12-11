@@ -12,8 +12,8 @@ This is the planned sequence, not a release schedule. No executable capability i
 | 03 | Pinned upstream audit and feature parity contract | haboque | **Done** | PR #1 merged (`c92f1d9`); Linux baseline reproduced: 49 tests on four Python versions |
 | 04 | Extraction of standalone engineering principles | haziqfaris | **Done** (approved) | Private record; public text written independently |
 | 05 | QALIS methodology and traceability | haziqfaris | **Done** (v1.0 accepted on merge of PR #2) | `docs/qalis/QALIS.md`, `TRACEABILITY.md`, `REVIEW-RESOLUTION.md` |
-| 05b | Engineering specification (Core), diagrams and implementation handoff | haziqfaris | **Next** | Plan: `docs/qalis/SPEC-PLAN.md`; handoff H-01 to H-10 |
-| 06 | Core implementation: milestones M1 to M4 below | haboque | Planned | Starts after 05b is reviewed |
+| 05b | Engineering specification (Core), diagrams and implementation handoff | haziqfaris | Done (accepted by the maintainer after review rounds V and W) | `docs/spec/SPECIFICATION.md` (v0.3), appendices A to D, schemas with examples, `tools/contract_check.py`, diagrams, `docs/spec/HANDOFF.md` |
+| 06 | Core implementation: milestones M1 to M4 below | haziqfaris (implementation); haboque (implementation review) | **In progress** | Milestone evidence under `docs/evidence/` |
 | 07 | Advanced features: optional roles, challenge protocol, baseline mode, Assured intensity, automated SSH checks | Both | Planned | After Core is verified |
 | 08 | Portable instructions for hosts beyond the upstream routes | haboque | Planned | Dated host evidence |
 | 09 | Regression, security, interoperability evidence; macOS and Windows real TLS | Both, plus independent reviewers | Planned | |
@@ -25,6 +25,8 @@ A methodology merge is not completion of Phase 06 and not release approval.
 
 ## Phase 06 milestone plan
 
+The authoritative milestone contracts, including work packages, dependencies, evidence and deliverables, are in [SPECIFICATION.md §17](spec/SPECIFICATION.md#17-implementation-milestones-and-release-gates) and [HANDOFF.md](spec/HANDOFF.md). The summary below is kept for orientation.
+
 M2 and M3 run in parallel only after M1 freezes the shared contract. An integration gate closes both before M4.
 
 ### M1: Freeze the upstream contract
@@ -32,7 +34,7 @@ M2 and M3 run in parallel only after M1 freezes the shared contract. An integrat
 - **Entry:** Core engineering specification reviewed; MIT provenance and attribution notes ready.
 - **Work:**
   - Import the pinned upstream components unchanged, with attribution.
-  - Run the untouched upstream package in an isolated snapshot on each declared OS and runtime: Linux (pinned image, Python 3.9 provided explicitly, because upstream CI excludes Ubuntu with 3.9), macOS and Windows with Python 3.9 and 3.13.
+  - Run the untouched upstream package in an isolated snapshot on each declared OS and runtime: Linux (pinned image, Python 3.9 provided explicitly, because upstream CI excludes Ubuntu with 3.9, plus 3.11 and 3.13), macOS and Windows with Python 3.9 and 3.13.
   - Build the 49-test assertion manifest (42 scanner, 7 package) and the golden corpus for 26 rules and 68 dependency signals.
   - Freeze the shared contract: result words, evidence record fields, provenance fields, redaction and privacy rules, and the `json-v2` and probe JSON schema versions (H-07).
 - **Differential oracle:**
