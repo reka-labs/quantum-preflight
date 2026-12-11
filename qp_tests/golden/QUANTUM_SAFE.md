@@ -9,7 +9,7 @@ _Last updated: 2026-12-11 · Mode: assessment of the disposable sample applicati
 - **Signatures:** the Python sample signs with Ed25519 and ML-DSA-65 during the transition (`python-app/qp_sample/crypto.py:43`).
 - **Broken-today fixes:** none found.
 - **Agility:** every envelope carries a format version, algorithm ID and key ID; readers use an allowlist and unknown IDs fail closed.
-- **Coverage:** complete (6 files examined, 3 subtrees excluded by default).
+- **Coverage:** complete (6 files examined, 2 subtrees excluded by default).
 - **Assessment:** mode assess, intensity standard, policy registry 2026.12 (reviewed 2026-12-11).
 - **What I could do here:** read `samples/` and run the bundled scanner; no network.
 
@@ -69,7 +69,7 @@ Mode: assess · Intensity: standard · Policy registry: 2026.12
 
 ### Coverage
 
-Status: **complete** · examined 6 · header inspected 0 · skipped 0 · suppressed 0 · unreadable 0 · links not followed 0 · excluded subtrees 3
+Status: **complete** · examined 6 · header inspected 0 · skipped 0 · suppressed 0 · unreadable 0 · links not followed 0 · excluded subtrees 2
 
 ### What could be done here
 
@@ -87,7 +87,7 @@ None.
 
 | Record | Kind | Check | Result | Level | Independence |
 |---|---|---|---|---|---|
-| rec-scan-dd76824123be | scan | scanner run | Pass | E1 | none |
+| rec-scan-42d9f0df163e | scan | scanner run | Pass | E1 | none |
 
 ### Limitations
 

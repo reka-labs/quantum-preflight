@@ -16,7 +16,9 @@ import contextlib
 import io
 import json
 import os
+import shutil
 import sys
+import tempfile
 
 REPO = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 SCRIPTS = os.path.join(REPO, "skills", "quantum-preflight", "scripts")
@@ -31,9 +33,13 @@ SAMPLES = os.path.join(REPO, "samples")
 
 
 def scan():
-    out = io.StringIO()
-    with contextlib.redirect_stdout(out), contextlib.redirect_stderr(io.StringIO()):
-        code = pqc_scan.main([SAMPLES, "--format", "json-v2"])
+    """Scan a clean copy of the samples, so caches left by running their tests do not change the ledger."""
+    with tempfile.TemporaryDirectory(prefix="qp-golden-") as tmp:
+        root = os.path.join(tmp, "samples")
+        shutil.copytree(SAMPLES, root, ignore=shutil.ignore_patterns("__pycache__", "node_modules", ".*", "*.pyc"))
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out), contextlib.redirect_stderr(io.StringIO()):
+            code = pqc_scan.main([root, "--format", "json-v2"])
     if code != 0:
         raise SystemExit("scanner exited %d" % code)
     return json.loads(out.getvalue())

@@ -28,9 +28,10 @@
 | Milestone | Status | Evidence |
 | --- | --- | --- |
 | M1 | Exit criteria met | [M1-EVIDENCE.md](../evidence/m1/M1-EVIDENCE.md) |
-| M2 | In progress | |
-| M3 | In progress | |
-| IG, M4 | Not started | |
+| M2 | Exit criteria met | [M2-EVIDENCE.md](../evidence/m2/M2-EVIDENCE.md) |
+| M3 | Exit criteria met | [M3-EVIDENCE.md](../evidence/m3/M3-EVIDENCE.md) |
+| IG | Exit criteria met | [IG-EVIDENCE.md](../evidence/ig/IG-EVIDENCE.md) |
+| M4 | Automated exit criteria met; human reviews H-04, H-08 and H-09 pending | [M4-EVIDENCE.md](../evidence/m4/M4-EVIDENCE.md) |
 
 ## 2. Order of work
 
