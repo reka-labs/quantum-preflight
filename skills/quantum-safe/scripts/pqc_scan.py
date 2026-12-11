@@ -696,8 +696,13 @@ def load_ignore_input(root: str, ignore_file: Optional[str], no_ignore: bool = F
             warn("warning: ignore file not found; no ignore entries are used")
             return [], {"kind": kind, "digest": None}
         lexical = os.path.abspath(ignore_file)
+        parent_resolved = os.path.join(os.path.realpath(os.path.dirname(lexical)), os.path.basename(lexical))
         target = os.path.realpath(ignore_file)
-        if _inside(lexical, root_real) and not _inside(target, root_real):
+        # "Lexically inside" is judged against the root as given and as resolved, so a
+        # root reached through an ancestor link (for example /var -> /private/var) is
+        # handled the same way on every platform.
+        lexically_inside = _inside(lexical, os.path.abspath(root)) or _inside(parent_resolved, root_real)
+        if lexically_inside and not _inside(target, root_real):
             raise ConfigError("ignore file inside the root resolves outside it")
         path = target
     try:
