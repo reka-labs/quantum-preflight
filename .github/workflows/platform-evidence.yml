@@ -47,6 +47,7 @@ jobs:
       - name: Diagnostic (raw s_client output for a refusal and a success)
         if: always()
         run: |
+          set +e  # s_client exits 1 on a refusal; the exit codes are printed, not treated as step failures
           d="$(mktemp -d)"; cd "$d"
           openssl version
           openssl req -x509 -newkey ec -pkeyopt ec_paramgen_curve:P-256 -nodes -keyout k.pem -out c.pem -days 1 \
