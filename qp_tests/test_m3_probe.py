@@ -16,6 +16,7 @@ import shutil
 import signal
 import socket
 import subprocess
+import sys
 import tempfile
 import threading
 import time
@@ -28,6 +29,7 @@ FAKE = os.path.join(S.HERE, "m3", "fake_openssl.sh")
 # QP_TEST_BASH selects the interpreter; CI sets /bin/bash on macOS to test Bash 3.2.
 BASH = os.environ.get("QP_TEST_BASH") or shutil.which("bash")
 POSIX = os.name != "nt" and BASH
+MSYS = sys.platform in ("cygwin", "msys")  # MSYS2 on Windows: POSIX emulation with Windows file semantics
 SCHEMAS = os.path.join(S.REPO, "docs", "spec", "schemas")
 CSV = os.path.join(S.REPO, "docs", "spec", "appendix", "B5-tls-truth-table.csv")
 ENV_KEYS = {"default": "FAKE_DEFAULT", "hybrid_only": "FAKE_HYBRID", "classical_only": "FAKE_CLASSICAL"}
@@ -175,6 +177,7 @@ class Arguments(unittest.TestCase):
         doc = check_doc(self, out)
         self.assertEqual(doc["offers"][1]["outcome"], "unsupported_local")
 
+    @unittest.skipIf(MSYS, "MSYS2: a PATH of linked tools cannot reproduce the POSIX layout (the probe stops earlier, at its private temporary directory, still with exit 2)")
     def test_no_time_limit_mechanism_exit_2(self):
         bindir = tempfile.mkdtemp(prefix="qp-bin-")
         self.addCleanup(shutil.rmtree, bindir, True)
@@ -252,6 +255,7 @@ class CAFile(unittest.TestCase):
         for text in (out, err, probe("h:443", "--ca-file", self.ca, env={"FAKE_LOG": log})[1]):
             self.assertNotIn(self.d, text)
 
+    @unittest.skipIf(MSYS, "MSYS2: directory symlinks are emulated, so a POSIX ancestor link cannot be created")
     def test_ancestor_link_to_external_file_accepted(self):
         alias = os.path.join(self.d, "alias")
         os.symlink(self.d, alias)

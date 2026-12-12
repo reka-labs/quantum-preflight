@@ -210,3 +210,30 @@ jobs:
         run: |
           python3 tools/package_skill.py
           tools/plugin_smoke.sh "$RUNNER_TEMP/cc/node_modules/.bin/claude"
+
+  tls-macos:
+    # QP-PAR-U26 and NFR-03 platform evidence: the same loopback tests run natively on macOS, under the
+    # system Bash 3.2, against Homebrew OpenSSL. Real handshakes on 127.0.0.1 only; no external hosts.
+    # If OpenSSL is older than 3.5 or lacks ML-KEM, the precondition step fails: never a pass.
+    name: TLS loopback macOS (Homebrew OpenSSL, Bash 3.2)
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
+        with:
+          python-version: "3.13"
+      - name: Precondition (OpenSSL 3.5 or later with ML-KEM)
+        shell: bash
+        run: |
+          brew list openssl@3 >/dev/null 2>&1 || brew install openssl@3
+          OSSL="$(brew --prefix openssl@3)/bin/openssl"
+          "$OSSL" version
+          python -c "import sys; v = tuple(int(x) for x in sys.argv[1].split('-')[0].split('.')[:2]); sys.exit(0 if v >= (3, 5) else 'precondition failed: OpenSSL %s is older than 3.5' % sys.argv[1])" "$("$OSSL" version | awk '{print $2}')"
+          "$OSSL" list -kem-algorithms | grep -i mlkem
+          sw_vers
+          /bin/bash --version | head -1
+          echo "QP_OPENSSL_35=$OSSL" >> "$GITHUB_ENV"
+      - name: Probe tests with real handshakes
+        working-directory: qp_tests
+        run: QP_TEST_BASH=/bin/bash python -m unittest test_m3_probe test_m3_remediation test_m3_rereview -v
+
