@@ -1,4 +1,4 @@
-"""Regression tests for skills/quantum-safe/scripts/pqc_scan.py (stdlib unittest, no deps).
+"""Regression tests for skills/quantum-preflight/scripts/pqc_scan.py (stdlib unittest, no deps).
 
 Run from the repo root:  python3 -m unittest discover -s tests -v
 """
@@ -14,7 +14,7 @@ from contextlib import redirect_stderr, redirect_stdout
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
-sys.path.insert(0, os.path.join(ROOT, "skills", "quantum-safe", "scripts"))
+sys.path.insert(0, os.path.join(ROOT, "skills", "quantum-preflight", "scripts"))
 
 import pqc_scan  # noqa: E402
 
@@ -248,7 +248,7 @@ class ScanFixture(unittest.TestCase):
 
     def test_self_scan_is_quiet(self):
         """The scanner file carries the ignore marker, so vendoring it doesn't flag its own patterns."""
-        f, _ = pqc_scan.scan(os.path.join(ROOT, "skills", "quantum-safe", "scripts"))
+        f, _ = pqc_scan.scan(os.path.join(ROOT, "skills", "quantum-preflight", "scripts"))
         self.assertEqual([x for x in f if x.path == "pqc_scan.py"], [])
 
 

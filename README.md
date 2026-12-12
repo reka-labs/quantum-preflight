@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/preflight-banner.svg" alt="Quantum Preflight — Preparation, not promises. An open initiative by REKA Labs." width="100%">
+  <img src="assets/preflight-banner.svg" alt="Quantum Preflight: Preparation, not promises. An open initiative by REKA Labs." width="100%">
 </p>
 
 <p align="center">
@@ -16,7 +16,7 @@ Quantum Preflight is an open-source initiative to help people understand how qua
 
 We are developing a reusable AI skill, not a new encryption algorithm, certification service or commercial platform. It is intended to help individuals, developers and organisations discover risks, plan improvements, implement approved changes and verify their results.
 
-> **Project status: foundation stage.** This repository contains our mission, project design and contribution policies. The scanner, installable skill, migration automation and specialist agents are not yet implemented here. No compatibility or security certification is claimed.
+> **Project status: Core implementation in review (development preview, not released).** The Core skill (scanner, authenticated TLS probe, evidence record and guidance) is implemented in open pull requests and checked by automated tests. It has not had an independent qualified security review, and no release has been published. Advanced capabilities and specialist agents are not implemented. No compatibility or security certification is claimed. Test it yourself, in an authorised environment, before relying on any result.
 
 ## Our mission
 
@@ -32,7 +32,7 @@ This is our contribution towards a safer, more resilient and better-prepared dig
 
 **Preparation, not promises.**
 
-— REKA
+*REKA*
 
 ## Why this matters
 
@@ -74,11 +74,24 @@ Start in learning mode. Do not modify files, run scans or claim I am quantum-saf
 
 This is a guided learning preview, not a working scanner or an audit. An assistant must say when it cannot retrieve the repository or inspect a project.
 
-### 2. Install as a skill (planned)
+### 2. Install as a skill (development preview)
 
-Claude Code is our primary target. We intend to provide a native skill, installation instructions and tools for authorised projects. Other Agent Skills-compatible environments will be supported where verified.
+Claude Code is our primary target. Until the Core work is merged and released, install from a local clone of this repository:
 
-For the existing upstream skill today, see [DrCintas/quantum-safe](https://github.com/DrCintas/quantum-safe).
+```bash
+# Claude Code plugin (from a local clone)
+claude plugin marketplace add /path/to/quantum-preflight
+claude plugin install quantum-preflight@quantum-preflight
+
+# Or copy the skill folder
+cp -r skills/quantum-preflight ~/.claude/skills/      # all your projects
+cp -r skills/quantum-preflight .claude/skills/        # this project only
+
+# Claude apps: build an archive to upload where skill uploads are supported
+python3 tools/package_skill.py                         # writes dist/ and dist/SHA256SUMS
+```
+
+The plugin route is checked automatically (validate, install and inspect in a throwaway configuration). The app upload route and first-time usability have not yet been reviewed by a person. The scripts need Python 3.9 or later and Bash; authenticated TLS checks need OpenSSL 3.5 or later. Other Agent Skills-compatible environments can load `skills/quantum-preflight/` as is, but we have not verified them.
 
 ### 3. Optional specialist agents (planned)
 
@@ -88,22 +101,22 @@ For more complex projects, we intend to offer a Coordinator, Scout, Analyst, Arc
 
 | Environment | Intended experience | Status |
 | --- | --- | --- |
-| Claude Code | Native skill, scripts and optional specialist agents | Planned |
+| Claude Code | Native skill and scripts; specialist agents later | Development preview: plugin install checked in CI, not released |
 | Claude Chat | Repository guidance or skill import where supported | Planned |
 | ChatGPT / Codex | Repository guidance or compatible skill/runtime | Planned |
 | Grok | Repository guidance; execution depends on tools | Planned |
 | DeepSeek | Repository guidance; execution depends on tools | Planned |
 | Other assistants | Portable instructions or manual workflow | Planned |
 
-No integration is certified or tested yet. Merely opening a URL does not grant an AI access to private files, a terminal or subagents. See [START.md](START.md) for capability checks and safe fallback guidance.
+No integration is certified. Only the Claude Code plugin install is checked automatically. Merely opening a URL does not grant an AI access to private files, a terminal or subagents. See [START.md](START.md) for capability checks and safe fallback guidance.
 
 ## Built on open foundations
 
-Quantum Preflight builds upon [quantum-safe](https://github.com/DrCintas/quantum-safe), created by **Dr. Alvaro Cintas (@DrCintas)**. The original project provides a cryptographic scanner, migration guidance, TLS checks, testing and reporting. We intend to preserve its functional capabilities and extend them using selected REKA engineering practices.
+Quantum Preflight builds upon [quantum-safe](https://github.com/DrCintas/quantum-safe), created by **Dr. Alvaro Cintas (@DrCintas)**. The original project provides a cryptographic scanner, migration guidance, TLS checks, testing and reporting. Quantum Preflight imports it from a pinned upstream revision and extends it using selected REKA engineering practices.
 
-We will validate parity against a pinned upstream revision before claiming it, keep original notices intact and contribute generally useful fixes upstream where appropriate. See [NOTICE.md](NOTICE.md).
+Parity with that revision is checked by differential tests, and every change to imported files is recorded with its reason. We keep original notices intact and contribute generally useful fixes upstream where appropriate. See [NOTICE.md](NOTICE.md).
 
-The underlying methodology is called **QALIS — Quantum Assurance Layer for Intelligent Systems**. You do not need to understand that name to use the project.
+The underlying methodology is called **QALIS (Quantum Assurance Layer for Intelligent Systems)**. You do not need to understand that name to use the project.
 
 ## Important limitations
 

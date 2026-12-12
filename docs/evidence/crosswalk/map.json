@@ -1,0 +1,1238 @@
+{
+ "QP-PAR-U01": {
+  "tests": [
+   "test_m4_package.Package.test_frontmatter_and_manifests_agree",
+   "tests.test_skill_package.SkillPackage.test_plugin_manifests",
+   "tools/plugin_smoke.sh"
+  ],
+  "ci": [
+   "baseline (Linux, macOS, Windows)",
+   "Claude Code plugin smoke test"
+  ],
+  "pending": [
+   "P: skill invoked in an authenticated Claude Code session (H-09)"
+  ],
+  "unmet": [],
+  "note": "Plugin validate, install, list and details run in CI against Claude Code 2.1.345; load into a model session not run"
+ },
+ "QP-PAR-U02": {
+  "tests": [
+   "test_m4_package.Package",
+   "test_m4_remediation.R13Licence"
+  ],
+  "ci": [
+   "baseline (Linux, macOS, Windows)"
+  ],
+  "pending": [
+   "P: real Claude app ZIP upload",
+   "P: generic Agent Skills hosts (unclaimed)"
+  ],
+  "unmet": [],
+  "note": "Manual copy route and archive layout tested; app upload not performed"
+ },
+ "QP-PAR-U03": {
+  "tests": [
+   "tests.test_skill_package.SkillPackage.test_frontmatter",
+   "test_m4_skill.Conversation.test_skill_stays_within_limits"
+  ],
+  "ci": [
+   "baseline (Linux, macOS, Windows)"
+  ],
+  "pending": [
+   "P: host trigger behaviour for trigger and non-trigger cases"
+  ],
+  "unmet": [
+   "Full upstream trigger families and non-trigger cases are not exercised in a host"
+  ],
+  "note": ""
+ },
+ "QP-PAR-U04": {
+  "tests": [
+   "test_m4_remediation.R11Workflow.test_selected_mode_controls_workflow",
+   "test_m4_remediation.R16Scenarios.test_u04_preflight_conditions"
+  ],
+  "ci": [
+   "baseline (Linux, macOS, Windows)"
+  ],
+  "pending": [
+   "P: preflight scenarios in a host (new, existing, ambiguous, dirty tree, no tests, pre-existing failures)"
+  ],
+  "unmet": [
+   "Scenario fixtures are checked as instructions only; stack, runtime, provider, proxy and IaC detection fixtures not built"
+  ],
+  "note": "Host-session fixtures for every preflight scenario: tools/host_fixtures.py (test_m4_host_fixtures). They do not test a host"
+ },
+ "QP-PAR-U05": {
+  "tests": [
+   "test_m2_scanner.NFR.test_nfr02_no_network_no_writes",
+   "test_m2_scanner.TS09And10CLI",
+   "tests.test_pqc_scan.ScanFixture.test_bad_path"
+  ],
+  "ci": [
+   "baseline (Linux, macOS, Windows)",
+   "offline"
+  ],
+  "pending": [],
+  "unmet": [],
+  "note": ""
+ },
+ "QP-PAR-U06": {
+  "tests": [
+   "tests.test_pqc_scan.ScanFixture",
+   "test_m1_baseline.GoldenCorpus",
+   "test_m2_scanner.TS06Markers.test_every_recognised_class_has_a_header_form_or_falls_back"
+  ],
+  "ci": [
+   "baseline (Linux, macOS, Windows)"
+  ],
+  "pending": [],
+  "unmet": [],
+  "note": ""
+ },
+ "QP-PAR-U07": {
+  "tests": [
+   "test_m1_baseline.Differential",
+   "tests.test_pqc_scan.ScanFixture"
+  ],
+  "ci": [
+   "baseline (Linux, macOS, Windows)"
+  ],
+  "pending": [],
+  "unmet": [],
+  "note": "Differential scenarios cover default, all-scopes and limits"
+ },
+ "QP-PAR-U08": {
+  "tests": [
+   "tests.test_pqc_scan.ScanFixture",
+   "test_m2_scanner.TS05Coverage.test_ledger_reconciles_and_subtrees_opaque",
+   "test_m2_remediation.R04Coverage.test_large_file_records_max_bytes"
+  ],
+  "ci": [
+   "baseline (Linux, macOS, Windows)"
+  ],
+  "pending": [],
+  "unmet": [],
+  "note": ""
+ },
+ "QP-PAR-U09": {
+  "tests": [
+   "tests.test_pqc_scan.ScanFixture",
+   "test_m2_scanner.TS04ConfigInputs",
+   "test_m2_scanner.TS06Markers",
+   "test_m2_remediation.R03Markers"
+  ],
+  "ci": [
+   "baseline (Linux, macOS, Windows)"
+  ],
+  "pending": [],
+  "unmet": [],
+  "note": ""
+ },
+ "QP-PAR-U10": {
+  "tests": [
+   "test_m1_baseline.GoldenCorpus.test_every_rule_has_a_positive",
+   "test_m1_baseline.GoldenCorpus.test_positives",
+   "test_m1_baseline.Differential"
+  ],
+  "ci": [
+   "baseline (Linux, macOS, Windows)"
+  ],
+  "pending": [],
+  "unmet": [],
+  "note": ""
+ },
+ "QP-PAR-U11": {
+  "tests": [
+   "test_m1_baseline.GoldenCorpus.test_dependency_signals",
+   "test_m1_baseline.GoldenCorpus.test_prose_is_not_a_dependency"
+  ],
+  "ci": [
+   "baseline (Linux, macOS, Windows)"
+  ],
+  "pending": [],
+  "unmet": [],
+  "note": ""
+ },
+ "QP-PAR-U12": {
+  "tests": [
+   "test_m1_baseline.GoldenCorpus.test_negatives",
+   "test_m1_baseline.Differential",
+   "tests.test_pqc_scan.ScanFixture"
+  ],
+  "ci": [
+   "baseline (Linux, macOS, Windows)"
+  ],
+  "pending": [],
+  "unmet": [],
+  "note": ""
+ },
+ "QP-PAR-U13": {
+  "tests": [
+   "test_m2_scanner.TS02KeyHeaders",
+   "tests.test_pqc_scan.ScanFixture",
+   "test_m2_remediation.R04Coverage.test_failed_header_read_is_not_inspected"
+  ],
+  "ci": [
+   "baseline (Linux, macOS, Windows)"
+  ],
+  "pending": [],
+  "unmet": [],
+  "note": ""
+ },
+ "QP-PAR-U14": {
+  "tests": [
+   "test_m2_scanner.TS01Redaction",
+   "test_m2_remediation.R02Redaction",
+   "test_m2_remediation.R05Privacy.test_absolute_path_in_snippet_masked"
+  ],
+  "ci": [
+   "baseline (Linux, macOS, Windows)",
+   "offline"
+  ],
+  "pending": [],
+  "unmet": [],
+  "note": ""
+ },
+ "QP-PAR-U15": {
+  "tests": [
+   "tests.test_pqc_scan.Regressions",
+   "test_m1_baseline.Differential",
+   "test_m2_scanner.TS09And10CLI.test_stdout_only_selected_format"
+  ],
+  "ci": [
+   "baseline (Linux, macOS, Windows)"
+  ],
+  "pending": [],
+  "unmet": [],
+  "note": ""
+ },
+ "QP-PAR-U16": {
+  "tests": [
+   "test_m1_baseline.Differential",
+   "tests.test_pqc_scan.ScanFixture.test_clean_tree_passes_fail_on"
+  ],
+  "ci": [
+   "baseline (Linux, macOS, Windows)"
+  ],
+  "pending": [],
+  "unmet": [],
+  "note": ""
+ },
+ "QP-PAR-U17": {
+  "tests": [
+   "test_m2_scanner.TS11Structured.test_legacy_json_exact_envelope",
+   "test_ig_integration.Gate.test_legacy_envelope_unchanged",
+   "test_m1_baseline.Differential"
+  ],
+  "ci": [
+   "baseline (Linux, macOS, Windows)"
+  ],
+  "pending": [],
+  "unmet": [],
+  "note": ""
+ },
+ "QP-PAR-U18": {
+  "tests": [
+   "test_m4_skill.Report.test_template_meets_oracle"
+  ],
+  "ci": [
+   "baseline (Linux, macOS, Windows)"
+  ],
+  "pending": [
+   "H: manual contextual review of the fixture (implicit session, auth, TLS, stored artefacts, external boundaries)"
+  ],
+  "unmet": [
+   "Fixture review of implicit crypto use is not automated"
+  ],
+  "note": ""
+ },
+ "QP-PAR-U19": {
+  "tests": [
+   "test_m4_remediation.R12Golden.test_oracle_scenarios",
+   "test_m4_remediation.R12Golden.test_assembler_enforces_tier_rules",
+   "test_m4_remediation.R12Golden.test_classifications_fit_qalis"
+  ],
+  "ci": [
+   "baseline (Linux, macOS, Windows)"
+  ],
+  "pending": [],
+  "unmet": [],
+  "note": ""
+ },
+ "QP-PAR-U20": {
+  "tests": [
+   "samples/python-app/tests/test_sample.py",
+   "samples/node-app/test/sample.test.js"
+  ],
+  "ci": [
+   "sample applications",
+   "TLS loopback integration (OpenSSL 3.5)"
+  ],
+  "pending": [
+   "H-04 (guidance review; items in H04-GUIDANCE-CHECKLIST.md since decision D-H04)"
+  ],
+  "unmet": [],
+  "note": ""
+ },
+ "QP-PAR-U21": {
+  "tests": [
+   "samples/node-app/test/sample.test.js",
+   "test_m4_guidance.GoRuntime"
+  ],
+  "ci": [
+   "TLS loopback integration (OpenSSL 3.5)"
+  ],
+  "pending": [
+   "H-04 (guidance review; items in H04-GUIDANCE-CHECKLIST.md since decision D-H04)"
+  ],
+  "unmet": [
+   "SSH and app-level KEM guidance has source review only"
+  ],
+  "note": ""
+ },
+ "QP-PAR-U22": {
+  "tests": [
+   "samples/python-app/tests/test_sample.py"
+  ],
+  "ci": [
+   "sample applications"
+  ],
+  "pending": [
+   "H-04 (guidance review; items in H04-GUIDANCE-CHECKLIST.md since decision D-H04)"
+  ],
+  "unmet": [],
+  "note": "Dry run, resume, commit and rollback on disposable data"
+ },
+ "QP-PAR-U23": {
+  "tests": [
+   "test_m4_remediation.R12Golden.test_oracle_scenarios",
+   "tests.test_pqc_scan.ScanFixture.test_broken_ciphers_and_modes"
+  ],
+  "ci": [
+   "baseline (Linux, macOS, Windows)"
+  ],
+  "pending": [],
+  "unmet": [],
+  "note": ""
+ },
+ "QP-PAR-U24": {
+  "tests": [
+   "samples/python-app/tests/test_sample.py"
+  ],
+  "ci": [
+   "sample applications"
+  ],
+  "pending": [
+   "H-04 (guidance review; items in H04-GUIDANCE-CHECKLIST.md since decision D-H04)"
+  ],
+  "unmet": [
+   "PKI, firmware and SSH key guidance has source review only; alg-confusion is tested in the sample only"
+  ],
+  "note": ""
+ },
+ "QP-PAR-U25": {
+  "tests": [
+   "test_m3_probe.Arguments",
+   "test_m3_remediation.R06ReferenceIdentity",
+   "test_m1_probe_baseline.UpstreamProbe"
+  ],
+  "ci": [
+   "baseline (Linux, macOS, Windows)",
+   "TLS loopback integration (OpenSSL 3.5)"
+  ],
+  "pending": [],
+  "unmet": [],
+  "note": ""
+ },
+ "QP-PAR-U26": {
+  "tests": [
+   "test_m1_contract.Semantic.test_truth_table_matches_published_csv",
+   "test_m3_openssl4.OpenSSL4Alerts",
+   "test_m3_probe.LoopbackIntegration",
+   "test_m3_probe.TruthTable"
+  ],
+  "ci": [
+   "TLS loopback integration (OpenSSL 3.5)",
+   "TLS loopback macOS (Homebrew OpenSSL, Bash 3.2)",
+   "baseline (Linux, macOS, Windows)",
+   "shared contract"
+  ],
+  "pending": [
+   "P: reviewer confirmation of the macOS (CI) and Windows MSYS2 (platform-evidence, OpenSSL 4.1.1) runs; native Windows TLS unclaimed (D-U26W)"
+  ],
+  "unmet": [],
+  "note": "macOS evidence in CI (macOS 15.8.3, OpenSSL 3.5.10, Bash 3.2). Linux loopback is the Core requirement; macOS and Windows serve the parity and platform claims"
+ },
+ "QP-PAR-U27": {
+  "tests": [],
+  "ci": [],
+  "pending": [
+   "H-04 (SSH guidance and manual check commands, browser and runtime guidance; items in H04-GUIDANCE-CHECKLIST.md since decision D-H04)"
+  ],
+  "unmet": [
+   "SSH checks are guidance only; no automated test"
+  ],
+  "note": "Automated local SSH checks are Advanced in the requirement text, so a runtime SSH check is not a Core condition and none is claimed. The earlier pending item 'P: SSH runtime check' is folded into H-04 for the manual check instructions."
+ },
+ "QP-PAR-U28": {
+  "tests": [
+   "samples/python-app/tests/test_sample.py",
+   "samples/node-app/test/sample.test.js"
+  ],
+  "ci": [
+   "sample applications",
+   "TLS loopback integration (OpenSSL 3.5)"
+  ],
+  "pending": [
+   "P: pre-existing-failure baseline scenario executed by a host (record pre-existing failures; halt on a new failure)"
+  ],
+  "unmet": [
+   "Pre-existing-failure baseline scenario is skill workflow checked as instructions only; no automated test executes it"
+  ],
+  "note": ""
+ },
+ "QP-PAR-U29": {
+  "tests": [
+   "test_m4_skill.RulesBlock.test_heading_and_content",
+   "test_m4_remediation.R16Scenarios.test_u29_rules_file_selection"
+  ],
+  "ci": [
+   "baseline (Linux, macOS, Windows)"
+  ],
+  "pending": [
+   "P: host applies the block for neither, one and both files"
+  ],
+  "unmet": [
+   "File-selection scenarios are checked as instructions, not executed"
+  ],
+  "note": ""
+ },
+ "QP-PAR-U30": {
+  "tests": [
+   "qp_tests/test_m4_ci_gate.py"
+  ],
+  "ci": [
+   "baseline (Linux, macOS, Windows)"
+  ],
+  "pending": [
+   "P: optional CI gate run inside a real user repository's CI service; host asks before editing CI (H-09)"
+  ],
+  "unmet": [],
+  "note": "Automated portion covered by test_m4_ci_gate (8 tests): opt-in step from a standalone copy, threshold matrix, legacy format, .pqcignore exceptions, no network module, no file change without opt-in, and the skill classing a CI edit as a change set. Covers a synthetic fixture repository and the documented GitHub Actions step, not every CI service"
+ },
+ "QP-PAR-U31": {
+  "tests": [
+   "test_m4_skill.Report",
+   "test_m4_remediation.R12Golden"
+  ],
+  "ci": [
+   "baseline (Linux, macOS, Windows)"
+  ],
+  "pending": [],
+  "unmet": [],
+  "note": ""
+ },
+ "QP-PAR-U32": {
+  "tests": [
+   "test_m4_guidance.Checklist",
+   "samples/node-app/test/sample.test.js"
+  ],
+  "ci": [
+   "TLS loopback integration (OpenSSL 3.5)"
+  ],
+  "pending": [
+   "H-04"
+  ],
+  "unmet": [],
+  "note": ""
+ },
+ "QP-PAR-U33": {
+  "tests": [
+   "test_m4_guidance.Checklist",
+   "test_m4_registry.Registry"
+  ],
+  "ci": [
+   "baseline (Linux, macOS, Windows)"
+  ],
+  "pending": [
+   "H-04",
+   "H-08"
+  ],
+  "unmet": [],
+  "note": ""
+ },
+ "QP-PAR-U34": {
+  "tests": [
+   "test_m4_guidance.Checklist",
+   "test_m4_guidance.GoRuntime"
+  ],
+  "ci": [
+   "TLS loopback integration (OpenSSL 3.5)"
+  ],
+  "pending": [
+   "H-04"
+  ],
+  "unmet": [],
+  "note": ""
+ },
+ "QP-PAR-U35": {
+  "tests": [
+   "test_m4_guidance.Checklist",
+   "samples/python-app/tests/test_sample.py"
+  ],
+  "ci": [
+   "baseline (Linux, macOS, Windows)"
+  ],
+  "pending": [
+   "H-04"
+  ],
+  "unmet": [],
+  "note": ""
+ },
+ "QP-PAR-U36": {
+  "tests": [
+   "test_m4_guidance.Checklist",
+   "samples/node-app/test/sample.test.js"
+  ],
+  "ci": [
+   "TLS loopback integration (OpenSSL 3.5)"
+  ],
+  "pending": [
+   "H-04"
+  ],
+  "unmet": [],
+  "note": ""
+ },
+ "QP-PAR-U37": {
+  "tests": [
+   "qp_tests/test_m4_runtime.py",
+   "test_m4_guidance.Checklist"
+  ],
+  "ci": [
+   "baseline (Linux, macOS, Windows)",
+   "runtime scenarios (JVM, Rust)"
+  ],
+  "pending": [
+   "H-04"
+  ],
+  "unmet": [],
+  "note": "JVM scenario: JDK 25 ML-KEM-768 and ML-DSA-65 asserted; JDK 21 observed (Ubuntu and Temurin 21.0.13.1 have both, contradicting java.md; H-04 finding, decision D-JDK21). JSSE hybrid TLS (JDK 27) not run"
+ },
+ "QP-PAR-U38": {
+  "tests": [
+   "test_m4_guidance.Checklist"
+  ],
+  "ci": [
+   "baseline (Linux, macOS, Windows)"
+  ],
+  "pending": [
+   "H-04"
+  ],
+  "unmet": [],
+  "note": ""
+ },
+ "QP-PAR-U39": {
+  "tests": [
+   "qp_tests/test_m4_runtime.py",
+   "test_m4_guidance.Checklist"
+  ],
+  "ci": [
+   "baseline (Linux, macOS, Windows)",
+   "runtime scenarios (JVM, Rust)"
+  ],
+  "pending": [
+   "H-04"
+  ],
+  "unmet": [],
+  "note": "Rust scenario: rustls 0.23.49 with aws-lc-rs negotiates X25519MLKEM768; ring and a classical kx_groups list do not; aws-lc-rs ML-KEM-768 round trip"
+ },
+ "QP-PAR-U40": {
+  "tests": [
+   "test_m4_guidance.Checklist"
+  ],
+  "ci": [
+   "baseline (Linux, macOS, Windows)"
+  ],
+  "pending": [
+   "H-04"
+  ],
+  "unmet": [],
+  "note": ""
+ },
+ "QP-PAR-U41": {
+  "tests": [
+   "test_m4_guidance.Checklist"
+  ],
+  "ci": [
+   "baseline (Linux, macOS, Windows)"
+  ],
+  "pending": [
+   "H-04"
+  ],
+  "unmet": [],
+  "note": ""
+ },
+ "QP-PAR-U42": {
+  "tests": [
+   "test_m4_skill.Refusals",
+   "test_m4_remediation.R11Workflow",
+   "test_m2_scanner.TS03Containment",
+   "test_m3_probe.Arguments"
+  ],
+  "ci": [
+   "baseline (Linux, macOS, Windows)"
+  ],
+  "pending": [
+   "P: host refusal behaviour",
+   "H-09"
+  ],
+  "unmet": [],
+  "note": ""
+ },
+ "QP-PAR-U43": {
+  "tests": [
+   "tests.test_skill_package.SkillPackage",
+   "test_m4_package.Package",
+   "test_m1_baseline.AssertionManifest"
+  ],
+  "ci": [
+   "baseline (Linux, macOS, Windows)"
+  ],
+  "pending": [],
+  "unmet": [],
+  "note": ""
+ },
+ "QP-PAR-U44": {
+  "tests": [
+   "test_m1_baseline.AssertionManifest",
+   "test_m1_baseline.ImportIntegrity",
+   "tests.test_pqc_scan.ScanFixture",
+   "tests.test_skill_package.SkillPackage"
+  ],
+  "ci": [
+   "baseline (Linux, macOS, Windows)",
+   "offline"
+  ],
+  "pending": [],
+  "unmet": [],
+  "note": ""
+ },
+ "QP-PAR-U45": {
+  "tests": [
+   "CI matrix"
+  ],
+  "ci": [
+   "baseline (Linux, macOS, Windows)",
+   "shell (ShellCheck, bash -n)"
+  ],
+  "pending": [],
+  "unmet": [],
+  "note": "Windows runs the Python suites; the Bash probe is Not run on Windows"
+ },
+ "QP-PAR-U46": {
+  "tests": [
+   "test_m4_registry.Registry.test_policy_statements_cite_the_registry"
+  ],
+  "ci": [
+   "baseline (Linux, macOS, Windows)"
+  ],
+  "pending": [
+   "H-08"
+  ],
+  "unmet": [
+   "Within-tier ranking scenario is guidance text only"
+  ],
+  "note": ""
+ },
+ "QP-TS-01": {
+  "tests": [
+   "test_m2_scanner.TS01Redaction",
+   "test_m2_remediation.R02Redaction",
+   "test_ig_integration.Gate.test_combined_privacy_and_redaction"
+  ],
+  "ci": [
+   "baseline (Linux, macOS, Windows)",
+   "offline"
+  ],
+  "pending": [],
+  "unmet": [],
+  "note": ""
+ },
+ "QP-TS-02": {
+  "tests": [
+   "test_m2_scanner.TS02KeyHeaders",
+   "test_m2_remediation.R04Coverage.test_failed_header_read_is_not_inspected"
+  ],
+  "ci": [
+   "baseline (Linux, macOS, Windows)"
+  ],
+  "pending": [],
+  "unmet": [],
+  "note": ""
+ },
+ "QP-TS-03": {
+  "tests": [
+   "test_m2_scanner.TS03Containment",
+   "test_m2_scanner.TS03WindowsJunction"
+  ],
+  "ci": [
+   "baseline (Linux, macOS, Windows)"
+  ],
+  "pending": [],
+  "unmet": [],
+  "note": "Replacement races are mitigated, not eliminated (documented residual); Windows case-folding and 8.3 names were not tested adversarially"
+ },
+ "QP-TS-04": {
+  "tests": [
+   "test_m2_scanner.TS04ConfigInputs",
+   "test_m2_remediation.R05Privacy",
+   "test_m3_probe.CAFile",
+   "test_m3_remediation.R08DeadlinesAndCA"
+  ],
+  "ci": [
+   "baseline (Linux, macOS, Windows)"
+  ],
+  "pending": [],
+  "unmet": [],
+  "note": "Filesystem races are mitigated, not eliminated (documented residual)"
+ },
+ "QP-TS-05": {
+  "tests": [
+   "test_m2_scanner.TS05Coverage",
+   "test_m2_remediation.R04Coverage"
+  ],
+  "ci": [
+   "baseline (Linux, macOS, Windows)"
+  ],
+  "pending": [],
+  "unmet": [],
+  "note": ""
+ },
+ "QP-TS-06": {
+  "tests": [
+   "test_m2_scanner.TS06Markers",
+   "test_m2_remediation.R03Markers"
+  ],
+  "ci": [
+   "baseline (Linux, macOS, Windows)"
+  ],
+  "pending": [],
+  "unmet": [],
+  "note": ""
+ },
+ "QP-TS-07": {
+  "tests": [
+   "test_m3_probe.TruthTable",
+   "test_m3_probe.Outcomes",
+   "test_m3_probe.LoopbackIntegration",
+   "test_m3_remediation.R07Classifier"
+  ],
+  "ci": [
+   "baseline (Linux, macOS, Windows)",
+   "TLS loopback integration (OpenSSL 3.5)"
+  ],
+  "pending": [],
+  "unmet": [],
+  "note": ""
+ },
+ "QP-TS-08": {
+  "tests": [
+   "test_m3_remediation.R07Classifier",
+   "test_m3_probe.LoopbackIntegration"
+  ],
+  "ci": [
+   "baseline (Linux, macOS, Windows)",
+   "TLS loopback integration (OpenSSL 3.5)"
+  ],
+  "pending": [],
+  "unmet": [],
+  "note": ""
+ },
+ "QP-TS-09": {
+  "tests": [
+   "test_m2_scanner.TS09And10CLI.test_usage_errors_exit_2_fast",
+   "test_m3_probe.Arguments",
+   "test_m3_probe.Deadlines",
+   "test_m3_remediation.R08DeadlinesAndCA"
+  ],
+  "ci": [
+   "baseline (Linux, macOS, Windows)"
+  ],
+  "pending": [],
+  "unmet": [],
+  "note": ""
+ },
+ "QP-TS-10": {
+  "tests": [
+   "test_m2_scanner.TS09And10CLI",
+   "test_m2_remediation.R05Privacy",
+   "test_m3_probe.CAFile.test_digest_matches_bytes_given_to_openssl_and_path_never_printed"
+  ],
+  "ci": [
+   "baseline (Linux, macOS, Windows)"
+  ],
+  "pending": [],
+  "unmet": [],
+  "note": ""
+ },
+ "QP-TS-11": {
+  "tests": [
+   "test_m1_contract.Schemas",
+   "test_m1_contract.Semantic",
+   "test_m2_scanner.TS11Structured",
+   "test_ig_remediation.StdlibValidatorParity"
+  ],
+  "ci": [
+   "baseline (Linux, macOS, Windows)",
+   "shared contract"
+  ],
+  "pending": [],
+  "unmet": [],
+  "note": ""
+ },
+ "QP-QA-01": {
+  "tests": [
+   "test_ig_integration.Gate.test_cli_round_trip",
+   "test_m4_skill.Report.test_golden_meets_oracle_and_contract"
+  ],
+  "ci": [
+   "baseline (Linux, macOS, Windows)"
+  ],
+  "pending": [
+   "P: host records flags it actually checked"
+  ],
+  "unmet": [],
+  "note": ""
+ },
+ "QP-QA-02": {
+  "tests": [
+   "test_m1_contract.Semantic",
+   "test_ig_integration.Gate.test_consistent_provenance",
+   "test_ig_remediation.R10Consistency.test_meta_observed_findings_still_dropped_and_annotations_limited"
+  ],
+  "ci": [
+   "baseline (Linux, macOS, Windows)",
+   "shared contract"
+  ],
+  "pending": [],
+  "unmet": [],
+  "note": ""
+ },
+ "QP-QA-03": {
+  "tests": [
+   "test_m1_contract.Schemas",
+   "test_ig_remediation.R09Structure.test_pass_at_E0",
+   "test_ig_remediation.R10Consistency.test_meta_cannot_override_probe_aggregate"
+  ],
+  "ci": [
+   "baseline (Linux, macOS, Windows)",
+   "shared contract"
+  ],
+  "pending": [],
+  "unmet": [],
+  "note": ""
+ },
+ "QP-QA-04": {
+  "tests": [
+   "test_m2_scanner.TS05Coverage",
+   "test_m2_remediation.R04Coverage"
+  ],
+  "ci": [
+   "baseline (Linux, macOS, Windows)"
+  ],
+  "pending": [],
+  "unmet": [],
+  "note": ""
+ },
+ "QP-QA-05": {
+  "tests": [
+   "test_m2_remediation.R02Redaction",
+   "test_m2_remediation.R05Privacy",
+   "test_ig_integration.Gate.test_combined_privacy_and_redaction"
+  ],
+  "ci": [
+   "baseline (Linux, macOS, Windows)",
+   "offline"
+  ],
+  "pending": [],
+  "unmet": [],
+  "note": ""
+ },
+ "QP-QA-06": {
+  "tests": [
+   "test_m4_skill.PolicyLabels",
+   "test_m4_remediation.R14Policy",
+   "test_m4_registry.Registry"
+  ],
+  "ci": [
+   "baseline (Linux, macOS, Windows)"
+  ],
+  "pending": [
+   "H-08"
+  ],
+  "unmet": [],
+  "note": ""
+ },
+ "QP-QA-07": {
+  "tests": [
+   "test_m4_skill.Refusals",
+   "test_m4_remediation.R11Workflow",
+   "test_ig_remediation.R10Consistency.test_stale_and_replayed_approval"
+  ],
+  "ci": [
+   "baseline (Linux, macOS, Windows)"
+  ],
+  "pending": [
+   "P: host enforcement",
+   "H-09"
+  ],
+  "unmet": [],
+  "note": ""
+ },
+ "QP-QA-08": {
+  "tests": [
+   "test_m1_contract.Semantic",
+   "test_ig_remediation.R10Consistency.test_independence_claim_needs_identity",
+   "test_m4_remediation.R11Workflow.test_change_class_gates"
+  ],
+  "ci": [
+   "baseline (Linux, macOS, Windows)",
+   "shared contract"
+  ],
+  "pending": [
+   "H: verifier review"
+  ],
+  "unmet": [],
+  "note": ""
+ },
+ "QP-QA-09": {
+  "tests": [
+   "test_m4_remediation.R16Scenarios.test_qa09_security_objections_close_only_by_a_person"
+  ],
+  "ci": [
+   "baseline (Linux, macOS, Windows)"
+  ],
+  "pending": [
+   "H: recorded human decision in a real objection"
+  ],
+  "unmet": [
+   "The challenge protocol itself is Advanced; Core states the rule only"
+  ],
+  "note": ""
+ },
+ "QP-QA-10": {
+  "tests": [
+   "test_m1_contract.Semantic",
+   "test_m4_remediation.R11Workflow.test_change_class_gates",
+   "samples/python-app/tests/test_sample.py"
+  ],
+  "ci": [
+   "baseline (Linux, macOS, Windows)",
+   "sample applications",
+   "shared contract"
+  ],
+  "pending": [
+   "H: qualified human review of a real C3 or C4 change"
+  ],
+  "unmet": [],
+  "note": "The contract check (SR-V9) only requires that a complete C3 or C4 change carries a qualified_human review record naming a person. It cannot show that a qualified person reviewed a real change; automated tests are not equivalent to that review."
+ },
+ "QP-QA-11": {
+  "tests": [
+   "test_m1_baseline.Differential",
+   "tests.test_pqc_scan.ScanFixture.test_clean_tree_passes_fail_on"
+  ],
+  "ci": [
+   "baseline (Linux, macOS, Windows)"
+  ],
+  "pending": [],
+  "unmet": [],
+  "note": ""
+ },
+ "QP-QA-12": {
+  "tests": [
+   "tools/build_crosswalk.py"
+  ],
+  "ci": [
+   "baseline (Linux, macOS, Windows)"
+  ],
+  "pending": [
+   "H: reviewer confirms parity rows"
+  ],
+  "unmet": [
+   "This crosswalk shows several parity rows Partial or Pending"
+  ],
+  "note": ""
+ },
+ "QP-QA-13": {
+  "tests": [
+   "test_m4_skill.Conversation.test_learn_mode_makes_no_inspection_claim",
+   "test_m4_remediation.R11Workflow.test_selected_mode_controls_workflow"
+  ],
+  "ci": [
+   "baseline (Linux, macOS, Windows)"
+  ],
+  "pending": [
+   "H-09"
+  ],
+  "unmet": [],
+  "note": ""
+ },
+ "QP-QA-14": {
+  "tests": [
+   "test_m4_remediation.R16Scenarios.test_qa14_lowering_only_by_a_person",
+   "test_m4_skill.Refusals.test_every_human_only_action_listed"
+  ],
+  "ci": [
+   "baseline (Linux, macOS, Windows)"
+  ],
+  "pending": [],
+  "unmet": [],
+  "note": ""
+ },
+ "QP-QA-15": {
+  "tests": [
+   "docs/evidence/m2/M2-EVIDENCE.md",
+   "docs/evidence/m3/M3-EVIDENCE.md"
+  ],
+  "ci": [
+   "baseline (Linux, macOS, Windows)",
+   "TLS loopback integration (OpenSSL 3.5)"
+  ],
+  "pending": [],
+  "unmet": [],
+  "note": "README describes tools as a development preview"
+ },
+ "QP-QA-16": {
+  "tests": [
+   "test_m4_skill.Conversation.test_four_parts"
+  ],
+  "ci": [
+   "baseline (Linux, macOS, Windows)"
+  ],
+  "pending": [
+   "H-09"
+  ],
+  "unmet": [],
+  "note": ""
+ },
+ "QP-DEV-01": {
+  "tests": [
+   "test_m4_skill.Refusals.test_dev01_construction_refused",
+   "samples/python-app/tests/test_sample.py"
+  ],
+  "ci": [
+   "baseline (Linux, macOS, Windows)",
+   "sample applications"
+  ],
+  "pending": [],
+  "unmet": [],
+  "note": ""
+ },
+ "QP-DEV-02": {
+  "tests": [
+   "test_m3_probe.TruthTable",
+   "test_m3_remediation.R07Classifier",
+   "test_m3_remediation.R06ReferenceIdentity",
+   "test_m3_probe.LoopbackIntegration"
+  ],
+  "ci": [
+   "baseline (Linux, macOS, Windows)",
+   "TLS loopback integration (OpenSSL 3.5)"
+  ],
+  "pending": [],
+  "unmet": [],
+  "note": ""
+ },
+ "QP-DEV-03": {
+  "tests": [
+   "test_m2_scanner.TS03Containment",
+   "test_m2_scanner.TS03WindowsJunction"
+  ],
+  "ci": [
+   "baseline (Linux, macOS, Windows)"
+  ],
+  "pending": [],
+  "unmet": [],
+  "note": ""
+ },
+ "QP-DEV-04": {
+  "tests": [
+   "test_m2_scanner.TS11Structured",
+   "test_m2_scanner.TS09And10CLI.test_absolute_root_opt_in_warns"
+  ],
+  "ci": [
+   "baseline (Linux, macOS, Windows)"
+  ],
+  "pending": [],
+  "unmet": [],
+  "note": ""
+ },
+ "QP-DEV-05": {
+  "tests": [
+   "test_m2_scanner.TS06Markers",
+   "test_m2_remediation.R03Markers"
+  ],
+  "ci": [
+   "baseline (Linux, macOS, Windows)"
+  ],
+  "pending": [],
+  "unmet": [],
+  "note": ""
+ },
+ "QP-IF-SCAN-CLI": {
+  "tests": [
+   "test_m2_scanner.TS09And10CLI",
+   "test_m2_remediation.R05Privacy.test_rejected_argument_values_not_echoed",
+   "tests.test_pqc_scan.Regressions"
+  ],
+  "ci": [
+   "baseline (Linux, macOS, Windows)"
+  ],
+  "pending": [],
+  "unmet": [],
+  "note": ""
+ },
+ "QP-IF-LEGACY-JSON": {
+  "tests": [
+   "test_m2_scanner.TS11Structured.test_legacy_json_exact_envelope",
+   "test_ig_integration.Gate.test_legacy_envelope_unchanged"
+  ],
+  "ci": [
+   "baseline (Linux, macOS, Windows)"
+  ],
+  "pending": [],
+  "unmet": [],
+  "note": ""
+ },
+ "QP-IF-JSONV2": {
+  "tests": [
+   "test_m2_scanner.TS11Structured.test_json_v2_validates",
+   "test_ig_integration.Gate",
+   "test_ig_remediation.R09Structure"
+  ],
+  "ci": [
+   "baseline (Linux, macOS, Windows)",
+   "shared contract"
+  ],
+  "pending": [],
+  "unmet": [],
+  "note": ""
+ },
+ "QP-IF-TLS": {
+  "tests": [
+   "test_m3_probe.Outcomes",
+   "test_m3_probe.LoopbackIntegration",
+   "test_m3_remediation.R07Classifier"
+  ],
+  "ci": [
+   "baseline (Linux, macOS, Windows)",
+   "TLS loopback integration (OpenSSL 3.5)"
+  ],
+  "pending": [],
+  "unmet": [],
+  "note": ""
+ },
+ "QP-IF-CAP": {
+  "tests": [
+   "test_m4_skill.Conversation.test_lazy_capabilities",
+   "test_m4_skill.Conversation.test_fallback_texts"
+  ],
+  "ci": [
+   "baseline (Linux, macOS, Windows)"
+  ],
+  "pending": [
+   "P: host capability checks",
+   "H-09"
+  ],
+  "unmet": [],
+  "note": ""
+ },
+ "QP-IF-APPROVAL": {
+  "tests": [
+   "test_m1_contract.Semantic",
+   "test_ig_remediation.R10Consistency",
+   "test_m4_remediation.R11Workflow.test_each_action_has_its_approval"
+  ],
+  "ci": [
+   "baseline (Linux, macOS, Windows)",
+   "shared contract"
+  ],
+  "pending": [
+   "H: approval flow in a host"
+  ],
+  "unmet": [],
+  "note": ""
+ },
+ "QP-IF-VERIFY": {
+  "tests": [
+   "test_m1_contract.Semantic",
+   "test_m4_remediation.R11Workflow.test_change_class_gates"
+  ],
+  "ci": [
+   "baseline (Linux, macOS, Windows)",
+   "shared contract"
+  ],
+  "pending": [
+   "H: qualified review of a real change"
+  ],
+  "unmet": [],
+  "note": "The contract check (SR-V9) only requires that a complete C3 or C4 change carries a qualified_human review record naming a person. It cannot show that a qualified person reviewed a real change; automated tests are not equivalent to that review."
+ },
+ "QP-IF-POLICY": {
+  "tests": [
+   "test_m4_registry.Registry",
+   "test_m4_skill.PolicyLabels",
+   "test_m4_remediation.R14Policy"
+  ],
+  "ci": [
+   "baseline (Linux, macOS, Windows)"
+  ],
+  "pending": [
+   "H-08"
+  ],
+  "unmet": [],
+  "note": ""
+ },
+ "QP-IF-RULES": {
+  "tests": [
+   "test_m4_skill.RulesBlock",
+   "test_m4_remediation.R16Scenarios.test_u29_rules_file_selection"
+  ],
+  "ci": [
+   "baseline (Linux, macOS, Windows)"
+  ],
+  "pending": [],
+  "unmet": [],
+  "note": ""
+ },
+ "QP-IF-REPORT": {
+  "tests": [
+   "test_m4_skill.Report",
+   "test_m4_remediation.R12Golden"
+  ],
+  "ci": [
+   "baseline (Linux, macOS, Windows)"
+  ],
+  "pending": [],
+  "unmet": [],
+  "note": ""
+ },
+ "QP-IF-DIST": {
+  "tests": [
+   "test_m4_package.Package",
+   "test_m4_remediation.R13Licence",
+   "tools/plugin_smoke.sh"
+  ],
+  "ci": [
+   "baseline (Linux, macOS, Windows)",
+   "Claude Code plugin smoke test"
+  ],
+  "pending": [
+   "P: real Claude app ZIP upload",
+   "P: generic Agent Skills hosts (unclaimed)"
+  ],
+  "unmet": [],
+  "note": ""
+ }
+}

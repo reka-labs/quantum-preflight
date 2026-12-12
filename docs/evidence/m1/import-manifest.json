@@ -78,133 +78,133 @@
     },
     {
       "upstream_path": "skills/quantum-safe/SKILL.md",
-      "path": "skills/quantum-safe/SKILL.md",
+      "path": "skills/quantum-preflight/SKILL.md",
       "sha256": "40ec903b9e9efa4dbb476244a58b85ef529034dbb3a884ef1f614af55f07eff3",
       "upstream_blob": "621ea71801b3233b3af133420005152edbbb856d",
       "executable": false
     },
     {
       "upstream_path": "skills/quantum-safe/references/agents-rules.md",
-      "path": "skills/quantum-safe/references/agents-rules.md",
+      "path": "skills/quantum-preflight/references/agents-rules.md",
       "sha256": "847fbb03b0178a88f92423fa29f80ed5a6e0ec05e8abbcb2f485fb96fe962dd0",
       "upstream_blob": "3311b6835e92a669f537618b71569e5142109992",
       "executable": false
     },
     {
       "upstream_path": "skills/quantum-safe/references/algorithms.md",
-      "path": "skills/quantum-safe/references/algorithms.md",
+      "path": "skills/quantum-preflight/references/algorithms.md",
       "sha256": "29282605473411136bdce83939a141aef0d557a10f5d18189143dbca57b3e7f3",
       "upstream_blob": "a6020b25d937062233a132418151fe99185bd408",
       "executable": false
     },
     {
       "upstream_path": "skills/quantum-safe/references/crypto-module.md",
-      "path": "skills/quantum-safe/references/crypto-module.md",
+      "path": "skills/quantum-preflight/references/crypto-module.md",
       "sha256": "e1fae5988e43017ab5f4ceaa0719cd4f90354c49f2067ab3f771a5a8eb675106",
       "upstream_blob": "cbb794bfe182c5e5ac3488515e8450b79db677c8",
       "executable": false
     },
     {
       "upstream_path": "skills/quantum-safe/references/data-at-rest.md",
-      "path": "skills/quantum-safe/references/data-at-rest.md",
+      "path": "skills/quantum-preflight/references/data-at-rest.md",
       "sha256": "7830684c2383c4e9e0d31feb2fbc79e1ca9d2df99743f1f385e416e4e8560fa5",
       "upstream_blob": "7d1b73b54da8002ce8d6c582e19d07c5edf27033",
       "executable": false
     },
     {
       "upstream_path": "skills/quantum-safe/references/infrastructure.md",
-      "path": "skills/quantum-safe/references/infrastructure.md",
+      "path": "skills/quantum-preflight/references/infrastructure.md",
       "sha256": "256146de42720090b05f3dd6fedd27d96dc0eb5cc39bbbf30a6e65b551c04ca2",
       "upstream_blob": "f16ee68e7ed797e0f512594159ca21fff60a3764",
       "executable": false
     },
     {
       "upstream_path": "skills/quantum-safe/references/inventory.md",
-      "path": "skills/quantum-safe/references/inventory.md",
+      "path": "skills/quantum-preflight/references/inventory.md",
       "sha256": "ccce60a3bb8cc91a6a91882f62b31db972252b1c2901fd0280d95839e5b23264",
       "upstream_blob": "219ddb18127be8055b6ed2ad94d9550c60f12515",
       "executable": false
     },
     {
       "upstream_path": "skills/quantum-safe/references/report-template.md",
-      "path": "skills/quantum-safe/references/report-template.md",
+      "path": "skills/quantum-preflight/references/report-template.md",
       "sha256": "c860d65c0a0674366bbc5d45a6a12b02867de1fc5633fc58aba6469fa53ec739",
       "upstream_blob": "4fdcc0fdfd5d6eb5e9516c65da1118a02e2a2ef5",
       "executable": false
     },
     {
       "upstream_path": "skills/quantum-safe/references/stacks/dotnet.md",
-      "path": "skills/quantum-safe/references/stacks/dotnet.md",
+      "path": "skills/quantum-preflight/references/stacks/dotnet.md",
       "sha256": "e54199c040ef60b527de0c87ed196599c21ba0ddc5aaed7ca76bd4fae61502d1",
       "upstream_blob": "7467a4ddcaa672df4b96994eebe008bb5ad93e0c",
       "executable": false
     },
     {
       "upstream_path": "skills/quantum-safe/references/stacks/go.md",
-      "path": "skills/quantum-safe/references/stacks/go.md",
+      "path": "skills/quantum-preflight/references/stacks/go.md",
       "sha256": "45f2988cd218ad43b47241e2997d14b166aab2db1c8a5ac4f92ee2efb2c9ddfc",
       "upstream_blob": "5c7028f1f7788145b7427cbd4bdad79f150f21bc",
       "executable": false
     },
     {
       "upstream_path": "skills/quantum-safe/references/stacks/java.md",
-      "path": "skills/quantum-safe/references/stacks/java.md",
+      "path": "skills/quantum-preflight/references/stacks/java.md",
       "sha256": "eb032c104235c7ed56cfc3acd35b21ba8e6d5e570d2013ee89ce17aa3d316ab4",
       "upstream_blob": "65f70f250d289fd7e08d2cef3263a467361dce4a",
       "executable": false
     },
     {
       "upstream_path": "skills/quantum-safe/references/stacks/node.md",
-      "path": "skills/quantum-safe/references/stacks/node.md",
+      "path": "skills/quantum-preflight/references/stacks/node.md",
       "sha256": "2229e71b2796023941ca36df05bcd2330784a4871081ad155d2bb86d70b56e35",
       "upstream_blob": "0933379c76750873b31f43ca83c963ea91eaf4f0",
       "executable": false
     },
     {
       "upstream_path": "skills/quantum-safe/references/stacks/other.md",
-      "path": "skills/quantum-safe/references/stacks/other.md",
+      "path": "skills/quantum-preflight/references/stacks/other.md",
       "sha256": "918f83a7e9e25474ac730791177e388ba3fc18f93a6a1444e526b9f825f1d0b6",
       "upstream_blob": "644a8483254a23be8fc8a9922077c8eb457b8218",
       "executable": false
     },
     {
       "upstream_path": "skills/quantum-safe/references/stacks/python.md",
-      "path": "skills/quantum-safe/references/stacks/python.md",
+      "path": "skills/quantum-preflight/references/stacks/python.md",
       "sha256": "81d96297f3efd1b5f967edc7f349b2270c24eb91a22222ff656c676f1b95e4b2",
       "upstream_blob": "527d68ff49be75e1abff1b54c663cf9d38a5311f",
       "executable": false
     },
     {
       "upstream_path": "skills/quantum-safe/references/stacks/rust.md",
-      "path": "skills/quantum-safe/references/stacks/rust.md",
+      "path": "skills/quantum-preflight/references/stacks/rust.md",
       "sha256": "f91cc81060373c6eceda01aaf5cbe712a6bd6cdacba1c5294d0fe71a9852e58e",
       "upstream_blob": "bc7085ab01e39b7e6b741a64902d66d9ca1c9309",
       "executable": false
     },
     {
       "upstream_path": "skills/quantum-safe/references/testing.md",
-      "path": "skills/quantum-safe/references/testing.md",
+      "path": "skills/quantum-preflight/references/testing.md",
       "sha256": "015ce6574d455cc43dde380570aeb59e339e617517945988bb3f430b87d781ac",
       "upstream_blob": "61a00e4dbaeb5d5a9a1c26c727ef3f5fcdb7714c",
       "executable": false
     },
     {
       "upstream_path": "skills/quantum-safe/references/tokens-certs-signing.md",
-      "path": "skills/quantum-safe/references/tokens-certs-signing.md",
+      "path": "skills/quantum-preflight/references/tokens-certs-signing.md",
       "sha256": "d00b9978b34327198240df2bcc87e567f1cd53dc338522fd0a8a4c6a46c9afbf",
       "upstream_blob": "87d65beb01e0b362127bb9e41e2c8068907bd00b",
       "executable": false
     },
     {
       "upstream_path": "skills/quantum-safe/scripts/check_tls.sh",
-      "path": "skills/quantum-safe/scripts/check_tls.sh",
+      "path": "skills/quantum-preflight/scripts/check_tls.sh",
       "sha256": "28f5b9c539f353f74a8cbd7558561feec7ae453c0dd50bbfcee127ab3273fbb1",
       "upstream_blob": "38f9303938e2e9211025cc385829b4307b72afb7",
       "executable": true
     },
     {
       "upstream_path": "skills/quantum-safe/scripts/pqc_scan.py",
-      "path": "skills/quantum-safe/scripts/pqc_scan.py",
+      "path": "skills/quantum-preflight/scripts/pqc_scan.py",
       "sha256": "15a7f402b7c43add2edbda04fc98c2c9396ba044512c1974aff83c22ae13e757",
       "upstream_blob": "392949e3dbed4578a555530b62c5d60cf0c6e543",
       "executable": true
@@ -387,20 +387,132 @@
   ],
   "adaptations": [
     {
-      "path": "skills/quantum-safe/scripts/pqc_scan.py",
+      "path": "skills/quantum-preflight/scripts/pqc_scan.py",
       "before_sha256": "15a7f402b7c43add2edbda04fc98c2c9396ba044512c1974aff83c22ae13e757",
-      "after_sha256": "a34a70565fdd0c0ba155989b1573ef12556a7b31a4d8a13c76bf761431d498d1",
+      "after_sha256": "57dd7eda349fd7af6aa4aebd31a888c3a19aee715eb0c4cb02c824d004b7350d",
       "label": "DEV-03, DEV-04, DEV-05; fixes D2, D3, D4, D5; TS-01 to TS-06, TS-09 to TS-11",
       "requirement": "QP-TS-01 to QP-TS-06, QP-TS-09 to QP-TS-11, QP-DEV-03 to QP-DEV-05, QP-IF-SCAN-CLI, QP-IF-JSONV2",
       "reason": "M2 scanner safety and reporting: contained walk with ledger and limits, bounded key-header reads, context-aware redaction, header-only ignore marker (self-marker moved to line 2), explicit configuration inputs, json-v2, coverage output, root shown as '.', sanitised diagnostics. Findings and stats on the golden corpus and the upstream fixture are unchanged (differential allowances A1 to A4)."
     },
     {
-      "path": "skills/quantum-safe/scripts/check_tls.sh",
+      "path": "skills/quantum-preflight/scripts/check_tls.sh",
       "before_sha256": "28f5b9c539f353f74a8cbd7558561feec7ae453c0dd50bbfcee127ab3273fbb1",
-      "after_sha256": "8eb99e32ee62e3c2e7588b9347e1171d787b62a288c3818cdaf8cd23fecf3de9",
+      "after_sha256": "a4681a8af10005ca85406fcb81a409b26fa097dc2fdf35ec2667b4cf7247550a",
       "label": "DEV-02; fixes D1, D-TLS; TS-04, TS-07 to TS-11",
       "requirement": "QP-DEV-02, QP-TS-04, QP-TS-07, QP-TS-08, QP-TS-09, QP-TS-10, QP-TS-11, QP-IF-TLS",
       "reason": "M3 trustworthy TLS probe: arguments validated before any subprocess (D1 fixed); chain and identity verification with system trust or exclusively a validated CA file copy; per-offer outcomes with peer-response evidence; exact group and version allowlists; transitional and strict policies; four-step exit procedure matching the reference oracle; 15 s per offer and 90 s total deadlines with no unbounded fallback; interruptible handshakes with child cleanup; probe JSON and error documents; Bash 3.2 compatible. Upstream usage text, offers and exit codes 0, 1, 2 and 3 are kept in meaning; --help still exits 2."
+    },
+    {
+      "path": "skills/quantum-preflight/SKILL.md",
+      "before_sha256": "40ec903b9e9efa4dbb476244a58b85ef529034dbb3a884ef1f614af55f07eff3",
+      "after_sha256": "b101d0f9e645cbb4a9e7e41a9849d29ab233f147f1efc4fecc49897f10f06387",
+      "label": "WP4.2 instructions; WP4.6 rename; DEV-01",
+      "requirement": "QP-IF-CAP, QP-IF-APPROVAL, QP-QA-01 to QP-QA-16, QP-PAR-U43, QP-PAR-U30",
+      "reason": "QALIS operating section (modes, capability detection, action catalogue, human-only and never actions, evidence and claims, policy registry); DEV-01 wording in rule 1 and step 4; json-v2, probe and qp_report usage; name quantum-preflight. Upstream workflow steps 0 to 10 are kept. Step 9 classes a CI edit as a change set that needs approval naming the workflow file (U30)."
+    },
+    {
+      "path": ".claude-plugin/plugin.json",
+      "before_sha256": "3ee5c1a22564712df5d0c617c8987acb838f70d35f2c71956b1ceed8f07472fe",
+      "after_sha256": "94f9c7c792e8e71407a02cc3b248688cd26a2d7795c715e37c51da70fd198951",
+      "label": "WP4.6 rename",
+      "requirement": "QP-PAR-U43, QP-IF-DIST",
+      "reason": "Name quantum-preflight, version 2.0.0-dev, REKA Labs as plugin author with upstream credit in the description and NOTICE.md."
+    },
+    {
+      "path": ".claude-plugin/marketplace.json",
+      "before_sha256": "8992294689732ab2a2b05a87c1d3cc0f655cd17fba61a121ab3e467880d3aebb",
+      "after_sha256": "37872a4415162808171c8e13da3b63964c2960b7a676e75ac9c386c97dd37b10",
+      "label": "WP4.6 rename",
+      "requirement": "QP-PAR-U43, QP-IF-DIST",
+      "reason": "Marketplace and plugin name quantum-preflight; version aligned with plugin.json."
+    },
+    {
+      "path": "skills/quantum-preflight/references/algorithms.md",
+      "before_sha256": "29282605473411136bdce83939a141aef0d557a10f5d18189143dbca57b3e7f3",
+      "after_sha256": "60e38126ea61b9dc7253ac9b9777b70a2ad4689abaf61ef163f1941bb7244e88",
+      "label": "WP4.1 reference corrections",
+      "requirement": "QP-IF-POLICY, QP-PAR-U33",
+      "reason": "NIST IR 8547 timeline corrected (same dates at any classical strength); every policy statement cites a registry entry."
+    },
+    {
+      "path": "skills/quantum-preflight/references/inventory.md",
+      "before_sha256": "ccce60a3bb8cc91a6a91882f62b31db972252b1c2901fd0280d95839e5b23264",
+      "after_sha256": "6d647391e4ab63bfb67ced89cc4ebd946f043cc23f388a532aa7fb08730b85c0",
+      "label": "WP4.1 reference corrections",
+      "requirement": "QP-IF-POLICY",
+      "reason": "NIST IR 8547 statement corrected; ranking attributed to the NSA advisory and exposure."
+    },
+    {
+      "path": "skills/quantum-preflight/references/report-template.md",
+      "before_sha256": "c860d65c0a0674366bbc5d45a6a12b02867de1fc5633fc58aba6469fa53ec739",
+      "after_sha256": "d061c5a1b6e495f45d5fa4a4937366d71f83838d5f5beb5ccad4c3f161a7e42a",
+      "label": "WP4.3 report",
+      "requirement": "QP-IF-REPORT",
+      "reason": "IR 8547 reference corrected; coverage, assessment, tier, owner, source, risk decisions and assessment record sections added."
+    },
+    {
+      "path": "skills/quantum-preflight/references/agents-rules.md",
+      "before_sha256": "847fbb03b0178a88f92423fa29f80ed5a6e0ec05e8abbcb2f485fb96fe962dd0",
+      "after_sha256": "52ea384df42c9b361724306d92beba8f7dfbf519000fe71de54139f359ce224e",
+      "label": "WP4.3 rules",
+      "requirement": "QP-IF-RULES",
+      "reason": "Rules added for DEV-01, approvals, human-only actions, untrusted content and bounded claims; heading kept for idempotent updates."
+    },
+    {
+      "path": "skills/quantum-preflight/references/crypto-module.md",
+      "before_sha256": "e1fae5988e43017ab5f4ceaa0719cd4f90354c49f2067ab3f771a5a8eb675106",
+      "after_sha256": "0a1c215c0f64ee844cb9a3c2fec7dbbc6aa2902a9fa51f5c1ea44cdc11ed58e5",
+      "label": "DEV-01",
+      "requirement": "QP-DEV-01",
+      "reason": "Self-assembled hybrid KEM marked blocked for the assistant; upstream text kept verbatim as reference with provenance."
+    },
+    {
+      "path": "tests/test_pqc_scan.py",
+      "before_sha256": "f7bd38d778e9e23d57f5edf31a4d2b111d9dd1a051a02b8f87921755a29de7ad",
+      "after_sha256": "470913e271756c58f4e0b146b70ca9709b66de17ffa3f20fd436e10dba485765",
+      "label": "WP4.6 rename (path setup only)",
+      "requirement": "AT-BASE",
+      "reason": "sys.path points at skills/quantum-preflight/scripts; no assertion changed."
+    },
+    {
+      "path": "tests/test_skill_package.py",
+      "before_sha256": "676748da467fe06b2a8e17d07299be6c7a4aea12e178d1f99d385046c4c6b4f2",
+      "after_sha256": "1a170f88d13aa2923b710ddd30d913f2ae6b3664e601287395784ed25a25ed5c",
+      "label": "WP4.1 and WP4.6 (Appendix B section B1)",
+      "requirement": "AT-BASE",
+      "reason": "SKILL_DIR path setup; expected plugin and marketplace name quantum-preflight; Contents assertion scoped to Markdown. Diffs in the assertion manifest."
+    },
+    {
+      "path": "skills/quantum-preflight/references/tokens-certs-signing.md",
+      "before_sha256": "d00b9978b34327198240df2bcc87e567f1cd53dc338522fd0a8a4c6a46c9afbf",
+      "after_sha256": "4cd938a8f2e598a402444e0bdc0651a52b8519a33993c420b6c6ef0e2ca97d81",
+      "label": "WP4.3 bounded claims",
+      "requirement": "SPECIFICATION section 6.1 (inherited absolute assurances corrected to bounded wording)",
+      "reason": "One sentence called opaque session tokens quantum-safe; reworded to say they do not rely on public-key signatures. Guidance otherwise unchanged."
+    },
+    {
+      "path": ".gitignore",
+      "before_sha256": "03acd806e5fa41cc436e3340249bfdab70c3249e9f5f787310e78390d361103f",
+      "after_sha256": "1b6473c7cf5a8a0b7e0ca4cfd4d01759fca03460b7026a5b31fdeda05b6c4843",
+      "label": "WP4.7 packaging",
+      "requirement": "QP-IF-DIST",
+      "reason": "Adds dist/ so locally built skill archives are not committed. Upstream entries unchanged. Also ignores the Rust scenario build directory and compiled JVM scenario classes (U37, U39 runtime scenarios)."
+    },
+    {
+      "path": "skills/quantum-preflight/references/infrastructure.md",
+      "before_sha256": "256146de42720090b05f3dd6fedd27d96dc0eb5cc39bbbf30a6e65b551c04ca2",
+      "after_sha256": "a9fb982501f8a5d3db379e3c4baa318fd2dedbd344bd95f364c7cf81abbb545d",
+      "label": "R11 human-only actions",
+      "requirement": "QALIS action catalogue (human-only); review finding R11",
+      "reason": "One sentence allowed infrastructure changes if the user asked, contradicting the human-only list; now a person does them and the assistant writes the steps."
+    },
+    {
+      "path": "skills/quantum-preflight/references/testing.md",
+      "before_sha256": "015ce6574d455cc43dde380570aeb59e339e617517945988bb3f430b87d781ac",
+      "after_sha256": "fe9fd6ebb50bee632bc97daf76b1cdab67025284dc88c6af6c9bece357b7d48b",
+      "label": "U30 opt-in CI gate",
+      "requirement": "QP-PAR-U30, QALIS action catalogue (change set)",
+      "reason": "One sentence added to the CI scan section: the gate is opt-in and adding or editing a CI file needs a Change set approval naming the workflow file. The upstream example step is unchanged."
     }
   ]
 }

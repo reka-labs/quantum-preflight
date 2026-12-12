@@ -1,0 +1,14 @@
+[package]
+name = "qp-rust-tls"
+version = "0.1.0"
+edition = "2021"
+publish = false
+description = "H-04 runtime scenario for the Rust guidance (QP-PAR-U39): rustls providers and ML-KEM. Test fixture only."
+license = "MIT"
+
+[dependencies]
+rustls = { version = "0.23", default-features = false, features = ["std", "tls12", "aws_lc_rs", "ring"] }
+aws-lc-rs = "1"
+
+[profile.release]
+debug = false

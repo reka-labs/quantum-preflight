@@ -2,3 +2,6 @@ __pycache__/
 *.pyc
 .DS_Store
 *.zip
+dist/
+qp_tests/h04/rust_tls/target/
+qp_tests/h04/jvm/*.class

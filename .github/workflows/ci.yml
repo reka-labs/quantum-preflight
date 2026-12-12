@@ -78,21 +78,21 @@ jobs:
         shell: bash
         run: |
           bash --version | head -1
-          bash -n skills/quantum-safe/scripts/check_tls.sh
+          bash -n skills/quantum-preflight/scripts/check_tls.sh
           bash -n qp_tests/baseline/upstream_snapshot/check_tls.sh
           bash -n qp_tests/baseline/fake_openssl.sh
       - name: ShellCheck (Linux, required)
         if: runner.os == 'Linux'
         run: |
           shellcheck --version
-          shellcheck skills/quantum-safe/scripts/check_tls.sh
+          shellcheck skills/quantum-preflight/scripts/check_tls.sh
       - name: ShellCheck (where present)
         if: runner.os != 'Linux'
         shell: bash
         run: |
           if command -v shellcheck >/dev/null 2>&1; then
             shellcheck --version
-            shellcheck skills/quantum-safe/scripts/check_tls.sh
+            shellcheck skills/quantum-preflight/scripts/check_tls.sh
           else
             echo "ShellCheck not present on this runner; Linux ShellCheck is the required check (HANDOFF Q2)."
           fi
@@ -111,7 +111,7 @@ jobs:
         run: python tools/check_contract_examples.py
       - name: Contract tests (both layers)
         working-directory: qp_tests
-        run: python -m unittest test_m1_contract -v
+        run: python -m unittest test_m1_contract test_m4_registry test_ig_remediation -v
 
   offline:
     # AT-NFR-07: bundled local tools and fixtures run with networking disabled.
@@ -137,6 +137,79 @@ jobs:
             apk add --no-cache bash python3 coreutils procps openssl >/dev/null &&
             cat /etc/alpine-release && openssl version && openssl list -kem-algorithms | grep -i mlkem &&
             QP_OPENSSL_35=/usr/bin/openssl python3 -m unittest test_m3_probe test_m3_remediation -v'
+      - name: Go guidance scenario (H-04, U34) against the Go crypto/tls defaults
+        run: |
+          docker run --rm -v "$PWD":/w -w /w/qp_tests alpine:3.22@sha256:49340b346798875b5592e5d420241f2f9cfba5f47e62ebb1446a1b34734e898f sh -c '
+            apk add --no-cache bash python3 coreutils procps openssl go >/dev/null &&
+            go version &&
+            QP_OPENSSL_35=/usr/bin/openssl python3 -m unittest test_m4_guidance -v'
+      - name: Node sample end to end (probe against a local Node TLS server)
+        run: |
+          docker run --rm -v "$PWD":/w -w /w/samples/node-app alpine:3.22@sha256:49340b346798875b5592e5d420241f2f9cfba5f47e62ebb1446a1b34734e898f sh -c '
+            apk add --no-cache bash coreutils procps openssl nodejs >/dev/null &&
+            node -p "process.versions.node + \" openssl \" + process.versions.openssl" &&
+            QP_OPENSSL_35=/usr/bin/openssl node --test test/sample.test.js'
+
+  samples:
+    # WP4.4: migration samples (crypto agility, envelopes, re-encryption, hybrid signatures).
+    # The cryptography library is a sample dependency only; the skill itself stays stdlib.
+    name: sample applications
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
+        with:
+          python-version: "3.13"
+      - name: Install sample dependency
+        run: |
+          python -m pip install --disable-pip-version-check --only-binary=:all: "cryptography==51.0.1"
+      - name: Python sample tests
+        working-directory: samples/python-app
+        run: python -m unittest discover -s tests -v
+
+  runtime-scenarios:
+    # H-04 runtime scenarios for the JVM (U37) and Rust (U39) guidance. JVM: Temurin 21 and 25,
+    # JDK only, no network at run time. Rust: rustls and aws-lc-rs from Cargo.lock, probed with the
+    # real check_tls.sh and OpenSSL 3.5 on 127.0.0.1 in the pinned Alpine image. Evidence for a
+    # subset of guidance claims; the H-04 human review is still required.
+    name: runtime scenarios (JVM, Rust)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
+        with:
+          python-version: "3.13"
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: |
+            21
+            25
+      - name: JVM scenario (JDK 21 observed, JDK 25 asserted)
+        working-directory: qp_tests
+        run: |
+          "$JAVA_HOME_21_X64/bin/java" -version
+          "$JAVA_HOME_25_X64/bin/java" -version
+          QP_JAVA_21="$JAVA_HOME_21_X64/bin/java" QP_JAVA_25="$JAVA_HOME_25_X64/bin/java" python -m unittest test_m4_runtime.JvmRuntime -v
+      - name: Rust scenario (rustls providers and ML-KEM) with OpenSSL 3.5
+        run: |
+          docker run --rm -v "$PWD":/w -w /w/qp_tests alpine:3.22@sha256:49340b346798875b5592e5d420241f2f9cfba5f47e62ebb1446a1b34734e898f sh -c '
+            apk add --no-cache bash python3 coreutils procps openssl cargo rust cmake clang make perl gcc g++ musl-dev linux-headers >/dev/null &&
+            openssl version && cargo --version &&
+            CARGO_TARGET_DIR=/tmp/target QP_OPENSSL_35=/usr/bin/openssl python3 -m unittest test_m4_runtime.RustRuntime -v'
+
+  plugin-smoke:
+    # WP4.7: native Claude Code plugin validate, install and inspect in a throwaway config.
+    name: Claude Code plugin smoke test
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+      - name: Install the pinned Claude Code CLI into a local prefix
+        run: npm install --no-fund --no-audit --prefix "$RUNNER_TEMP/cc" "@anthropic-ai/claude-code@2.1.345"
+      - name: Package and smoke test
+        run: |
+          python3 tools/package_skill.py
+          tools/plugin_smoke.sh "$RUNNER_TEMP/cc/node_modules/.bin/claude"
 
   tls-macos:
     # QP-PAR-U26 and NFR-03 platform evidence: the same loopback tests run natively on macOS, under the
@@ -163,3 +236,4 @@ jobs:
       - name: Probe tests with real handshakes
         working-directory: qp_tests
         run: QP_TEST_BASH=/bin/bash python -m unittest test_m3_probe test_m3_remediation test_m3_rereview -v
+

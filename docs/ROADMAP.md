@@ -13,7 +13,7 @@ This is the planned sequence, not a release schedule. No executable capability i
 | 04 | Extraction of standalone engineering principles | haziqfaris | **Done** (approved) | Private record; public text written independently |
 | 05 | QALIS methodology and traceability | haziqfaris | **Done** (v1.0 accepted on merge of PR #2) | `docs/qalis/QALIS.md`, `TRACEABILITY.md`, `REVIEW-RESOLUTION.md` |
 | 05b | Engineering specification (Core), diagrams and implementation handoff | haziqfaris | Done (accepted by the maintainer after review rounds V and W) | `docs/spec/SPECIFICATION.md` (v0.3), appendices A to D, schemas with examples, `tools/contract_check.py`, diagrams, `docs/spec/HANDOFF.md` |
-| 06 | Core implementation: milestones M1 to M4 below | haziqfaris (implementation); haboque (implementation review) | **In progress** | Milestone evidence under `docs/evidence/` |
+| 06 | Core implementation: milestones M1 to M4 below | haziqfaris (implementation); haboque (implementation review) | **In review**: review 6294782830 requested changes; R01 to R16 resolved; re-review findings R03, R07, R10 and R12 fixed and R01, R16 and NFR-04 reconciled, awaiting re-review; human reviews and other M4 conditions pending | Milestone evidence under `docs/evidence/` |
 | 07 | Advanced features: optional roles, challenge protocol, baseline mode, Assured intensity, automated SSH checks | Both | Planned | After Core is verified |
 | 08 | Portable instructions for hosts beyond the upstream routes | haboque | Planned | Dated host evidence |
 | 09 | Regression, security, interoperability evidence; macOS and Windows real TLS | Both, plus independent reviewers | Planned | |
@@ -137,7 +137,9 @@ Not in Phase 06: CBOM export, dependency graphs, runtime monitoring, optional ro
 
 | Item | Owner | Due before |
 | --- | --- | --- |
-| Link and verify the original lattice-research announcement and review-group statement (H-08) | haziqfaris | M4 |
-| Cite a published RSA-2048 quantum resource estimate for the within-tier ranking (H-08) | haziqfaris | M4 |
-| Apply the NIST IR 8547 corrections in three reference files | haboque | M4 |
+| Review the H-08 registry entries (review-group statement cited; original lattice papers to be confirmed; RSA-2048 estimate cited) | haziqfaris | M4 exit |
+| Review the IR 8547 corrections applied in three reference files (applied in M4) | haboque | M4 exit |
+| H-04 guidance review using `docs/evidence/m4/H04-GUIDANCE-CHECKLIST.md` | haboque | M4 exit |
+| First-time-user usability review (H-09) | REKA Labs | M4 exit |
+| Create tag `contract-v1.0` on a599bbf | haziqfaris | Before M4 merge |
 | Identify an independent qualified security reviewer | REKA Labs | Before the final release candidate |

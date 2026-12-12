@@ -1,0 +1,15 @@
+# Phase 06 acceptance pack
+
+Prepared with AI assistance on 12 December 2026. This folder prepares the remaining acceptance conditions for M3, the integration gate (IG), M4 and release. It changes no milestone status, and it marks nothing complete. Quantum Preflight is not claimed to be quantum-safe, certified or independently security-reviewed.
+
+| File | Purpose |
+| --- | --- |
+| [READINESS.md](READINESS.md) | Acceptance-readiness report: current state, closure matrix, execution sequence, and what Claude Code can do versus what needs a person |
+| [CONDITIONS.md](CONDITIONS.md) | Condition-by-condition evidence checklist, including the NFRs the crosswalk does not track |
+| [DECISIONS.md](DECISIONS.md) | Maintainer decisions, open questions and maintainer actions (tag, branch protection, merges) |
+| [NFR04-RETIMING-PLAN.md](NFR04-RETIMING-PLAN.md) | Independent NFR-04 re-timing plan, fixed before measurement |
+| [H04-REVIEW-PACKAGE.md](H04-REVIEW-PACKAGE.md) | H-04 guidance review: inputs and required reviewer evidence |
+| [H08-REVIEW-PACKAGE.md](H08-REVIEW-PACKAGE.md) | H-08 registry review: inputs and required reviewer evidence (M4 entry) |
+| [H09-REVIEW-PACKAGE.md](H09-REVIEW-PACKAGE.md) | H-09 distribution, usability and host behaviour checks |
+
+Related evidence: [CROSSWALK.md](../evidence/crosswalk/CROSSWALK.md), [REMEDIATION.md](../evidence/remediation/REMEDIATION.md) and [H04-GUIDANCE-CHECKLIST.md](../evidence/m4/H04-GUIDANCE-CHECKLIST.md).

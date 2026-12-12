@@ -1,0 +1,6 @@
+FAIL: test_adaptation_records_match_actual_differences (test_m1_baseline.AssertionManifest.test_adaptation_records_match_actual_differences)
+AssertionError: Items in the first set but not the second:
+FAIL: test_adapted_methods_match_their_recorded_state (test_m1_baseline.AssertionManifest.test_adapted_methods_match_their_recorded_state)
+AssertionError: 'ef1a8cc645fa80bb29a0e43e66c82504f90969d039cdc7c05af7729e31a47131' == 'ef1a8cc645fa80bb29a0e43e66c82504f90969d039cdc7c05af7729e31a47131' : ('test_pqc_scan', 'test_self_scan_is_quiet') is recorded as adapted but matches the pinned upstream
+Ran 3 tests in 0.080s
+FAILED (failures=2)

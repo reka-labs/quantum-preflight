@@ -1,0 +1,91 @@
+{
+  "label": "M2 head 460710d run 2",
+  "rounds": 15,
+  "synthetic_files": 1500,
+  "fixture": {
+    "files": 1630,
+    "bytes": 8706427,
+    "description": "corpus copy plus generated Python modules"
+  },
+  "warm_up": "two untimed runs of each measurement; order rotates per round",
+  "python": "3.13.18",
+  "platform": "Linux-6.18.44-fc-v1607-x86_64-with-glibc2.39",
+  "machine": "x86_64",
+  "cpu_count": 2,
+  "upstream_legacy": {
+    "median_s": 3.765,
+    "min_s": 3.659,
+    "max_s": 4.156,
+    "stdev_s": 0.153
+  },
+  "adapted_legacy": {
+    "median_s": 4.964,
+    "min_s": 4.827,
+    "max_s": 6.698,
+    "stdev_s": 0.447
+  },
+  "adapted_json_v2": {
+    "median_s": 5.492,
+    "min_s": 5.237,
+    "max_s": 5.838,
+    "stdev_s": 0.168
+  },
+  "ratio_legacy_median": 1.32,
+  "ratio_json_v2_median": 1.46,
+  "paired_ratio_legacy_median": 1.31,
+  "paired_ratio_json_v2_median": 1.42,
+  "raw_s": {
+    "upstream_legacy": [
+      3.7649,
+      3.9262,
+      3.7552,
+      4.1293,
+      3.68,
+      4.1559,
+      4.0322,
+      3.8685,
+      3.6697,
+      3.7479,
+      3.6589,
+      3.8522,
+      3.7594,
+      3.7479,
+      3.8085
+    ],
+    "adapted_legacy": [
+      4.8855,
+      4.9074,
+      5.0151,
+      6.6977,
+      4.8995,
+      5.406,
+      5.1945,
+      5.0584,
+      4.8275,
+      4.9044,
+      4.9299,
+      5.2191,
+      4.9642,
+      4.9245,
+      4.9796
+    ],
+    "adapted_json_v2": [
+      5.305,
+      5.5025,
+      5.5868,
+      5.6255,
+      5.355,
+      5.838,
+      5.7299,
+      5.648,
+      5.6882,
+      5.4925,
+      5.4477,
+      5.3837,
+      5.3853,
+      5.2367,
+      5.3648
+    ]
+  },
+  "target": "adapted within 1.5x upstream (engineering target, reviewed by a person)"
+}

@@ -1,10 +1,23 @@
 {
-  "name": "quantum-safe",
-  "version": "1.0.0",
-  "description": "Make any codebase quantum-safe: inventory classical crypto, migrate to hybrid ML-KEM / ML-DSA / AES-256 behind a crypto-agile module, keep the app working, and document what's left.",
-  "author": { "name": "Dr. Alvaro Cintas", "url": "https://github.com/DrCintas" },
-  "homepage": "https://github.com/DrCintas/quantum-safe",
-  "repository": "https://github.com/DrCintas/quantum-safe",
+  "name": "quantum-preflight",
+  "version": "2.0.0-dev",
+  "description": "Post-quantum readiness for codebases: inventory classical crypto, check TLS endpoints with verified certificates, plan and make careful changes with approval, and keep an honest evidence record. Fork of DrCintas/quantum-safe (MIT).",
+  "author": {
+    "name": "REKA Labs",
+    "url": "https://github.com/reka-labs"
+  },
+  "homepage": "https://github.com/reka-labs/quantum-preflight",
+  "repository": "https://github.com/reka-labs/quantum-preflight",
   "license": "MIT",
-  "keywords": ["post-quantum", "pqc", "ml-kem", "ml-dsa", "cryptography", "security", "tls", "migration", "crypto-agility"]
+  "keywords": [
+    "post-quantum",
+    "pqc",
+    "ml-kem",
+    "ml-dsa",
+    "cryptography",
+    "security",
+    "tls",
+    "migration",
+    "crypto-agility"
+  ]
 }

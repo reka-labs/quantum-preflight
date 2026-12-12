@@ -6,7 +6,6 @@ Prepared with AI assistance.
 import csv
 import glob
 import io
-import json
 import os
 import unittest
 
@@ -16,7 +15,7 @@ import contract_check as cc
 EX = os.path.join(S.REPO, "docs", "spec", "schemas", "examples")
 SCHEMAS = os.path.join(S.REPO, "docs", "spec", "schemas")
 try:
-    import jsonschema  # noqa: F401
+    import jsonschema  # noqa: F401  (availability check only)
     HAVE_JSONSCHEMA = True
 except ImportError:
     HAVE_JSONSCHEMA = False
