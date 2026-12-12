@@ -73,6 +73,8 @@ These skips are not counted as passes. On Windows the required probe evidence is
 
 None. `adaptations` is empty in both manifests: no upstream file or assertion has been changed.
 
+Re-review of R01 (12 December 2026): on this branch, and on M2 and M3, `tests/test_pqc_scan.py` and `tests/test_skill_package.py` are byte-identical to the pinned upstream (git blobs `9800b34` and `43dae10` at bd93c57). The R01 guard added in 83352f1 pins adapted methods; none exists here. The first adaptations, three methods, are made on `impl/ig-m4` for WP4.1 and WP4.6 and are pinned there. The guard now also requires the `adaptations` array to list exactly the methods that differ from the pinned upstream.
+
 ## Observed upstream behaviour recorded, not endorsed
 
 | ID | Observation | Disposition |
