@@ -493,10 +493,10 @@
     {
       "path": ".gitignore",
       "before_sha256": "03acd806e5fa41cc436e3340249bfdab70c3249e9f5f787310e78390d361103f",
-      "after_sha256": "21f4ed227b0f9a7f48bb7c8e1724b872c1bc948a99243707bae4cb56c267a88c",
+      "after_sha256": "1b6473c7cf5a8a0b7e0ca4cfd4d01759fca03460b7026a5b31fdeda05b6c4843",
       "label": "WP4.7 packaging",
       "requirement": "QP-IF-DIST",
-      "reason": "Adds dist/ so locally built skill archives are not committed. Upstream entries unchanged."
+      "reason": "Adds dist/ so locally built skill archives are not committed. Upstream entries unchanged. Also ignores the Rust scenario build directory and compiled JVM scenario classes (U37, U39 runtime scenarios)."
     },
     {
       "path": "skills/quantum-preflight/references/infrastructure.md",

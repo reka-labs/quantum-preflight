@@ -129,7 +129,7 @@ class JvmRuntime(unittest.TestCase):
     def test_jdk21_observation(self):
         """java.md says JDK 17 and 21 have none of the built-in PQ features. On 12 December 2026
         an Ubuntu OpenJDK 21.0.13.1 build had working ML-KEM-768 (SunJCE) and ML-DSA-65 (SUN),
-        so that claim is an H-04 finding and is not asserted. This records what a JDK 21 offers
+        as did Eclipse Temurin 21.0.13.1 in CI, so that claim is an H-04 finding and is not asserted. This records what a JDK 21 offers
         and checks that whatever it offers works."""
         out = jvm(JAVA_21)
         print("\nH-04 JVM scenario (JDK 21, %s): %s" % (out.get("vendor"), json.dumps(out)))

@@ -1,0 +1,9 @@
+test_alert_without_peer_number_is_not_a_refusal (test_m3_openssl4.OpenSSL4Alerts.test_alert_without_peer_number_is_not_a_refusal) ... ok
+test_openssl3_refusal_unchanged (test_m3_openssl4.OpenSSL4Alerts.test_openssl3_refusal_unchanged) ... ok
+test_openssl4_refusal_is_recognised (test_m3_openssl4.OpenSSL4Alerts.test_openssl4_refusal_is_recognised) ... ok
+test_r07_rules_still_apply_to_openssl4_output (test_m3_openssl4.OpenSSL4Alerts.test_r07_rules_still_apply_to_openssl4_output) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.998s
+
+OK

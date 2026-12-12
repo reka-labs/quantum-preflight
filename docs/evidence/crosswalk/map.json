@@ -60,7 +60,7 @@
   "unmet": [
    "Scenario fixtures are checked as instructions only; stack, runtime, provider, proxy and IaC detection fixtures not built"
   ],
-  "note": ""
+  "note": "Host-session fixtures for every preflight scenario: tools/host_fixtures.py (test_m4_host_fixtures). They do not test a host"
  },
  "QP-PAR-U05": {
   "tests": [
@@ -346,20 +346,22 @@
  },
  "QP-PAR-U26": {
   "tests": [
-   "test_m3_probe.TruthTable",
    "test_m1_contract.Semantic.test_truth_table_matches_published_csv",
-   "test_m3_probe.LoopbackIntegration"
+   "test_m3_openssl4.OpenSSL4Alerts",
+   "test_m3_probe.LoopbackIntegration",
+   "test_m3_probe.TruthTable"
   ],
   "ci": [
-   "baseline (Linux, macOS, Windows)",
    "TLS loopback integration (OpenSSL 3.5)",
+   "TLS loopback macOS (Homebrew OpenSSL, Bash 3.2)",
+   "baseline (Linux, macOS, Windows)",
    "shared contract"
   ],
   "pending": [
-   "P: real TLS on macOS and Windows (Linux only in Core)"
+   "P: reviewer confirmation of the macOS (CI) and Windows MSYS2 (platform-evidence, OpenSSL 4.1.1) runs; native Windows TLS unclaimed (D-U26W)"
   ],
   "unmet": [],
-  "note": "Truth table checks 720 reachable rows per policy through the probe; 270 deadline rows are checked by the oracle and contract tests"
+  "note": "macOS evidence in CI (macOS 15.8.3, OpenSSL 3.5.10, Bash 3.2). Linux loopback is the Core requirement; macOS and Windows serve the parity and platform claims"
  },
  "QP-PAR-U27": {
   "tests": [],
@@ -503,17 +505,18 @@
  },
  "QP-PAR-U37": {
   "tests": [
+   "qp_tests/test_m4_runtime.py",
    "test_m4_guidance.Checklist"
   ],
   "ci": [
-   "baseline (Linux, macOS, Windows)"
+   "baseline (Linux, macOS, Windows)",
+   "runtime scenarios (JVM, Rust)"
   ],
   "pending": [
-   "H-04",
-   "P: runtime scenario"
+   "H-04"
   ],
   "unmet": [],
-  "note": ""
+  "note": "JVM scenario: JDK 25 ML-KEM-768 and ML-DSA-65 asserted; JDK 21 observed (Ubuntu and Temurin 21.0.13.1 have both, contradicting java.md; H-04 finding, decision D-JDK21). JSSE hybrid TLS (JDK 27) not run"
  },
  "QP-PAR-U38": {
   "tests": [
@@ -530,17 +533,18 @@
  },
  "QP-PAR-U39": {
   "tests": [
+   "qp_tests/test_m4_runtime.py",
    "test_m4_guidance.Checklist"
   ],
   "ci": [
-   "baseline (Linux, macOS, Windows)"
+   "baseline (Linux, macOS, Windows)",
+   "runtime scenarios (JVM, Rust)"
   ],
   "pending": [
-   "H-04",
-   "P: runtime scenario"
+   "H-04"
   ],
   "unmet": [],
-  "note": ""
+  "note": "Rust scenario: rustls 0.23.49 with aws-lc-rs negotiates X25519MLKEM768; ring and a classical kx_groups list do not; aws-lc-rs ML-KEM-768 round trip"
  },
  "QP-PAR-U40": {
   "tests": [

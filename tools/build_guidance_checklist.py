@@ -56,7 +56,7 @@ RUNTIME = {
     "U34": "qp_tests/test_m4_guidance.py GoRuntime: Go default server negotiates X25519MLKEM768; a hard-coded curve list and GODEBUG=tlsmlkem=0 remove it",
     "U35": "samples/python-app: pyca/cryptography 51.0.1, AES-256-GCM envelopes, ML-DSA-65 and Ed25519 signatures",
     "U36": "samples/node-app: Node TLS server with X25519MLKEM768 first, probed end to end; browser side not run",
-    "U37": "qp_tests/test_m4_runtime.py JvmRuntime: JDK 25 ML-KEM-768 and ML-DSA-65 work (asserted); JDK 21 observed, and an Ubuntu 21.0.13.1 build has both, which contradicts the LTS line (finding for this review); JSSE hybrid TLS not run",
+    "U37": "qp_tests/test_m4_runtime.py JvmRuntime: JDK 25 ML-KEM-768 and ML-DSA-65 work (asserted); JDK 21 observed: Ubuntu and Temurin 21.0.13.1 have both, which contradicts the LTS line (finding for this review); JSSE hybrid TLS not run",
     "U39": "qp_tests/test_m4_runtime.py RustRuntime: rustls with aws-lc-rs negotiates X25519MLKEM768; the ring provider and an explicit classical kx_groups list do not; aws-lc-rs ML-KEM-768 round trip",
 }
 FACT = re.compile(r"\b\d+\.\d+(?:\.\d+)?\+?\b|\bdefault|\bJDK \d+|\bGo 1\.\d+|\b20\d\d\b|`[A-Za-z0-9_.:-]*(?:MLKEM|ML-KEM|ML-DSA|SLH-DSA|mlkem|mldsa)[A-Za-z0-9_.:-]*`", re.I)

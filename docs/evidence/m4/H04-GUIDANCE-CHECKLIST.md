@@ -249,7 +249,7 @@ Runtime scenario: samples/node-app: Node TLS server with X25519MLKEM768 first, p
 
 Source: `skills/quantum-preflight/references/stacks/java.md`
 
-Runtime scenario: qp_tests/test_m4_runtime.py JvmRuntime: JDK 25 ML-KEM-768 and ML-DSA-65 work (asserted); JDK 21 observed, and an Ubuntu 21.0.13.1 build has both, which contradicts the LTS line (finding for this review); JSSE hybrid TLS not run
+Runtime scenario: qp_tests/test_m4_runtime.py JvmRuntime: JDK 25 ML-KEM-768 and ML-DSA-65 work (asserted); JDK 21 observed: Ubuntu and Temurin 21.0.13.1 have both, which contradicts the LTS line (finding for this review); JSSE hybrid TLS not run
 
 | Item | Kind | Text | Review |
 | --- | --- | --- | --- |
