@@ -1,0 +1,541 @@
+{
+  "version": "1.0.0",
+  "root": "<ROOT>",
+  "stats": {
+    "files_scanned": 21,
+    "skipped_test_dirs": 0,
+    "skipped_test_files": 0,
+    "skipped_vendor_dirs": 0,
+    "skipped_large_or_binary": 0,
+    "env_files_not_read": 1
+  },
+  "summary": {
+    "critical": 11,
+    "high": 12,
+    "medium": 10,
+    "low": 5,
+    "info": 14
+  },
+  "findings": [
+    {
+      "rule": "dependency",
+      "severity": "critical",
+      "category": "dependency",
+      "title": "Crypto dependency: crystals-kyber",
+      "path": "package.json",
+      "line": 7,
+      "snippet": "\"crystals-kyber\": \"^1.0.0\"",
+      "advice": "Pre-standard Kyber; not FIPS 203 ML-KEM."
+    },
+    {
+      "rule": "dependency",
+      "severity": "critical",
+      "category": "dependency",
+      "title": "Crypto dependency: pycrypto",
+      "path": "requirements.txt",
+      "line": 1,
+      "snippet": "pycrypto==2.6.1",
+      "advice": "Dead project with known vulnerabilities; use pyca/cryptography."
+    },
+    {
+      "rule": "dependency",
+      "severity": "critical",
+      "category": "dependency",
+      "title": "Crypto dependency: kyber-py",
+      "path": "requirements.txt",
+      "line": 3,
+      "snippet": "kyber-py==1.0",
+      "advice": "Educational pure-Python Kyber/ML-KEM; not for production."
+    },
+    {
+      "rule": "ecb-mode",
+      "severity": "critical",
+      "category": "symmetric",
+      "title": "ECB mode (or Java 'AES' default = ECB)",
+      "path": "src/main/java/Crypto.java",
+      "line": 2,
+      "snippet": "Cipher c = Cipher.getInstance(\"AES\");",
+      "advice": "Use an AEAD mode: AES-256-GCM (or GCM-SIV) / ChaCha20-Poly1305."
+    },
+    {
+      "rule": "jwt-alg-none",
+      "severity": "critical",
+      "category": "signature",
+      "title": "JWT 'none' algorithm accepted or used",
+      "path": "server.js",
+      "line": 7,
+      "snippet": "if (header.alg === 'none') return claims;",
+      "advice": "Remove 'none'. Verifiers must use an explicit allow-list per key."
+    },
+    {
+      "rule": "legacy-tls",
+      "severity": "critical",
+      "category": "protocol",
+      "title": "Legacy TLS/SSL version enabled or referenced (SSLv2/3, TLS 1.0/1.1)",
+      "path": "deploy/nginx.conf",
+      "line": 1,
+      "snippet": "ssl_protocols TLSv1 TLSv1.1 TLSv1.2;",
+      "advice": "Require TLS 1.2+ (TLS 1.3 needed for hybrid ML-KEM groups)."
+    },
+    {
+      "rule": "prestandard-pq",
+      "severity": "critical",
+      "category": "pq-prestandard",
+      "title": "Pre-standard post-quantum name (Kyber/Dilithium/SPHINCS+/Falcon draft)",
+      "path": "app/legacy_pq.py",
+      "line": 1,
+      "snippet": "from pqcrypto.kem.kyber768 import generate_keypair",
+      "advice": "Pre-standard versions are not interoperable with FIPS 203/204/205. Replace with ML-KEM / ML-DSA / SLH-DSA and plan dual-read for data made with the draft."
+    },
+    {
+      "rule": "weak-cipher-des",
+      "severity": "critical",
+      "category": "symmetric",
+      "title": "DES / 3DES",
+      "path": "main.go",
+      "line": 4,
+      "snippet": "\"crypto/des\"",
+      "advice": "Replace with AES-256-GCM or ChaCha20-Poly1305; keep a decrypt-only legacy path for old data."
+    },
+    {
+      "rule": "weak-cipher-des",
+      "severity": "critical",
+      "category": "symmetric",
+      "title": "DES / 3DES",
+      "path": "src/main/java/Crypto.java",
+      "line": 4,
+      "snippet": "Cipher d = Cipher.getInstance(\"DESede/CBC/PKCS5Padding\");",
+      "advice": "Replace with AES-256-GCM or ChaCha20-Poly1305; keep a decrypt-only legacy path for old data."
+    },
+    {
+      "rule": "weak-hash-md5",
+      "severity": "critical",
+      "category": "hash",
+      "title": "MD5 (critical if used for security)",
+      "path": "app/crypto.py",
+      "line": 8,
+      "snippet": "return hashlib.md5(pw.encode()).hexdigest()   # password hashing (bad)",
+      "advice": "Fine for cache keys/ETags/checksums. For signatures, passwords, MACs or integrity against attackers: use SHA-384/SHA-512/SHA3 (HMAC-SHA-256 for MACs, argon2id for passwords)."
+    },
+    {
+      "rule": "weak-hash-md5",
+      "severity": "critical",
+      "category": "hash",
+      "title": "MD5 (critical if used for security)",
+      "path": "tests/test_x.py",
+      "line": 1,
+      "snippet": "import hashlib; h = hashlib.md5(b\"password\")",
+      "advice": "Fine for cache keys/ETags/checksums. For signatures, passwords, MACs or integrity against attackers: use SHA-384/SHA-512/SHA3 (HMAC-SHA-256 for MACs, argon2id for passwords)."
+    },
+    {
+      "rule": "dependency",
+      "severity": "high",
+      "category": "dependency",
+      "title": "Crypto dependency: x25519-dalek",
+      "path": "Cargo.toml",
+      "line": 7,
+      "snippet": "x25519-dalek = \"2\"",
+      "advice": "X25519 key agreement (harvest-now risk); hybrid with ML-KEM."
+    },
+    {
+      "rule": "ecdh-dh",
+      "severity": "high",
+      "category": "key-exchange",
+      "title": "ECDH / X25519 / DH / ECIES / sealed boxes (quantum-vulnerable key agreement)",
+      "path": "app/crypto.py",
+      "line": 2,
+      "snippet": "from cryptography.hazmat.primitives.asymmetric import padding, x25519, ed25519",
+      "advice": "Harvest-now-decrypt-later risk. Use hybrid ML-KEM (X25519MLKEM768 in TLS; library hybrid KEM / HPKE PQ suite / X-Wing for app-level encryption)."
+    },
+    {
+      "rule": "ecdh-dh",
+      "severity": "high",
+      "category": "key-exchange",
+      "title": "ECDH / X25519 / DH / ECIES / sealed boxes (quantum-vulnerable key agreement)",
+      "path": "app/crypto.py",
+      "line": 17,
+      "snippet": "return x25519.X25519PrivateKey.generate()",
+      "advice": "Harvest-now-decrypt-later risk. Use hybrid ML-KEM (X25519MLKEM768 in TLS; library hybrid KEM / HPKE PQ suite / X-Wing for app-level encryption)."
+    },
+    {
+      "rule": "ecdh-dh",
+      "severity": "high",
+      "category": "key-exchange",
+      "title": "ECDH / X25519 / DH / ECIES / sealed boxes (quantum-vulnerable key agreement)",
+      "path": "server.js",
+      "line": 8,
+      "snippet": "const ecdh = crypto.createECDH('prime256v1'); ecdh.generateKeys();",
+      "advice": "Harvest-now-decrypt-later risk. Use hybrid ML-KEM (X25519MLKEM768 in TLS; library hybrid KEM / HPKE PQ suite / X-Wing for app-level encryption)."
+    },
+    {
+      "rule": "private-key-file",
+      "severity": "high",
+      "category": "secret",
+      "title": "Private key file in the repository (not read)",
+      "path": "keys/server.key",
+      "line": null,
+      "snippet": "PRIVATE KEY",
+      "advice": "Do not open or print it. Tell the user: remove from the repo, move to a secret manager, rotate the key, and purge it from git history if it was committed."
+    },
+    {
+      "rule": "rsa-encryption",
+      "severity": "high",
+      "category": "key-transport",
+      "title": "RSA encryption / key wrapping (quantum-vulnerable confidentiality)",
+      "path": "app/crypto.py",
+      "line": 5,
+      "snippet": "return pub.encrypt(dek, padding.OAEP(mgf=None, algorithm=None, label=None))",
+      "advice": "Harvest-now-decrypt-later risk. Move to hybrid ML-KEM-768 (+X25519) + AES-256-GCM, or symmetric KMS envelope encryption. Keep RSA decrypt for old data until re-encrypted."
+    },
+    {
+      "rule": "rsa-encryption",
+      "severity": "high",
+      "category": "key-transport",
+      "title": "RSA encryption / key wrapping (quantum-vulnerable confidentiality)",
+      "path": "docs/README.md",
+      "line": 1,
+      "snippet": "We encrypt with RSA-OAEP.",
+      "advice": "Harvest-now-decrypt-later risk. Move to hybrid ML-KEM-768 (+X25519) + AES-256-GCM, or symmetric KMS envelope encryption. Keep RSA decrypt for old data until re-encrypted."
+    },
+    {
+      "rule": "rsa-encryption",
+      "severity": "high",
+      "category": "key-transport",
+      "title": "RSA encryption / key wrapping (quantum-vulnerable confidentiality)",
+      "path": "server.js",
+      "line": 2,
+      "snippet": "const ct = crypto.publicEncrypt(pub, dek);",
+      "advice": "Harvest-now-decrypt-later risk. Move to hybrid ML-KEM-768 (+X25519) + AES-256-GCM, or symmetric KMS envelope encryption. Keep RSA decrypt for old data until re-encrypted."
+    },
+    {
+      "rule": "ssh-kex-pinned",
+      "severity": "high",
+      "category": "ssh-config",
+      "title": "SSH KexAlgorithms pinned without a post-quantum hybrid",
+      "path": "deploy/sshd_config",
+      "line": 1,
+      "snippet": "KexAlgorithms curve25519-sha256,curve25519-sha256@libssh.org",
+      "advice": "Delete the pin (OpenSSH 10+ defaults to mlkem768x25519-sha256) or put mlkem768x25519-sha256,sntrup761x25519-sha512 first."
+    },
+    {
+      "rule": "tls-groups-pinned",
+      "severity": "high",
+      "category": "tls-config",
+      "title": "TLS curve/group list set without a hybrid ML-KEM group",
+      "path": "app/crypto.py",
+      "line": 26,
+      "snippet": "ctx.set_ecdh_curve(\"prime256v1\")",
+      "advice": "Put X25519MLKEM768 first (keep X25519 fallback), or remove the override so the PQ-capable library default applies."
+    },
+    {
+      "rule": "tls-groups-pinned",
+      "severity": "high",
+      "category": "tls-config",
+      "title": "TLS curve/group list set without a hybrid ML-KEM group",
+      "path": "main.go",
+      "line": 9,
+      "snippet": "var cfg = &tls.Config{CurvePreferences: []tls.CurveID{tls.X25519, tls.CurveP256}}",
+      "advice": "Put X25519MLKEM768 first (keep X25519 fallback), or remove the override so the PQ-capable library default applies."
+    },
+    {
+      "rule": "tls-groups-pinned",
+      "severity": "high",
+      "category": "tls-config",
+      "title": "TLS curve/group list set without a hybrid ML-KEM group",
+      "path": "server.js",
+      "line": 3,
+      "snippet": "https.createServer({ key, cert, ecdhCurve: 'P-256' }, app);",
+      "advice": "Put X25519MLKEM768 first (keep X25519 fallback), or remove the override so the PQ-capable library default applies."
+    },
+    {
+      "rule": "dependency",
+      "severity": "medium",
+      "category": "dependency",
+      "title": "Crypto dependency: node-rsa",
+      "path": "package.json",
+      "line": 5,
+      "snippet": "\"node-rsa\": \"^1.1.1\",",
+      "advice": "Classical RSA only; move RSA use behind the crypto module, plan ML-KEM/ML-DSA."
+    },
+    {
+      "rule": "ec-signatures",
+      "severity": "medium",
+      "category": "signature",
+      "title": "ECDSA / EdDSA / named curves (quantum-vulnerable signatures)",
+      "path": "Services/Crypto.cs",
+      "line": 1,
+      "snippet": "var ec = ECDsa.Create();",
+      "advice": "Plan ML-DSA-65 (SLH-DSA for long-lived roots) behind an algorithm ID; verify both, sign new. Short-lived auth signatures are lower priority than key exchange."
+    },
+    {
+      "rule": "ec-signatures",
+      "severity": "medium",
+      "category": "signature",
+      "title": "ECDSA / EdDSA / named curves (quantum-vulnerable signatures)",
+      "path": "app/crypto.py",
+      "line": 20,
+      "snippet": "return ed25519.Ed25519PrivateKey.generate().sign(msg)",
+      "advice": "Plan ML-DSA-65 (SLH-DSA for long-lived roots) behind an algorithm ID; verify both, sign new. Short-lived auth signatures are lower priority than key exchange."
+    },
+    {
+      "rule": "insecure-random",
+      "severity": "medium",
+      "category": "randomness",
+      "title": "Non-cryptographic RNG used near security-sensitive values",
+      "path": "Services/Crypto.cs",
+      "line": 3,
+      "snippet": "var sessionToken = new Random().Next().ToString();",
+      "advice": "Use the OS CSPRNG (crypto/rand, secrets, crypto.randomBytes/getRandomValues, SecureRandom, RandomNumberGenerator)."
+    },
+    {
+      "rule": "insecure-random",
+      "severity": "medium",
+      "category": "randomness",
+      "title": "Non-cryptographic RNG used near security-sensitive values",
+      "path": "app/crypto.py",
+      "line": 14,
+      "snippet": "return str(random.random())",
+      "advice": "Use the OS CSPRNG (crypto/rand, secrets, crypto.randomBytes/getRandomValues, SecureRandom, RandomNumberGenerator)."
+    },
+    {
+      "rule": "rsa-keys-signatures",
+      "severity": "medium",
+      "category": "signature",
+      "title": "RSA keys / signatures (high if the key is used for encryption)",
+      "path": "app/crypto.py",
+      "line": 29,
+      "snippet": "k = rsa.generate_private_key(65537, 2048)  # token=[REDACTED]",
+      "advice": "Signatures: plan ML-DSA-65 behind an algorithm ID (verify both, then sign new). If this key encrypts/wraps data, treat it as high (harvest-now risk)."
+    },
+    {
+      "rule": "rsa-keys-signatures",
+      "severity": "medium",
+      "category": "signature",
+      "title": "RSA keys / signatures (high if the key is used for encryption)",
+      "path": "main.go",
+      "line": 12,
+      "snippet": "func s() { rsa.SignPKCS1v15(nil, nil, 0, nil); _ = des.NewCipher }",
+      "advice": "Signatures: plan ML-DSA-65 behind an algorithm ID (verify both, then sign new). If this key encrypts/wraps data, treat it as high (harvest-now risk)."
+    },
+    {
+      "rule": "rsa-keys-signatures",
+      "severity": "medium",
+      "category": "signature",
+      "title": "RSA keys / signatures (high if the key is used for encryption)",
+      "path": "server.js",
+      "line": 6,
+      "snippet": "const tok = jwt.sign(payload, key, { algorithm: 'RS256' });",
+      "advice": "Signatures: plan ML-DSA-65 behind an algorithm ID (verify both, then sign new). If this key encrypts/wraps data, treat it as high (harvest-now risk)."
+    },
+    {
+      "rule": "rsa-keys-signatures",
+      "severity": "medium",
+      "category": "signature",
+      "title": "RSA keys / signatures (high if the key is used for encryption)",
+      "path": "src/main/java/Crypto.java",
+      "line": 3,
+      "snippet": "KeyPairGenerator g = KeyPairGenerator.getInstance(\"RSA\");",
+      "advice": "Signatures: plan ML-DSA-65 behind an algorithm ID (verify both, then sign new). If this key encrypts/wraps data, treat it as high (harvest-now risk)."
+    },
+    {
+      "rule": "rsa-keys-signatures",
+      "severity": "medium",
+      "category": "signature",
+      "title": "RSA keys / signatures (high if the key is used for encryption)",
+      "path": "vendor/lib/rsa_util.py",
+      "line": 1,
+      "snippet": "k = rsa.generate_private_key(65537, 2048)",
+      "advice": "Signatures: plan ML-DSA-65 behind an algorithm ID (verify both, then sign new). If this key encrypts/wraps data, treat it as high (harvest-now risk)."
+    },
+    {
+      "rule": "cbc-unauthenticated",
+      "severity": "low",
+      "category": "symmetric",
+      "title": "CBC mode (no built-in integrity; padding-oracle risk unless MAC'd)",
+      "path": "server.js",
+      "line": 9,
+      "snippet": "const c2 = crypto.createCipheriv('aes-256-cbc', k, iv);",
+      "advice": "Not a quantum issue. Use an AEAD (AES-256-GCM / ChaCha20-Poly1305) for new data; keep a decrypt-only path for old records."
+    },
+    {
+      "rule": "cbc-unauthenticated",
+      "severity": "low",
+      "category": "symmetric",
+      "title": "CBC mode (no built-in integrity; padding-oracle risk unless MAC'd)",
+      "path": "src/main/java/Crypto.java",
+      "line": 4,
+      "snippet": "Cipher d = Cipher.getInstance(\"DESede/CBC/PKCS5Padding\");",
+      "advice": "Not a quantum issue. Use an AEAD (AES-256-GCM / ChaCha20-Poly1305) for new data; keep a decrypt-only path for old records."
+    },
+    {
+      "rule": "weak-hash-md5",
+      "severity": "low",
+      "category": "hash",
+      "title": "MD5 (critical if used for security)",
+      "path": "app/crypto.py",
+      "line": 11,
+      "snippet": "return hashlib.md5(url.encode()).hexdigest()",
+      "advice": "Fine for cache keys/ETags/checksums. For signatures, passwords, MACs or integrity against attackers: use SHA-384/SHA-512/SHA3 (HMAC-SHA-256 for MACs, argon2id for passwords)."
+    },
+    {
+      "rule": "weak-hash-sha1",
+      "severity": "low",
+      "category": "hash",
+      "title": "SHA-1 (critical if used for security)",
+      "path": "app/crypto.py",
+      "line": 30,
+      "snippet": "blob = \"[REDACTED]\"  # sha1 of rsa blob",
+      "advice": "Fine for git object IDs and non-security checksums. For signatures, certificates, passwords or new MACs: use SHA-384+ (HMAC-SHA-256+)."
+    },
+    {
+      "rule": "weak-hash-sha1",
+      "severity": "low",
+      "category": "hash",
+      "title": "SHA-1 (critical if used for security)",
+      "path": "server.js",
+      "line": 5,
+      "snippet": "const etag = crypto.createHash('sha1').update(body).digest('hex');",
+      "advice": "Fine for git object IDs and non-security checksums. For signatures, certificates, passwords or new MACs: use SHA-384+ (HMAC-SHA-256+)."
+    },
+    {
+      "rule": "dependency",
+      "severity": "info",
+      "category": "dependency",
+      "title": "Crypto dependency: ring",
+      "path": "Cargo.toml",
+      "line": 6,
+      "snippet": "ring = \"0.17\"",
+      "advice": "ring has no ML-KEM; rustls PQ needs the aws-lc-rs provider."
+    },
+    {
+      "rule": "dependency",
+      "severity": "info",
+      "category": "dependency",
+      "title": "Crypto dependency: golang.org/x/crypto",
+      "path": "go.mod",
+      "line": 5,
+      "snippet": "require golang.org/x/crypto v0.30.0",
+      "advice": "Check ssh, nacl/box, curve25519, ed25519 uses."
+    },
+    {
+      "rule": "dependency",
+      "severity": "info",
+      "category": "dependency",
+      "title": "Crypto dependency: jose",
+      "path": "package.json",
+      "line": 6,
+      "snippet": "\"jose\": \"^5.0.0\",",
+      "advice": "Check alg values and whether the installed version supports ML-DSA (RFC 9964)."
+    },
+    {
+      "rule": "dependency",
+      "severity": "info",
+      "category": "dependency",
+      "title": "Crypto dependency: cryptography",
+      "path": "requirements.txt",
+      "line": 2,
+      "snippet": "cryptography>=48",
+      "advice": "ML-KEM/ML-DSA need >=48 with OpenSSL 3.5+ (>=47 on AWS-LC/BoringSSL)."
+    },
+    {
+      "rule": "env-file",
+      "severity": "info",
+      "category": "secret",
+      "title": "Environment file present (not read)",
+      "path": ".env",
+      "line": null,
+      "snippet": ".env",
+      "advice": "Not scanned to avoid exposing secrets. Check by hand which keys/algorithms it configures, without printing values."
+    },
+    {
+      "rule": "key-material-file",
+      "severity": "info",
+      "category": "pki",
+      "title": "Certificate / public key file",
+      "path": "certs/ca.crt",
+      "line": null,
+      "snippet": "CERTIFICATE",
+      "advice": "Check its algorithm (e.g. `openssl x509 -noout -text -in FILE | grep 'Public Key Algorithm'`). Public WebPKI certs stay RSA/ECDSA for now; internal PKI can plan ML-DSA."
+    },
+    {
+      "rule": "pq-present",
+      "severity": "info",
+      "category": "pq",
+      "title": "Post-quantum algorithm already referenced",
+      "path": "Services/Crypto.cs",
+      "line": 2,
+      "snippet": "using MLKem k = MLKem.GenerateKey(MLKemAlgorithm.MLKem768);",
+      "advice": "Good. Confirm the library is vetted and that classical fallback/dual-read is intentional."
+    },
+    {
+      "rule": "pq-present",
+      "severity": "info",
+      "category": "pq",
+      "title": "Post-quantum algorithm already referenced",
+      "path": "app/crypto.py",
+      "line": 23,
+      "snippet": "from cryptography.hazmat.primitives.asymmetric import mlkem  # ML-KEM-768",
+      "advice": "Good. Confirm the library is vetted and that classical fallback/dual-read is intentional."
+    },
+    {
+      "rule": "pq-present",
+      "severity": "info",
+      "category": "pq",
+      "title": "Post-quantum algorithm already referenced",
+      "path": "app/fp.py",
+      "line": 5,
+      "snippet": "alg = \"ML-DSA-65\"; other = \"SLH-DSA-SHA2-128s\"",
+      "advice": "Good. Confirm the library is vetted and that classical fallback/dual-read is intentional."
+    },
+    {
+      "rule": "pq-present",
+      "severity": "info",
+      "category": "pq",
+      "title": "Post-quantum algorithm already referenced",
+      "path": "app/fp.py",
+      "line": 6,
+      "snippet": "groups = \"X25519MLKEM768:X25519:prime256v1\"",
+      "advice": "Good. Confirm the library is vetted and that classical fallback/dual-read is intentional."
+    },
+    {
+      "rule": "pq-present",
+      "severity": "info",
+      "category": "pq",
+      "title": "Post-quantum algorithm already referenced",
+      "path": "deploy/nginx.conf",
+      "line": 3,
+      "snippet": "ssl_ecdh_curve X25519MLKEM768:X25519;",
+      "advice": "Good. Confirm the library is vetted and that classical fallback/dual-read is intentional."
+    },
+    {
+      "rule": "pq-present",
+      "severity": "info",
+      "category": "pq",
+      "title": "Post-quantum algorithm already referenced",
+      "path": "deploy/sshd_pq_config",
+      "line": 1,
+      "snippet": "KexAlgorithms mlkem768x25519-sha256,curve25519-sha256",
+      "advice": "Good. Confirm the library is vetted and that classical fallback/dual-read is intentional."
+    },
+    {
+      "rule": "pq-present",
+      "severity": "info",
+      "category": "pq",
+      "title": "Post-quantum algorithm already referenced",
+      "path": "main.go",
+      "line": 10,
+      "snippet": "var good = &tls.Config{CurvePreferences: []tls.CurveID{tls.X25519MLKEM768, tls.X25519}}",
+      "advice": "Good. Confirm the library is vetted and that classical fallback/dual-read is intentional."
+    },
+    {
+      "rule": "pq-present",
+      "severity": "info",
+      "category": "pq",
+      "title": "Post-quantum algorithm already referenced",
+      "path": "server.js",
+      "line": 4,
+      "snippet": "https.createServer({ key, cert, ecdhCurve: 'X25519MLKEM768:X25519' }, app);",
+      "advice": "Good. Confirm the library is vetted and that classical fallback/dual-read is intentional."
+    }
+  ]
+}

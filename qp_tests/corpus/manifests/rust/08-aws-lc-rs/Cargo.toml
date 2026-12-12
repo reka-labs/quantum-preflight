@@ -1,0 +1,5 @@
+[package]
+name = "app"
+
+[dependencies]
+aws-lc-rs = "1"

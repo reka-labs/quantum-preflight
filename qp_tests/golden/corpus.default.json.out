@@ -1,0 +1,1091 @@
+{
+  "version": "1.0.0",
+  "root": "<ROOT>",
+  "stats": {
+    "files_scanned": 130,
+    "skipped_test_dirs": 0,
+    "skipped_test_files": 0,
+    "skipped_vendor_dirs": 0,
+    "skipped_large_or_binary": 0,
+    "env_files_not_read": 0
+  },
+  "summary": {
+    "critical": 14,
+    "high": 11,
+    "medium": 31,
+    "low": 7,
+    "info": 44
+  },
+  "findings": [
+    {
+      "rule": "dependency",
+      "severity": "critical",
+      "category": "dependency",
+      "title": "Crypto dependency: crystals-kyber",
+      "path": "manifests/npm/12-crystals-kyber/package.json",
+      "line": 3,
+      "snippet": "\"crystals-kyber\": \"1.0.0\"",
+      "advice": "Pre-standard Kyber; not FIPS 203 ML-KEM."
+    },
+    {
+      "rule": "dependency",
+      "severity": "critical",
+      "category": "dependency",
+      "title": "Crypto dependency: pqc-kyber",
+      "path": "manifests/npm/13-pqc-kyber/package.json",
+      "line": 3,
+      "snippet": "\"pqc-kyber\": \"1.0.0\"",
+      "advice": "Pre-standard Kyber; not FIPS 203 ML-KEM."
+    },
+    {
+      "rule": "dependency",
+      "severity": "critical",
+      "category": "dependency",
+      "title": "Crypto dependency: pycrypto",
+      "path": "manifests/python/01-pycrypto/requirements.txt",
+      "line": 1,
+      "snippet": "pycrypto==1.0.0",
+      "advice": "Dead project with known vulnerabilities; use pyca/cryptography."
+    },
+    {
+      "rule": "dependency",
+      "severity": "critical",
+      "category": "dependency",
+      "title": "Crypto dependency: kyber-py",
+      "path": "manifests/python/14-kyber-py/requirements.txt",
+      "line": 1,
+      "snippet": "kyber-py==1.0.0",
+      "advice": "Educational pure-Python Kyber/ML-KEM; not for production."
+    },
+    {
+      "rule": "dependency",
+      "severity": "critical",
+      "category": "dependency",
+      "title": "Crypto dependency: dilithium-py",
+      "path": "manifests/python/15-dilithium-py/requirements.txt",
+      "line": 1,
+      "snippet": "dilithium-py==1.0.0",
+      "advice": "Educational pure-Python Dilithium/ML-DSA; not for production."
+    },
+    {
+      "rule": "ecb-mode",
+      "severity": "critical",
+      "category": "symmetric",
+      "title": "ECB mode (or Java 'AES' default = ECB)",
+      "path": "rules/ecb_mode.py",
+      "line": 1,
+      "snippet": "box = AES.new(k, AES.MODE_ECB)",
+      "advice": "Use an AEAD mode: AES-256-GCM (or GCM-SIV) / ChaCha20-Poly1305."
+    },
+    {
+      "rule": "jwt-alg-none",
+      "severity": "critical",
+      "category": "signature",
+      "title": "JWT 'none' algorithm accepted or used",
+      "path": "rules/jwt_alg_none.py",
+      "line": 1,
+      "snippet": "claims = jwt.decode(raw, algorithms=[\"none\"])",
+      "advice": "Remove 'none'. Verifiers must use an explicit allow-list per key."
+    },
+    {
+      "rule": "legacy-tls",
+      "severity": "critical",
+      "category": "protocol",
+      "title": "Legacy TLS/SSL version enabled or referenced (SSLv2/3, TLS 1.0/1.1)",
+      "path": "rules/legacy_tls.py",
+      "line": 1,
+      "snippet": "ctx = ssl.SSLContext(ssl.PROTOCOL_TLSv1)",
+      "advice": "Require TLS 1.2+ (TLS 1.3 needed for hybrid ML-KEM groups)."
+    },
+    {
+      "rule": "prestandard-pq",
+      "severity": "critical",
+      "category": "pq-prestandard",
+      "title": "Pre-standard post-quantum name (Kyber/Dilithium/SPHINCS+/Falcon draft)",
+      "path": "rules/prestandard_pq.py",
+      "line": 1,
+      "snippet": "KEM_NAME = \"kyber768\"",
+      "advice": "Pre-standard versions are not interoperable with FIPS 203/204/205. Replace with ML-KEM / ML-DSA / SLH-DSA and plan dual-read for data made with the draft."
+    },
+    {
+      "rule": "ssh-dss",
+      "severity": "critical",
+      "category": "signature",
+      "title": "ssh-dss (DSA) SSH keys/algorithms",
+      "path": "rules/ssh_dss/ssh_config",
+      "line": 1,
+      "snippet": "HostKeyAlgorithms ssh-dss",
+      "advice": "Remove DSA SSH keys and algorithms."
+    },
+    {
+      "rule": "weak-cipher-des",
+      "severity": "critical",
+      "category": "symmetric",
+      "title": "DES / 3DES",
+      "path": "rules/weak_cipher_des.py",
+      "line": 1,
+      "snippet": "from Crypto.Cipher import DES3",
+      "advice": "Replace with AES-256-GCM or ChaCha20-Poly1305; keep a decrypt-only legacy path for old data."
+    },
+    {
+      "rule": "weak-cipher-rc4",
+      "severity": "critical",
+      "category": "symmetric",
+      "title": "RC4 / ARC4",
+      "path": "rules/weak_cipher_rc4.py",
+      "line": 1,
+      "snippet": "stream = ARC4.new(k)",
+      "advice": "Replace with AES-256-GCM or ChaCha20-Poly1305."
+    },
+    {
+      "rule": "weak-hash-md5",
+      "severity": "critical",
+      "category": "hash",
+      "title": "MD5 (critical if used for security)",
+      "path": "rules/weak_hash_md5_security.py",
+      "line": 1,
+      "snippet": "stored = hashlib.md5(password).hexdigest()",
+      "advice": "Fine for cache keys/ETags/checksums. For signatures, passwords, MACs or integrity against attackers: use SHA-384/SHA-512/SHA3 (HMAC-SHA-256 for MACs, argon2id for passwords)."
+    },
+    {
+      "rule": "weak-hash-sha1",
+      "severity": "critical",
+      "category": "hash",
+      "title": "SHA-1 (critical if used for security)",
+      "path": "rules/weak_hash_sha1_security.py",
+      "line": 1,
+      "snippet": "mac = hmac.new(k, msg, \"sha1\")",
+      "advice": "Fine for git object IDs and non-security checksums. For signatures, certificates, passwords or new MACs: use SHA-384+ (HMAC-SHA-256+)."
+    },
+    {
+      "rule": "dependency",
+      "severity": "high",
+      "category": "dependency",
+      "title": "Crypto dependency: eccrypto",
+      "path": "manifests/npm/04-eccrypto/package.json",
+      "line": 3,
+      "snippet": "\"eccrypto\": \"1.0.0\"",
+      "advice": "ECIES encryption (harvest-now risk); move to hybrid ML-KEM."
+    },
+    {
+      "rule": "dependency",
+      "severity": "high",
+      "category": "dependency",
+      "title": "Crypto dependency: x25519-dalek",
+      "path": "manifests/rust/02-x25519-dalek/Cargo.toml",
+      "line": 5,
+      "snippet": "x25519-dalek = \"1\"",
+      "advice": "X25519 key agreement (harvest-now risk); hybrid with ML-KEM."
+    },
+    {
+      "rule": "dependency",
+      "severity": "high",
+      "category": "dependency",
+      "title": "Crypto dependency: crypto_box",
+      "path": "manifests/rust/10-crypto-box/Cargo.toml",
+      "line": 5,
+      "snippet": "crypto_box = \"1\"",
+      "advice": "X25519 box encryption (harvest-now risk)."
+    },
+    {
+      "rule": "ecdh-dh",
+      "severity": "high",
+      "category": "key-exchange",
+      "title": "ECDH / X25519 / DH / ECIES / sealed boxes (quantum-vulnerable key agreement)",
+      "path": "neg/pq_present.py",
+      "line": 1,
+      "snippet": "GROUP = \"X25519\"",
+      "advice": "Harvest-now-decrypt-later risk. Use hybrid ML-KEM (X25519MLKEM768 in TLS; library hybrid KEM / HPKE PQ suite / X-Wing for app-level encryption)."
+    },
+    {
+      "rule": "ecdh-dh",
+      "severity": "high",
+      "category": "key-exchange",
+      "title": "ECDH / X25519 / DH / ECIES / sealed boxes (quantum-vulnerable key agreement)",
+      "path": "rules/ecdh_dh.py",
+      "line": 1,
+      "snippet": "eph = X25519PrivateKey.generate()",
+      "advice": "Harvest-now-decrypt-later risk. Use hybrid ML-KEM (X25519MLKEM768 in TLS; library hybrid KEM / HPKE PQ suite / X-Wing for app-level encryption)."
+    },
+    {
+      "rule": "godebug-pq-off",
+      "severity": "high",
+      "category": "tls-config",
+      "title": "Go GODEBUG disables post-quantum TLS",
+      "path": "rules/godebug/Dockerfile",
+      "line": 1,
+      "snippet": "ENV GODEBUG=tlsmlkem=0",
+      "advice": "Remove it so Go's default hybrid ML-KEM key exchange applies."
+    },
+    {
+      "rule": "pgp-encrypt",
+      "severity": "high",
+      "category": "key-transport",
+      "title": "PGP/GPG public-key encryption",
+      "path": "rules/pgp_encrypt.sh",
+      "line": 1,
+      "snippet": "gpg --encrypt --recipient ops@example.org backup.tar",
+      "advice": "Archives/backups encrypted to RSA/ECC PGP keys are harvest-now targets. Use symmetric KMS keys or an OpenPGP implementation with ML-KEM composite encryption."
+    },
+    {
+      "rule": "private-key-inline",
+      "severity": "high",
+      "category": "secret",
+      "title": "Private key material embedded in a file (value not shown)",
+      "path": "rules/private_key_inline.yaml",
+      "line": 2,
+      "snippet": "-----BEGIN PRIVATE KEY-----",
+      "advice": "Do not read or print it. Tell the user: move it to a secret manager and rotate it."
+    },
+    {
+      "rule": "rsa-encryption",
+      "severity": "high",
+      "category": "key-transport",
+      "title": "RSA encryption / key wrapping (quantum-vulnerable confidentiality)",
+      "path": "rules/rsa_encryption.py",
+      "line": 1,
+      "snippet": "ct = pub.encrypt(m, padding.OAEP(mgf=mgf, algorithm=alg, label=None))",
+      "advice": "Harvest-now-decrypt-later risk. Move to hybrid ML-KEM-768 (+X25519) + AES-256-GCM, or symmetric KMS envelope encryption. Keep RSA decrypt for old data until re-encrypted."
+    },
+    {
+      "rule": "ssh-kex-pinned",
+      "severity": "high",
+      "category": "ssh-config",
+      "title": "SSH KexAlgorithms pinned without a post-quantum hybrid",
+      "path": "rules/ssh_kex/sshd_config",
+      "line": 1,
+      "snippet": "KexAlgorithms curve25519-sha256",
+      "advice": "Delete the pin (OpenSSH 10+ defaults to mlkem768x25519-sha256) or put mlkem768x25519-sha256,sntrup761x25519-sha512 first."
+    },
+    {
+      "rule": "tls-groups-pinned",
+      "severity": "high",
+      "category": "tls-config",
+      "title": "TLS curve/group list set without a hybrid ML-KEM group",
+      "path": "rules/tls_groups/nginx.conf",
+      "line": 1,
+      "snippet": "ssl_ecdh_curve X25519:prime256v1;",
+      "advice": "Put X25519MLKEM768 first (keep X25519 fallback), or remove the override so the PQ-capable library default applies."
+    },
+    {
+      "rule": "cert-or-key-generation",
+      "severity": "medium",
+      "category": "pki",
+      "title": "Certificate / key generation commands or APIs",
+      "path": "rules/cert_generation.sh",
+      "line": 1,
+      "snippet": "openssl req -new -x509 -key k.pem -out c.pem",
+      "advice": "Check the key algorithm. Internal PKI you control can move to ML-DSA (root first); public WebPKI certs stay RSA/ECDSA for now (TODO(pqc))."
+    },
+    {
+      "rule": "dependency",
+      "severity": "medium",
+      "category": "dependency",
+      "title": "Crypto dependency: github.com/open-quantum-safe/liboqs-go",
+      "path": "manifests/go/04-github-com-open-quantum-safe-liboqs-go/go.mod",
+      "line": 4,
+      "snippet": "github.com/open-quantum-safe/liboqs-go v1.0.0",
+      "advice": "Prototype-only library (liboqs)."
+    },
+    {
+      "rule": "dependency",
+      "severity": "medium",
+      "category": "dependency",
+      "title": "Crypto dependency: liboqs-java",
+      "path": "manifests/java/07-liboqs-java/pom.xml",
+      "line": 4,
+      "snippet": "<artifactId>liboqs-java</artifactId>",
+      "advice": "Prototype-only library (liboqs)."
+    },
+    {
+      "rule": "dependency",
+      "severity": "medium",
+      "category": "dependency",
+      "title": "Crypto dependency: node-rsa",
+      "path": "manifests/npm/01-node-rsa/package.json",
+      "line": 3,
+      "snippet": "\"node-rsa\": \"1.0.0\"",
+      "advice": "Classical RSA only; move RSA use behind the crypto module, plan ML-KEM/ML-DSA."
+    },
+    {
+      "rule": "dependency",
+      "severity": "medium",
+      "category": "dependency",
+      "title": "Crypto dependency: ursa",
+      "path": "manifests/npm/02-ursa/package.json",
+      "line": 3,
+      "snippet": "\"ursa\": \"1.0.0\"",
+      "advice": "Unmaintained RSA library; replace with node:crypto."
+    },
+    {
+      "rule": "dependency",
+      "severity": "medium",
+      "category": "dependency",
+      "title": "Crypto dependency: elliptic",
+      "path": "manifests/npm/03-elliptic/package.json",
+      "line": 3,
+      "snippet": "\"elliptic\": \"1.0.0\"",
+      "advice": "Classical ECC; has had signature-malleability CVEs; prefer node:crypto."
+    },
+    {
+      "rule": "dependency",
+      "severity": "medium",
+      "category": "dependency",
+      "title": "Crypto dependency: tweetnacl",
+      "path": "manifests/npm/05-tweetnacl/package.json",
+      "line": 3,
+      "snippet": "\"tweetnacl\": \"1.0.0\"",
+      "advice": "X25519/Ed25519 only; box() is harvest-now exposed."
+    },
+    {
+      "rule": "dependency",
+      "severity": "medium",
+      "category": "dependency",
+      "title": "Crypto dependency: libsodium-wrappers",
+      "path": "manifests/npm/06-libsodium-wrappers/package.json",
+      "line": 3,
+      "snippet": "\"libsodium-wrappers\": \"1.0.0\"",
+      "advice": "crypto_box / sealed boxes are harvest-now exposed; no ML-KEM."
+    },
+    {
+      "rule": "dependency",
+      "severity": "medium",
+      "category": "dependency",
+      "title": "Crypto dependency: paragonie/sodium_compat",
+      "path": "manifests/php/04-paragonie-sodium-compat/composer.json",
+      "line": 3,
+      "snippet": "\"paragonie/sodium_compat\": \"^1.0\"",
+      "advice": "crypto_box / sealed boxes are harvest-now exposed."
+    },
+    {
+      "rule": "dependency",
+      "severity": "medium",
+      "category": "dependency",
+      "title": "Crypto dependency: rsa",
+      "path": "manifests/python/04-rsa/requirements.txt",
+      "line": 1,
+      "snippet": "rsa==1.0.0",
+      "advice": "Pure-Python RSA; replace with pyca/cryptography; plan ML-KEM/ML-DSA."
+    },
+    {
+      "rule": "dependency",
+      "severity": "medium",
+      "category": "dependency",
+      "title": "Crypto dependency: ecdsa",
+      "path": "manifests/python/05-ecdsa/requirements.txt",
+      "line": 1,
+      "snippet": "ecdsa==1.0.0",
+      "advice": "Pure-Python ECDSA (timing side channels per its README); use pyca/cryptography."
+    },
+    {
+      "rule": "dependency",
+      "severity": "medium",
+      "category": "dependency",
+      "title": "Crypto dependency: pynacl",
+      "path": "manifests/python/06-pynacl/requirements.txt",
+      "line": 1,
+      "snippet": "pynacl==1.0.0",
+      "advice": "X25519/Ed25519; Box/SealedBox are harvest-now exposed."
+    },
+    {
+      "rule": "dependency",
+      "severity": "medium",
+      "category": "dependency",
+      "title": "Crypto dependency: liboqs-python",
+      "path": "manifests/python/13-liboqs-python/requirements.txt",
+      "line": 1,
+      "snippet": "liboqs-python==1.0.0",
+      "advice": "Prototype-only library (liboqs)."
+    },
+    {
+      "rule": "dependency",
+      "severity": "medium",
+      "category": "dependency",
+      "title": "Crypto dependency: pqcrypto",
+      "path": "manifests/python/16-pqcrypto/requirements.txt",
+      "line": 1,
+      "snippet": "pqcrypto==1.0.0",
+      "advice": "Check provenance and maintenance; prefer pyca/cryptography >=48."
+    },
+    {
+      "rule": "dependency",
+      "severity": "medium",
+      "category": "dependency",
+      "title": "Crypto dependency: rbnacl",
+      "path": "manifests/ruby/01-rbnacl/Gemfile",
+      "line": 2,
+      "snippet": "gem 'rbnacl'",
+      "advice": "X25519/Ed25519; Box is harvest-now exposed."
+    },
+    {
+      "rule": "dependency",
+      "severity": "medium",
+      "category": "dependency",
+      "title": "Crypto dependency: ed25519",
+      "path": "manifests/ruby/03-ed25519/Gemfile",
+      "line": 2,
+      "snippet": "gem 'ed25519'",
+      "advice": "Ed25519 signatures (classical)."
+    },
+    {
+      "rule": "dependency",
+      "severity": "medium",
+      "category": "dependency",
+      "title": "Crypto dependency: rsa",
+      "path": "manifests/rust/01-rsa/Cargo.toml",
+      "line": 5,
+      "snippet": "rsa = \"1\"",
+      "advice": "Classical RSA (and had the Marvin timing issue); plan ML-KEM/ML-DSA."
+    },
+    {
+      "rule": "dependency",
+      "severity": "medium",
+      "category": "dependency",
+      "title": "Crypto dependency: ed25519-dalek",
+      "path": "manifests/rust/03-ed25519-dalek/Cargo.toml",
+      "line": 5,
+      "snippet": "ed25519-dalek = \"1\"",
+      "advice": "Ed25519 signatures (classical)."
+    },
+    {
+      "rule": "dependency",
+      "severity": "medium",
+      "category": "dependency",
+      "title": "Crypto dependency: p256",
+      "path": "manifests/rust/04-p256/Cargo.toml",
+      "line": 5,
+      "snippet": "p256 = \"1\"",
+      "advice": "Classical P-256."
+    },
+    {
+      "rule": "dependency",
+      "severity": "medium",
+      "category": "dependency",
+      "title": "Crypto dependency: p384",
+      "path": "manifests/rust/05-p384/Cargo.toml",
+      "line": 5,
+      "snippet": "p384 = \"1\"",
+      "advice": "Classical P-384."
+    },
+    {
+      "rule": "dependency",
+      "severity": "medium",
+      "category": "dependency",
+      "title": "Crypto dependency: k256",
+      "path": "manifests/rust/06-k256/Cargo.toml",
+      "line": 5,
+      "snippet": "k256 = \"1\"",
+      "advice": "Classical secp256k1."
+    },
+    {
+      "rule": "dependency",
+      "severity": "medium",
+      "category": "dependency",
+      "title": "Crypto dependency: pqcrypto",
+      "path": "manifests/rust/11-pqcrypto/Cargo.toml",
+      "line": 5,
+      "snippet": "pqcrypto = \"1\"",
+      "advice": "Check provenance/maintenance; prefer aws-lc-rs."
+    },
+    {
+      "rule": "dependency",
+      "severity": "medium",
+      "category": "dependency",
+      "title": "Crypto dependency: oqs",
+      "path": "manifests/rust/12-oqs/Cargo.toml",
+      "line": 5,
+      "snippet": "oqs = \"1\"",
+      "advice": "Prototype-only library (liboqs)."
+    },
+    {
+      "rule": "dsa",
+      "severity": "medium",
+      "category": "signature",
+      "title": "DSA signatures (deprecated)",
+      "path": "rules/Dsa.java",
+      "line": 1,
+      "snippet": "Signature s = Signature.getInstance(\"SHA256withDSA\");",
+      "advice": "DSA is deprecated (FIPS 186-5). Move to ML-DSA (or Ed25519/ECDSA as an interim behind an algorithm ID)."
+    },
+    {
+      "rule": "ec-signatures",
+      "severity": "medium",
+      "category": "signature",
+      "title": "ECDSA / EdDSA / named curves (quantum-vulnerable signatures)",
+      "path": "neg/jwt_alg_none.py",
+      "line": 1,
+      "snippet": "claims = jwt.decode(raw, algorithms=[\"ES256\"])",
+      "advice": "Plan ML-DSA-65 (SLH-DSA for long-lived roots) behind an algorithm ID; verify both, sign new. Short-lived auth signatures are lower priority than key exchange."
+    },
+    {
+      "rule": "ec-signatures",
+      "severity": "medium",
+      "category": "signature",
+      "title": "ECDSA / EdDSA / named curves (quantum-vulnerable signatures)",
+      "path": "neg/ssh_dss/ssh_config",
+      "line": 1,
+      "snippet": "HostKeyAlgorithms ssh-ed25519",
+      "advice": "Plan ML-DSA-65 (SLH-DSA for long-lived roots) behind an algorithm ID; verify both, sign new. Short-lived auth signatures are lower priority than key exchange."
+    },
+    {
+      "rule": "ec-signatures",
+      "severity": "medium",
+      "category": "signature",
+      "title": "ECDSA / EdDSA / named curves (quantum-vulnerable signatures)",
+      "path": "rules/ec_signatures.py",
+      "line": 1,
+      "snippet": "key = ec.generate_private_key(curve)",
+      "advice": "Plan ML-DSA-65 (SLH-DSA for long-lived roots) behind an algorithm ID; verify both, sign new. Short-lived auth signatures are lower priority than key exchange."
+    },
+    {
+      "rule": "insecure-random",
+      "severity": "medium",
+      "category": "randomness",
+      "title": "Non-cryptographic RNG used near security-sensitive values",
+      "path": "rules/insecure_random.py",
+      "line": 2,
+      "snippet": "reset_code = random.randint(0, 999999)",
+      "advice": "Use the OS CSPRNG (crypto/rand, secrets, crypto.randomBytes/getRandomValues, SecureRandom, RandomNumberGenerator)."
+    },
+    {
+      "rule": "kms-asymmetric-spec",
+      "severity": "medium",
+      "category": "kms",
+      "title": "Cloud KMS asymmetric key spec (high if used for ENCRYPT_DECRYPT / KEY_AGREEMENT)",
+      "path": "rules/kms.tf",
+      "line": 1,
+      "snippet": "customer_master_key_spec = \"RSA_2048\"",
+      "advice": "Use symmetric KMS keys for data encryption; ML-DSA key specs for signing where the KMS offers them."
+    },
+    {
+      "rule": "pq-prototype-lib",
+      "severity": "medium",
+      "category": "library",
+      "title": "liboqs / oqs-provider (research/prototyping library)",
+      "path": "rules/pq_prototype_lib.py",
+      "line": 1,
+      "snippet": "import oqs",
+      "advice": "liboqs states it is not recommended for production. Use OpenSSL 3.5+, BoringSSL/AWS-LC, or your language's standard library for production."
+    },
+    {
+      "rule": "rsa-keys-signatures",
+      "severity": "medium",
+      "category": "signature",
+      "title": "RSA keys / signatures (high if the key is used for encryption)",
+      "path": "rules/rsa_keys_signatures.py",
+      "line": 1,
+      "snippet": "key = rsa.generate_private_key(public_exponent=65537, key_size=2048)",
+      "advice": "Signatures: plan ML-DSA-65 behind an algorithm ID (verify both, then sign new). If this key encrypts/wraps data, treat it as high (harvest-now risk)."
+    },
+    {
+      "rule": "aes-128",
+      "severity": "low",
+      "category": "symmetric",
+      "title": "AES-128 (fine today; AES-256 for new/long-lived data, CNSA 2.0)",
+      "path": "rules/aes_128.py",
+      "line": 1,
+      "snippet": "MODE = \"aes-128-gcm\"",
+      "advice": "Not broken by quantum computers in practice. Use AES-256 for new code and long-lived data."
+    },
+    {
+      "rule": "cbc-unauthenticated",
+      "severity": "low",
+      "category": "symmetric",
+      "title": "CBC mode (no built-in integrity; padding-oracle risk unless MAC'd)",
+      "path": "rules/cbc_unauthenticated.py",
+      "line": 1,
+      "snippet": "box = AES.new(k, AES.MODE_CBC, iv)",
+      "advice": "Not a quantum issue. Use an AEAD (AES-256-GCM / ChaCha20-Poly1305) for new data; keep a decrypt-only path for old records."
+    },
+    {
+      "rule": "dependency",
+      "severity": "low",
+      "category": "dependency",
+      "title": "Crypto dependency: Portable.BouncyCastle",
+      "path": "manifests/dotnet/02-portable-bouncycastle/App.csproj",
+      "line": 3,
+      "snippet": "<PackageReference Include=\"Portable.BouncyCastle\" Version=\"1.0.0\" />",
+      "advice": "Old BC fork; move to BouncyCastle.Cryptography."
+    },
+    {
+      "rule": "dependency",
+      "severity": "low",
+      "category": "dependency",
+      "title": "Crypto dependency: crypto-js",
+      "path": "manifests/npm/07-crypto-js/package.json",
+      "line": 3,
+      "snippet": "\"crypto-js\": \"1.0.0\"",
+      "advice": "Discontinued; passphrase AES uses an MD5-based KDF. Use node:crypto/WebCrypto."
+    },
+    {
+      "rule": "dependency",
+      "severity": "low",
+      "category": "dependency",
+      "title": "Crypto dependency: node-forge",
+      "path": "manifests/npm/08-node-forge/package.json",
+      "line": 3,
+      "snippet": "\"node-forge\": \"1.0.0\"",
+      "advice": "Pure-JS crypto; prefer native node:crypto for new code."
+    },
+    {
+      "rule": "weak-hash-md5",
+      "severity": "low",
+      "category": "hash",
+      "title": "MD5 (critical if used for security)",
+      "path": "rules/weak_hash_md5_cache.py",
+      "line": 1,
+      "snippet": "etag = hashlib.md5(body).hexdigest()",
+      "advice": "Fine for cache keys/ETags/checksums. For signatures, passwords, MACs or integrity against attackers: use SHA-384/SHA-512/SHA3 (HMAC-SHA-256 for MACs, argon2id for passwords)."
+    },
+    {
+      "rule": "weak-hash-sha1",
+      "severity": "low",
+      "category": "hash",
+      "title": "SHA-1 (critical if used for security)",
+      "path": "rules/weak_hash_sha1_checksum.py",
+      "line": 1,
+      "snippet": "digest = hashlib.sha1(blob).hexdigest()",
+      "advice": "Fine for git object IDs and non-security checksums. For signatures, certificates, passwords or new MACs: use SHA-384+ (HMAC-SHA-256+)."
+    },
+    {
+      "rule": "dependency",
+      "severity": "info",
+      "category": "dependency",
+      "title": "Crypto dependency: BouncyCastle.Cryptography",
+      "path": "manifests/dotnet/01-bouncycastle-cryptography/App.csproj",
+      "line": 3,
+      "snippet": "<PackageReference Include=\"BouncyCastle.Cryptography\" Version=\"1.0.0\" />",
+      "advice": "Check version for ML-KEM/ML-DSA; check uses."
+    },
+    {
+      "rule": "dependency",
+      "severity": "info",
+      "category": "dependency",
+      "title": "Crypto dependency: System.IdentityModel.Tokens.Jwt",
+      "path": "manifests/dotnet/03-system-identitymodel-tokens-jwt/App.csproj",
+      "line": 3,
+      "snippet": "<PackageReference Include=\"System.IdentityModel.Tokens.Jwt\" Version=\"1.0.0\" />",
+      "advice": "Check SecurityAlgorithms (Rsa*/Ecdsa* = classical)."
+    },
+    {
+      "rule": "dependency",
+      "severity": "info",
+      "category": "dependency",
+      "title": "Crypto dependency: jose-jwt",
+      "path": "manifests/dotnet/04-jose-jwt/App.csproj",
+      "line": 3,
+      "snippet": "<PackageReference Include=\"jose-jwt\" Version=\"1.0.0\" />",
+      "advice": "Check algorithms."
+    },
+    {
+      "rule": "dependency",
+      "severity": "info",
+      "category": "dependency",
+      "title": "Crypto dependency: SSH.NET",
+      "path": "manifests/dotnet/05-ssh-net/App.csproj",
+      "line": 3,
+      "snippet": "<PackageReference Include=\"SSH.NET\" Version=\"1.0.0\" />",
+      "advice": "Check KEX support for PQ hybrids."
+    },
+    {
+      "rule": "dependency",
+      "severity": "info",
+      "category": "dependency",
+      "title": "Crypto dependency: golang.org/x/crypto",
+      "path": "manifests/go/01-golang-org-x-crypto/go.mod",
+      "line": 4,
+      "snippet": "golang.org/x/crypto v1.0.0",
+      "advice": "Check ssh, nacl/box, curve25519, ed25519 uses."
+    },
+    {
+      "rule": "dependency",
+      "severity": "info",
+      "category": "dependency",
+      "title": "Crypto dependency: github.com/golang-jwt/jwt",
+      "path": "manifests/go/02-github-com-golang-jwt-jwt/go.mod",
+      "line": 4,
+      "snippet": "github.com/golang-jwt/jwt v1.0.0",
+      "advice": "Check SigningMethod (RS/ES/PS/EdDSA are classical)."
+    },
+    {
+      "rule": "dependency",
+      "severity": "info",
+      "category": "dependency",
+      "title": "Crypto dependency: github.com/cloudflare/circl",
+      "path": "manifests/go/03-github-com-cloudflare-circl/go.mod",
+      "line": 4,
+      "snippet": "github.com/cloudflare/circl v1.0.0",
+      "advice": "Has PQ (ML-KEM/ML-DSA/X-Wing); prefer stdlib crypto/mlkem, crypto/mldsa where available."
+    },
+    {
+      "rule": "dependency",
+      "severity": "info",
+      "category": "dependency",
+      "title": "Crypto dependency: golang.org/x/crypto",
+      "path": "manifests/go/prose/go.mod",
+      "line": 3,
+      "snippet": "// golang.org/x/crypto was dropped in 2024",
+      "advice": "Check ssh, nacl/box, curve25519, ed25519 uses."
+    },
+    {
+      "rule": "dependency",
+      "severity": "info",
+      "category": "dependency",
+      "title": "Crypto dependency: bcprov[w.-]*",
+      "path": "manifests/java/01-bcprov-jdk18on/pom.xml",
+      "line": 4,
+      "snippet": "<artifactId>bcprov-jdk18on</artifactId>",
+      "advice": "Bouncy Castle: has ML-KEM/ML-DSA/SLH-DSA in recent versions; check version and uses."
+    },
+    {
+      "rule": "dependency",
+      "severity": "info",
+      "category": "dependency",
+      "title": "Crypto dependency: bcpkix[w.-]*",
+      "path": "manifests/java/02-bcpkix-jdk18on/pom.xml",
+      "line": 4,
+      "snippet": "<artifactId>bcpkix-jdk18on</artifactId>",
+      "advice": "Bouncy Castle PKIX: check certificate key algorithms."
+    },
+    {
+      "rule": "dependency",
+      "severity": "info",
+      "category": "dependency",
+      "title": "Crypto dependency: jjwt[w.-]*",
+      "path": "manifests/java/03-jjwt-api/pom.xml",
+      "line": 4,
+      "snippet": "<artifactId>jjwt-api</artifactId>",
+      "advice": "Check SignatureAlgorithm (RS/ES/PS = classical)."
+    },
+    {
+      "rule": "dependency",
+      "severity": "info",
+      "category": "dependency",
+      "title": "Crypto dependency: nimbus-jose-jwt",
+      "path": "manifests/java/04-nimbus-jose-jwt/pom.xml",
+      "line": 4,
+      "snippet": "<artifactId>nimbus-jose-jwt</artifactId>",
+      "advice": "Check JWSAlgorithm; check ML-DSA support in installed version."
+    },
+    {
+      "rule": "dependency",
+      "severity": "info",
+      "category": "dependency",
+      "title": "Crypto dependency: java-jwt",
+      "path": "manifests/java/05-java-jwt/pom.xml",
+      "line": 4,
+      "snippet": "<artifactId>java-jwt</artifactId>",
+      "advice": "Check Algorithm (RSA/ECDSA = classical)."
+    },
+    {
+      "rule": "dependency",
+      "severity": "info",
+      "category": "dependency",
+      "title": "Crypto dependency: jsch",
+      "path": "manifests/java/06-jsch/pom.xml",
+      "line": 4,
+      "snippet": "<artifactId>jsch</artifactId>",
+      "advice": "Check KEX support for PQ hybrids."
+    },
+    {
+      "rule": "dependency",
+      "severity": "info",
+      "category": "dependency",
+      "title": "Crypto dependency: jsonwebtoken",
+      "path": "manifests/npm/09-jsonwebtoken/package.json",
+      "line": 3,
+      "snippet": "\"jsonwebtoken\": \"[REDACTED]\"",
+      "advice": "Check alg (RS/ES/PS = classical); no ML-DSA support known."
+    },
+    {
+      "rule": "dependency",
+      "severity": "info",
+      "category": "dependency",
+      "title": "Crypto dependency: jose",
+      "path": "manifests/npm/10-jose/package.json",
+      "line": 3,
+      "snippet": "\"jose\": \"1.0.0\"",
+      "advice": "Check alg values and whether the installed version supports ML-DSA (RFC 9964)."
+    },
+    {
+      "rule": "dependency",
+      "severity": "info",
+      "category": "dependency",
+      "title": "Crypto dependency: openpgp",
+      "path": "manifests/npm/11-openpgp/package.json",
+      "line": 3,
+      "snippet": "\"openpgp\": \"1.0.0\"",
+      "advice": "Check whether v6 + PQC (ML-KEM composite) encryption is available/used."
+    },
+    {
+      "rule": "dependency",
+      "severity": "info",
+      "category": "dependency",
+      "title": "Crypto dependency: @noble/post-quantum",
+      "path": "manifests/npm/14-noble-post-quantum/package.json",
+      "line": 3,
+      "snippet": "\"@noble/post-quantum\": \"1.0.0\"",
+      "advice": "Pure-JS PQ; review audit status for the algorithms used; pin versions."
+    },
+    {
+      "rule": "dependency",
+      "severity": "info",
+      "category": "dependency",
+      "title": "Crypto dependency: @noble/curves",
+      "path": "manifests/npm/15-noble-curves/package.json",
+      "line": 3,
+      "snippet": "\"@noble/curves\": \"1.0.0\"",
+      "advice": "Classical ECC (secp256k1/P-256/ed25519/x25519); check uses."
+    },
+    {
+      "rule": "dependency",
+      "severity": "info",
+      "category": "dependency",
+      "title": "Crypto dependency: @noble/ed25519",
+      "path": "manifests/npm/16-noble-ed25519/package.json",
+      "line": 3,
+      "snippet": "\"@noble/ed25519\": \"1.0.0\"",
+      "advice": "Ed25519 signatures (classical)."
+    },
+    {
+      "rule": "dependency",
+      "severity": "info",
+      "category": "dependency",
+      "title": "Crypto dependency: phpseclib/phpseclib",
+      "path": "manifests/php/01-phpseclib-phpseclib/composer.json",
+      "line": 3,
+      "snippet": "\"phpseclib/phpseclib\": \"^1.0\"",
+      "advice": "Check RSA/EC uses."
+    },
+    {
+      "rule": "dependency",
+      "severity": "info",
+      "category": "dependency",
+      "title": "Crypto dependency: firebase/php-jwt",
+      "path": "manifests/php/02-firebase-php-jwt/composer.json",
+      "line": 3,
+      "snippet": "\"firebase/php-jwt\": \"^1.0\"",
+      "advice": "Check algorithms (RS/ES = classical)."
+    },
+    {
+      "rule": "dependency",
+      "severity": "info",
+      "category": "dependency",
+      "title": "Crypto dependency: lcobucci/jwt",
+      "path": "manifests/php/03-lcobucci-jwt/composer.json",
+      "line": 3,
+      "snippet": "\"lcobucci/jwt\": \"^1.0\"",
+      "advice": "Check signers (RSA/ECDSA = classical)."
+    },
+    {
+      "rule": "dependency",
+      "severity": "info",
+      "category": "dependency",
+      "title": "Crypto dependency: pycryptodome",
+      "path": "manifests/python/02-pycryptodome/requirements.txt",
+      "line": 1,
+      "snippet": "pycryptodome==1.0.0",
+      "advice": "Check RSA/ECC/ECB/DES uses; no ML-KEM/ML-DSA."
+    },
+    {
+      "rule": "dependency",
+      "severity": "info",
+      "category": "dependency",
+      "title": "Crypto dependency: pycryptodomex",
+      "path": "manifests/python/03-pycryptodomex/requirements.txt",
+      "line": 1,
+      "snippet": "pycryptodomex==1.0.0",
+      "advice": "Check RSA/ECC/ECB/DES uses; no ML-KEM/ML-DSA."
+    },
+    {
+      "rule": "dependency",
+      "severity": "info",
+      "category": "dependency",
+      "title": "Crypto dependency: cryptography",
+      "path": "manifests/python/07-cryptography/requirements.txt",
+      "line": 1,
+      "snippet": "cryptography==1.0.0",
+      "advice": "ML-KEM/ML-DSA need >=48 with OpenSSL 3.5+ (>=47 on AWS-LC/BoringSSL)."
+    },
+    {
+      "rule": "dependency",
+      "severity": "info",
+      "category": "dependency",
+      "title": "Crypto dependency: pyopenssl",
+      "path": "manifests/python/08-pyopenssl/requirements.txt",
+      "line": 1,
+      "snippet": "pyopenssl==1.0.0",
+      "advice": "Check TLS context options and key types."
+    },
+    {
+      "rule": "dependency",
+      "severity": "info",
+      "category": "dependency",
+      "title": "Crypto dependency: pyjwt",
+      "path": "manifests/python/09-pyjwt/requirements.txt",
+      "line": 1,
+      "snippet": "pyjwt==1.0.0",
+      "advice": "Check algorithms; RS/ES/PS/EdDSA are classical."
+    },
+    {
+      "rule": "dependency",
+      "severity": "info",
+      "category": "dependency",
+      "title": "Crypto dependency: python-jose",
+      "path": "manifests/python/10-python-jose/requirements.txt",
+      "line": 1,
+      "snippet": "python-jose==1.0.0",
+      "advice": "Check algorithms; consider maintained alternatives (joserfc, authlib)."
+    },
+    {
+      "rule": "dependency",
+      "severity": "info",
+      "category": "dependency",
+      "title": "Crypto dependency: paramiko",
+      "path": "manifests/python/11-paramiko/requirements.txt",
+      "line": 1,
+      "snippet": "paramiko==1.0.0",
+      "advice": "Check KEX support for mlkem768x25519-sha256 / sntrup761."
+    },
+    {
+      "rule": "dependency",
+      "severity": "info",
+      "category": "dependency",
+      "title": "Crypto dependency: m2crypto",
+      "path": "manifests/python/12-m2crypto/requirements.txt",
+      "line": 1,
+      "snippet": "m2crypto==1.0.0",
+      "advice": "Check algorithms; consider pyca/cryptography."
+    },
+    {
+      "rule": "dependency",
+      "severity": "info",
+      "category": "dependency",
+      "title": "Crypto dependency: jwt",
+      "path": "manifests/ruby/02-jwt/Gemfile",
+      "line": 2,
+      "snippet": "gem 'jwt'",
+      "advice": "Check algorithms (RS/ES/PS/EdDSA are classical)."
+    },
+    {
+      "rule": "dependency",
+      "severity": "info",
+      "category": "dependency",
+      "title": "Crypto dependency: net-ssh",
+      "path": "manifests/ruby/04-net-ssh/Gemfile",
+      "line": 2,
+      "snippet": "gem 'net-ssh'",
+      "advice": "Check KEX support for PQ hybrids."
+    },
+    {
+      "rule": "dependency",
+      "severity": "info",
+      "category": "dependency",
+      "title": "Crypto dependency: ring",
+      "path": "manifests/rust/07-ring/Cargo.toml",
+      "line": 5,
+      "snippet": "ring = \"1\"",
+      "advice": "ring has no ML-KEM; rustls PQ needs the aws-lc-rs provider."
+    },
+    {
+      "rule": "dependency",
+      "severity": "info",
+      "category": "dependency",
+      "title": "Crypto dependency: aws-lc-rs",
+      "path": "manifests/rust/08-aws-lc-rs/Cargo.toml",
+      "line": 5,
+      "snippet": "aws-lc-rs = \"1\"",
+      "advice": "Provides ML-KEM (and ML-DSA in recent versions)."
+    },
+    {
+      "rule": "dependency",
+      "severity": "info",
+      "category": "dependency",
+      "title": "Crypto dependency: jsonwebtoken",
+      "path": "manifests/rust/09-jsonwebtoken/Cargo.toml",
+      "line": 5,
+      "snippet": "jsonwebtoken = \"[REDACTED]\"",
+      "advice": "Check algorithms; RS/ES/PS/EdDSA are classical."
+    },
+    {
+      "rule": "pq-present",
+      "severity": "info",
+      "category": "pq",
+      "title": "Post-quantum algorithm already referenced",
+      "path": "neg/Dsa.java",
+      "line": 1,
+      "snippet": "Signature s = Signature.getInstance(\"ML-DSA-65\");",
+      "advice": "Good. Confirm the library is vetted and that classical fallback/dual-read is intentional."
+    },
+    {
+      "rule": "pq-present",
+      "severity": "info",
+      "category": "pq",
+      "title": "Post-quantum algorithm already referenced",
+      "path": "neg/ec_signatures.py",
+      "line": 1,
+      "snippet": "key = mldsa65.generate()",
+      "advice": "Good. Confirm the library is vetted and that classical fallback/dual-read is intentional."
+    },
+    {
+      "rule": "pq-present",
+      "severity": "info",
+      "category": "pq",
+      "title": "Post-quantum algorithm already referenced",
+      "path": "neg/ecdh_dh.py",
+      "line": 1,
+      "snippet": "GROUPS = \"X25519MLKEM768:X25519\"",
+      "advice": "Good. Confirm the library is vetted and that classical fallback/dual-read is intentional."
+    },
+    {
+      "rule": "pq-present",
+      "severity": "info",
+      "category": "pq",
+      "title": "Post-quantum algorithm already referenced",
+      "path": "neg/prestandard_pq.py",
+      "line": 1,
+      "snippet": "KEM_NAME = \"ml-kem-768\"",
+      "advice": "Good. Confirm the library is vetted and that classical fallback/dual-read is intentional."
+    },
+    {
+      "rule": "pq-present",
+      "severity": "info",
+      "category": "pq",
+      "title": "Post-quantum algorithm already referenced",
+      "path": "neg/rsa_keys_signatures.py",
+      "line": 1,
+      "snippet": "key = mldsa.generate_private_key()",
+      "advice": "Good. Confirm the library is vetted and that classical fallback/dual-read is intentional."
+    },
+    {
+      "rule": "pq-present",
+      "severity": "info",
+      "category": "pq",
+      "title": "Post-quantum algorithm already referenced",
+      "path": "neg/ssh_kex/sshd_config",
+      "line": 1,
+      "snippet": "KexAlgorithms mlkem768x25519-sha256,curve25519-sha256",
+      "advice": "Good. Confirm the library is vetted and that classical fallback/dual-read is intentional."
+    },
+    {
+      "rule": "pq-present",
+      "severity": "info",
+      "category": "pq",
+      "title": "Post-quantum algorithm already referenced",
+      "path": "neg/tls_groups/nginx.conf",
+      "line": 1,
+      "snippet": "ssl_ecdh_curve X25519MLKEM768:X25519;",
+      "advice": "Good. Confirm the library is vetted and that classical fallback/dual-read is intentional."
+    },
+    {
+      "rule": "pq-present",
+      "severity": "info",
+      "category": "pq",
+      "title": "Post-quantum algorithm already referenced",
+      "path": "rules/pq_present.py",
+      "line": 1,
+      "snippet": "GROUP = \"X25519MLKEM768\"",
+      "advice": "Good. Confirm the library is vetted and that classical fallback/dual-read is intentional."
+    }
+  ]
+}

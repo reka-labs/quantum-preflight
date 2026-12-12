@@ -1,0 +1,5 @@
+[package]
+name = "app"
+
+[dependencies]
+crypto_box = "1"

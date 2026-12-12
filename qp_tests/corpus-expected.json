@@ -1,0 +1,768 @@
+{
+  "positive": [
+    {
+      "path": "rules/prestandard_pq.py",
+      "rule": "prestandard-pq",
+      "severity": "critical"
+    },
+    {
+      "path": "rules/jwt_alg_none.py",
+      "rule": "jwt-alg-none",
+      "severity": "critical"
+    },
+    {
+      "path": "rules/legacy_tls.py",
+      "rule": "legacy-tls",
+      "severity": "critical"
+    },
+    {
+      "path": "rules/weak_cipher_des.py",
+      "rule": "weak-cipher-des",
+      "severity": "critical"
+    },
+    {
+      "path": "rules/weak_cipher_rc4.py",
+      "rule": "weak-cipher-rc4",
+      "severity": "critical"
+    },
+    {
+      "path": "rules/ecb_mode.py",
+      "rule": "ecb-mode",
+      "severity": "critical"
+    },
+    {
+      "path": "rules/ssh_dss/ssh_config",
+      "rule": "ssh-dss",
+      "severity": "critical"
+    },
+    {
+      "path": "rules/weak_hash_md5_cache.py",
+      "rule": "weak-hash-md5",
+      "severity": "low"
+    },
+    {
+      "path": "rules/weak_hash_md5_security.py",
+      "rule": "weak-hash-md5",
+      "severity": "critical"
+    },
+    {
+      "path": "rules/weak_hash_sha1_checksum.py",
+      "rule": "weak-hash-sha1",
+      "severity": "low"
+    },
+    {
+      "path": "rules/weak_hash_sha1_security.py",
+      "rule": "weak-hash-sha1",
+      "severity": "critical"
+    },
+    {
+      "path": "rules/rsa_encryption.py",
+      "rule": "rsa-encryption",
+      "severity": "high"
+    },
+    {
+      "path": "rules/ecdh_dh.py",
+      "rule": "ecdh-dh",
+      "severity": "high"
+    },
+    {
+      "path": "rules/tls_groups/nginx.conf",
+      "rule": "tls-groups-pinned",
+      "severity": "high"
+    },
+    {
+      "path": "rules/ssh_kex/sshd_config",
+      "rule": "ssh-kex-pinned",
+      "severity": "high"
+    },
+    {
+      "path": "rules/godebug/Dockerfile",
+      "rule": "godebug-pq-off",
+      "severity": "high"
+    },
+    {
+      "path": "rules/pgp_encrypt.sh",
+      "rule": "pgp-encrypt",
+      "severity": "high"
+    },
+    {
+      "path": "rules/private_key_inline.yaml",
+      "rule": "private-key-inline",
+      "severity": "high"
+    },
+    {
+      "path": "rules/rsa_keys_signatures.py",
+      "rule": "rsa-keys-signatures",
+      "severity": "medium"
+    },
+    {
+      "path": "rules/ec_signatures.py",
+      "rule": "ec-signatures",
+      "severity": "medium"
+    },
+    {
+      "path": "rules/Dsa.java",
+      "rule": "dsa",
+      "severity": "medium"
+    },
+    {
+      "path": "rules/cert_generation.sh",
+      "rule": "cert-or-key-generation",
+      "severity": "medium"
+    },
+    {
+      "path": "rules/kms.tf",
+      "rule": "kms-asymmetric-spec",
+      "severity": "medium"
+    },
+    {
+      "path": "rules/pq_prototype_lib.py",
+      "rule": "pq-prototype-lib",
+      "severity": "medium"
+    },
+    {
+      "path": "rules/insecure_random.py",
+      "rule": "insecure-random",
+      "severity": "medium"
+    },
+    {
+      "path": "rules/cbc_unauthenticated.py",
+      "rule": "cbc-unauthenticated",
+      "severity": "low"
+    },
+    {
+      "path": "rules/aes_128.py",
+      "rule": "aes-128",
+      "severity": "low"
+    },
+    {
+      "path": "rules/pq_present.py",
+      "rule": "pq-present",
+      "severity": "info"
+    }
+  ],
+  "negative": [
+    {
+      "path": "neg/prestandard_pq.py",
+      "rule": "prestandard-pq"
+    },
+    {
+      "path": "neg/jwt_alg_none.py",
+      "rule": "jwt-alg-none"
+    },
+    {
+      "path": "neg/legacy_tls.py",
+      "rule": "legacy-tls"
+    },
+    {
+      "path": "neg/weak_cipher_des.py",
+      "rule": "weak-cipher-des"
+    },
+    {
+      "path": "neg/weak_cipher_rc4.py",
+      "rule": "weak-cipher-rc4"
+    },
+    {
+      "path": "neg/ecb_mode.py",
+      "rule": "ecb-mode"
+    },
+    {
+      "path": "neg/ssh_dss/ssh_config",
+      "rule": "ssh-dss"
+    },
+    {
+      "path": "neg/weak_hash_md5.py",
+      "rule": "weak-hash-md5"
+    },
+    {
+      "path": "neg/weak_hash_sha1.py",
+      "rule": "weak-hash-sha1"
+    },
+    {
+      "path": "neg/rsa_encryption.py",
+      "rule": "rsa-encryption"
+    },
+    {
+      "path": "neg/ecdh_dh.py",
+      "rule": "ecdh-dh"
+    },
+    {
+      "path": "neg/tls_groups/nginx.conf",
+      "rule": "tls-groups-pinned"
+    },
+    {
+      "path": "neg/ssh_kex/sshd_config",
+      "rule": "ssh-kex-pinned"
+    },
+    {
+      "path": "neg/godebug/Dockerfile",
+      "rule": "godebug-pq-off"
+    },
+    {
+      "path": "neg/pgp_encrypt.sh",
+      "rule": "pgp-encrypt"
+    },
+    {
+      "path": "neg/private_key_inline.yaml",
+      "rule": "private-key-inline"
+    },
+    {
+      "path": "neg/rsa_keys_signatures.py",
+      "rule": "rsa-keys-signatures"
+    },
+    {
+      "path": "neg/ec_signatures.py",
+      "rule": "ec-signatures"
+    },
+    {
+      "path": "neg/Dsa.java",
+      "rule": "dsa"
+    },
+    {
+      "path": "neg/cert_generation.sh",
+      "rule": "cert-or-key-generation"
+    },
+    {
+      "path": "neg/kms.tf",
+      "rule": "kms-asymmetric-spec"
+    },
+    {
+      "path": "neg/pq_prototype_lib.py",
+      "rule": "pq-prototype-lib"
+    },
+    {
+      "path": "neg/insecure_random.py",
+      "rule": "insecure-random"
+    },
+    {
+      "path": "neg/cbc/nginx.conf",
+      "rule": "cbc-unauthenticated"
+    },
+    {
+      "path": "neg/aes_128.py",
+      "rule": "aes-128"
+    },
+    {
+      "path": "neg/pq_present.py",
+      "rule": "pq-present"
+    }
+  ],
+  "dependency": [
+    {
+      "path": "manifests/npm/01-node-rsa/package.json",
+      "ecosystem": "npm",
+      "signal": "node-rsa",
+      "title": "Crypto dependency: node-rsa",
+      "severity": "medium"
+    },
+    {
+      "path": "manifests/npm/02-ursa/package.json",
+      "ecosystem": "npm",
+      "signal": "ursa",
+      "title": "Crypto dependency: ursa",
+      "severity": "medium"
+    },
+    {
+      "path": "manifests/npm/03-elliptic/package.json",
+      "ecosystem": "npm",
+      "signal": "elliptic",
+      "title": "Crypto dependency: elliptic",
+      "severity": "medium"
+    },
+    {
+      "path": "manifests/npm/04-eccrypto/package.json",
+      "ecosystem": "npm",
+      "signal": "eccrypto",
+      "title": "Crypto dependency: eccrypto",
+      "severity": "high"
+    },
+    {
+      "path": "manifests/npm/05-tweetnacl/package.json",
+      "ecosystem": "npm",
+      "signal": "tweetnacl",
+      "title": "Crypto dependency: tweetnacl",
+      "severity": "medium"
+    },
+    {
+      "path": "manifests/npm/06-libsodium-wrappers/package.json",
+      "ecosystem": "npm",
+      "signal": "libsodium-wrappers",
+      "title": "Crypto dependency: libsodium-wrappers",
+      "severity": "medium"
+    },
+    {
+      "path": "manifests/npm/07-crypto-js/package.json",
+      "ecosystem": "npm",
+      "signal": "crypto-js",
+      "title": "Crypto dependency: crypto-js",
+      "severity": "low"
+    },
+    {
+      "path": "manifests/npm/08-node-forge/package.json",
+      "ecosystem": "npm",
+      "signal": "node-forge",
+      "title": "Crypto dependency: node-forge",
+      "severity": "low"
+    },
+    {
+      "path": "manifests/npm/09-jsonwebtoken/package.json",
+      "ecosystem": "npm",
+      "signal": "jsonwebtoken",
+      "title": "Crypto dependency: jsonwebtoken",
+      "severity": "info"
+    },
+    {
+      "path": "manifests/npm/10-jose/package.json",
+      "ecosystem": "npm",
+      "signal": "jose",
+      "title": "Crypto dependency: jose",
+      "severity": "info"
+    },
+    {
+      "path": "manifests/npm/11-openpgp/package.json",
+      "ecosystem": "npm",
+      "signal": "openpgp",
+      "title": "Crypto dependency: openpgp",
+      "severity": "info"
+    },
+    {
+      "path": "manifests/npm/12-crystals-kyber/package.json",
+      "ecosystem": "npm",
+      "signal": "crystals-kyber",
+      "title": "Crypto dependency: crystals-kyber",
+      "severity": "critical"
+    },
+    {
+      "path": "manifests/npm/13-pqc-kyber/package.json",
+      "ecosystem": "npm",
+      "signal": "pqc-kyber",
+      "title": "Crypto dependency: pqc-kyber",
+      "severity": "critical"
+    },
+    {
+      "path": "manifests/npm/14-noble-post-quantum/package.json",
+      "ecosystem": "npm",
+      "signal": "@noble/post-quantum",
+      "title": "Crypto dependency: @noble/post-quantum",
+      "severity": "info"
+    },
+    {
+      "path": "manifests/npm/15-noble-curves/package.json",
+      "ecosystem": "npm",
+      "signal": "@noble/curves",
+      "title": "Crypto dependency: @noble/curves",
+      "severity": "info"
+    },
+    {
+      "path": "manifests/npm/16-noble-ed25519/package.json",
+      "ecosystem": "npm",
+      "signal": "@noble/ed25519",
+      "title": "Crypto dependency: @noble/ed25519",
+      "severity": "info"
+    },
+    {
+      "path": "manifests/python/01-pycrypto/requirements.txt",
+      "ecosystem": "python",
+      "signal": "pycrypto",
+      "title": "Crypto dependency: pycrypto",
+      "severity": "critical"
+    },
+    {
+      "path": "manifests/python/02-pycryptodome/requirements.txt",
+      "ecosystem": "python",
+      "signal": "pycryptodome",
+      "title": "Crypto dependency: pycryptodome",
+      "severity": "info"
+    },
+    {
+      "path": "manifests/python/03-pycryptodomex/requirements.txt",
+      "ecosystem": "python",
+      "signal": "pycryptodomex",
+      "title": "Crypto dependency: pycryptodomex",
+      "severity": "info"
+    },
+    {
+      "path": "manifests/python/04-rsa/requirements.txt",
+      "ecosystem": "python",
+      "signal": "rsa",
+      "title": "Crypto dependency: rsa",
+      "severity": "medium"
+    },
+    {
+      "path": "manifests/python/05-ecdsa/requirements.txt",
+      "ecosystem": "python",
+      "signal": "ecdsa",
+      "title": "Crypto dependency: ecdsa",
+      "severity": "medium"
+    },
+    {
+      "path": "manifests/python/06-pynacl/requirements.txt",
+      "ecosystem": "python",
+      "signal": "pynacl",
+      "title": "Crypto dependency: pynacl",
+      "severity": "medium"
+    },
+    {
+      "path": "manifests/python/07-cryptography/requirements.txt",
+      "ecosystem": "python",
+      "signal": "cryptography",
+      "title": "Crypto dependency: cryptography",
+      "severity": "info"
+    },
+    {
+      "path": "manifests/python/08-pyopenssl/requirements.txt",
+      "ecosystem": "python",
+      "signal": "pyopenssl",
+      "title": "Crypto dependency: pyopenssl",
+      "severity": "info"
+    },
+    {
+      "path": "manifests/python/09-pyjwt/requirements.txt",
+      "ecosystem": "python",
+      "signal": "pyjwt",
+      "title": "Crypto dependency: pyjwt",
+      "severity": "info"
+    },
+    {
+      "path": "manifests/python/10-python-jose/requirements.txt",
+      "ecosystem": "python",
+      "signal": "python-jose",
+      "title": "Crypto dependency: python-jose",
+      "severity": "info"
+    },
+    {
+      "path": "manifests/python/11-paramiko/requirements.txt",
+      "ecosystem": "python",
+      "signal": "paramiko",
+      "title": "Crypto dependency: paramiko",
+      "severity": "info"
+    },
+    {
+      "path": "manifests/python/12-m2crypto/requirements.txt",
+      "ecosystem": "python",
+      "signal": "m2crypto",
+      "title": "Crypto dependency: m2crypto",
+      "severity": "info"
+    },
+    {
+      "path": "manifests/python/13-liboqs-python/requirements.txt",
+      "ecosystem": "python",
+      "signal": "liboqs-python",
+      "title": "Crypto dependency: liboqs-python",
+      "severity": "medium"
+    },
+    {
+      "path": "manifests/python/14-kyber-py/requirements.txt",
+      "ecosystem": "python",
+      "signal": "kyber-py",
+      "title": "Crypto dependency: kyber-py",
+      "severity": "critical"
+    },
+    {
+      "path": "manifests/python/15-dilithium-py/requirements.txt",
+      "ecosystem": "python",
+      "signal": "dilithium-py",
+      "title": "Crypto dependency: dilithium-py",
+      "severity": "critical"
+    },
+    {
+      "path": "manifests/python/16-pqcrypto/requirements.txt",
+      "ecosystem": "python",
+      "signal": "pqcrypto",
+      "title": "Crypto dependency: pqcrypto",
+      "severity": "medium"
+    },
+    {
+      "path": "manifests/go/01-golang-org-x-crypto/go.mod",
+      "ecosystem": "go",
+      "signal": "golang.org/x/crypto",
+      "title": "Crypto dependency: golang.org/x/crypto",
+      "severity": "info"
+    },
+    {
+      "path": "manifests/go/02-github-com-golang-jwt-jwt/go.mod",
+      "ecosystem": "go",
+      "signal": "github.com/golang-jwt/jwt",
+      "title": "Crypto dependency: github.com/golang-jwt/jwt",
+      "severity": "info"
+    },
+    {
+      "path": "manifests/go/03-github-com-cloudflare-circl/go.mod",
+      "ecosystem": "go",
+      "signal": "github.com/cloudflare/circl",
+      "title": "Crypto dependency: github.com/cloudflare/circl",
+      "severity": "info"
+    },
+    {
+      "path": "manifests/go/04-github-com-open-quantum-safe-liboqs-go/go.mod",
+      "ecosystem": "go",
+      "signal": "github.com/open-quantum-safe/liboqs-go",
+      "title": "Crypto dependency: github.com/open-quantum-safe/liboqs-go",
+      "severity": "medium"
+    },
+    {
+      "path": "manifests/rust/01-rsa/Cargo.toml",
+      "ecosystem": "rust",
+      "signal": "rsa",
+      "title": "Crypto dependency: rsa",
+      "severity": "medium"
+    },
+    {
+      "path": "manifests/rust/02-x25519-dalek/Cargo.toml",
+      "ecosystem": "rust",
+      "signal": "x25519-dalek",
+      "title": "Crypto dependency: x25519-dalek",
+      "severity": "high"
+    },
+    {
+      "path": "manifests/rust/03-ed25519-dalek/Cargo.toml",
+      "ecosystem": "rust",
+      "signal": "ed25519-dalek",
+      "title": "Crypto dependency: ed25519-dalek",
+      "severity": "medium"
+    },
+    {
+      "path": "manifests/rust/04-p256/Cargo.toml",
+      "ecosystem": "rust",
+      "signal": "p256",
+      "title": "Crypto dependency: p256",
+      "severity": "medium"
+    },
+    {
+      "path": "manifests/rust/05-p384/Cargo.toml",
+      "ecosystem": "rust",
+      "signal": "p384",
+      "title": "Crypto dependency: p384",
+      "severity": "medium"
+    },
+    {
+      "path": "manifests/rust/06-k256/Cargo.toml",
+      "ecosystem": "rust",
+      "signal": "k256",
+      "title": "Crypto dependency: k256",
+      "severity": "medium"
+    },
+    {
+      "path": "manifests/rust/07-ring/Cargo.toml",
+      "ecosystem": "rust",
+      "signal": "ring",
+      "title": "Crypto dependency: ring",
+      "severity": "info"
+    },
+    {
+      "path": "manifests/rust/08-aws-lc-rs/Cargo.toml",
+      "ecosystem": "rust",
+      "signal": "aws-lc-rs",
+      "title": "Crypto dependency: aws-lc-rs",
+      "severity": "info"
+    },
+    {
+      "path": "manifests/rust/09-jsonwebtoken/Cargo.toml",
+      "ecosystem": "rust",
+      "signal": "jsonwebtoken",
+      "title": "Crypto dependency: jsonwebtoken",
+      "severity": "info"
+    },
+    {
+      "path": "manifests/rust/10-crypto-box/Cargo.toml",
+      "ecosystem": "rust",
+      "signal": "crypto_box",
+      "title": "Crypto dependency: crypto_box",
+      "severity": "high"
+    },
+    {
+      "path": "manifests/rust/11-pqcrypto/Cargo.toml",
+      "ecosystem": "rust",
+      "signal": "pqcrypto",
+      "title": "Crypto dependency: pqcrypto",
+      "severity": "medium"
+    },
+    {
+      "path": "manifests/rust/12-oqs/Cargo.toml",
+      "ecosystem": "rust",
+      "signal": "oqs",
+      "title": "Crypto dependency: oqs",
+      "severity": "medium"
+    },
+    {
+      "path": "manifests/java/01-bcprov-jdk18on/pom.xml",
+      "ecosystem": "java",
+      "signal": "bcprov[w.-]*",
+      "title": "Crypto dependency: bcprov[w.-]*",
+      "severity": "info"
+    },
+    {
+      "path": "manifests/java/02-bcpkix-jdk18on/pom.xml",
+      "ecosystem": "java",
+      "signal": "bcpkix[w.-]*",
+      "title": "Crypto dependency: bcpkix[w.-]*",
+      "severity": "info"
+    },
+    {
+      "path": "manifests/java/03-jjwt-api/pom.xml",
+      "ecosystem": "java",
+      "signal": "jjwt[w.-]*",
+      "title": "Crypto dependency: jjwt[w.-]*",
+      "severity": "info"
+    },
+    {
+      "path": "manifests/java/04-nimbus-jose-jwt/pom.xml",
+      "ecosystem": "java",
+      "signal": "nimbus-jose-jwt",
+      "title": "Crypto dependency: nimbus-jose-jwt",
+      "severity": "info"
+    },
+    {
+      "path": "manifests/java/05-java-jwt/pom.xml",
+      "ecosystem": "java",
+      "signal": "java-jwt",
+      "title": "Crypto dependency: java-jwt",
+      "severity": "info"
+    },
+    {
+      "path": "manifests/java/06-jsch/pom.xml",
+      "ecosystem": "java",
+      "signal": "jsch",
+      "title": "Crypto dependency: jsch",
+      "severity": "info"
+    },
+    {
+      "path": "manifests/java/07-liboqs-java/pom.xml",
+      "ecosystem": "java",
+      "signal": "liboqs-java",
+      "title": "Crypto dependency: liboqs-java",
+      "severity": "medium"
+    },
+    {
+      "path": "manifests/ruby/01-rbnacl/Gemfile",
+      "ecosystem": "ruby",
+      "signal": "rbnacl",
+      "title": "Crypto dependency: rbnacl",
+      "severity": "medium"
+    },
+    {
+      "path": "manifests/ruby/02-jwt/Gemfile",
+      "ecosystem": "ruby",
+      "signal": "jwt",
+      "title": "Crypto dependency: jwt",
+      "severity": "info"
+    },
+    {
+      "path": "manifests/ruby/03-ed25519/Gemfile",
+      "ecosystem": "ruby",
+      "signal": "ed25519",
+      "title": "Crypto dependency: ed25519",
+      "severity": "medium"
+    },
+    {
+      "path": "manifests/ruby/04-net-ssh/Gemfile",
+      "ecosystem": "ruby",
+      "signal": "net-ssh",
+      "title": "Crypto dependency: net-ssh",
+      "severity": "info"
+    },
+    {
+      "path": "manifests/php/01-phpseclib-phpseclib/composer.json",
+      "ecosystem": "php",
+      "signal": "phpseclib/phpseclib",
+      "title": "Crypto dependency: phpseclib/phpseclib",
+      "severity": "info"
+    },
+    {
+      "path": "manifests/php/02-firebase-php-jwt/composer.json",
+      "ecosystem": "php",
+      "signal": "firebase/php-jwt",
+      "title": "Crypto dependency: firebase/php-jwt",
+      "severity": "info"
+    },
+    {
+      "path": "manifests/php/03-lcobucci-jwt/composer.json",
+      "ecosystem": "php",
+      "signal": "lcobucci/jwt",
+      "title": "Crypto dependency: lcobucci/jwt",
+      "severity": "info"
+    },
+    {
+      "path": "manifests/php/04-paragonie-sodium-compat/composer.json",
+      "ecosystem": "php",
+      "signal": "paragonie/sodium_compat",
+      "title": "Crypto dependency: paragonie/sodium_compat",
+      "severity": "medium"
+    },
+    {
+      "path": "manifests/dotnet/01-bouncycastle-cryptography/App.csproj",
+      "ecosystem": "dotnet",
+      "signal": "BouncyCastle.Cryptography",
+      "title": "Crypto dependency: BouncyCastle.Cryptography",
+      "severity": "info"
+    },
+    {
+      "path": "manifests/dotnet/02-portable-bouncycastle/App.csproj",
+      "ecosystem": "dotnet",
+      "signal": "Portable.BouncyCastle",
+      "title": "Crypto dependency: Portable.BouncyCastle",
+      "severity": "low"
+    },
+    {
+      "path": "manifests/dotnet/03-system-identitymodel-tokens-jwt/App.csproj",
+      "ecosystem": "dotnet",
+      "signal": "System.IdentityModel.Tokens.Jwt",
+      "title": "Crypto dependency: System.IdentityModel.Tokens.Jwt",
+      "severity": "info"
+    },
+    {
+      "path": "manifests/dotnet/04-jose-jwt/App.csproj",
+      "ecosystem": "dotnet",
+      "signal": "jose-jwt",
+      "title": "Crypto dependency: jose-jwt",
+      "severity": "info"
+    },
+    {
+      "path": "manifests/dotnet/05-ssh-net/App.csproj",
+      "ecosystem": "dotnet",
+      "signal": "SSH.NET",
+      "title": "Crypto dependency: SSH.NET",
+      "severity": "info"
+    }
+  ],
+  "dependency_negative": [
+    {
+      "path": "manifests/npm/prose/package.json",
+      "ecosystem": "npm"
+    },
+    {
+      "path": "manifests/python/prose/requirements.txt",
+      "ecosystem": "python"
+    },
+    {
+      "path": "manifests/rust/prose/Cargo.toml",
+      "ecosystem": "rust"
+    },
+    {
+      "path": "manifests/java/prose/pom.xml",
+      "ecosystem": "java"
+    },
+    {
+      "path": "manifests/ruby/prose/Gemfile",
+      "ecosystem": "ruby"
+    },
+    {
+      "path": "manifests/php/prose/composer.json",
+      "ecosystem": "php"
+    },
+    {
+      "path": "manifests/dotnet/prose/App.csproj",
+      "ecosystem": "dotnet"
+    }
+  ],
+  "characterised": [
+    {
+      "id": "UP-01",
+      "rule": "dependency",
+      "title": "Crypto dependency: golang.org/x/crypto",
+      "note": "Upstream counts a module path mentioned in a go.mod comment as a declared dependency",
+      "path": "manifests/go/prose/go.mod",
+      "ecosystem": "go"
+    }
+  ]
+}

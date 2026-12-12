@@ -337,7 +337,7 @@ INVALID = {
 
 
 def write(path, obj):
-    with open(path, "w") as f:
+    with open(path, "w", encoding="utf-8") as f:
         json.dump(obj, f, indent=2)
         f.write("\n")
 

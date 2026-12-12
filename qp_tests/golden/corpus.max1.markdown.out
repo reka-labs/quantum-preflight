@@ -1,0 +1,290 @@
+# Post-quantum crypto inventory (pqc_scan 1.0.0)
+
+Root: `<ROOT>` · files scanned: 130
+
+| critical | high | medium | low | info |
+|---|---|---|---|---|
+| 14 | 11 | 31 | 7 | 44 |
+
+Findings are candidates. Open each location and confirm before changing anything.
+
+## CRITICAL
+
+### Crypto dependencies — `dependency` (5)
+
+| Location | Match | Note |
+|---|---|---|
+| `manifests/npm/12-crystals-kyber/package.json:3` | `"crystals-kyber": "1.0.0"` | crystals-kyber — Pre-standard Kyber; not FIPS 203 ML-KEM. |
+
+_…and 4 more (use --format json for all)._
+
+### ECB mode (or Java 'AES' default = ECB) — `ecb-mode` (1)
+
+> Use an AEAD mode: AES-256-GCM (or GCM-SIV) / ChaCha20-Poly1305.
+
+| Location | Match |
+|---|---|
+| `rules/ecb_mode.py:1` | `box = AES.new(k, AES.MODE_ECB)` |
+
+### JWT 'none' algorithm accepted or used — `jwt-alg-none` (1)
+
+> Remove 'none'. Verifiers must use an explicit allow-list per key.
+
+| Location | Match |
+|---|---|
+| `rules/jwt_alg_none.py:1` | `claims = jwt.decode(raw, algorithms=["none"])` |
+
+### Legacy TLS/SSL version enabled or referenced (SSLv2/3, TLS 1.0/1.1) — `legacy-tls` (1)
+
+> Require TLS 1.2+ (TLS 1.3 needed for hybrid ML-KEM groups).
+
+| Location | Match |
+|---|---|
+| `rules/legacy_tls.py:1` | `ctx = ssl.SSLContext(ssl.PROTOCOL_TLSv1)` |
+
+### Pre-standard post-quantum name (Kyber/Dilithium/SPHINCS+/Falcon draft) — `prestandard-pq` (1)
+
+> Pre-standard versions are not interoperable with FIPS 203/204/205. Replace with ML-KEM / ML-DSA / SLH-DSA and plan dual-read for data made with the draft.
+
+| Location | Match |
+|---|---|
+| `rules/prestandard_pq.py:1` | `KEM_NAME = "kyber768"` |
+
+### ssh-dss (DSA) SSH keys/algorithms — `ssh-dss` (1)
+
+> Remove DSA SSH keys and algorithms.
+
+| Location | Match |
+|---|---|
+| `rules/ssh_dss/ssh_config:1` | `HostKeyAlgorithms ssh-dss` |
+
+### DES / 3DES — `weak-cipher-des` (1)
+
+> Replace with AES-256-GCM or ChaCha20-Poly1305; keep a decrypt-only legacy path for old data.
+
+| Location | Match |
+|---|---|
+| `rules/weak_cipher_des.py:1` | `from Crypto.Cipher import DES3` |
+
+### RC4 / ARC4 — `weak-cipher-rc4` (1)
+
+> Replace with AES-256-GCM or ChaCha20-Poly1305.
+
+| Location | Match |
+|---|---|
+| `rules/weak_cipher_rc4.py:1` | `stream = ARC4.new(k)` |
+
+### MD5 (critical if used for security) — `weak-hash-md5` (1)
+
+> Fine for cache keys/ETags/checksums. For signatures, passwords, MACs or integrity against attackers: use SHA-384/SHA-512/SHA3 (HMAC-SHA-256 for MACs, argon2id for passwords).
+
+| Location | Match |
+|---|---|
+| `rules/weak_hash_md5_security.py:1` | `stored = hashlib.md5(password).hexdigest()` |
+
+### SHA-1 (critical if used for security) — `weak-hash-sha1` (1)
+
+> Fine for git object IDs and non-security checksums. For signatures, certificates, passwords or new MACs: use SHA-384+ (HMAC-SHA-256+).
+
+| Location | Match |
+|---|---|
+| `rules/weak_hash_sha1_security.py:1` | `mac = hmac.new(k, msg, "sha1")` |
+
+## HIGH
+
+### Crypto dependencies — `dependency` (3)
+
+| Location | Match | Note |
+|---|---|---|
+| `manifests/npm/04-eccrypto/package.json:3` | `"eccrypto": "1.0.0"` | eccrypto — ECIES encryption (harvest-now risk); move to hybrid ML-KEM. |
+
+_…and 2 more (use --format json for all)._
+
+### ECDH / X25519 / DH / ECIES / sealed boxes (quantum-vulnerable key agreement) — `ecdh-dh` (2)
+
+> Harvest-now-decrypt-later risk. Use hybrid ML-KEM (X25519MLKEM768 in TLS; library hybrid KEM / HPKE PQ suite / X-Wing for app-level encryption).
+
+| Location | Match |
+|---|---|
+| `neg/pq_present.py:1` | `GROUP = "X25519"` |
+
+_…and 1 more (use --format json for all)._
+
+### Go GODEBUG disables post-quantum TLS — `godebug-pq-off` (1)
+
+> Remove it so Go's default hybrid ML-KEM key exchange applies.
+
+| Location | Match |
+|---|---|
+| `rules/godebug/Dockerfile:1` | `ENV GODEBUG=tlsmlkem=0` |
+
+### PGP/GPG public-key encryption — `pgp-encrypt` (1)
+
+> Archives/backups encrypted to RSA/ECC PGP keys are harvest-now targets. Use symmetric KMS keys or an OpenPGP implementation with ML-KEM composite encryption.
+
+| Location | Match |
+|---|---|
+| `rules/pgp_encrypt.sh:1` | `gpg --encrypt --recipient ops@example.org backup.tar` |
+
+### Private key material embedded in a file (value not shown) — `private-key-inline` (1)
+
+> Do not read or print it. Tell the user: move it to a secret manager and rotate it.
+
+| Location | Match |
+|---|---|
+| `rules/private_key_inline.yaml:2` | `-----BEGIN PRIVATE KEY-----` |
+
+### RSA encryption / key wrapping (quantum-vulnerable confidentiality) — `rsa-encryption` (1)
+
+> Harvest-now-decrypt-later risk. Move to hybrid ML-KEM-768 (+X25519) + AES-256-GCM, or symmetric KMS envelope encryption. Keep RSA decrypt for old data until re-encrypted.
+
+| Location | Match |
+|---|---|
+| `rules/rsa_encryption.py:1` | `ct = pub.encrypt(m, padding.OAEP(mgf=mgf, algorithm=alg, label=None))` |
+
+### SSH KexAlgorithms pinned without a post-quantum hybrid — `ssh-kex-pinned` (1)
+
+> Delete the pin (OpenSSH 10+ defaults to mlkem768x25519-sha256) or put mlkem768x25519-sha256,sntrup761x25519-sha512 first.
+
+| Location | Match |
+|---|---|
+| `rules/ssh_kex/sshd_config:1` | `KexAlgorithms curve25519-sha256` |
+
+### TLS curve/group list set without a hybrid ML-KEM group — `tls-groups-pinned` (1)
+
+> Put X25519MLKEM768 first (keep X25519 fallback), or remove the override so the PQ-capable library default applies.
+
+| Location | Match |
+|---|---|
+| `rules/tls_groups/nginx.conf:1` | `ssl_ecdh_curve X25519:prime256v1;` |
+
+## MEDIUM
+
+### Certificate / key generation commands or APIs — `cert-or-key-generation` (1)
+
+> Check the key algorithm. Internal PKI you control can move to ML-DSA (root first); public WebPKI certs stay RSA/ECDSA for now (TODO(pqc)).
+
+| Location | Match |
+|---|---|
+| `rules/cert_generation.sh:1` | `openssl req -new -x509 -key k.pem -out c.pem` |
+
+### Crypto dependencies — `dependency` (22)
+
+| Location | Match | Note |
+|---|---|---|
+| `manifests/go/04-github-com-open-quantum-safe-liboqs-go/go.mod:4` | `github.com/open-quantum-safe/liboqs-go v1.0.0` | github.com/open-quantum-safe/liboqs-go — Prototype-only library (liboqs). |
+
+_…and 21 more (use --format json for all)._
+
+### DSA signatures (deprecated) — `dsa` (1)
+
+> DSA is deprecated (FIPS 186-5). Move to ML-DSA (or Ed25519/ECDSA as an interim behind an algorithm ID).
+
+| Location | Match |
+|---|---|
+| `rules/Dsa.java:1` | `Signature s = Signature.getInstance("SHA256withDSA");` |
+
+### ECDSA / EdDSA / named curves (quantum-vulnerable signatures) — `ec-signatures` (3)
+
+> Plan ML-DSA-65 (SLH-DSA for long-lived roots) behind an algorithm ID; verify both, sign new. Short-lived auth signatures are lower priority than key exchange.
+
+| Location | Match |
+|---|---|
+| `neg/jwt_alg_none.py:1` | `claims = jwt.decode(raw, algorithms=["ES256"])` |
+
+_…and 2 more (use --format json for all)._
+
+### Non-cryptographic RNG used near security-sensitive values — `insecure-random` (1)
+
+> Use the OS CSPRNG (crypto/rand, secrets, crypto.randomBytes/getRandomValues, SecureRandom, RandomNumberGenerator).
+
+| Location | Match |
+|---|---|
+| `rules/insecure_random.py:2` | `reset_code = random.randint(0, 999999)` |
+
+### Cloud KMS asymmetric key spec (high if used for ENCRYPT_DECRYPT / KEY_AGREEMENT) — `kms-asymmetric-spec` (1)
+
+> Use symmetric KMS keys for data encryption; ML-DSA key specs for signing where the KMS offers them.
+
+| Location | Match |
+|---|---|
+| `rules/kms.tf:1` | `customer_master_key_spec = "RSA_2048"` |
+
+### liboqs / oqs-provider (research/prototyping library) — `pq-prototype-lib` (1)
+
+> liboqs states it is not recommended for production. Use OpenSSL 3.5+, BoringSSL/AWS-LC, or your language's standard library for production.
+
+| Location | Match |
+|---|---|
+| `rules/pq_prototype_lib.py:1` | `import oqs` |
+
+### RSA keys / signatures (high if the key is used for encryption) — `rsa-keys-signatures` (1)
+
+> Signatures: plan ML-DSA-65 behind an algorithm ID (verify both, then sign new). If this key encrypts/wraps data, treat it as high (harvest-now risk).
+
+| Location | Match |
+|---|---|
+| `rules/rsa_keys_signatures.py:1` | `key = rsa.generate_private_key(public_exponent=65537, key_size=2048)` |
+
+## LOW
+
+### AES-128 (fine today; AES-256 for new/long-lived data, CNSA 2.0) — `aes-128` (1)
+
+> Not broken by quantum computers in practice. Use AES-256 for new code and long-lived data.
+
+| Location | Match |
+|---|---|
+| `rules/aes_128.py:1` | `MODE = "aes-128-gcm"` |
+
+### CBC mode (no built-in integrity; padding-oracle risk unless MAC'd) — `cbc-unauthenticated` (1)
+
+> Not a quantum issue. Use an AEAD (AES-256-GCM / ChaCha20-Poly1305) for new data; keep a decrypt-only path for old records.
+
+| Location | Match |
+|---|---|
+| `rules/cbc_unauthenticated.py:1` | `box = AES.new(k, AES.MODE_CBC, iv)` |
+
+### Crypto dependencies — `dependency` (3)
+
+| Location | Match | Note |
+|---|---|---|
+| `manifests/dotnet/02-portable-bouncycastle/App.csproj:3` | `<PackageReference Include="Portable.BouncyCastle" Version="1.0.0" />` | Portable.BouncyCastle — Old BC fork; move to BouncyCastle.Cryptography. |
+
+_…and 2 more (use --format json for all)._
+
+### MD5 (critical if used for security) — `weak-hash-md5` (1)
+
+> Fine for cache keys/ETags/checksums. For signatures, passwords, MACs or integrity against attackers: use SHA-384/SHA-512/SHA3 (HMAC-SHA-256 for MACs, argon2id for passwords).
+
+| Location | Match |
+|---|---|
+| `rules/weak_hash_md5_cache.py:1` | `etag = hashlib.md5(body).hexdigest()` |
+
+### SHA-1 (critical if used for security) — `weak-hash-sha1` (1)
+
+> Fine for git object IDs and non-security checksums. For signatures, certificates, passwords or new MACs: use SHA-384+ (HMAC-SHA-256+).
+
+| Location | Match |
+|---|---|
+| `rules/weak_hash_sha1_checksum.py:1` | `digest = hashlib.sha1(blob).hexdigest()` |
+
+## INFO
+
+### Crypto dependencies — `dependency` (36)
+
+| Location | Match | Note |
+|---|---|---|
+| `manifests/dotnet/01-bouncycastle-cryptography/App.csproj:3` | `<PackageReference Include="BouncyCastle.Cryptography" Version="1.0.0" />` | BouncyCastle.Cryptography — Check version for ML-KEM/ML-DSA; check uses. |
+
+_…and 35 more (use --format json for all)._
+
+### Post-quantum algorithm already referenced — `pq-present` (8)
+
+> Good. Confirm the library is vetted and that classical fallback/dual-read is intentional.
+
+| Location | Match |
+|---|---|
+| `neg/Dsa.java:1` | `Signature s = Signature.getInstance("ML-DSA-65");` |
+
+_…and 7 more (use --format json for all)._
+

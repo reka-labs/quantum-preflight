@@ -23,6 +23,15 @@
 - the exact wording of diagnostics;
 - how instrumentation for read counting is done.
 
+## Status
+
+| Milestone | Status | Evidence |
+| --- | --- | --- |
+| M1 | Exit criteria met | [M1-EVIDENCE.md](../evidence/m1/M1-EVIDENCE.md) |
+| M2 | In progress | |
+| M3 | In progress | |
+| IG, M4 | Not started | |
+
 ## 2. Order of work
 
 | WP | Work package | Requirements | Tests | Depends on |

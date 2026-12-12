@@ -1,0 +1,7 @@
+<project>
+  <dependencies>
+    <dependency>
+      <artifactId>java-jwt</artifactId>
+    </dependency>
+  </dependencies>
+</project>

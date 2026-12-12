@@ -1,0 +1,79 @@
+pqc_scan 1.0.0: 130 files; critical=14 high=11 medium=31 low=7 info=44
+[CRITICAL] dependency manifests/npm/12-crystals-kyber/package.json:3 :: "crystals-kyber": "1.0.0"
+[CRITICAL] dependency manifests/npm/13-pqc-kyber/package.json:3 :: "pqc-kyber": "1.0.0"
+[CRITICAL] dependency manifests/python/01-pycrypto/requirements.txt:1 :: pycrypto==1.0.0
+[CRITICAL] dependency manifests/python/14-kyber-py/requirements.txt:1 :: kyber-py==1.0.0
+[CRITICAL] dependency manifests/python/15-dilithium-py/requirements.txt:1 :: dilithium-py==1.0.0
+[CRITICAL] ecb-mode rules/ecb_mode.py:1 :: box = AES.new(k, AES.MODE_ECB)
+[CRITICAL] jwt-alg-none rules/jwt_alg_none.py:1 :: claims = jwt.decode(raw, algorithms=["none"])
+[CRITICAL] legacy-tls rules/legacy_tls.py:1 :: ctx = ssl.SSLContext(ssl.PROTOCOL_TLSv1)
+[CRITICAL] prestandard-pq rules/prestandard_pq.py:1 :: KEM_NAME = "kyber768"
+[CRITICAL] ssh-dss rules/ssh_dss/ssh_config:1 :: HostKeyAlgorithms ssh-dss
+[CRITICAL] weak-cipher-des rules/weak_cipher_des.py:1 :: from Crypto.Cipher import DES3
+[CRITICAL] weak-cipher-rc4 rules/weak_cipher_rc4.py:1 :: stream = ARC4.new(k)
+[CRITICAL] weak-hash-md5 rules/weak_hash_md5_security.py:1 :: stored = hashlib.md5(password).hexdigest()
+[CRITICAL] weak-hash-sha1 rules/weak_hash_sha1_security.py:1 :: mac = hmac.new(k, msg, "sha1")
+[HIGH] dependency manifests/npm/04-eccrypto/package.json:3 :: "eccrypto": "1.0.0"
+[HIGH] dependency manifests/rust/02-x25519-dalek/Cargo.toml:5 :: x25519-dalek = "1"
+[HIGH] dependency manifests/rust/10-crypto-box/Cargo.toml:5 :: crypto_box = "1"
+[HIGH] ecdh-dh neg/pq_present.py:1 :: GROUP = "X25519"
+[HIGH] ecdh-dh rules/ecdh_dh.py:1 :: eph = X25519PrivateKey.generate()
+[HIGH] godebug-pq-off rules/godebug/Dockerfile:1 :: ENV GODEBUG=tlsmlkem=0
+[HIGH] pgp-encrypt rules/pgp_encrypt.sh:1 :: gpg --encrypt --recipient ops@example.org backup.tar
+[HIGH] private-key-inline rules/private_key_inline.yaml:2 :: -----BEGIN PRIVATE KEY-----
+[HIGH] rsa-encryption rules/rsa_encryption.py:1 :: ct = pub.encrypt(m, padding.OAEP(mgf=mgf, algorithm=alg, label=None))
+[HIGH] ssh-kex-pinned rules/ssh_kex/sshd_config:1 :: KexAlgorithms curve25519-sha256
+[HIGH] tls-groups-pinned rules/tls_groups/nginx.conf:1 :: ssl_ecdh_curve X25519:prime256v1;
+[MEDIUM] cert-or-key-generation rules/cert_generation.sh:1 :: openssl req -new -x509 -key k.pem -out c.pem
+[MEDIUM] dependency manifests/go/04-github-com-open-quantum-safe-liboqs-go/go.mod:4 :: github.com/open-quantum-safe/liboqs-go v1.0.0
+[MEDIUM] dependency manifests/java/07-liboqs-java/pom.xml:4 :: <artifactId>liboqs-java</artifactId>
+[MEDIUM] dependency manifests/npm/01-node-rsa/package.json:3 :: "node-rsa": "1.0.0"
+[MEDIUM] dependency manifests/npm/02-ursa/package.json:3 :: "ursa": "1.0.0"
+[MEDIUM] dependency manifests/npm/03-elliptic/package.json:3 :: "elliptic": "1.0.0"
+[MEDIUM] dependency manifests/npm/05-tweetnacl/package.json:3 :: "tweetnacl": "1.0.0"
+[MEDIUM] dependency manifests/npm/06-libsodium-wrappers/package.json:3 :: "libsodium-wrappers": "1.0.0"
+[MEDIUM] dependency manifests/php/04-paragonie-sodium-compat/composer.json:3 :: "paragonie/sodium_compat": "^1.0"
+[MEDIUM] dependency manifests/python/04-rsa/requirements.txt:1 :: rsa==1.0.0
+[MEDIUM] dependency manifests/python/05-ecdsa/requirements.txt:1 :: ecdsa==1.0.0
+[MEDIUM] dependency manifests/python/06-pynacl/requirements.txt:1 :: pynacl==1.0.0
+[MEDIUM] dependency manifests/python/13-liboqs-python/requirements.txt:1 :: liboqs-python==1.0.0
+[MEDIUM] dependency manifests/python/16-pqcrypto/requirements.txt:1 :: pqcrypto==1.0.0
+[MEDIUM] dependency manifests/ruby/01-rbnacl/Gemfile:2 :: gem 'rbnacl'
+[MEDIUM] dependency manifests/ruby/03-ed25519/Gemfile:2 :: gem 'ed25519'
+[MEDIUM] dependency manifests/rust/01-rsa/Cargo.toml:5 :: rsa = "1"
+[MEDIUM] dependency manifests/rust/03-ed25519-dalek/Cargo.toml:5 :: ed25519-dalek = "1"
+[MEDIUM] dependency manifests/rust/04-p256/Cargo.toml:5 :: p256 = "1"
+[MEDIUM] dependency manifests/rust/05-p384/Cargo.toml:5 :: p384 = "1"
+[MEDIUM] dependency manifests/rust/06-k256/Cargo.toml:5 :: k256 = "1"
+[MEDIUM] dependency manifests/rust/11-pqcrypto/Cargo.toml:5 :: pqcrypto = "1"
+[MEDIUM] dependency manifests/rust/12-oqs/Cargo.toml:5 :: oqs = "1"
+[MEDIUM] dsa rules/Dsa.java:1 :: Signature s = Signature.getInstance("SHA256withDSA");
+[MEDIUM] ec-signatures neg/jwt_alg_none.py:1 :: claims = jwt.decode(raw, algorithms=["ES256"])
+[MEDIUM] ec-signatures neg/ssh_dss/ssh_config:1 :: HostKeyAlgorithms ssh-ed25519
+[MEDIUM] ec-signatures rules/ec_signatures.py:1 :: key = ec.generate_private_key(curve)
+[MEDIUM] insecure-random rules/insecure_random.py:2 :: reset_code = random.randint(0, 999999)
+[MEDIUM] kms-asymmetric-spec rules/kms.tf:1 :: customer_master_key_spec = "RSA_2048"
+[MEDIUM] pq-prototype-lib rules/pq_prototype_lib.py:1 :: import oqs
+[MEDIUM] rsa-keys-signatures rules/rsa_keys_signatures.py:1 :: key = rsa.generate_private_key(public_exponent=65537, key_size=2048)
+[LOW] aes-128 rules/aes_128.py:1 :: MODE = "aes-128-gcm"
+[LOW] cbc-unauthenticated rules/cbc_unauthenticated.py:1 :: box = AES.new(k, AES.MODE_CBC, iv)
+[LOW] dependency manifests/dotnet/02-portable-bouncycastle/App.csproj:3 :: <PackageReference Include="Portable.BouncyCastle" Version="1.0.0" />
+[LOW] dependency manifests/npm/07-crypto-js/package.json:3 :: "crypto-js": "1.0.0"
+[LOW] dependency manifests/npm/08-node-forge/package.json:3 :: "node-forge": "1.0.0"
+[LOW] weak-hash-md5 rules/weak_hash_md5_cache.py:1 :: etag = hashlib.md5(body).hexdigest()
+[LOW] weak-hash-sha1 rules/weak_hash_sha1_checksum.py:1 :: digest = hashlib.sha1(blob).hexdigest()
+[INFO] dependency manifests/dotnet/01-bouncycastle-cryptography/App.csproj:3 :: <PackageReference Include="BouncyCastle.Cryptography" Version="1.0.0" />
+[INFO] dependency manifests/dotnet/03-system-identitymodel-tokens-jwt/App.csproj:3 :: <PackageReference Include="System.IdentityModel.Tokens.Jwt" Version="1.0.0" />
+[INFO] dependency manifests/dotnet/04-jose-jwt/App.csproj:3 :: <PackageReference Include="jose-jwt" Version="1.0.0" />
+[INFO] dependency manifests/dotnet/05-ssh-net/App.csproj:3 :: <PackageReference Include="SSH.NET" Version="1.0.0" />
+[INFO] dependency manifests/go/01-golang-org-x-crypto/go.mod:4 :: golang.org/x/crypto v1.0.0
+[INFO] dependency manifests/go/02-github-com-golang-jwt-jwt/go.mod:4 :: github.com/golang-jwt/jwt v1.0.0
+[INFO] dependency manifests/go/03-github-com-cloudflare-circl/go.mod:4 :: github.com/cloudflare/circl v1.0.0
+[INFO] pq-present neg/Dsa.java:1 :: Signature s = Signature.getInstance("ML-DSA-65");
+[INFO] pq-present neg/ec_signatures.py:1 :: key = mldsa65.generate()
+[INFO] pq-present neg/ecdh_dh.py:1 :: GROUPS = "X25519MLKEM768:X25519"
+[INFO] pq-present neg/prestandard_pq.py:1 :: KEM_NAME = "ml-kem-768"
+[INFO] pq-present neg/rsa_keys_signatures.py:1 :: key = mldsa.generate_private_key()
+[INFO] pq-present neg/ssh_kex/sshd_config:1 :: KexAlgorithms mlkem768x25519-sha256,curve25519-sha256
+[INFO] pq-present neg/tls_groups/nginx.conf:1 :: ssl_ecdh_curve X25519MLKEM768:X25519;
+[INFO] pq-present rules/pq_present.py:1 :: GROUP = "X25519MLKEM768"

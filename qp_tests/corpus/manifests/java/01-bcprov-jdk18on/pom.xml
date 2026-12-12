@@ -1,0 +1,7 @@
+<project>
+  <dependencies>
+    <dependency>
+      <artifactId>bcprov-jdk18on</artifactId>
+    </dependency>
+  </dependencies>
+</project>

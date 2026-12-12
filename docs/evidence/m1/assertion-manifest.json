@@ -1,0 +1,873 @@
+{
+  "upstream_commit": "bd93c57fecb2bd0a4181de4b7aac7b51099eb0bc",
+  "tests": 49,
+  "assertions": 106,
+  "entries": [
+    {
+      "suite": "test_pqc_scan",
+      "class": "ScanFixture",
+      "test": "test_rsa_encryption_is_high",
+      "assertions": 2,
+      "assertion_calls": [
+        {
+          "method": "assertTrue",
+          "source": "self.assertTrue(self.has(\"rsa-encryption\", \"app/crypto.py\", \"high\", 5))"
+        },
+        {
+          "method": "assertTrue",
+          "source": "self.assertTrue(self.has(\"rsa-encryption\", \"server.js\", \"high\", 2))"
+        }
+      ],
+      "source_sha256": "b81f2250b9c212f64989145f1607b804ceda50e11eef22282e9a8b31e342f484"
+    },
+    {
+      "suite": "test_pqc_scan",
+      "class": "ScanFixture",
+      "test": "test_key_agreement_is_high",
+      "assertions": 1,
+      "assertion_calls": [
+        {
+          "method": "assertTrue",
+          "source": "self.assertTrue(self.has(\"ecdh-dh\", \"app/crypto.py\", \"high\", 17))"
+        }
+      ],
+      "source_sha256": "cb5e45b698ed0db3ba1c5f65a4b94e4d7cd5dbcaf203c7023fa45902407bc363"
+    },
+    {
+      "suite": "test_pqc_scan",
+      "class": "ScanFixture",
+      "test": "test_signatures_are_medium",
+      "assertions": 4,
+      "assertion_calls": [
+        {
+          "method": "assertTrue",
+          "source": "self.assertTrue(self.has(\"ec-signatures\", \"Services/Crypto.cs\", \"medium\", 1))"
+        },
+        {
+          "method": "assertTrue",
+          "source": "self.assertTrue(self.has(\"ec-signatures\", \"app/crypto.py\", \"medium\", 20))"
+        },
+        {
+          "method": "assertTrue",
+          "source": "self.assertTrue(self.has(\"rsa-keys-signatures\", \"main.go\", \"medium\", 12))"
+        },
+        {
+          "method": "assertTrue",
+          "source": "self.assertTrue(self.has(\"rsa-keys-signatures\", \"server.js\", \"medium\", 6))"
+        }
+      ],
+      "source_sha256": "e351553db2b5e1ba9ef08514b6e1d94407c5195313ca29a9b0cea253a39f251c"
+    },
+    {
+      "suite": "test_pqc_scan",
+      "class": "ScanFixture",
+      "test": "test_md5_escalates_only_in_security_context",
+      "assertions": 2,
+      "assertion_calls": [
+        {
+          "method": "assertTrue",
+          "source": "self.assertTrue(self.has(\"weak-hash-md5\", \"app/crypto.py\", \"critical\", 8))"
+        },
+        {
+          "method": "assertTrue",
+          "source": "self.assertTrue(self.has(\"weak-hash-md5\", \"app/crypto.py\", \"low\", 11))"
+        }
+      ],
+      "source_sha256": "d9022f448128aa00a5a9bbc62a169404639ec8a7e110f58d4a345139f5e10634"
+    },
+    {
+      "suite": "test_pqc_scan",
+      "class": "ScanFixture",
+      "test": "test_sha1_etag_is_low",
+      "assertions": 1,
+      "assertion_calls": [
+        {
+          "method": "assertTrue",
+          "source": "self.assertTrue(self.has(\"weak-hash-sha1\", \"server.js\", \"low\", 5))"
+        }
+      ],
+      "source_sha256": "9b22705e706db57137cd4b630f5c0f97ab1b585d9d4bc46771a2174851034a4c"
+    },
+    {
+      "suite": "test_pqc_scan",
+      "class": "ScanFixture",
+      "test": "test_broken_ciphers_and_modes",
+      "assertions": 3,
+      "assertion_calls": [
+        {
+          "method": "assertTrue",
+          "source": "self.assertTrue(self.has(\"ecb-mode\", \"src/main/java/Crypto.java\", \"critical\", 2))"
+        },
+        {
+          "method": "assertTrue",
+          "source": "self.assertTrue(self.has(\"weak-cipher-des\", \"main.go\", \"critical\"))"
+        },
+        {
+          "method": "assertTrue",
+          "source": "self.assertTrue(self.has(\"weak-cipher-des\", \"src/main/java/Crypto.java\", \"critical\", 4))"
+        }
+      ],
+      "source_sha256": "08545568a5eae7e0a544cf817591be6f4e0e06f4f4130c7bf7a6bd3a3d568a6c"
+    },
+    {
+      "suite": "test_pqc_scan",
+      "class": "ScanFixture",
+      "test": "test_legacy_tls_enabled",
+      "assertions": 1,
+      "assertion_calls": [
+        {
+          "method": "assertTrue",
+          "source": "self.assertTrue(self.has(\"legacy-tls\", \"deploy/nginx.conf\", \"critical\", 1))"
+        }
+      ],
+      "source_sha256": "bf60dfdf8abedc33b045d5098a0db975c5f9aa2d82627587c8883f8b08283303"
+    },
+    {
+      "suite": "test_pqc_scan",
+      "class": "ScanFixture",
+      "test": "test_tls_group_pins_without_pq",
+      "assertions": 3,
+      "assertion_calls": [
+        {
+          "method": "assertTrue",
+          "source": "self.assertTrue(self.has(\"tls-groups-pinned\", \"app/crypto.py\", \"high\", 26))"
+        },
+        {
+          "method": "assertTrue",
+          "source": "self.assertTrue(self.has(\"tls-groups-pinned\", \"main.go\", \"high\", 9))"
+        },
+        {
+          "method": "assertTrue",
+          "source": "self.assertTrue(self.has(\"tls-groups-pinned\", \"server.js\", \"high\", 3))"
+        }
+      ],
+      "source_sha256": "7453ce78346745b96f25307c5a1d2a6c34cb91bbf60891e628a58716bd293913"
+    },
+    {
+      "suite": "test_pqc_scan",
+      "class": "ScanFixture",
+      "test": "test_ssh_kex_pin_without_pq",
+      "assertions": 2,
+      "assertion_calls": [
+        {
+          "method": "assertFalse",
+          "source": "self.assertFalse(self.has(\"ecdh-dh\", \"deploy/sshd_config\"))"
+        },
+        {
+          "method": "assertTrue",
+          "source": "self.assertTrue(self.has(\"ssh-kex-pinned\", \"deploy/sshd_config\", \"high\", 1))"
+        }
+      ],
+      "source_sha256": "542d0b0e2198562b0539a0817c167c337b1636c494f271aaff3b64660452de66"
+    },
+    {
+      "suite": "test_pqc_scan",
+      "class": "ScanFixture",
+      "test": "test_prestandard_pq",
+      "assertions": 1,
+      "assertion_calls": [
+        {
+          "method": "assertTrue",
+          "source": "self.assertTrue(self.has(\"prestandard-pq\", \"app/legacy_pq.py\", \"critical\", 1))"
+        }
+      ],
+      "source_sha256": "d0b765439aa4b616c463287eb707a8d5ef11d4b4971b225b2c934c6d67d13a24"
+    },
+    {
+      "suite": "test_pqc_scan",
+      "class": "ScanFixture",
+      "test": "test_insecure_random_near_token",
+      "assertions": 2,
+      "assertion_calls": [
+        {
+          "method": "assertTrue",
+          "source": "self.assertTrue(self.has(\"insecure-random\", \"Services/Crypto.cs\", \"medium\", 3))"
+        },
+        {
+          "method": "assertTrue",
+          "source": "self.assertTrue(self.has(\"insecure-random\", \"app/crypto.py\", \"medium\", 14))"
+        }
+      ],
+      "source_sha256": "49c588d66660c07283ba797053bedf527ff2cd1a1c6b1a283b749cdbe9ea1cda"
+    },
+    {
+      "suite": "test_pqc_scan",
+      "class": "ScanFixture",
+      "test": "test_pq_present_is_info",
+      "assertions": 2,
+      "assertion_calls": [
+        {
+          "method": "assertTrue",
+          "source": "self.assertTrue(self.has(\"pq-present\", \"Services/Crypto.cs\", \"info\", 2))"
+        },
+        {
+          "method": "assertTrue",
+          "source": "self.assertTrue(self.has(\"pq-present\", \"app/crypto.py\", \"info\", 23))"
+        }
+      ],
+      "source_sha256": "21cfbb2f283a89c89f281fc8b391d36925b0c6aaa59cbbed957226d61caea7c6"
+    },
+    {
+      "suite": "test_pqc_scan",
+      "class": "ScanFixture",
+      "test": "test_dependencies",
+      "assertions": 6,
+      "assertion_calls": [
+        {
+          "method": "assertEqual",
+          "source": "self.assertEqual(deps.get((\"Cargo.toml\", \"x25519-dalek\")), \"high\")"
+        },
+        {
+          "method": "assertEqual",
+          "source": "self.assertEqual(deps.get((\"package.json\", \"crystals-kyber\")), \"critical\")"
+        },
+        {
+          "method": "assertEqual",
+          "source": "self.assertEqual(deps.get((\"package.json\", \"jose\")), \"info\")"
+        },
+        {
+          "method": "assertEqual",
+          "source": "self.assertEqual(deps.get((\"package.json\", \"node-rsa\")), \"medium\")"
+        },
+        {
+          "method": "assertEqual",
+          "source": "self.assertEqual(deps.get((\"requirements.txt\", \"pycrypto\")), \"critical\")"
+        },
+        {
+          "method": "assertTrue",
+          "source": "self.assertTrue(any(p == \"go.mod\" for p, _ in deps))"
+        }
+      ],
+      "source_sha256": "e6530c04f8218c4db65d79bea5325f7a2fc4e5ab9ff46217ad1da25a51ec5ec5"
+    },
+    {
+      "suite": "test_pqc_scan",
+      "class": "ScanFixture",
+      "test": "test_manifest_lines_not_double_reported",
+      "assertions": 1,
+      "assertion_calls": [
+        {
+          "method": "assertEqual",
+          "source": "self.assertEqual(len(lines), len(set(lines)))"
+        }
+      ],
+      "source_sha256": "0f64645fbec4ba00ca5b598ce6beef27f8a3e30b8caae627bcc9af9255f947a1"
+    },
+    {
+      "suite": "test_pqc_scan",
+      "class": "ScanFixture",
+      "test": "test_alg_none_comparison",
+      "assertions": 1,
+      "assertion_calls": [
+        {
+          "method": "assertTrue",
+          "source": "self.assertTrue(self.has(\"jwt-alg-none\", \"server.js\", \"critical\", 7))"
+        }
+      ],
+      "source_sha256": "51745cadc950ded25621dc4ec6b00702200516d1f06dba1145a1bc9f417cdd3b"
+    },
+    {
+      "suite": "test_pqc_scan",
+      "class": "ScanFixture",
+      "test": "test_ecdh_variable_names_and_curves",
+      "assertions": 3,
+      "assertion_calls": [
+        {
+          "method": "assertFalse",
+          "source": "self.assertFalse(self.has(\"ecdh-dh\", \"app/fp.py\"))"
+        },
+        {
+          "method": "assertIn",
+          "source": "self.assertIn(\"ecdh-dh\", line8)"
+        },
+        {
+          "method": "assertNotIn",
+          "source": "self.assertNotIn(\"ec-signatures\", line8)"
+        }
+      ],
+      "source_sha256": "f880013f3bb643b99125c8ec4afca37a6edcf67cf406b7b83140ceb62970c9d8"
+    },
+    {
+      "suite": "test_pqc_scan",
+      "class": "ScanFixture",
+      "test": "test_cbc_flagged_low",
+      "assertions": 1,
+      "assertion_calls": [
+        {
+          "method": "assertTrue",
+          "source": "self.assertTrue(self.has(\"cbc-unauthenticated\", \"server.js\", \"low\", 9))"
+        }
+      ],
+      "source_sha256": "6f35635d558485147c6961dfbd97fe40a6388484edc03d5e9c21f70008cb07b4"
+    },
+    {
+      "suite": "test_pqc_scan",
+      "class": "ScanFixture",
+      "test": "test_oaep_sha1_reported_once_as_rsa",
+      "assertions": 1,
+      "assertion_calls": [
+        {
+          "method": "assertEqual",
+          "source": "self.assertEqual(self.rules_in_line(\"app/crypto.py\", 5), {\"rsa-encryption\"})"
+        }
+      ],
+      "source_sha256": "587b0d05734b9d78d8061034bb01bd04f2b3b7170bd7a2a6aa8fdb9f6e85ad58"
+    },
+    {
+      "suite": "test_pqc_scan",
+      "class": "ScanFixture",
+      "test": "test_false_positive_file_is_info_only",
+      "assertions": 1,
+      "assertion_calls": [
+        {
+          "method": "assertEqual",
+          "source": "self.assertEqual(non_info, [], [(f.rule, f.line, f.snippet) for f in non_info])"
+        }
+      ],
+      "source_sha256": "c508e1ccf3567fc6eb29202aefe4af83b363e1fcf0f0d32fc18d6ca85a041528"
+    },
+    {
+      "suite": "test_pqc_scan",
+      "class": "ScanFixture",
+      "test": "test_disabling_legacy_tls_is_not_flagged",
+      "assertions": 1,
+      "assertion_calls": [
+        {
+          "method": "assertFalse",
+          "source": "self.assertFalse(self.has(\"legacy-tls\", \"deploy/apache.conf\"))"
+        }
+      ],
+      "source_sha256": "ec1f0c622d63aed095fe94871a87697ce8e4c872bbbeda5f8e353d36fb2cedf1"
+    },
+    {
+      "suite": "test_pqc_scan",
+      "class": "ScanFixture",
+      "test": "test_pq_group_lists_are_not_flagged",
+      "assertions": 4,
+      "assertion_calls": [
+        {
+          "method": "assertFalse",
+          "source": "self.assertFalse(self.has(\"ssh-kex-pinned\", \"deploy/sshd_pq_config\"))"
+        },
+        {
+          "method": "assertFalse",
+          "source": "self.assertFalse(self.has(\"tls-groups-pinned\", \"deploy/nginx.conf\"))"
+        },
+        {
+          "method": "assertFalse",
+          "source": "self.assertFalse(self.has(\"tls-groups-pinned\", \"main.go\", line=10))"
+        },
+        {
+          "method": "assertFalse",
+          "source": "self.assertFalse(self.has(\"tls-groups-pinned\", \"server.js\", line=4))"
+        }
+      ],
+      "source_sha256": "ff61b974f7eb67a13f78dccee8ed88c9c759021b1ab61dcb2a411db1d277ac6f"
+    },
+    {
+      "suite": "test_pqc_scan",
+      "class": "ScanFixture",
+      "test": "test_cipher_suite_strings_are_not_key_usage",
+      "assertions": 1,
+      "assertion_calls": [
+        {
+          "method": "assertFalse",
+          "source": "self.assertFalse(any(line == 2 for _, line in nginx), nginx)"
+        }
+      ],
+      "source_sha256": "4c35508e46bf31466e50f3ed93ddef522a858d2bf6b4078b81042b307e192070"
+    },
+    {
+      "suite": "test_pqc_scan",
+      "class": "ScanFixture",
+      "test": "test_prose_in_manifests_is_not_a_dependency",
+      "assertions": 2,
+      "assertion_calls": [
+        {
+          "method": "assertFalse",
+          "source": "self.assertFalse(any(f.path == \"Cargo.toml\" and f.line == 3 for f in self.findings))"
+        },
+        {
+          "method": "assertFalse",
+          "source": "self.assertFalse(any(f.path == \"package.json\" and f.line == 3 for f in self.findings))"
+        }
+      ],
+      "source_sha256": "4d863cf10bd9994eb6e008a88919665b92023fb889f7366d39972ae5945aa9fb"
+    },
+    {
+      "suite": "test_pqc_scan",
+      "class": "ScanFixture",
+      "test": "test_vendor_tests_docs_skipped_by_default",
+      "assertions": 3,
+      "assertion_calls": [
+        {
+          "method": "assertFalse",
+          "source": "self.assertFalse(any(p.startswith((\"vendor/\", \"tests/\", \"docs/\")) for p in paths), paths)"
+        },
+        {
+          "method": "assertGreaterEqual",
+          "source": "self.assertGreaterEqual(self.stats[\"skipped_test_dirs\"], 1)"
+        },
+        {
+          "method": "assertGreaterEqual",
+          "source": "self.assertGreaterEqual(self.stats[\"skipped_vendor_dirs\"], 1)"
+        }
+      ],
+      "source_sha256": "becce206eaa88edd939f3e82007f0553a7f3eb77f36d154893b063c47c84b3cd"
+    },
+    {
+      "suite": "test_pqc_scan",
+      "class": "ScanFixture",
+      "test": "test_include_flags",
+      "assertions": 3,
+      "assertion_calls": [
+        {
+          "method": "assertIn",
+          "source": "self.assertIn(\"docs/README.md\", paths)"
+        },
+        {
+          "method": "assertIn",
+          "source": "self.assertIn(\"tests/test_x.py\", paths)"
+        },
+        {
+          "method": "assertIn",
+          "source": "self.assertIn(\"vendor/lib/rsa_util.py\", paths)"
+        }
+      ],
+      "source_sha256": "5a23c8c2e5390cc4e0549bd19c3c6556dc82b25b2b0c4aec45482732d22236d1"
+    },
+    {
+      "suite": "test_pqc_scan",
+      "class": "ScanFixture",
+      "test": "test_pqcignore",
+      "assertions": 1,
+      "assertion_calls": [
+        {
+          "method": "assertFalse",
+          "source": "self.assertFalse(any(f.path == \"app/ignored.py\" for f in self.findings))"
+        }
+      ],
+      "source_sha256": "72465db796eb474ff10fc789c3c7a1637ef30a581cd544353c8c9b235d308bbc"
+    },
+    {
+      "suite": "test_pqc_scan",
+      "class": "ScanFixture",
+      "test": "test_private_key_reported_but_never_printed",
+      "assertions": 3,
+      "assertion_calls": [
+        {
+          "method": "assertNotIn",
+          "source": "self.assertNotIn(\"TEST-ONLY-ENV-VALUE\", out, fmt)"
+        },
+        {
+          "method": "assertNotIn",
+          "source": "self.assertNotIn(\"TEST-ONLY-NOT-A-REAL-KEY\", out, fmt)"
+        },
+        {
+          "method": "assertTrue",
+          "source": "self.assertTrue(self.has(\"private-key-file\", \"keys/server.key\", \"high\"))"
+        }
+      ],
+      "source_sha256": "82eba871f55a55d6e4ffd49a267b185a918d21d524c3ccb5e94d743df4d1a0ac"
+    },
+    {
+      "suite": "test_pqc_scan",
+      "class": "ScanFixture",
+      "test": "test_env_file_not_read",
+      "assertions": 2,
+      "assertion_calls": [
+        {
+          "method": "assertEqual",
+          "source": "self.assertEqual(self.stats[\"env_files_not_read\"], 1)"
+        },
+        {
+          "method": "assertTrue",
+          "source": "self.assertTrue(self.has(\"env-file\", \".env\", \"info\"))"
+        }
+      ],
+      "source_sha256": "ae39a4399ea9a8202e35c574db0b1fe84b1cfb8e5fddab383a203629ac5e5064"
+    },
+    {
+      "suite": "test_pqc_scan",
+      "class": "ScanFixture",
+      "test": "test_redaction",
+      "assertions": 3,
+      "assertion_calls": [
+        {
+          "method": "assertIn",
+          "source": "self.assertIn(\"new Random()\", cs.snippet)"
+        },
+        {
+          "method": "assertNotIn",
+          "source": "self.assertNotIn(\"QUJDREVGR0hJSktMTU5PUFFSU1RVVldY\", blob.snippet)"
+        },
+        {
+          "method": "assertNotIn",
+          "source": "self.assertNotIn(\"supersecretvalue12345\", line.snippet)"
+        }
+      ],
+      "source_sha256": "c50ef215d9ad894db829fdf132dd29d958b04bdce929a0dff65214f87495de09"
+    },
+    {
+      "suite": "test_pqc_scan",
+      "class": "ScanFixture",
+      "test": "test_redact_unit",
+      "assertions": 4,
+      "assertion_calls": [
+        {
+          "method": "assertEqual",
+          "source": "self.assertEqual(pqc_scan.redact(\"token = None\"), \"token = None\")"
+        },
+        {
+          "method": "assertIn",
+          "source": "self.assertIn(\"[REDACTED]\", pqc_scan.redact(\"password: hunter2hunter2\"))"
+        },
+        {
+          "method": "assertIn",
+          "source": "self.assertIn(\"[REDACTED]\", pqc_scan.redact(\"x = \" + \"a1\" * 30))"
+        },
+        {
+          "method": "assertIn",
+          "source": "self.assertIn(\"[REDACTED]\", pqc_scan.redact('api_key = \"abc\"'))"
+        }
+      ],
+      "source_sha256": "49381ea38f94c8efa6856bd80fb2f9dcec09cde8924140d60320e0d2072e828e"
+    },
+    {
+      "suite": "test_pqc_scan",
+      "class": "ScanFixture",
+      "test": "test_json_output_shape",
+      "assertions": 3,
+      "assertion_calls": [
+        {
+          "method": "assertEqual",
+          "source": "self.assertEqual(code, 0)"
+        },
+        {
+          "method": "assertEqual",
+          "source": "self.assertEqual(set(data), {\"version\", \"root\", \"stats\", \"summary\", \"findings\"})"
+        },
+        {
+          "method": "assertEqual",
+          "source": "self.assertEqual(sum(data[\"summary\"].values()), len(data[\"findings\"]))"
+        }
+      ],
+      "source_sha256": "27f299a604d76ea0b4c68e98a6999c0051202ac03e8839822d0a0bbcca00accf"
+    },
+    {
+      "suite": "test_pqc_scan",
+      "class": "ScanFixture",
+      "test": "test_fail_on",
+      "assertions": 2,
+      "assertion_calls": [
+        {
+          "method": "assertEqual",
+          "source": "self.assertEqual(run(FIXTURE, \"--fail-on\", \"high\", \"--format\", \"text\")[0], 1)"
+        },
+        {
+          "method": "assertEqual",
+          "source": "self.assertEqual(run(FIXTURE, \"--fail-on\", \"never\", \"--format\", \"text\")[0], 0)"
+        }
+      ],
+      "source_sha256": "50db310c522ba7829c4f65713bd0ca7c8e212dec08ffef3b2808f367cb81b239"
+    },
+    {
+      "suite": "test_pqc_scan",
+      "class": "ScanFixture",
+      "test": "test_clean_tree_passes_fail_on",
+      "assertions": 3,
+      "assertion_calls": [
+        {
+          "method": "assertEqual",
+          "source": "self.assertEqual(code, 0)"
+        },
+        {
+          "method": "assertEqual",
+          "source": "self.assertEqual(code, 1)"
+        },
+        {
+          "method": "assertEqual",
+          "source": "self.assertEqual(code, 1)"
+        }
+      ],
+      "source_sha256": "3e38ecf6d9e9188ecdd6f04d46ba949f345520b5cdd5ce76a61f1bcbb07809b3"
+    },
+    {
+      "suite": "test_pqc_scan",
+      "class": "ScanFixture",
+      "test": "test_markdown_renders",
+      "assertions": 3,
+      "assertion_calls": [
+        {
+          "method": "assertIn",
+          "source": "self.assertIn(\"# Post-quantum crypto inventory\", out)"
+        },
+        {
+          "method": "assertIn",
+          "source": "self.assertIn(\"## CRITICAL\", out)"
+        },
+        {
+          "method": "assertIn",
+          "source": "self.assertIn(\"| critical | high | medium | low | info |\", out)"
+        }
+      ],
+      "source_sha256": "88958fd8edaa55a1cfcc4ce6cd0fc219ece972d249868e96ff23b79479a26eef"
+    },
+    {
+      "suite": "test_pqc_scan",
+      "class": "ScanFixture",
+      "test": "test_bad_path",
+      "assertions": 1,
+      "assertion_calls": [
+        {
+          "method": "assertEqual",
+          "source": "self.assertEqual(pqc_scan.main([\"/nonexistent/path/xyz\"]), 2)"
+        }
+      ],
+      "source_sha256": "2507d62509aa03729c5874bc52280cb155269283b6f21ccbcb32d99b8545013e"
+    },
+    {
+      "suite": "test_pqc_scan",
+      "class": "ScanFixture",
+      "test": "test_keyword_hints_never_change_results",
+      "assertions": 1,
+      "assertion_calls": [
+        {
+          "method": "assertEqual",
+          "source": "self.assertEqual([f.as_dict() for f in with_hints], [f.as_dict() for f in without])"
+        }
+      ],
+      "source_sha256": "377696f78007bb0ff1b87acd3275a3344b23752814ccfc976bea3024681940e3"
+    },
+    {
+      "suite": "test_pqc_scan",
+      "class": "ScanFixture",
+      "test": "test_every_rule_has_hints",
+      "assertions": 1,
+      "assertion_calls": [
+        {
+          "method": "assertEqual",
+          "source": "self.assertEqual([r.id for r in pqc_scan.RULES if not r.hints], [])"
+        }
+      ],
+      "source_sha256": "14db3a25be2628a86b1c03bdeb3a316917e600a94ac74b6c2952a6eda73534ac"
+    },
+    {
+      "suite": "test_pqc_scan",
+      "class": "ScanFixture",
+      "test": "test_self_scan_is_quiet",
+      "assertions": 1,
+      "assertion_calls": [
+        {
+          "method": "assertEqual",
+          "source": "self.assertEqual([x for x in f if x.path == \"pqc_scan.py\"], [])"
+        }
+      ],
+      "source_sha256": "ef1a8cc645fa80bb29a0e43e66c82504f90969d039cdc7c05af7729e31a47131"
+    },
+    {
+      "suite": "test_pqc_scan",
+      "class": "Regressions",
+      "test": "test_pyca_cipher_modes",
+      "assertions": 3,
+      "assertion_calls": [
+        {
+          "method": "assertEqual",
+          "source": "self.assertEqual([(f.rule, f.severity) for f in found], [(\"cbc-unauthenticated\", \"low\")])"
+        },
+        {
+          "method": "assertEqual",
+          "source": "self.assertEqual([(f.rule, f.severity) for f in found], [(\"ecb-mode\", \"critical\")])"
+        },
+        {
+          "method": "assertEqual",
+          "source": "self.assertEqual(found, [])"
+        }
+      ],
+      "source_sha256": "c71365bbc45e9b12e9307b621725ef4d07249d695570ef56a0092935e8326d88"
+    },
+    {
+      "suite": "test_pqc_scan",
+      "class": "Regressions",
+      "test": "test_env_template_is_scanned_but_env_is_not",
+      "assertions": 4,
+      "assertion_calls": [
+        {
+          "method": "assertEqual",
+          "source": "self.assertEqual(stats[\"env_files_not_read\"], 1)"
+        },
+        {
+          "method": "assertIn",
+          "source": "self.assertIn((\".env\", \"env-file\"), rules)"
+        },
+        {
+          "method": "assertIn",
+          "source": "self.assertIn((\".env.example\", \"kms-asymmetric-spec\"), rules)"
+        },
+        {
+          "method": "assertNotIn",
+          "source": "self.assertNotIn((\".env\", \"kms-asymmetric-spec\"), rules)"
+        }
+      ],
+      "source_sha256": "642c51ea52c7cee72462f81ff91c2cfb17161496368e073d1d5666152d7b8b50"
+    },
+    {
+      "suite": "test_pqc_scan",
+      "class": "Regressions",
+      "test": "test_max_per_rule_truncates",
+      "assertions": 2,
+      "assertion_calls": [
+        {
+          "method": "assertEqual",
+          "source": "self.assertEqual(md.count(\"| `a.py:\"), 1)"
+        },
+        {
+          "method": "assertIn",
+          "source": "self.assertIn(\"and 2 more\", md)"
+        }
+      ],
+      "source_sha256": "8200d0f9e8a6c33c8df88294223060e0f9ac79bfec2e4b1e4b073d0c5531c1a4"
+    },
+    {
+      "suite": "test_pqc_scan",
+      "class": "Regressions",
+      "test": "test_max_per_rule_rejects_non_positive",
+      "assertions": 2,
+      "assertion_calls": [
+        {
+          "method": "assertEqual",
+          "source": "self.assertEqual(cm.exception.code, 2)"
+        },
+        {
+          "method": "assertRaises",
+          "source": "self.assertRaises(SystemExit)"
+        }
+      ],
+      "source_sha256": "ad15a52af12490f63fb74d41af0f8a687294be1b73d882f735c7134743a274f4"
+    },
+    {
+      "suite": "test_skill_package",
+      "class": "SkillPackage",
+      "test": "test_frontmatter",
+      "assertions": 5,
+      "assertion_calls": [
+        {
+          "method": "assertEqual",
+          "source": "self.assertEqual(set(self.fm), {\"name\", \"description\"})"
+        },
+        {
+          "method": "assertNotRegex",
+          "source": "self.assertNotRegex(self.fm[\"description\"], r\"[<>]\")"
+        },
+        {
+          "method": "assertNotRegex",
+          "source": "self.assertNotRegex(self.fm[\"name\"], r\"anthropic|claude\")"
+        },
+        {
+          "method": "assertRegex",
+          "source": "self.assertRegex(self.fm[\"name\"], r\"^[a-z0-9-]{1,64}$\")"
+        },
+        {
+          "method": "assertTrue",
+          "source": "self.assertTrue(0 < len(self.fm[\"description\"]) <= 1024, len(self.fm[\"description\"]))"
+        }
+      ],
+      "source_sha256": "b698d2b529b949f349d9e84007511b963ec07ee5cadbefe805a6147c5d6c9e4d"
+    },
+    {
+      "suite": "test_skill_package",
+      "class": "SkillPackage",
+      "test": "test_body_size",
+      "assertions": 1,
+      "assertion_calls": [
+        {
+          "method": "assertLess",
+          "source": "self.assertLess(len(self.text.splitlines()), 500)"
+        }
+      ],
+      "source_sha256": "8518dbba86861392acf230f407cdd13ed21a4066e2d64b8b20a2c5952ed72b2b"
+    },
+    {
+      "suite": "test_skill_package",
+      "class": "SkillPackage",
+      "test": "test_referenced_files_exist",
+      "assertions": 3,
+      "assertion_calls": [
+        {
+          "method": "assertTrue",
+          "source": "self.assertTrue(os.path.exists(os.path.join(SKILL_DIR, \"references\", \"stacks\", lang + \".md\")), lang)"
+        },
+        {
+          "method": "assertTrue",
+          "source": "self.assertTrue(os.path.exists(os.path.join(SKILL_DIR, ref)), ref)"
+        },
+        {
+          "method": "assertTrue",
+          "source": "self.assertTrue(os.path.isdir(folder), ref)"
+        }
+      ],
+      "source_sha256": "77f5be5e5225e1e110a06baa570dc8d1dfa4812536f7952c6805baa44be6d2de"
+    },
+    {
+      "suite": "test_skill_package",
+      "class": "SkillPackage",
+      "test": "test_cross_references_in_reference_files",
+      "assertions": 1,
+      "assertion_calls": [
+        {
+          "method": "assertIn",
+          "source": "self.assertIn(ref, names, \"{} references missing {}\".format(fn, ref))"
+        }
+      ],
+      "source_sha256": "187629babe850ccbdb6110ff74072c2d37c1ee647676c6a74e4a973c02820595"
+    },
+    {
+      "suite": "test_skill_package",
+      "class": "SkillPackage",
+      "test": "test_long_reference_files_have_contents",
+      "assertions": 1,
+      "assertion_calls": [
+        {
+          "method": "assertIn",
+          "source": "self.assertIn(\"## Contents\", body, fn)"
+        }
+      ],
+      "source_sha256": "bf4fc48e2c67a901caf1ce12fa0357accf86d44d9a5d57e8b76f3bdc20e64c6a"
+    },
+    {
+      "suite": "test_skill_package",
+      "class": "SkillPackage",
+      "test": "test_scripts_are_executable",
+      "assertions": 1,
+      "assertion_calls": [
+        {
+          "method": "assertTrue",
+          "source": "self.assertTrue(os.access(path, os.X_OK), fn)"
+        }
+      ],
+      "source_sha256": "94dd66ff331a8edd21e63afbfbbc683d33c00286430a9d280e3ed913a69f8d0e"
+    },
+    {
+      "suite": "test_skill_package",
+      "class": "SkillPackage",
+      "test": "test_plugin_manifests",
+      "assertions": 3,
+      "assertion_calls": [
+        {
+          "method": "assertEqual",
+          "source": "self.assertEqual(market[\"plugins\"][0][\"name\"], \"quantum-safe\")"
+        },
+        {
+          "method": "assertEqual",
+          "source": "self.assertEqual(plugin[\"name\"], \"quantum-safe\")"
+        },
+        {
+          "method": "assertEqual",
+          "source": "self.assertEqual(plugin[\"version\"], market[\"plugins\"][0][\"version\"])"
+        }
+      ],
+      "source_sha256": "f4b4ad404d13500259fa43b18c77fb53ebecc8d46f3e06bfd144802200f2a5ba"
+    }
+  ],
+  "adaptations": []
+}
