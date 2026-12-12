@@ -324,7 +324,7 @@ classify() {  # offer index, s_client output, exit status. Fails closed (R07).
   # Precedence: execution error, timeout, local error, conflicting output, exit status,
   # then version, verification, identity and group. A non-zero exit means the handshake
   # was not shown to complete, so no version or group in the output can override it.
-  local o="$1" out="$2" rc="$3" proto group gl vok verr alert desc refusal=0
+  local o="$1" out="$2" rc="$3" proto group gl vok verr alert desc refusal=0 connerr=0
   if [ "$rc" -eq 126 ] || [ "$rc" -eq 127 ]; then
     OUT[o]="unsupported_local"; PEER[o]="no"; WHY[o]="s_client could not be run (status $rc)"; return
   fi
@@ -356,6 +356,9 @@ classify() {  # offer index, s_client output, exit status. Fails closed (R07).
       refusal=1
     fi
   fi
+  if printf '%s' "$out" | grep -Eqi 'connection refused|no route to host|network is unreachable|name or service not known|nodename nor servname|getaddrinfo|could not resolve|connect:errno'; then
+    connerr=1
+  fi
   if [ "$(count_of "$proto")" -gt 1 ] || [ "$(count_of "$gl")" -gt 1 ]; then
     OUT[o]="indeterminate"; PEER[o]="yes"; WHY[o]="conflicting handshake output"; return
   fi
@@ -369,6 +372,9 @@ classify() {  # offer index, s_client output, exit status. Fails closed (R07).
     GRP[o]="$group"
     if [ "$refusal" -eq 1 ]; then
       OUT[o]="indeterminate"; WHY[o]="$(clean_line "handshake output together with a peer $alert")"; return
+    fi
+    if [ "$connerr" -eq 1 ]; then  # a connection error contradicts a handshake, whatever the exit status
+      OUT[o]="indeterminate"; WHY[o]="handshake output together with a connection error"; return
     fi
     if [ "$rc" -ne 0 ]; then
       OUT[o]="indeterminate"; WHY[o]="handshake output, but s_client ended with status $rc"; return
@@ -412,7 +418,7 @@ classify() {  # offer index, s_client output, exit status. Fails closed (R07).
     fi
     OUT[o]="indeterminate"; PEER[o]="yes"; WHY[o]="$(clean_line "alert not attributable to this offer: $alert")"; return
   fi
-  if printf '%s' "$out" | grep -Eqi 'connection refused|no route to host|network is unreachable|name or service not known|nodename nor servname|getaddrinfo|could not resolve|connect:errno'; then
+  if [ "$connerr" -eq 1 ]; then
     if [ "$rc" -eq 0 ]; then
       OUT[o]="indeterminate"; PEER[o]="unknown"; WHY[o]="connection error reported, but s_client ended with status 0"; return
     fi
