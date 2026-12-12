@@ -43,15 +43,15 @@ Prepared with AI assistance. Decisions are recorded by Haziq Faris, research and
 
 | Runtime | ML-KEM-768 (provider) | ML-DSA-65 (provider) | JSSE hybrid TLS |
 | --- | --- | --- | --- |
-| Eclipse Temurin 21.0.13.1+1-LTS (CI, 12 December 2026) | Works: 1088-byte ciphertext, 32-byte secret (SunJCE) | Works: verifies, tampering detected (SUN) | Not tested |
+| Eclipse Temurin 21.0.13.1+2-LTS (CI run 48992850854, 12 December 2026) | Works: 1088-byte ciphertext, 32-byte secret (SunJCE) | Works: verifies, tampering detected (SUN) | Not tested |
 | Ubuntu OpenJDK 21.0.13.1+1-Ubuntu (local, 12 December 2026) | Works (SunJCE) | Works (SUN) | Not tested |
-| Eclipse Temurin 25 (CI) | Works, asserted | Works, asserted | Not tested |
-| Temurin 17 (CI, from this change) | Recorded by `test_jdk17_observation`, not assumed | As left | Not tested |
+| Eclipse Temurin 25.0.5.1+2-LTS (CI run 48992850854) | Works, asserted | Works, asserted | Not tested |
+| Eclipse Temurin 17.0.21.1+2 (CI run 48992850854) | Works: 1088-byte ciphertext, 32-byte secret (SunJCE) | Works: verifies, tampering detected (SUN) | Not tested |
 
 **Not concluded.**
 - The observations are not generalised to every JDK 21 or 17 distribution or update.
 - Nothing establishes JSSE hybrid TLS on JDK 21 or 17.
-- Oracle JDK 17.0.21 is supported by release notes only, not by a test here.
+- For JDK 17: Oracle JDK 17.0.21 is supported by its release notes and Temurin 17.0.21.1 by test; other JDK 17 builds and updates are not.
 
 **Regression guard.** `test_m4_runtime.JavaGuidanceClaims` fails if the blanket claim returns, if the vendor and update qualifiers disappear, or if a line ties X25519MLKEM768 to JDK 17 or 21 without the "not listed", "do not assume" or "first half of 2027" qualification. Against the previous text it failed 6 checks (`docs/evidence/acceptance/djdk21-guidance-test-before.txt`).
 
