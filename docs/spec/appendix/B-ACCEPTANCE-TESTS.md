@@ -342,7 +342,9 @@ Classes come from the pinned upstream classifier (CODE_EXT, CONFIG_EXT, DOC_EXT 
 | `.rst` | `..` comment line |
 | `.adoc` | `//` |
 | `.txt` | none: use `.pqcignore` |
-| `.json` and other comment-less formats | none: use `.pqcignore` |
+| Manifests: `requirements*.txt`, `requirements*.in`, `Pipfile`, `Gemfile`, `*.gemspec` | `#` |
+| Manifest `go.mod` | `//` |
+| `.json` (including `package.json`, `composer.json`), `*.csproj`, `*.fsproj`, `*.vbproj`, `.props` and other comment-less or unlisted formats | none: use `.pqcignore` |
 
 Every recognised named configuration file (CONFIG_NAMES) and template class has a fixture. A file the classifier does not recognise is out of scope and uses `.pqcignore`; this table does not widen the scanner's scope.
 
