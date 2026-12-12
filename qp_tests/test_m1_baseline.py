@@ -99,10 +99,25 @@ class AssertionManifest(unittest.TestCase):
                 self.assertIn(k, a, "%s adaptation needs %s" % (key, k))
             self.assertEqual(now[key]["source_sha256"], a["after_source_sha256"], key)
             self.assertEqual(now[key]["assertion_calls"], a["after_assertion_calls"], key)
+            # Re-review R01: a record must describe a real change. A method identical to the
+            # pinned upstream is unchanged and may not be listed as adapted.
+            self.assertNotEqual(a["after_source_sha256"], upstream[key]["source_sha256"],
+                                "%s is recorded as adapted but matches the pinned upstream" % (key,))
             removed = len(upstream[key]["assertion_calls"]) - len(a["after_assertion_calls"])
             if removed > 0:
                 self.assertTrue(a.get("assertions_removed_reason"),
                                 "%s removes %d upstream assertion(s) without a recorded reason" % (key, removed))
+
+
+    def test_adaptation_records_match_actual_differences(self):
+        """Re-review R01: the adaptations array lists exactly the upstream test methods whose
+        source differs from the pinned upstream, no more and no fewer."""
+        m = load_json(build_assertion_manifest.OUT)
+        now = {(t["suite"], t["test"]): t for t in build_assertion_manifest.extract()}
+        differs = {(e["suite"], e["test"]) for e in m["entries"]
+                   if now[(e["suite"], e["test"])]["source_sha256"] != e["source_sha256"]}
+        recorded = {(a["suite"], a["test"]) for a in m["adaptations"]}
+        self.assertEqual(recorded, differs)
 
 
 class GoldenCorpus(unittest.TestCase):
