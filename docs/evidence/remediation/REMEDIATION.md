@@ -1,8 +1,85 @@
 # Phase 06 remediation: review 6294782830 (R01 to R16)
 
-**Status (12 December 2026): the re-review findings R03, R07, R10 and R12 are fixed, and R01, R16 and NFR-04 are reconciled. All are awaiting re-review.** This is not acceptance. M2, M3, the integration gate and M4 stay open until the reviewer re-reviews them. The human reviews (H-04, H-08, H-09), the `contract-v1.0` tag and the independent qualified security review are still pending. M4 has further open conditions beyond those three reviews; see the M4 boundary below.
+**Status (12 December 2026): the re-review findings R03, R07, R10 and R12 are fixed, R01, R16 and NFR-04 are reconciled, and the second-round R07 counterexample is corrected. All are awaiting re-review.** This is not acceptance. M2, M3, the integration gate and M4 stay open until the reviewer re-reviews them. The human reviews (H-04, H-08, H-09), the `contract-v1.0` tag and the independent qualified security review are still pending. M4 has further open conditions beyond those three reviews; see the M4 boundary below. Independent NFR-04 timing is a separate acceptance condition and is not claimed.
 
 Review: https://github.com/reka-labs/quantum-preflight/pull/7#pullrequestreview-6294782830 (Haboque, against fd75e99).
+
+## Second-round re-review: R07 correction (12 December 2026)
+
+The second-round review found one remaining R07 counterexample: contradictory output that the classifier still accepted. The QALIS contract and the classifier design are unchanged.
+
+**Counterexample.** On the hybrid or classical offer, s_client output with all of the following:
+- a TLS 1.3 handshake;
+- `Verification: OK`;
+- an allowed negotiated group;
+- a connection-error line such as `connect:errno=111`;
+- exit status 0.
+
+| | Hybrid, TLS 1.3 | Classical, TLS 1.3 | Hybrid, TLS 1.2 | Classical, TLS 1.2 |
+| --- | --- | --- | --- | --- |
+| Before (M3 `bfd14a0`, IG/M4 `3ed2b41`) | `authenticated` | `authenticated` | `protocol_below_minimum` | `authenticated` |
+| After (M3 `dd8607d`, IG/M4 `4fa7a5d`) | `indeterminate` | `indeterminate` | `indeterminate` | `indeterminate` |
+
+**Correction.** A connection error printed alongside handshake output now contradicts it: the offer is `indeterminate` with a peer response, whatever the exit status. This check sits with the refusal-alert contradiction, after the timeout and local-error checks and before exit status, version, verification, identity and group. A connection error alone keeps its earlier behaviour: `indeterminate` with exit 0, otherwise `transport_failure`. The truth table works on outcomes and is unchanged.
+
+**Regression tests.** `R07ConnectionErrorContradiction` in `qp_tests/test_m3_rereview.py`, 6 tests:
+
+| # | Case | Expected | Before | After |
+| --- | --- | --- | --- | --- |
+| 1 | TLS 1.3 handshake, connection error, exit 0 (hybrid and classical; error line before and after) | `indeterminate`, peer yes | 4 subtests failed | pass |
+| 2 | TLS 1.2 handshake, connection error, exit 0 (hybrid and classical) | `indeterminate`, peer yes | 2 subtests failed | pass |
+| 3 | Handshake, connection error, exit 1 or 2 | `indeterminate` | pass | pass |
+| 4 | Connection error alone, exit 0, then exit 1 | `indeterminate`, then `transport_failure` | pass | pass |
+| 5 | Clean TLS 1.3 hybrid and TLS 1.2 classical handshakes | `authenticated` | pass | pass |
+| 6 | Refusal alert with exit 1, with exit 0, and with a handshake | `negotiation_refused`, `indeterminate`, `indeterminate` | pass | pass |
+
+Logs: [r07b-before.txt](rereview/r07b-before.txt) (M3, 6 failures), [r07b-igm4-before.txt](rereview/r07b-igm4-before.txt) (the previous IG/M4 classifier, 6 failures) and [r07b-after.txt](rereview/r07b-after.txt) (all 16 tests in the file pass). No existing test was changed or removed.
+
+**Commits and heads.**
+
+| Branch | Commit | Change |
+| --- | --- | --- |
+| impl/m3-probe | `dd8607d` | R07 correction in `check_tls.sh`; tests; adaptation hash |
+| impl/ig-m4 | `4fa7a5d` | Merge of M3; the classifier is identical apart from the module header line |
+| impl/ig-m4 | this record's commit | Evidence only |
+
+M1 `4b868b9` and M2 `d705d72` are unchanged. History is normal merge-forward, with no rebase or force-push.
+
+**Commands and local results** (Linux, Python 3.13.18, OpenSSL 3.5.9 for loopback):
+- `python3 -m unittest test_m3_rereview.R07ConnectionErrorContradiction -v`: 6 failures before the fix, OK after.
+- `python3 -m unittest discover -s tests`: upstream 49 OK on M3 and IG/M4.
+- At M3 `dd8607d`: `QP_OPENSSL_35=<openssl-3.5> python3 -m unittest test_m1_baseline test_m1_contract test_m1_probe_baseline test_m2_scanner test_m2_remediation test_m2_rereview test_m3_probe test_m3_remediation test_m3_rereview` ran 165 tests, OK. This includes the 14 real loopback tests. 3 were Not run: two need a non-root user, one is the Windows junction test.
+- At IG/M4: `QP_OPENSSL_35=<openssl-3.5> python3 -m unittest discover -s . -p "test_*.py"` ran 277 tests, OK, with the same 3 Not run.
+- Python 3.9.25: `test_m3_rereview` and `test_m3_probe` OK. Ten loopback tests were Not run because `QP_OPENSSL_35` was not set for that run.
+- ShellCheck (warning level): clean.
+
+**CI.**
+
+| Head | Push run | PR run | Jobs |
+| --- | --- | --- | --- |
+| M3 `dd8607d` | 48958720416 | 48958725053 | 13 of 13 passed |
+| IG/M4 `4fa7a5d` | 48959098804 | 48959102578 | 15 of 15 passed |
+
+In run 48958720416 (M3):
+- baseline: 165 tests OK on Linux (16 Not run), macOS with Python 3.9 (16 Not run) and Windows (88 Not run);
+- OpenSSL 3.5 loopback: 50 OK;
+- offline: 165 OK (18 Not run).
+
+In run 48959098804 (IG/M4):
+- baseline: 277 tests OK on Linux (21 Not run), macOS with Python 3.9 (21 Not run) and Windows (93 Not run);
+- OpenSSL 3.5 loopback: 50 OK; Go: 5 OK;
+- contract: 32 OK, with all 92 frozen examples keeping their verdicts;
+- offline: 277 OK (23 Not run).
+
+Each Not run carries its reason in the job log (loopback tests that run in the TLS job, jsonschema tests that run in the contract job, POSIX-only tests on Windows). The CI run for this evidence commit is reported in the PR #7 comment.
+
+**Milestone impact.** The M3 head moves to `dd8607d` and the IG/M4 head to the commit carrying this record. M1 and M2 are unaffected. No crosswalk row changes (49 Pass, 39 Partial, 1 Pending). No milestone closes: M3, IG and M4 remain open pending re-review.
+
+**Limitations.**
+- The classifier still relies on OpenSSL `-brief` output and on the connection-error phrases it recognises. An unrecognised error phrase printed with a clean handshake and exit 0 would not be detected as a contradiction.
+- The real-OpenSSL exit-code behaviour is exercised on Linux loopback only.
+- Independent NFR-04 timing remains a separate acceptance condition.
+- H-04, H-08, H-09, the platform and unmet conditions, the `contract-v1.0` tag and the independent qualified security review remain pending.
 
 ## Re-review remediation (12 December 2026)
 

@@ -1,0 +1,21 @@
+test_clean_handshake_stays_authenticated (test_m3_rereview.R07ConnectionErrorContradiction.test_clean_handshake_stays_authenticated) ... ok
+test_connection_error_alone (test_m3_rereview.R07ConnectionErrorContradiction.test_connection_error_alone) ... ok
+test_handshake_with_connection_error_nonzero_exit (test_m3_rereview.R07ConnectionErrorContradiction.test_handshake_with_connection_error_nonzero_exit) ... ok
+test_refusal_alert_cases_unchanged (test_m3_rereview.R07ConnectionErrorContradiction.test_refusal_alert_cases_unchanged) ... ok
+test_tls12_handshake_with_connection_error_exit_0 (test_m3_rereview.R07ConnectionErrorContradiction.test_tls12_handshake_with_connection_error_exit_0) ... ok
+test_tls13_handshake_with_connection_error_exit_0 (test_m3_rereview.R07ConnectionErrorContradiction.test_tls13_handshake_with_connection_error_exit_0) ... ok
+test_below_minimum_versions_with_nonzero_exit_are_indeterminate (test_m3_rereview.R07Precedence.test_below_minimum_versions_with_nonzero_exit_are_indeterminate) ... ok
+test_error_without_handshake_output (test_m3_rereview.R07Precedence.test_error_without_handshake_output) ... ok
+test_exit_0_keeps_the_version_rules (test_m3_rereview.R07Precedence.test_exit_0_keeps_the_version_rules) ... ok
+test_handshake_and_refusal_together_are_indeterminate (test_m3_rereview.R07Precedence.test_handshake_and_refusal_together_are_indeterminate) ... ok
+test_refusal_alert_with_exit_0_is_indeterminate (test_m3_rereview.R07Precedence.test_refusal_alert_with_exit_0_is_indeterminate) ... ok
+test_s_client_that_cannot_execute_is_a_local_error (test_m3_rereview.R07Precedence.test_s_client_that_cannot_execute_is_a_local_error) ... ok
+test_timeout_after_partial_output_is_never_refusal (test_m3_rereview.R07Precedence.test_timeout_after_partial_output_is_never_refusal) ... ok
+test_tls12_output_with_exit_1_is_indeterminate (test_m3_rereview.R07Precedence.test_tls12_output_with_exit_1_is_indeterminate) ... ok
+test_tls13_output_with_exit_1_is_indeterminate (test_m3_rereview.R07Precedence.test_tls13_output_with_exit_1_is_indeterminate) ... ok
+test_transport_error_with_exit_0_is_indeterminate (test_m3_rereview.R07Precedence.test_transport_error_with_exit_0_is_indeterminate) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 6.960s
+
+OK

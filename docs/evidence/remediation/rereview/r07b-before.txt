@@ -1,0 +1,107 @@
+test_clean_handshake_stays_authenticated (test_m3_rereview.R07ConnectionErrorContradiction.test_clean_handshake_stays_authenticated) ... ok
+test_connection_error_alone (test_m3_rereview.R07ConnectionErrorContradiction.test_connection_error_alone) ... ok
+test_handshake_with_connection_error_nonzero_exit (test_m3_rereview.R07ConnectionErrorContradiction.test_handshake_with_connection_error_nonzero_exit) ... ok
+test_refusal_alert_cases_unchanged (test_m3_rereview.R07ConnectionErrorContradiction.test_refusal_alert_cases_unchanged) ... ok
+test_tls12_handshake_with_connection_error_exit_0 (test_m3_rereview.R07ConnectionErrorContradiction.test_tls12_handshake_with_connection_error_exit_0) ... 
+  test_tls12_handshake_with_connection_error_exit_0 (test_m3_rereview.R07ConnectionErrorContradiction.test_tls12_handshake_with_connection_error_exit_0) (offer='hybrid_only') ... FAIL
+  test_tls12_handshake_with_connection_error_exit_0 (test_m3_rereview.R07ConnectionErrorContradiction.test_tls12_handshake_with_connection_error_exit_0) (offer='classical_only') ... FAIL
+test_tls13_handshake_with_connection_error_exit_0 (test_m3_rereview.R07ConnectionErrorContradiction.test_tls13_handshake_with_connection_error_exit_0) ... 
+  test_tls13_handshake_with_connection_error_exit_0 (test_m3_rereview.R07ConnectionErrorContradiction.test_tls13_handshake_with_connection_error_exit_0) (offer='hybrid_only', error='after') ... FAIL
+  test_tls13_handshake_with_connection_error_exit_0 (test_m3_rereview.R07ConnectionErrorContradiction.test_tls13_handshake_with_connection_error_exit_0) (offer='hybrid_only', error='before') ... FAIL
+  test_tls13_handshake_with_connection_error_exit_0 (test_m3_rereview.R07ConnectionErrorContradiction.test_tls13_handshake_with_connection_error_exit_0) (offer='classical_only', error='after') ... FAIL
+  test_tls13_handshake_with_connection_error_exit_0 (test_m3_rereview.R07ConnectionErrorContradiction.test_tls13_handshake_with_connection_error_exit_0) (offer='classical_only', error='before') ... FAIL
+
+======================================================================
+FAIL: test_tls12_handshake_with_connection_error_exit_0 (test_m3_rereview.R07ConnectionErrorContradiction.test_tls12_handshake_with_connection_error_exit_0) (offer='hybrid_only')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "qp_tests/test_m3_rereview.py", line 165, in test_tls12_handshake_with_connection_error_exit_0
+    self.assert_contradiction(o)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "qp_tests/test_m3_rereview.py", line 146, in assert_contradiction
+    self.assertEqual(o["outcome"], "indeterminate")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'protocol_below_minimum' != 'indeterminate'
+- protocol_below_minimum
++ indeterminate
+
+
+======================================================================
+FAIL: test_tls12_handshake_with_connection_error_exit_0 (test_m3_rereview.R07ConnectionErrorContradiction.test_tls12_handshake_with_connection_error_exit_0) (offer='classical_only')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "qp_tests/test_m3_rereview.py", line 165, in test_tls12_handshake_with_connection_error_exit_0
+    self.assert_contradiction(o)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "qp_tests/test_m3_rereview.py", line 146, in assert_contradiction
+    self.assertEqual(o["outcome"], "indeterminate")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'authenticated' != 'indeterminate'
+- authenticated
++ indeterminate
+
+
+======================================================================
+FAIL: test_tls13_handshake_with_connection_error_exit_0 (test_m3_rereview.R07ConnectionErrorContradiction.test_tls13_handshake_with_connection_error_exit_0) (offer='hybrid_only', error='after')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "qp_tests/test_m3_rereview.py", line 157, in test_tls13_handshake_with_connection_error_exit_0
+    self.assert_contradiction(o)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "qp_tests/test_m3_rereview.py", line 146, in assert_contradiction
+    self.assertEqual(o["outcome"], "indeterminate")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'authenticated' != 'indeterminate'
+- authenticated
++ indeterminate
+
+
+======================================================================
+FAIL: test_tls13_handshake_with_connection_error_exit_0 (test_m3_rereview.R07ConnectionErrorContradiction.test_tls13_handshake_with_connection_error_exit_0) (offer='hybrid_only', error='before')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "qp_tests/test_m3_rereview.py", line 157, in test_tls13_handshake_with_connection_error_exit_0
+    self.assert_contradiction(o)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "qp_tests/test_m3_rereview.py", line 146, in assert_contradiction
+    self.assertEqual(o["outcome"], "indeterminate")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'authenticated' != 'indeterminate'
+- authenticated
++ indeterminate
+
+
+======================================================================
+FAIL: test_tls13_handshake_with_connection_error_exit_0 (test_m3_rereview.R07ConnectionErrorContradiction.test_tls13_handshake_with_connection_error_exit_0) (offer='classical_only', error='after')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "qp_tests/test_m3_rereview.py", line 157, in test_tls13_handshake_with_connection_error_exit_0
+    self.assert_contradiction(o)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "qp_tests/test_m3_rereview.py", line 146, in assert_contradiction
+    self.assertEqual(o["outcome"], "indeterminate")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'authenticated' != 'indeterminate'
+- authenticated
++ indeterminate
+
+
+======================================================================
+FAIL: test_tls13_handshake_with_connection_error_exit_0 (test_m3_rereview.R07ConnectionErrorContradiction.test_tls13_handshake_with_connection_error_exit_0) (offer='classical_only', error='before')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "qp_tests/test_m3_rereview.py", line 157, in test_tls13_handshake_with_connection_error_exit_0
+    self.assert_contradiction(o)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "qp_tests/test_m3_rereview.py", line 146, in assert_contradiction
+    self.assertEqual(o["outcome"], "indeterminate")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'authenticated' != 'indeterminate'
+- authenticated
++ indeterminate
+
+
+----------------------------------------------------------------------
+Ran 6 tests in 3.137s
+
+FAILED (failures=6)
