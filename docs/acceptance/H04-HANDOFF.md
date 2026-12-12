@@ -121,7 +121,7 @@ Runtime evidence: CI run 48992850854 (commit 46ff9b2, 17 of 17 jobs passed) and 
 
 ## 6. Guidance files under review
 
-SHA-256 of each source file when this handoff was generated. If a digest differs from the file at the commit you review, regenerate the handoff before recording verdicts.
+SHA-256 of each source file (line endings normalised to LF) when this handoff was generated. If a digest differs from the file at the commit you review, regenerate the handoff before recording verdicts.
 
 | File | SHA-256 |
 | --- | --- |

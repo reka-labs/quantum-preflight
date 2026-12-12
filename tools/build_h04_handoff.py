@@ -178,7 +178,7 @@ def build():
         "",
         "## 6. Guidance files under review",
         "",
-        "SHA-256 of each source file when this handoff was generated. If a digest differs from the file at the "
+        "SHA-256 of each source file (line endings normalised to LF) when this handoff was generated. If a digest differs from the file at the "
         "commit you review, regenerate the handoff before recording verdicts.",
         "",
         "| File | SHA-256 |",
@@ -193,7 +193,7 @@ def build():
                 files.append(path)
     for path in files:
         with open(path, "rb") as fh:
-            digest = hashlib.sha256(fh.read()).hexdigest()
+            digest = hashlib.sha256(fh.read().replace(b"\r\n", b"\n")).hexdigest()
         out.append("| `%s` | `%s` |" % (os.path.relpath(path, REPO).replace(os.sep, "/"), digest))
     out += [
         "",
