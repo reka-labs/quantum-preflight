@@ -966,15 +966,17 @@ def _lex_header(lines: List[str], forms: Tuple[str, ...], rel: str) -> bool:
     R03). Strings (including triple-quoted strings, template literals and literals that
     continue across lines), heredocs and YAML block scalars are content, not comments. A
     comment counts only when it starts its line, or is a block comment that began on an
-    earlier header line. Anything the lexer cannot place is treated as content, so it
-    does not suppress findings."""
+    earlier header line at the start of that line. A block comment that opened after code
+    keeps that fact across lines, so a marker inside its continuation is not a directive.
+    Anything the lexer cannot place is treated as content, so it does not suppress findings."""
     name = os.path.basename(rel).lower()
     ext = os.path.splitext(name)[1]
     hashy = "#" in forms
     slashy = "//" in forms
     triple = ('"""', "\'\'\'")
     quotes = triple + (("`",) if slashy or ext in _SHELL_EXT else ()) + ('"', "'")
-    state = None  # None | ("str", q) | ("block",) | ("heredoc", word) | ("yaml", indent)
+    # None | ("str", q) | ("block", eligible) | ("heredoc", word) | ("yaml", indent)
+    state = None
     for line in lines:
         if state and state[0] == "heredoc":
             if line.strip() == state[1]:
@@ -998,7 +1000,7 @@ def _lex_header(lines: List[str], forms: Tuple[str, ...], rel: str) -> bool:
             if state and state[0] == "block":
                 j = line.find("*/", i)
                 seg = line[i:] if j < 0 else line[i:j]
-                if IGNORE_FILE_MARKER in seg and not code_seen:
+                if IGNORE_FILE_MARKER in seg and state[1] and not code_seen:
                     return True
                 if j < 0:
                     i = len(line)
@@ -1008,13 +1010,13 @@ def _lex_header(lines: List[str], forms: Tuple[str, ...], rel: str) -> bool:
             ch = line[i]
             if slashy and line.startswith("/*", i):
                 if i == first and not code_seen:
-                    state = ("block",)
+                    state = ("block", True)
                     i += 2
                     continue
                 j = line.find("*/", i + 2)
                 if j < 0:
-                    state = ("block",)
-                    code_seen = True  # a block comment after code is not a header directive
+                    state = ("block", False)  # opened after code: never a header directive
+                    code_seen = True
                     i = len(line)
                     break
                 i = j + 2
