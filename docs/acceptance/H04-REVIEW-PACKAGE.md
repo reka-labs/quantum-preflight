@@ -17,9 +17,9 @@ Prepared with AI assistance on 12 December 2026. Status: **pending**. This packa
 | Policy registry the guidance cites | `skills/quantum-preflight/references/policy-registry.json` (H-08 reviews the entries themselves) |
 | Runtime scenarios (automated evidence for a subset of claims) | Go: `test_m4_guidance.GoRuntime`. JVM and Rust: `test_m4_runtime`. Python and Node: `samples/`. TLS: the probe loopback jobs |
 
-## Pre-identified finding
+## Pre-identified finding (corrected; still to review)
 
-U37 (`references/stacks/java.md`) says production JDK 17 and 21 "have none of the built-in PQ features". On 12 December 2026 both an Ubuntu OpenJDK 21.0.13.1 build and Eclipse Temurin 21.0.13.1 (the 17 November 2026 LTS update) had working ML-KEM-768 (SunJCE) and ML-DSA-65 (SUN); see `test_m4_runtime.JvmRuntime.test_jdk21_observation` and the CI job "runtime scenarios (JVM, Rust)". The claim therefore looks out of date for current JDK 21 updates, not just one vendor. Please verify against vendor release notes and correct the line, or mark it `not verifiable` with a note. Decision D-JDK21 is open on whether the maintainer corrects it first.
+U37 (`references/stacks/java.md`) said that production JDK 17 and 21 "have none of the built-in PQ features". Current JDK 21 updates (Ubuntu OpenJDK and Eclipse Temurin 21.0.13.1) have working ML-KEM-768 and ML-DSA-65, and Oracle JDK 21.0.13 and 17.0.21 and OpenJDK 21u 21.0.13 list the JEP 496 and 497 backports. The text was corrected under decision D-JDK21 (sources and tested behaviour are in [DECISIONS.md](DECISIONS.md)), and `test_m4_runtime.JavaGuidanceClaims` guards it. The corrected U37 items are regenerated and `pending`. Please review them like any other item, in particular the qualification by vendor and update, and the statement that JSSE hybrid TLS is not listed for JDK 21.0.13 or 17.0.21.
 
 ## Evidence the reviewer must provide
 

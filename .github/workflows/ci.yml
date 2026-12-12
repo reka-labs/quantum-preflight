@@ -183,14 +183,16 @@ jobs:
         with:
           distribution: temurin
           java-version: |
+            17
             21
             25
-      - name: JVM scenario (JDK 21 observed, JDK 25 asserted)
+      - name: JVM scenario (JDK 17 and 21 observed, JDK 25 asserted) and Java guidance claims
         working-directory: qp_tests
         run: |
+          "$JAVA_HOME_17_X64/bin/java" -version
           "$JAVA_HOME_21_X64/bin/java" -version
           "$JAVA_HOME_25_X64/bin/java" -version
-          QP_JAVA_21="$JAVA_HOME_21_X64/bin/java" QP_JAVA_25="$JAVA_HOME_25_X64/bin/java" python -m unittest test_m4_runtime.JvmRuntime -v
+          QP_JAVA_17="$JAVA_HOME_17_X64/bin/java" QP_JAVA_21="$JAVA_HOME_21_X64/bin/java" QP_JAVA_25="$JAVA_HOME_25_X64/bin/java" python -m unittest test_m4_runtime.JvmRuntime test_m4_runtime.JavaGuidanceClaims -v
       - name: Rust scenario (rustls providers and ML-KEM) with OpenSSL 3.5
         run: |
           docker run --rm -v "$PWD":/w -w /w/qp_tests alpine:3.22@sha256:49340b346798875b5592e5d420241f2f9cfba5f47e62ebb1446a1b34734e898f sh -c '

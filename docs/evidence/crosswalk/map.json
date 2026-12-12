@@ -516,7 +516,7 @@
    "H-04"
   ],
   "unmet": [],
-  "note": "JVM scenario: JDK 25 ML-KEM-768 and ML-DSA-65 asserted; JDK 21 observed (Ubuntu and Temurin 21.0.13.1 have both, contradicting java.md; H-04 finding, decision D-JDK21). JSSE hybrid TLS (JDK 27) not run"
+  "note": "JVM scenario: JDK 25 ML-KEM-768 and ML-DSA-65 asserted; JDK 17 and 21 observed. The java.md LTS line was corrected under D-JDK21 (vendor- and update-qualified; guarded by JavaGuidanceClaims). JSSE hybrid TLS not run"
  },
  "QP-PAR-U38": {
   "tests": [

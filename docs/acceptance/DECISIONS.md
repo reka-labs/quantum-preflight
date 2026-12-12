@@ -13,6 +13,49 @@ Prepared with AI assistance. Decisions are recorded by Haziq Faris, research and
 | D-U26W | Windows platform evidence for U26 is the loopback suite under MSYS2 (OpenSSL in MSYS2 on a Windows runner). Native Windows TLS (Schannel) is unclaimed | 12 December 2026 | Approved | CI job `TLS loopback Windows (MSYS2 OpenSSL)` (M3) |
 | D-NFR04 | The independent NFR-04 re-time measures the accepted scanner first; the `json.dumps` output optimisation is a separate, later change with its own re-time | 12 December 2026 | Approved | [NFR04-RETIMING-PLAN.md](NFR04-RETIMING-PLAN.md) |
 | D-MERGE | PRs #4 to #7 are merged in order with merge commits (not squash), so `a599bbf` and the reviewed history stay on `main` | 12 December 2026 | Approved; merges themselves are pending reviews | Maintainer action |
+| D-JDK21 | Correct the Java LTS guidance now, qualified by vendor and update; do not imply JSSE hybrid TLS on JDK 17 or 21 | 12 December 2026 | Resolved (see below) | `references/stacks/java.md`; `test_m4_runtime.JavaGuidanceClaims` |
+
+## D-JDK21 resolution
+
+**Problem.** `references/stacks/java.md` said that most production apps run JDK 17 or 21, "which have none of the built-in PQ features". Runtime evidence and vendor release notes contradict that for current updates.
+
+**Before.**
+- Table rows: ML-KEM and ML-DSA "JDK 24+"; JSSE hybrid "JDK 27 (Oct 2026). Oracle announced backports to LTS releases (JDK 25 first) ...".
+- LTS line: "most production apps run JDK 17 or 21, which have none of the built-in PQ features."
+
+**After.**
+- **ML-KEM and ML-DSA rows:** "JDK 24+. Backported to some October 2026 LTS updates: Oracle JDK 21.0.13 and 17.0.21, and OpenJDK 21u 21.0.13", with the tested builds named. The `KEM` API is in JDK 21 and Java SE 17 MR 1. Earlier updates have neither algorithm; other vendors and updates should be checked.
+- **JSSE hybrid row:** "Not listed in the release notes of the JDK 21.0.13 or 17.0.21 updates; Oracle's August 2026 roadmap expects JDK 21 and 17 in the first half of 2027."
+- **LTS line:** availability depends on the vendor and the exact update. Check `java -version` and probe with `KeyPairGenerator.getInstance("ML-KEM-768")` and `("ML-DSA-65")`. Do not assume JSSE hybrid TLS on JDK 17 or 21. The options, and recording the vendor and version, are kept.
+- **Headings:** "ML-KEM (JDK 24+, or an LTS update that has it)", and the same for ML-DSA. Code samples are unchanged.
+
+**Primary sources** (retrieved 12 December 2026, UTC, unless stated):
+
+| Source | What it shows |
+| --- | --- |
+| Oracle, JDK 21.0.13 Release Notes, https://www.oracle.com/java/technologies/javase/21-0-13-relnotes.html (release date 20 October 2026) | Fixes include JDK-8298390 "Implement JEP 496" (ML-KEM), JDK-8298387 "Implement JEP 497" (ML-DSA), JDK-8345533 "Switch ML-DSA implementation to FIPS 204 final", and JDK-8347938 (new private key encodings). No JEP 527, hybrid key exchange or X25519MLKEM768 |
+| Oracle, JDK 17.0.21 Release Notes, https://www.oracle.com/java/technologies/javase/17-0-21-relnotes.html (release date 20 October 2026; stored copy retrieved 10 December 2026) | The same JEP 496 and 497 implementations. No JEP 527 |
+| OpenJDK 21u 21.0.13 release notes generated from the JDK bug system, https://builds.shipilev.net/backports-monitor/release-notes-21.0.13.txt (generated 12 December 2026) | JDK-8298390 and JDK-8298387 among the 21.0.13 fixed issues; JEP section "None"; no JEP 527 |
+| Oracle Java blog, "Post-Quantum Cryptography in Long-Term Support JDK Releases", A. Garcia-Ribeyro, 6 August 2026, https://blogs.oracle.com/java/post-quantum-cryptography-in-long-term-support-jdk-releases | Roadmap: ML-KEM and ML-DSA expected for JDK 21 and 17 in October 2026; JEP 527 hybrid TLS for JDK 21 and 17 expected in H1 2027. Covers Oracle JDK only |
+| OpenJDK JEP 496 and JEP 497, https://openjdk.org/jeps/496, https://openjdk.org/jeps/497 | Delivered in JDK 24 |
+
+**Tested behaviour** (`test_m4_runtime.JvmRuntime`, CI job "runtime scenarios (JVM, Rust)" and local runs):
+
+| Runtime | ML-KEM-768 (provider) | ML-DSA-65 (provider) | JSSE hybrid TLS |
+| --- | --- | --- | --- |
+| Eclipse Temurin 21.0.13.1+1-LTS (CI, 12 December 2026) | Works: 1088-byte ciphertext, 32-byte secret (SunJCE) | Works: verifies, tampering detected (SUN) | Not tested |
+| Ubuntu OpenJDK 21.0.13.1+1-Ubuntu (local, 12 December 2026) | Works (SunJCE) | Works (SUN) | Not tested |
+| Eclipse Temurin 25 (CI) | Works, asserted | Works, asserted | Not tested |
+| Temurin 17 (CI, from this change) | Recorded by `test_jdk17_observation`, not assumed | As left | Not tested |
+
+**Not concluded.**
+- The observations are not generalised to every JDK 21 or 17 distribution or update.
+- Nothing establishes JSSE hybrid TLS on JDK 21 or 17.
+- Oracle JDK 17.0.21 is supported by release notes only, not by a test here.
+
+**Regression guard.** `test_m4_runtime.JavaGuidanceClaims` fails if the blanket claim returns, if the vendor and update qualifiers disappear, or if a line ties X25519MLKEM768 to JDK 17 or 21 without the "not listed", "do not assume" or "first half of 2027" qualification. Against the previous text it failed 6 checks (`docs/evidence/acceptance/djdk21-guidance-test-before.txt`).
+
+**H-04.** The six changed U37 checklist items were regenerated with new IDs and remain `pending`, as does the review record. The H-04 reviewer still reviews U37, including these lines.
 
 ## Open (need the maintainer)
 
@@ -20,7 +63,6 @@ Prepared with AI assistance. Decisions are recorded by Haziq Faris, research and
 | --- | --- | --- |
 | D-QA10 | Does a C3 change to a sample application, reviewed by a qualified person, count as "a real C3 or C4 change" for QA-10 and IF-VERIFY, or must it be a change in a user's project? | Decides whether QA-10 and IF-VERIFY can be satisfied inside this repository |
 | D-U02 | Will the maintainer perform the Claude app ZIP upload, or declare it and generic Agent Skills hosts unclaimed? | M4 exit allows only documented unclaimed platforms to stay pending |
-| D-JDK21 | `references/stacks/java.md` says JDK 17 and 21 have none of the built-in PQ features. Current JDK 21 updates (Ubuntu OpenJDK and Eclipse Temurin 21.0.13.1, November 2026) have working ML-KEM-768 and ML-DSA-65 (`test_m4_runtime.JvmRuntime`, CI job "runtime scenarios (JVM, Rust)"). Correct the guidance now, or leave it for the H-04 reviewer to correct? | Known-inaccurate guidance; H-04 records corrections as `corrected in <commit>` |
 
 ## Maintainer actions (not decisions)
 

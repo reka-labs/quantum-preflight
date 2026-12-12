@@ -1,0 +1,9 @@
+test_lts_statements_name_vendor_and_update  ... 
+  test_lts_statements_name_vendor_and_update  (needle='Oracle JDK 21.0.13 and 17.0.21') ... FAIL
+  test_lts_statements_name_vendor_and_update  (needle='OpenJDK 21u 21.0.13') ... FAIL
+  test_lts_statements_name_vendor_and_update  (needle='depends on the vendor and the exact update') ... FAIL
+  test_lts_statements_name_vendor_and_update  (needle='NoSuchAlgorithmException') ... FAIL
+test_no_blanket_lts_claim  ... FAIL
+test_no_jsse_hybrid_claim_for_jdk_17_or_21  ... FAIL
+Ran 3 tests in 0.003s
+FAILED (failures=6)

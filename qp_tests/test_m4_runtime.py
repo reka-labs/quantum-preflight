@@ -7,7 +7,7 @@ vendor's release notes (for example JDK LTS backports of the JSSE hybrid group) 
 not asserted. These scenarios are automated evidence for a subset of claims only; the
 H-04 human review of the guidance is still required. Prepared with AI assistance.
 
-Environment: QP_OPENSSL_35 (OpenSSL 3.5+), cargo for Rust; QP_JAVA_21 and QP_JAVA_25
+Environment: QP_OPENSSL_35 (OpenSSL 3.5+), cargo for Rust; QP_JAVA_17, QP_JAVA_21 and QP_JAVA_25
 (paths to `java`) for the JVM. A test whose runtime is not provided is Not run.
 """
 import json
@@ -25,6 +25,7 @@ import test_m3_probe as m3
 POSIX, OPENSSL_35 = m3.POSIX, m3.OPENSSL_35
 probe, check_doc = m3.probe, m3.check_doc
 CARGO = os.environ.get("QP_CARGO") or shutil.which("cargo")
+JAVA_17 = os.environ.get("QP_JAVA_17")
 JAVA_21 = os.environ.get("QP_JAVA_21")
 JAVA_25 = os.environ.get("QP_JAVA_25")
 H04 = os.path.join(S.HERE, "h04")
@@ -125,21 +126,67 @@ class JvmRuntime(unittest.TestCase):
         self.assertTrue(out["ml_kem"]["provider"])
         self.assertTrue(out["ml_dsa"]["provider"])
 
-    @unittest.skipUnless(JAVA_21, "set QP_JAVA_21 to a JDK 21 java (JVM scenario, U37)")
-    def test_jdk21_observation(self):
-        """java.md says JDK 17 and 21 have none of the built-in PQ features. On 12 December 2026
-        an Ubuntu OpenJDK 21.0.13.1 build had working ML-KEM-768 (SunJCE) and ML-DSA-65 (SUN),
-        as did Eclipse Temurin 21.0.13.1 in CI, so that claim is an H-04 finding and is not asserted. This records what a JDK 21 offers
-        and checks that whatever it offers works."""
-        out = jvm(JAVA_21)
-        print("\nH-04 JVM scenario (JDK 21, %s): %s" % (out.get("vendor"), json.dumps(out)))
-        self.assertEqual(out["feature"], 21)
+    def observe_lts(self, java, feature):
+        out = jvm(java)
+        print("\nH-04 JVM scenario (JDK %d, %s): %s" % (feature, out.get("vendor"), json.dumps(out)))
+        self.assertEqual(out["feature"], feature)
         if out["ml_kem"]["available"]:
             self.assertEqual((out["ml_kem"]["ciphertext_bytes"], out["ml_kem"]["shared_secret_bytes"]), (1088, 32))
             self.assertTrue(out["ml_kem"]["secrets_match"])
         if out["ml_dsa"]["available"]:
             self.assertTrue(out["ml_dsa"]["verified"])
             self.assertFalse(out["ml_dsa"]["tampered_verified"])
+        return out
+
+    @unittest.skipUnless(JAVA_21, "set QP_JAVA_21 to a JDK 21 java (JVM scenario, U37)")
+    def test_jdk21_observation(self):
+        """Availability on JDK 21 depends on vendor and update (decision D-JDK21): ML-KEM and
+        ML-DSA arrived in October 2026 updates (Oracle JDK 21.0.13, OpenJDK 21u 21.0.13), and
+        an Ubuntu build and Eclipse Temurin 21.0.13.1 were checked to have them. So this records
+        what the given JDK 21 offers and checks that whatever it offers works; it asserts no
+        availability for JDK 21 in general."""
+        self.observe_lts(JAVA_21, 21)
+
+    @unittest.skipUnless(JAVA_17, "set QP_JAVA_17 to a JDK 17 java (JVM scenario, U37)")
+    def test_jdk17_observation(self):
+        """As for JDK 21: Oracle JDK 17.0.21 release notes list JEP 496 and 497; other JDK 17
+        builds are recorded as found, not assumed."""
+        self.observe_lts(JAVA_17, 17)
+
+
+JAVA_MD = os.path.join(S.REPO, "skills", "quantum-preflight", "references", "stacks", "java.md")
+
+
+class JavaGuidanceClaims(unittest.TestCase):
+    """Decision D-JDK21: the JDK 17 and 21 guidance is qualified by vendor and update, and does
+    not imply JSSE hybrid TLS on those versions."""
+
+    @classmethod
+    def setUpClass(cls):
+        with open(JAVA_MD, encoding="utf-8") as fh:
+            cls.text = fh.read()
+        cls.lines = cls.text.splitlines()
+
+    def test_no_blanket_lts_claim(self):
+        import re
+        bad = re.compile(r"(JDK )?(17|21)\b[^.\n|]*\b(have|has|with) none of the built-in", re.I)
+        self.assertEqual([l for l in self.lines if bad.search(l)], [])
+
+    def test_lts_statements_name_vendor_and_update(self):
+        for needle in ("Oracle JDK 21.0.13 and 17.0.21", "OpenJDK 21u 21.0.13", "depends on the vendor and the exact update",
+                       "NoSuchAlgorithmException"):
+            with self.subTest(needle=needle):
+                self.assertIn(needle, self.text)
+
+    def test_no_jsse_hybrid_claim_for_jdk_17_or_21(self):
+        row = next(l for l in self.lines if l.startswith("| JSSE TLS 1.3 hybrid"))
+        self.assertIn("Not listed in the release notes of the JDK 21.0.13 or 17.0.21 updates", row)
+        self.assertIn("first half of 2027", row)
+        self.assertIn("Do not assume JSSE hybrid TLS on JDK 17 or 21", self.text)
+        for l in self.lines:
+            if "X25519MLKEM768" in l and ("JDK 21" in l or "JDK 17" in l):
+                with self.subTest(line=l[:80]):
+                    self.assertRegex(l, r"Not listed|Do not assume|first half of 2027")
 
 if __name__ == "__main__":
     unittest.main()

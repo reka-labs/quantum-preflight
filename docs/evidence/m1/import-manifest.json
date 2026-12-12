@@ -513,6 +513,14 @@
       "label": "U30 opt-in CI gate",
       "requirement": "QP-PAR-U30, QALIS action catalogue (change set)",
       "reason": "One sentence added to the CI scan section: the gate is opt-in and adding or editing a CI file needs a Change set approval naming the workflow file. The upstream example step is unchanged."
+    },
+    {
+      "path": "skills/quantum-preflight/references/stacks/java.md",
+      "before_sha256": "eb032c104235c7ed56cfc3acd35b21ba8e6d5e570d2013ee89ce17aa3d316ab4",
+      "after_sha256": "6fee5fc7b963c0358226202eda11e0972807d067c589be4147be861af9d52047",
+      "label": "D-JDK21 Java LTS guidance",
+      "requirement": "QP-PAR-U37 (H-04 finding)",
+      "reason": "The blanket line that JDK 17 and 21 have none of the built-in PQ features is replaced with statements qualified by vendor and update: ML-KEM and ML-DSA are in Oracle JDK 21.0.13 and 17.0.21 and OpenJDK 21u 21.0.13 (release notes), checked working in Temurin and Ubuntu 21.0.13.1; JSSE hybrid TLS is not listed for those updates (Oracle expects H1 2027). Two section headings follow. Code samples unchanged."
     }
   ]
 }

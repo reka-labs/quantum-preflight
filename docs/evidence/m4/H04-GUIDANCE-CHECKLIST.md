@@ -249,23 +249,23 @@ Runtime scenario: samples/node-app: Node TLS server with X25519MLKEM768 first, p
 
 Source: `skills/quantum-preflight/references/stacks/java.md`
 
-Runtime scenario: qp_tests/test_m4_runtime.py JvmRuntime: JDK 25 ML-KEM-768 and ML-DSA-65 work (asserted); JDK 21 observed: Ubuntu and Temurin 21.0.13.1 have both, which contradicts the LTS line (finding for this review); JSSE hybrid TLS not run
+Runtime scenario: qp_tests/test_m4_runtime.py JvmRuntime: JDK 25 ML-KEM-768 and ML-DSA-65 work (asserted); JDK 17 and 21 observed (Ubuntu and Temurin 21.0.13.1 have both; the LTS line was corrected under D-JDK21 and JavaGuidanceClaims guards it); JSSE hybrid TLS not run
 
 | Item | Kind | Text | Review |
 | --- | --- | --- | --- |
 | U37-f7d87957 | topic | Java / Kotlin / JVM | pending |
 | U37-09077246 | fact | Check: `java -version` (runtime, and the vendor), Gradle/Maven `release`/`toolchain`, the base image (`eclipse-temurin:XX`, `amazoncorretto:XX`), and whether T… | pending |
-| U37-52e9fce0 | fact | \| `KEM` API + ML-KEM-512/768/1024 (JEP 496) \| JDK 24+ \| | pending |
-| U37-0ba83531 | fact | \| ML-DSA-44/65/87 via `KeyPairGenerator`/`Signature`/`KeyFactory` (JEP 497) \| JDK 24+ (vendors may build it differently; check `Security.getProviders()`) \| | pending |
-| U37-ba70a343 | fact | \| JSSE TLS 1.3 hybrid `X25519MLKEM768` (default, preferred), plus `SecP256r1MLKEM768`, `SecP384r1MLKEM1024` (JEP 527) \| JDK 27 (Oct 2026). Oracle announced b… | pending |
+| U37-c4b5306d | fact | \| `KEM` API + ML-KEM-512/768/1024 (JEP 496) \| JDK 24+. Backported to some October 2026 LTS updates: Oracle JDK 21.0.13 and 17.0.21, and OpenJDK 21u 21.0.13 (… | pending |
+| U37-2404a37e | fact | \| ML-DSA-44/65/87 via `KeyPairGenerator`/`Signature`/`KeyFactory` (JEP 497) \| JDK 24+. Backported in the same October 2026 updates as ML-KEM (above). Vendors… | pending |
+| U37-05d35ece | fact | \| JSSE TLS 1.3 hybrid `X25519MLKEM768` (default, preferred), plus `SecP256r1MLKEM768`, `SecP384r1MLKEM1024` (JEP 527) \| JDK 27 (Oct 2026). Oracle announced b… | pending |
 | U37-809eb9ae | fact | \| Bouncy Castle ML-KEM, ML-DSA, SLH-DSA, composite, PQ TLS (BCJSSE) \| BC 1.79+ (check current release notes) \| | pending |
-| U37-a48ac438 | fact | LTS reality: most production apps run JDK 17 or 21, which have none of the built-in PQ features. Options: upgrade to a JDK with the features (preferred), use B… | pending |
+| U37-0aabb68b | fact | LTS reality: most production apps run JDK 17 or 21. Built-in ML-KEM and ML-DSA reached those lines only in some October 2026 updates (table above), so it depen… | pending |
 | U37-13a057b6 | topic | TLS (JSSE) | pending |
 | U37-ec0cd82e | fact | On a JDK with JEP 527, defaults already put `X25519MLKEM768` first. Remove overrides: | pending |
 | U37-8653c25b | fact | - Code calling `SSLParameters.setNamedGroups(...)` (JDK 20+) with a classical-only list. | pending |
-| U37-55337c6f | topic | ML-KEM (JDK 24+) | pending |
+| U37-db409912 | topic | ML-KEM (JDK 24+, or an LTS update that has it) | pending |
 | U37-3255297f | fact | Use the shared secret as an AES-256-GCM key (or HKDF input; JDK 25 has a KDF API with HKDF, JEP 510). For hybrid with X25519, check whether your JDK/BC version… | pending |
-| U37-f2ca8593 | topic | ML-DSA (JDK 24+) | pending |
+| U37-1225ef5c | topic | ML-DSA (JDK 24+, or an LTS update that has it) | pending |
 | U37-b8d2628a | topic | Symmetric, hashes, randomness | pending |
 | U37-936769e7 | fact | `Cipher.getInstance("AES/GCM/NoPadding")` with a 256-bit key and `GCMParameterSpec(128, iv12)`; `ChaCha20-Poly1305` (JDK 11+). Never `"AES"` alone (defaults to… | pending |
 | U37-62ef6fd9 | topic | Libraries | pending |

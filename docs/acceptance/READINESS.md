@@ -15,7 +15,7 @@ Prepared with AI assistance on 12 December 2026. This report changes no mileston
 2. **NFR-06 and NFR-08 human reviews were untracked.** They are now in CONDITIONS.md.
 3. **M4 entry requires H-08.** So H-08 goes first among the human reviews.
 4. **M4 exit is strict.** It needs every parity row's required evidence, a dated final-name install-and-load test, and the usability review. Only documented unclaimed platforms may stay pending.
-5. **JDK 21 guidance is out of date.** The JVM scenario found working ML-KEM-768 and ML-DSA-65 in current JDK 21 updates (Ubuntu and Temurin 21.0.13.1), contradicting `java.md`. This is an H-04 finding; decision D-JDK21 is open.
+5. **JDK 21 guidance was out of date; corrected (D-JDK21).** The JVM scenario found working ML-KEM-768 and ML-DSA-65 in current JDK 21 updates (Ubuntu and Temurin 21.0.13.1), and the vendor release notes confirm the October 2026 backports. `java.md` is now qualified by vendor and update and does not imply JSSE hybrid TLS on JDK 17 or 21. See DECISIONS.md.
 6. **Classifier limitation stays.** The TLS classifier recognises a fixed set of connection-error phrases. General transport-error detection is not claimed.
 
 ## 3. Work done in this step
@@ -55,7 +55,7 @@ Commit `5cfaf79` changed `.gitignore`, an imported upstream file, without refres
 | M2 | Scanner tests AT-TS-01 to 06, 10, 11; legacy golden; no reads outside root; canaries absent | Met in CI | C01; C11 (NFR-04 independent re-time) is the scanner performance acceptance, not an exit criterion |
 | M3 | Truth table for both policies; Linux loopback; deadlines; exit 2 on local failures; CA-file and privacy fixtures; valid probe JSON; macOS and Windows recorded as pending | Met in CI. macOS and Windows (MSYS2) now have evidence beyond the exit criterion | C01 on #6; #4 and #5 merged first (M03) |
 | IG | Consistent rendering; legacy JSON unchanged with diagnostics on stderr; no leak in combined output | Met in CI | C01 covering R09, R10 and D-R10b; merged after #6 |
-| M4 | Entry: H-08. Exit: unconditional and required platform jobs pass; dated final-name install-and-load; usability review (H); refusal tests; sample rollback; no uncited recommendation; only documented unclaimed platforms pending | Refusal, rollback, policy, runtime scenarios and CI gate pass | C05 (H-08, entry); C06 (H-04); C07 to C10 (H-09 and host checks); C19 (U02, D-U02); C21 (D-JDK21); M01 tag before merge |
+| M4 | Entry: H-08. Exit: unconditional and required platform jobs pass; dated final-name install-and-load; usability review (H); refusal tests; sample rollback; no uncited recommendation; only documented unclaimed platforms pending | Refusal, rollback, policy, runtime scenarios and CI gate pass | C05 (H-08, entry); C06 (H-04); C07 to C10 (H-09 and host checks); C19 (U02, D-U02); C21 (H-04 review of the corrected U37 items); M01 tag before merge |
 | Release (Phase 10) | Gates 1 to 8 | No | M04; C15 to C18 and C20; NFR-06, NFR-08; M05 (Q review, independent of all internal testing and CI) |
 
 ## 5. Execution sequence
@@ -66,8 +66,8 @@ Commit `5cfaf79` changed `.gitignore`, an imported upstream file, without refres
 | 2 | Branch protection (M02); tag (M01) | None | Maintainer |
 | 3 | Merge #4, #5, #6 with merge commits (closes M1 to M3) | 1, 2 | Maintainer |
 | 4 | H-08 review | None (start now) | Named reviewer |
-| 5 | Decide D-JDK21, D-QA10, D-U02 | None | Maintainer |
-| 6 | H-04 review | 5 (D-JDK21) | Named reviewer |
+| 5 | Decide D-QA10, D-U02 (D-JDK21 resolved) | None | Maintainer |
+| 6 | H-04 review, including the corrected U37 items | None | Named reviewer |
 | 7 | H-09 parts A to E, using `tools/host_fixtures.py` | 5 (D-U02) | Maintainer and a first-time user |
 | 8 | NFR-04 independent re-time | None | Haboque or another independent person |
 | 9 | IG review and merge #7 into the stack; M4 closes when C05 to C10, C19 and C21 are recorded | 3, 4, 6, 7 | Haboque, maintainer |
