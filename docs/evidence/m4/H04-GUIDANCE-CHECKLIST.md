@@ -249,7 +249,7 @@ Runtime scenario: samples/node-app: Node TLS server with X25519MLKEM768 first, p
 
 Source: `skills/quantum-preflight/references/stacks/java.md`
 
-Runtime scenario: none in this repository; source review only
+Runtime scenario: qp_tests/test_m4_runtime.py JvmRuntime: JDK 25 ML-KEM-768 and ML-DSA-65 work (asserted); JDK 21 observed, and an Ubuntu 21.0.13.1 build has both, which contradicts the LTS line (finding for this review); JSSE hybrid TLS not run
 
 | Item | Kind | Text | Review |
 | --- | --- | --- | --- |
@@ -301,7 +301,7 @@ Runtime scenario: none in this repository; source review only
 
 Source: `skills/quantum-preflight/references/stacks/rust.md`
 
-Runtime scenario: none in this repository; source review only
+Runtime scenario: qp_tests/test_m4_runtime.py RustRuntime: rustls with aws-lc-rs negotiates X25519MLKEM768; the ring provider and an explicit classical kx_groups list do not; aws-lc-rs ML-KEM-768 round trip
 
 | Item | Kind | Text | Review |
 | --- | --- | --- | --- |
