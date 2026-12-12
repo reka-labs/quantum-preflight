@@ -345,7 +345,8 @@ classify() {  # offer index, s_client output, exit status. Fails closed (R07).
   [ -n "$gl" ] || gl="$(lines_of "$out" 's/^(Server|Peer) Temp Key: *//p')"
   vok="$(printf '%s\n' "$out" | grep -c '^Verification: OK *$' || true)"
   verr="$( { printf '%s\n' "$out" | sed -n 's/^Verification error: *//p'; printf '%s\n' "$out" | sed -n 's/^verify error:\(num=[0-9]*:\)\{0,1\}//p'; } | sed '/^$/d' | sort -u)"
-  alert="$(printf '%s\n' "$out" | grep -Eio '(ssl/tls|sslv3|tlsv1[0-9.]*) alert [a-z ]+' | head -n1)"
+  # OpenSSL 3.x prints "ssl/tls alert ...", OpenSSL 4.x prints "tls alert ...".
+  alert="$(printf '%s\n' "$out" | grep -Eio '(ssl/tls|sslv3|tlsv1[0-9.]*|tls) alert [a-z ]+' | head -n1)"
   if [ -n "$alert" ]; then
     desc="$(printf '%s' "$alert" | tr '[:upper:]' '[:lower:]' | sed -E 's/^[^ ]+ alert //; s/ +$//')"
     # Only an alert the peer sent (OpenSSL prints its number) that rejects the offered
