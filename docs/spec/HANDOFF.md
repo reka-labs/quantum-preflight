@@ -27,11 +27,11 @@
 
 | Milestone | Status | Evidence |
 | --- | --- | --- |
-| M1 | Accepted with conditions (review 6294782830); R01 resolved; tag pending | [M1-EVIDENCE.md](../evidence/m1/M1-EVIDENCE.md) |
-| M2 | Open: R02 to R05 resolved, awaiting re-review | [M2-EVIDENCE.md](../evidence/m2/M2-EVIDENCE.md) |
-| M3 | Open: R06 to R08 resolved, awaiting re-review | [M3-EVIDENCE.md](../evidence/m3/M3-EVIDENCE.md) |
-| IG | Open: R09 and R10 resolved, awaiting re-review | [IG-EVIDENCE.md](../evidence/ig/IG-EVIDENCE.md) |
-| M4 | Open: R11 to R16 resolved, awaiting re-review; H-04, H-08 and H-09 pending | [M4-EVIDENCE.md](../evidence/m4/M4-EVIDENCE.md), [REMEDIATION.md](../evidence/remediation/REMEDIATION.md), [CROSSWALK.md](../evidence/crosswalk/CROSSWALK.md) |
+| M1 | Accepted with conditions (review 6294782830); R01 guard strengthened and evidence corrected in the re-review, awaiting re-review; tag pending | [M1-EVIDENCE.md](../evidence/m1/M1-EVIDENCE.md) |
+| M2 | Open: R02 to R05 resolved; re-review R03 fixed; awaiting re-review | [M2-EVIDENCE.md](../evidence/m2/M2-EVIDENCE.md) |
+| M3 | Open: R06 to R08 resolved; re-review R07 fixed; awaiting re-review; U26 macOS and Windows TLS pending (parity claim) | [M3-EVIDENCE.md](../evidence/m3/M3-EVIDENCE.md) |
+| IG | Open: R09 and R10 resolved; re-review R10 fixed; awaiting re-review | [IG-EVIDENCE.md](../evidence/ig/IG-EVIDENCE.md) |
+| M4 | Open: R11 to R16 resolved; re-review R12 fixed and R16 reconciled; awaiting re-review; H-04, H-08, H-09 and further human, platform and unmet conditions pending (see the crosswalk register) | [M4-EVIDENCE.md](../evidence/m4/M4-EVIDENCE.md), [REMEDIATION.md](../evidence/remediation/REMEDIATION.md), [CROSSWALK.md](../evidence/crosswalk/CROSSWALK.md) |
 
 ## 2. Order of work
 

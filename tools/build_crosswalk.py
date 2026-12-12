@@ -35,7 +35,8 @@ def requirements():
         for line in fh:
             if line.startswith("| QP-"):
                 c = [x.strip() for x in line.strip().strip("|").split("|")]
-                rows.append({"id": c[0], "component": c[2], "behaviour": c[4], "test": c[6], "types": c[7], "milestone": c[8]})
+                rows.append({"id": c[0], "component": c[2], "behaviour": c[4], "test": c[6], "types": c[7], "milestone": c[8],
+                             "release": c[10]})
     return rows
 
 
@@ -68,6 +69,46 @@ def resolves(ref, ids):
     if "/" in ref:
         return os.path.exists(os.path.join(REPO, ref))
     return ref in ids or any(i.startswith(ref + ".") for i in ids)
+
+
+# CI jobs that run real external software, and what that does and does not demonstrate.
+REAL_ENVIRONMENT = [
+    ("TLS loopback integration (OpenSSL 3.5)",
+     "Real OpenSSL 3.5 handshakes with throwaway certificates on 127.0.0.1, in a Linux container; Go and Node runtime scenarios",
+     "No external host, no macOS or Windows TLS, no production server"),
+    ("Claude Code plugin smoke test",
+     "The real Claude Code CLI validates, installs, lists and describes the plugin",
+     "No authenticated model session, so no skill invocation or host behaviour"),
+    ("sample applications",
+     "Real Python and Node runtimes run the sample applications and their migration tests on disposable data",
+     "Sample code only, not a user application or live data"),
+]
+NOT_DEMONSTRATED = ("Not demonstrated in any real environment: a user repository or its CI service, a production host, "
+                    "a Claude app upload, and any assistant host following the skill.")
+
+
+def kind_of(item):
+    if item.startswith("H"):
+        return "Human review"
+    if item.startswith("P"):
+        return "Platform or host" + (" (also H-09)" if "H-09" in item else "")
+    return "Unmet condition"
+
+
+def register(rows, m):
+    """Group every outstanding condition (pending H and P items, unmet conditions) with the
+    requirements it blocks and the milestone and release boundary those requirements state."""
+    groups = {}
+    for row in rows:
+        ev = m[row["id"]]
+        for item in ev["pending"] + ev["unmet"]:
+            g = groups.setdefault(item, {"kind": kind_of(item) if item in ev["pending"] else "Unmet condition",
+                                         "reqs": [], "milestones": set(), "release": set()})
+            g["reqs"].append(row["id"])
+            g["milestones"].add("M4" if "M4" in row["milestone"] else row["milestone"])
+            g["release"].add(row["release"].split(" for ")[0])
+    order = {"Human review": 0, "Platform or host": 1, "Platform or host (also H-09)": 1, "Unmet condition": 2}
+    return sorted(groups.items(), key=lambda kv: (order[kv[1]["kind"]], kv[0]))
 
 
 def status(row, ev):
@@ -122,7 +163,32 @@ def build():
             "| Requirement | Expected behaviour (abridged) | Acceptance test | Evidence types | Automated evidence | CI jobs | "
             "Pending (H, P) | Unmet conditions and notes | Status |",
             "| --- | --- | --- | --- | --- | --- | --- | --- | --- |"]
-    return "\n".join(head + lines) + "\n\nPrepared with AI assistance.\n", counts
+    cell = lambda xs: "; ".join(x.replace("|", "\\|") for x in xs) or "none"  # noqa: E731
+    real = ["", "## Real-environment evidence", "",
+            "Most automated evidence is unit, fixture or local integration testing (types U, F, I). These CI jobs also "
+            "run real external software:", "",
+            "| CI job | What runs for real | What it does not show |", "| --- | --- | --- |"]
+    real += ["| {} | {} | {} |".format(*r) for r in REAL_ENVIRONMENT]
+    real += ["", NOT_DEMONSTRATED]
+    reg = register(rows, m)
+    kinds = {}
+    for item, g in reg:
+        if "M4" in g["milestones"]:
+            kinds[g["kind"].split(" (")[0]] = kinds.get(g["kind"].split(" (")[0], 0) + 1
+    named = sorted({i for i, g in reg if i.startswith(("H-04", "H-08", "H-09"))})
+    others = [i for i, g in reg if "M4" in g["milestones"] and i not in named]
+    out = ["", "## Outstanding conditions", "",
+           "Each condition is listed once, with every requirement it blocks and the boundary those requirements state in "
+           "`A-REQUIREMENTS.md`. All are pending; none is marked complete here.", "",
+           "| Condition | Kind | Requirements | Milestone | Release boundary |", "| --- | --- | --- | --- | --- |"]
+    for item, g in reg:
+        out.append("| {} | {} | {} | {} | {} |".format(item.replace("|", "\\|"), g["kind"], ", ".join(g["reqs"]),
+                                                     ", ".join(sorted(g["milestones"])), cell(sorted(g["release"]))))
+    out += ["", "**M4 boundary.** M4 cannot close on H-04, H-08 and H-09 alone. Its open conditions are {} human-review, "
+            "{} platform or host, and {} unmet conditions; {} of them are outside H-04, H-08 and H-09. The independent "
+            "qualified security review (Q) is a release gate and is also pending.".format(
+                kinds.get("Human review", 0), kinds.get("Platform or host", 0), kinds.get("Unmet condition", 0), len(others))]
+    return "\n".join(head + lines + real + out) + "\n\nPrepared with AI assistance.\n", counts
 
 
 def main(argv):

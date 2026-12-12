@@ -269,7 +269,7 @@
    "TLS loopback integration (OpenSSL 3.5)"
   ],
   "pending": [
-   "H-04"
+   "H-04 (guidance review: the topic is in H-04's definition, but the generated H-04 checklist covers U32 to U41 only; see decision D-H04)"
   ],
   "unmet": [],
   "note": ""
@@ -283,7 +283,7 @@
    "TLS loopback integration (OpenSSL 3.5)"
   ],
   "pending": [
-   "H-04"
+   "H-04 (guidance review: the topic is in H-04's definition, but the generated H-04 checklist covers U32 to U41 only; see decision D-H04)"
   ],
   "unmet": [
    "SSH and app-level KEM guidance has source review only"
@@ -298,7 +298,7 @@
    "sample applications"
   ],
   "pending": [
-   "H-04"
+   "H-04 (guidance review: the topic is in H-04's definition, but the generated H-04 checklist covers U32 to U41 only; see decision D-H04)"
   ],
   "unmet": [],
   "note": "Dry run, resume, commit and rollback on disposable data"
@@ -323,7 +323,7 @@
    "sample applications"
   ],
   "pending": [
-   "H-04"
+   "H-04 (guidance review: the topic is in H-04's definition, but the generated H-04 checklist covers U32 to U41 only; see decision D-H04)"
   ],
   "unmet": [
    "PKI, firmware and SSH key guidance has source review only; alg-confusion is tested in the sample only"
@@ -365,13 +365,12 @@
   "tests": [],
   "ci": [],
   "pending": [
-   "H-04",
-   "P: SSH runtime check"
+   "H-04 (SSH guidance and manual check instructions, browser and runtime guidance: the topic is in H-04's definition, but the generated H-04 checklist covers U32 to U41 only; see decision D-H04)"
   ],
   "unmet": [
    "SSH checks are guidance only; no automated test"
   ],
-  "note": ""
+  "note": "Automated local SSH checks are Advanced in the requirement text, so a runtime SSH check is not a Core condition and none is claimed. The earlier pending item 'P: SSH runtime check' is folded into H-04 for the manual check instructions."
  },
  "QP-PAR-U28": {
   "tests": [
@@ -382,9 +381,11 @@
    "sample applications",
    "TLS loopback integration (OpenSSL 3.5)"
   ],
-  "pending": [],
+  "pending": [
+   "P: pre-existing-failure baseline scenario executed by a host (record pre-existing failures; halt on a new failure)"
+  ],
   "unmet": [
-   "Pre-existing-failure baseline scenario is an instruction only"
+   "Pre-existing-failure baseline scenario is skill workflow checked as instructions only; no automated test executes it"
   ],
   "note": ""
  },
@@ -415,7 +416,7 @@
    "P: optional CI gate run inside a real user repository's CI service; host asks before editing CI (H-09)"
   ],
   "unmet": [],
-  "note": "Covers a synthetic fixture repository and the documented GitHub Actions step, not every CI service"
+  "note": "Automated portion covered by test_m4_ci_gate (8 tests): opt-in step from a standalone copy, threshold matrix, legacy format, .pqcignore exceptions, no network module, no file change without opt-in, and the skill classing a CI edit as a change set. Covers a synthetic fixture repository and the documented GitHub Actions step, not every CI service"
  },
  "QP-PAR-U31": {
   "tests": [
@@ -930,7 +931,7 @@
    "H: qualified human review of a real C3 or C4 change"
   ],
   "unmet": [],
-  "note": ""
+  "note": "The contract check (SR-V9) only requires that a complete C3 or C4 change carries a qualified_human review record naming a person. It cannot show that a qualified person reviewed a real change; automated tests are not equivalent to that review."
  },
  "QP-QA-11": {
   "tests": [
@@ -1172,7 +1173,7 @@
    "H: qualified review of a real change"
   ],
   "unmet": [],
-  "note": ""
+  "note": "The contract check (SR-V9) only requires that a complete C3 or C4 change carries a qualified_human review record naming a person. It cannot show that a qualified person reviewed a real change; automated tests are not equivalent to that review."
  },
  "QP-IF-POLICY": {
   "tests": [
