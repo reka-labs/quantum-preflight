@@ -1,0 +1,96 @@
+# Phase 07 release-readiness report
+
+Prepared with AI assistance on 13 December 2026. This report marks no condition, review or milestone complete, and performs no release action. Quantum Preflight is not claimed to be quantum-safe, certified or independently security-reviewed.
+
+## 1. Verdict
+
+**Not ready for release, and M4 is not accepted.** The automated evidence passes, and M1 to M3 have recorded acceptances at their current heads. What remains is human, independent and maintainer work. Section 5 lists it as the exact blockers; [REGISTER.md](REGISTER.md) sets out owners, evidence, criteria and order.
+
+## 2. Repository state
+
+| Item | State |
+| --- | --- |
+| `impl/ig-m4` (PR #7) | `c1dcc57` before this report. The brief named `ee091f1`; two handoff commits followed it (`781fcf5`, `c1dcc57`) |
+| D-JDK21 commits | `46ff9b2a3dbdf4f43aa1cc46093cd0a517cfc0dd` and `ee091f1e113d11ba202bfeacfa49c8c4ec7c3068` are ancestors of the head. Accepted by Haboque, as reported by the maintainer; not recorded on PR #7 |
+| Other heads | M1 `4b868b9` (#4), M2 `d705d72` (#5), M3 `d84a056` (#6), `main` `b08e42d` |
+| PRs | #4 to #7 open, not merged, mergeable, not drafts |
+| Tags | None. `contract-v1.0` not created |
+| `main` protection | None: no branch protection and no ruleset |
+| History | Merge-forward only; nothing rebased or force-pushed |
+| Frozen contract | `docs/spec/schemas` (schemas and examples) unchanged since `a599bbf` |
+| Accepted guidance | `skills/` and `docs/evidence/m1/import-manifest.json` unchanged since `ee091f1`, including `java.md` and its adaptation record |
+
+## 3. Automated checks (actual results)
+
+Local run at `c1dcc57` on 12 December 2026, 17:45 UTC (13 December, Malaysia time). Full record: [phase07-local-checks.txt](../evidence/acceptance/phase07-local-checks.txt). Environment: Linux x86_64, Python 3.13.18, OpenSSL 3.5.9, Bash 5.2, Node 22, Go 1.24, Ubuntu OpenJDK 21.0.13.1, running as root.
+
+| Check | Result |
+| --- | --- |
+| Upstream tests (untouched) | 49 run, OK |
+| Quantum Preflight suite | 305 run, OK, 5 Not run: two need a non-root user, one needs Windows junctions, and two need `QP_JAVA_17` and `QP_JAVA_25` (both run in CI) |
+| Contract examples and truth table | 16 valid, 76 invalid, 990 truth-table rows, 0 mismatches |
+| Generated documents (`--check`) | Guidance checklist, H-04 handoff and crosswalk all current |
+| Sample applications | Python 15 run, OK; Node 3 run, 3 passed |
+| Bash syntax; ShellCheck 0.11.0 | 9 scripts parse. `check_tls.sh` and `plugin_smoke.sh` are clean. A broader run flagged only four scanner corpus fixtures, which are scan inputs, not scripts |
+| Package build | `dist/quantum-preflight-skill-2.0.0-dev.zip`, SHA-256 `000d3734cc97aab19a5e737b32cfbccd3336cdfad0d57f5389c997d2b1277e02` (a development build, not a release candidate) |
+| CI at `c1dcc57` | Push run 48997662167: 17 of 17 jobs passed. PR run 48997668156: passed |
+| CI at `781fcf5` | Run 48996476416 failed 2 of 17 jobs (Windows baseline): the handoff's file digests depended on line endings. Fixed in `c1dcc57` |
+
+CI for the commit carrying this report is recorded in the private status and in the pull request checks.
+
+**Crosswalk:** 89 Core requirements: 49 Pass, 39 Partial, 1 Pending. Unchanged.
+
+These checks are internal. They are not independent assurance, and they do not replace any human review.
+
+## 4. Acceptance position
+
+| Milestone or gate | Position |
+| --- | --- |
+| M1 (#4) | Recorded: accept with conditions, at `4b868b9`. The tag before the M4 merge remains a condition |
+| M2 (#5) | Recorded: accept, at `d705d72` |
+| M3 (#6) | Recorded: accept, at `d84a056` |
+| IG (#7) | Recorded: accept, at `956b7b9`. Four later commits and this report's commit have no recorded review |
+| M4 (#7) | Not accepted. Entry needs H-08; exit needs H-04, H-09, host checks, U02 (D-U02), the U37 review (C21) and the tag before merge |
+| Release (Phase 10) | Not started: gates 1 to 8, including the Q review |
+
+## 5. Exact outstanding blockers
+
+1. **No named reviewers.** None is named for H-04, H-08 or the first-time-user review. The Q reviewer is not identified, and the NFR-04 measurer is not confirmed.
+2. **H-08 not performed** (C05). It blocks M4 entry.
+3. **H-04 not performed** (C06, C21). 233 items are pending, including the six D-JDK21 U37 items. The handoff is ready.
+4. **H-09 Parts A, B, C and E not performed** (C07, C08, C09, C19). Part E waits on decision D-U02.
+5. **Host checks not performed** (C10; H-09 Part D). The fixtures are built.
+6. **#7 has no recorded review at its current head.** M4 is not accepted.
+7. **Maintainer actions not done:** branch protection on `main` (M02) and the `contract-v1.0` tag (M01).
+8. **Open decisions:** D-QA10 (scope of the qualified-review evidence for C18) and D-U02 (Claude app upload, or declare the route unclaimed).
+9. **NFR-04 independent re-time not measured** (C11). It is not a milestone exit, but NFR-04 is not accepted without it.
+10. **Release conditions pending:**
+    - C15 (U18);
+    - C16 (QA-08);
+    - C17 (QA-09);
+    - C18 (QA-10 and IF-VERIFY);
+    - C20 (QA-12, last);
+    - NFR-06 and NFR-08;
+    - release gates 1 to 7 (M04);
+    - the Q review (M05, gate 8).
+11. **No PR merged.** Merges #4 to #6 wait only on branch protection; #7 waits on M4.
+
+## 6. Recommended next actions
+
+| Order | Action | Who |
+| --- | --- | --- |
+| 1 | Name the H-08 and H-04 reviewers and send them their packages: [H08-REVIEW-PACKAGE.md](H08-REVIEW-PACKAGE.md), and [H04-HANDOFF.md](H04-HANDOFF.md) with [H04-REVIEW-PACKAGE.md](H04-REVIEW-PACKAGE.md) | Maintainer |
+| 2 | Ask Haboque to record a review on #7 at its current head, covering D-JDK21 and the handoff (IG scope; M4 stays open) | Maintainer, Haboque |
+| 3 | Turn on branch protection on `main`; create and push the tag on `a599bbf` (command in [DECISIONS.md](DECISIONS.md)) | Maintainer |
+| 4 | Decide D-QA10 and D-U02 | Maintainer |
+| 5 | Merge #4, #5 and #6 in order with merge commits, checking each base is `main` | Maintainer |
+| 6 | Arrange the NFR-04 re-time and identify the Q reviewer | Maintainer |
+| 7 | After H-08 and H-04 corrections land, run H-09 and the host checks on the rebuilt package | Maintainer; a first-time user |
+
+The implementer can, on request:
+- apply reviewed corrections;
+- regenerate the checklist, handoff and crosswalk;
+- extend automated checks;
+- prepare evidence records.
+
+None of that substitutes for the reviews above.

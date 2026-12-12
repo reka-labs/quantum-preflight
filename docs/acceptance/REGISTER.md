@@ -1,0 +1,63 @@
+# Consolidated acceptance register (Phase 07)
+
+Prepared with AI assistance on 13 December 2026, at `impl/ig-m4` head `c1dcc57` plus the commit carrying this file. This register consolidates the items that stand between the implementation and release. It closes nothing, names no owner who has not been named in the project's records, and records no review that has not happened. Finer-grained conditions stay in [CONDITIONS.md](CONDITIONS.md); IDs in brackets point there.
+
+**Owner** is the role the project's records assign. Where a person must still be chosen, the entry says so.
+
+**Status** uses these words only:
+- **Not started:** no evidence exists;
+- **Ready to start:** the inputs exist and nothing upstream blocks it;
+- **Blocked:** waiting for the item named in "Depends on";
+- **Recorded:** the evidence exists in the place named.
+
+## 1. Register
+
+| # | Item | Owner | Evidence required | Acceptance criteria | Status (13 December 2026) | Depends on |
+| --- | --- | --- | --- | --- | --- | --- |
+| R1 | **H-04 guidance review** (C06, C21) | A designated reviewer. Not yet named | Completed [H04-HANDOFF.md](H04-HANDOFF.md): reviewer record, sources table, a verdict with source and retrieval date on all 233 items; corrections as commits or PR comments naming item IDs | Every item has `confirmed`, `corrected in <commit>` or `not verifiable` with a reason; corrections merged and the checklist regenerated; the review record row in the checklist names the reviewer, date, scope and result; qualification and independence stated (the maintainer confirms sufficiency) | **Ready to start.** Handoff prepared; 233 items pending, including the six D-JDK21 U37 items; no reviewer named | Reviewer named |
+| R2 | **H-08 policy registry review** (C05) | A named reviewer. Not yet named | Per entry (15): primary source URL, title, version, cited section; whether `requirement`, `status` and `applies_to` are right; retrieval date. See [H08-REVIEW-PACKAGE.md](H08-REVIEW-PACKAGE.md) | Every entry confirmed or corrected in a reviewed commit; `test_m4_registry` green; a review record naming reviewer, date and scope; the registry `reviewed` field changed only in that commit | **Ready to start.** Package prepared; not performed; no reviewer named | Reviewer named |
+| R3 | **H-09 distribution, platform and usability** (C07, C08, C09, C19) | Parts A, C and E: maintainer. Part B: a person new to the project, not yet named | A: dated install-and-load transcript in an authenticated host session with host version, OS and package SHA-256. B: first-time-user record (time, confusions, approvals understood, readable without colour, verdict). C: no-capability transcript. E: route matrix. See [H09-REVIEW-PACKAGE.md](H09-REVIEW-PACKAGE.md) | Each part recorded with date and evidence; every route marked tested, pending or unclaimed; only documented unclaimed routes stay pending (M4 exit) | **Blocked** for Part E on decision D-U02. Parts A to C not started; recommended after R1 and R2 corrections land (section 3) | D-U02; R1, R2 corrections (recommended) |
+| R4 | **Host and platform checks** (C10; C02 to C04) | Host checks: maintainer, in a host. Platform jobs: implementer (automated) | Host checks: per-scenario transcripts on fixtures from `tools/host_fixtures.py`, pass or fail per line of each `EXPECTED.md`, with host, version, model and date (H-09 Part D). Platform: CI logs | Host: every fixture and check in H-09 Part D recorded, deviations explained. Platform: macOS and Windows (MSYS2) loopback evidence recorded; native Windows TLS documented as unclaimed (D-U26W) | Host checks **Not started** (fixtures built and tested). Platform evidence **Recorded**: macOS run 48968137491; Windows MSYS2 run 48975470223; Schannel unclaimed | R1, R2 corrections (recommended) |
+| R5 | **NFR-04 independent re-time** (C11) | An independent person: the records name "Haboque or another independent person". Not yet confirmed | Five unedited JSON outputs of `tools/nfr04_timing.py` at a named commit, with the three file hashes and the environment record. See [NFR04-RETIMING-PLAN.md](NFR04-RETIMING-PLAN.md) | Calculation fixed in the plan: legacy headline median ratio at most 1.50 on that machine, or a documented investigation; `json-v2` reported and investigated if above 1.50; spread reported | **Ready to start.** Plan fixed before measurement; internal timings only (1.31x to 1.35x legacy), not independent | Measurer confirmed. A later scanner change needs its own re-time |
+| R6 | **Independent qualified security review (Q)** (M05; release gate 8) | An independent qualified reviewer. Not yet identified | A review record naming the reviewer, qualification, independence, scope, the reviewed commit and findings | Review performed on the final release candidate; findings resolved or accepted by the maintainer; kept separate from internal testing and CI | **Not started.** Reviewer to be identified before the final candidate | Final candidate (R1 to R4 done, release gates 1 to 7) |
+| R7 | **`contract-v1.0` tag** (M01) | Maintainer | The annotated tag `contract-v1.0` on `a599bbf`, pushed | Tag exists on `a599bbf`; schemas, the 92 examples and the truth table unchanged since `a599bbf` | **Ready to start.** Not created. `docs/spec/schemas` unchanged since `a599bbf` (checked 13 December 2026). Haboque's M1 review makes the tag a condition before the M4 merge | None |
+| R8 | **Required merges** (M02, M03) | Maintainer | Branch protection or ruleset on `main`; merge commits for #4, #5, #6, then #7 | #4, #5, #6 merged in order with merge commits, each after its recorded review at the merged head; #7 merged only after M4 is accepted and R7 exists; no rebase or squash | #4 to #6: **Blocked** on branch protection only (reviews recorded at current heads, section 2). #7: **Blocked** | Branch protection; for #7: M4 acceptance and R7 |
+
+## 2. Recorded implementation reviews (C01)
+
+These are recorded GitHub reviews by Haboque. They are implementation reviews, not security certification or independent qualified security review.
+
+| PR | Head | Recorded outcome | Date (UTC) |
+| --- | --- | --- | --- |
+| #4 M1 | `4b868b9` (current head) | Accept with conditions: tag before the M4 merge; keep merge-forward order | 2026-12-12 13:26 |
+| #5 M2 | `d705d72` (current head) | Accept | 2026-12-12 13:26 |
+| #6 M3 | `d84a056` (current head) | Accept | 2026-12-12 13:26 |
+| #7 IG/M4 | `956b7b9` (not the current head) | IG: accept. M4: not accepted. Item 2e: changes required for D-JDK21 | 2026-12-12 13:26 |
+
+**After `956b7b9` on #7.** These commits have no recorded review on the pull request:
+- `46ff9b2` and `ee091f1` (D-JDK21). The maintainer reports Haboque accepted both.
+- `781fcf5` and `c1dcc57` (H-04 handoff).
+- The commit carrying this register.
+
+## 3. Completion order
+
+Items in the same stage can run in parallel.
+
+| Stage | Work | Why here |
+| --- | --- | --- |
+| 0 | Name the H-04, H-08, first-time-user and NFR-04 people; identify the Q reviewer. Decide D-QA10 and D-U02. Record a review on #7 at its current head (IG scope; M4 stays open) | Nothing else in stages 2 to 5 can start without people and decisions |
+| 1 | Branch protection on `main` (M02); `contract-v1.0` tag (R7) | Branch protection precedes the first merge; the tag has no dependency and is required before the M4 merge |
+| 2 | Merge #4, then #5, then #6 with merge commits (R8). Confirm each PR's base is `main` before merging; a stacked PR is retargeted automatically only when its base branch is deleted | Closes M1 to M3; reviews are recorded at these heads |
+| 3 | H-08 (R2) first, then or alongside H-04 (R1); NFR-04 re-time (R5) at any point | H-08 is the M4 entry condition. NFR-04 is independent of the others, but must be repeated after any scanner change |
+| 4 | Corrections from R1 and R2: reviewed commits, checklist and handoff regenerated, review recorded on #7 | Guidance and registry must be final before the package is installed and tested |
+| 5 | H-09 Parts A to E (R3) and host checks (R4) on the package built after stage 4 | The install-and-load record names the package checksum; testing an earlier package would need a repeat |
+| 6 | M4 acceptance review on #7 at its final head, with C05 to C10, C19 and C21 recorded; then merge #7 (R8) | M4 exit conditions; R7 must already exist |
+| 7 | Release conditions C15 to C18 and C20 (QA-12 last), NFR-06 and NFR-08, release gates 1 to 7 (M04) | Phase 10 release gates |
+| 8 | Q review (R6) on the final release candidate; then the maintainer's release decision | Gate 8 must review what is released |
+
+## 4. What this register does not claim
+
+- That Quantum Preflight is quantum-safe, certified or independently security-reviewed.
+- That any human or independent review in section 1 has taken place.
+- That runtime scenarios or CI replace H-04, H-08, H-09, the host checks, the NFR-04 re-time or the Q review.
+- That D-JDK21's tested Temurin and Ubuntu results hold for every JDK 17 or 21 build, or that JDK 17 or 21 has JSSE hybrid TLS.

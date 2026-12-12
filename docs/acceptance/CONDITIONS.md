@@ -1,6 +1,6 @@
 # Outstanding conditions: evidence checklist
 
-Prepared with AI assistance on 12 December 2026. This checklist covers every outstanding condition for M3, IG, M4 and release. Requirement statuses come from [CROSSWALK.md](../evidence/crosswalk/CROSSWALK.md) (89 Core requirements: 49 Pass, 39 Partial, 1 Pending). The NFRs, which the crosswalk does not track, are added in section 3. Nothing here marks a condition complete. "Evidence in hand" means automated or platform evidence exists and is waiting for the reviewer to confirm it.
+Prepared with AI assistance on 12 December 2026. This checklist covers every outstanding condition for M3, IG, M4 and release. Requirement statuses come from [CROSSWALK.md](../evidence/crosswalk/CROSSWALK.md) (89 Core requirements: 49 Pass, 39 Partial, 1 Pending). The NFRs, which the crosswalk does not track, are added in section 3. Nothing here marks a condition complete. The Phase 07 consolidated register, with owners, acceptance criteria and completion order, is [REGISTER.md](REGISTER.md). "Evidence in hand" means automated or platform evidence exists and is waiting for the reviewer to confirm it.
 
 **Categories:**
 - **A:** automated implementation or test work;
@@ -15,12 +15,12 @@ Prepared with AI assistance on 12 December 2026. This checklist covers every out
 
 | # | P | Condition | Cat | Requirements | Blocks | Owner | Evidence required to clear | State |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| C01 | 1 | Recorded GitHub review on each of #4, #5, #6 and #7 against its current head | H | All | Every milestone closure | Haboque | A review on each PR naming the head SHA and the outcome (accept, accept with conditions, changes required) | Pending. The R07 acceptance was reported in chat, not recorded on GitHub. New since then and needing review: the OpenSSL 4 alert fix (`da28daf`), D-R12b (`e45fad4`), the MSYS2 test skips and the CI and workflow changes |
+| C01 | 1 | Recorded GitHub review on each of #4, #5, #6 and #7 against its current head | H | All | Every milestone closure | Haboque | A review on each PR naming the head SHA and the outcome (accept, accept with conditions, changes required) | Recorded for #4 (accept with conditions, `4b868b9`), #5 (accept, `d705d72`) and #6 (accept, `d84a056`), all at their current heads on 12 December 2026. #7: IG accepted at `956b7b9`, M4 not accepted; the D-JDK21 commits `46ff9b2` and `ee091f1` (accepted per the maintainer, not recorded on GitHub), the handoff commits and the Phase 07 pack have no recorded review. See [REGISTER.md](REGISTER.md) section 2 |
 | C02 | 1 | U26: real TLS on macOS | P | QP-PAR-U26, NFR-03 | U26 parity and platform claim; release (not M3 exit) | Claude Code (CI) | CI log: OpenSSL 3.5 or later with ML-KEM, then the loopback suites passing | Evidence in hand: run 48968137491, job "TLS loopback macOS". macOS 15.8.3 arm64, OpenSSL 3.5.10, Bash 3.2.57, 66 tests OK, none Not run |
 | C03 | 1 | U26: real TLS on a Windows runner (OpenSSL in MSYS2) | P | QP-PAR-U26, NFR-03 | As C02 | Claude Code (platform-evidence workflow) | As C02 | Evidence in hand: run 48973115672 (`da28daf`), MSYS2 with OpenSSL 4.1.1, 66 run, OK, 2 Not run (MSYS2 symlink and PATH). It found and fixed an OpenSSL 4 alert-pattern defect (READINESS 3a). Clean re-run: run 48975470223 (`d84a056`): 66 run, OK, 2 Not run; job passed, diagnostic shows the refusal (exit 1) and a hybrid TLS 1.3 handshake with X25519MLKEM768 (exit 0) |
 | C04 | 1 | U26: native Windows TLS (Schannel) | P | QP-PAR-U26 | None while unclaimed | Maintainer | Documented as unclaimed (D-U26W) | Unclaimed |
 | C05 | 1 | H-08 registry review | H | U33, U46, QA-06, IF-POLICY | M4 entry; republication of affected guidance | Named reviewer | See [H08-REVIEW-PACKAGE.md](H08-REVIEW-PACKAGE.md) | Pending |
-| C06 | 2 | H-04 guidance review | H | U20 to U22, U24, U27, U32 to U41 | Those parity claims; M4 exit | Named reviewer | See [H04-REVIEW-PACKAGE.md](H04-REVIEW-PACKAGE.md) | Pending (233 items, none reviewed) |
+| C06 | 2 | H-04 guidance review | H | U20 to U22, U24, U27, U32 to U41 | Those parity claims; M4 exit | Named reviewer | See [H04-REVIEW-PACKAGE.md](H04-REVIEW-PACKAGE.md) and [H04-HANDOFF.md](H04-HANDOFF.md) | Pending (233 items, none reviewed); handoff prepared, no reviewer named |
 | C07 | 2 | H-09: dated install and load of the final-name package in an authenticated Claude Code session | P, H | U01, QA-13 | M4 exit | Maintainer | Dated transcript, host version, OS, package checksum | Pending |
 | C08 | 2 | H-09: first-time-user usability review (Learn and Assess) | H | QA-16 | M4 exit | A person new to the project | See [H09-REVIEW-PACKAGE.md](H09-REVIEW-PACKAGE.md) | Pending |
 | C09 | 2 | H-09: no-capability reference transcript | P | QA-13, IF-CAP | M4 exit | Maintainer | Transcript of a session without tools, showing the skill reporting its limits | Pending |
@@ -35,7 +35,7 @@ Prepared with AI assistance on 12 December 2026. This checklist covers every out
 | C18 | 3 | QA-10 and IF-VERIFY: qualified review of a real C3 or C4 change | I | QP-QA-10, QP-IF-VERIFY | Release | Qualified person | Review record naming the person and qualification, against a real change (scope: D-QA10) | Pending; D-QA10 open |
 | C19 | 3 | U02 and IF-DIST: Claude app ZIP upload; generic Agent Skills hosts | P or M | QP-PAR-U02, QP-IF-DIST | M4 parity | Maintainer | A dated upload record, or a documented unclaimed entry | Pending; D-U02 open |
 | C20 | 4 | QA-12 reviewer confirms the parity rows | H | QP-QA-12 | Release | Haboque | Review of the final crosswalk | Last; depends on the others |
-| C21 | 2 | JDK 21 guidance claim contradicted by current JDK 21 updates (Ubuntu and Temurin 21.0.13.1); corrected under D-JDK21 | H | QP-PAR-U37 | U37 parity | H-04 reviewer or maintainer | A correction commit, or a reviewer verdict on the item | Guidance corrected (D-JDK21); H-04 review of the corrected U37 items pending |
+| C21 | 2 | JDK 21 guidance claim contradicted by current JDK 21 updates (Ubuntu and Temurin 21.0.13.1); corrected under D-JDK21 | H | QP-PAR-U37 | U37 parity | H-04 reviewer or maintainer | A correction commit, or a reviewer verdict on the item | Guidance corrected (D-JDK21) and the correction accepted (per the maintainer); H-04 review of the six corrected U37 items pending |
 
 ## 2. Maintainer and release actions
 

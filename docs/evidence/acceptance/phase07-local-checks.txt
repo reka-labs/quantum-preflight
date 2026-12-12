@@ -1,0 +1,56 @@
+Phase 07 local checks at c1dcc57faeeb26701679479fe7a7ccd5cd6d6876, 2026-12-12T17:45Z
+Environment: Linux x86_64; Python 3.13.18; OpenSSL 3.5.9 29 Sep 2026 (Library: OpenSSL 3.5.9 29 Sep 2026); bash 5.2.21(1)-release; v22.23.5 node; go1.24.7; openjdk 21.0.13.1 (Ubuntu); running as root
+
+== 1. Ancestry
+46ff9b2a3dbdf4f43aa1cc46093cd0a517cfc0dd is an ancestor of HEAD
+ee091f1e113d11ba202bfeacfa49c8c4ec7c3068 is an ancestor of HEAD
+
+== 2. Frozen contract and accepted guidance
+docs/spec/schemas changed since a599bbf: 0 files
+skills/ and import-manifest.json changed since ee091f1: 0 files
+policy-registry.json changed since ee091f1: 0 files
+
+== 3. Generated documents (--check)
+build_guidance_checklist --check: exit 0
+build_h04_handoff --check: exit 0
+build_crosswalk --check: exit 0
+
+== 4. Contract examples and truth table
+OK   invalid v2-unreadable-but-complete.json                    expects SCHEMA          
+OK   invalid v2-used-approval-without-use.json                  expects SCHEMA          
+valid 16, invalid 76, truth-table rows 990, mismatches 0
+
+== 5. Upstream tests (untouched)
+Ran 49 tests in 0.091s
+
+OK
+
+== 6. Bash syntax and ShellCheck
+bash -n: 9 scripts checked
+shellcheck 0.11.0 on skills/quantum-preflight/scripts/check_tls.sh and tools/plugin_smoke.sh (the shipped and tool scripts; CI requires the first): exit 0
+(A first run over every tracked .sh file exited 1 only on four scanner corpus fixtures under qp_tests/corpus/, which are scan inputs without a shebang, not scripts; SC2148.)
+
+== 7. Sample applications
+Ran 15 tests in 0.044s
+
+OK
+# tests 3
+# pass 3
+# fail 0
+# skipped 0
+
+== 8. Package build
+000d3734cc97aab19a5e737b32cfbccd3336cdfad0d57f5389c997d2b1277e02  dist/quantum-preflight-skill-2.0.0-dev.zip
+
+== 9. Quantum Preflight suite
+(The suite's contract test prints 92 per-example OK lines; omitted here.)
+coverage: complete; examined 130; skipped 0; suppressed 0; unreadable 0; suppressions 0
+test_inaccessible_implicit_ignore_exits_2 (test_m2_remediation.R05Privacy.test_inaccessible_implicit_ignore_exits_2) ... skipped 'needs a non-root POSIX user'
+test_junction_not_followed_and_nothing_outside_read (test_m2_scanner.TS03WindowsJunction.test_junction_not_followed_and_nothing_outside_read) ... skipped 'Windows junctions (AT-TS-03-h)'
+test_unreadable_gives_partial (test_m2_scanner.TS05Coverage.test_unreadable_gives_partial) ... skipped 'needs a non-root POSIX user'
+As for JDK 21: Oracle JDK 17.0.21 release notes list JEP 496 and 497; other JDK 17 ... skipped 'set QP_JAVA_17 to a JDK 17 java (JVM scenario, U37)'
+test_jdk25_has_ml_kem_and_ml_dsa (test_m4_runtime.JvmRuntime.test_jdk25_has_ml_kem_and_ml_dsa) ... skipped 'set QP_JAVA_25 to a JDK 25 java (JVM scenario, U37)'
+Ran 305 tests in 300.652s
+OK (skipped=5)
+
+Prepared with AI assistance.

@@ -1,6 +1,6 @@
 # Acceptance-readiness report (Phase 06)
 
-Prepared with AI assistance on 12 December 2026. This report changes no milestone status and marks no condition complete.
+Prepared with AI assistance on 12 December 2026. This report changes no milestone status and marks no condition complete. Superseded for current status by [PHASE07-READINESS.md](PHASE07-READINESS.md).
 
 ## 1. State
 

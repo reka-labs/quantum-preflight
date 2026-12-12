@@ -20,7 +20,7 @@ Prepared with AI assistance on 12 December 2026. Status: **pending**. This packa
 
 ## Pre-identified finding (corrected; still to review)
 
-U37 (`references/stacks/java.md`) said that production JDK 17 and 21 "have none of the built-in PQ features". Current JDK 21 updates (Ubuntu OpenJDK and Eclipse Temurin 21.0.13.1) have working ML-KEM-768 and ML-DSA-65, and Oracle JDK 21.0.13 and 17.0.21 and OpenJDK 21u 21.0.13 list the JEP 496 and 497 backports. The text was corrected under decision D-JDK21 (sources and tested behaviour are in [DECISIONS.md](DECISIONS.md)), and `test_m4_runtime.JavaGuidanceClaims` guards it. The corrected U37 items are regenerated and `pending`. Please review them like any other item, in particular the qualification by vendor and update, and the statement that JSSE hybrid TLS is not listed for JDK 21.0.13 or 17.0.21.
+U37 (`references/stacks/java.md`) said that production JDK 17 and 21 "have none of the built-in PQ features". Current JDK 21 updates (Ubuntu OpenJDK and Eclipse Temurin 21.0.13.1) have working ML-KEM-768 and ML-DSA-65, and Oracle JDK 21.0.13 and 17.0.21 and OpenJDK 21u 21.0.13 list the JEP 496 and 497 backports. The text was corrected under decision D-JDK21 (sources and tested behaviour are in [DECISIONS.md](DECISIONS.md)), and `test_m4_runtime.JavaGuidanceClaims` guards it. The implementation reviewer accepted the correction (commits `46ff9b2` and `ee091f1`, as reported by the maintainer); that acceptance does not review the items. The corrected U37 items are regenerated and `pending`. Please review them like any other item, in particular the qualification by vendor and update, and the statement that JSSE hybrid TLS is not listed for JDK 21.0.13 or 17.0.21.
 
 ## Evidence the reviewer must provide
 
