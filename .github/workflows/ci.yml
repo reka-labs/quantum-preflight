@@ -39,7 +39,11 @@ jobs:
         run: python -m unittest discover -s tests -v
       - name: Quantum Preflight tests
         working-directory: qp_tests
-        run: python -m unittest discover -s . -p "test_*.py" -v
+        shell: bash
+        run: |
+          # On macOS, run the probe under the system Bash 3.2 (upstream compatibility).
+          if [ "$RUNNER_OS" = "macOS" ]; then export QP_TEST_BASH=/bin/bash; /bin/bash --version | head -1; fi
+          python -m unittest discover -s . -p "test_*.py" -v
 
   baseline-linux-py39:
     # Upstream CI excludes Linux 3.9 because current Ubuntu runners lack it.
@@ -119,3 +123,43 @@ jobs:
         run: |
           docker run --rm --network none -v "$PWD":/w -w /w python:3.13-slim-bookworm@sha256:f0fa218d5b06f9b9235024fa061cde2cb141f726de52134471053d2d9b5324a3 \
             sh -c 'python -VV && python -m unittest discover -s tests && cd qp_tests && python -m unittest discover -s . -p "test_*.py"'
+
+  tls-integration:
+    # AT-TLS-INT and AT-NFR-03: real handshakes on 127.0.0.1 with throwaway certificates
+    # against the OpenSSL 3.5 build in a pinned Alpine image. No external hosts.
+    name: TLS loopback integration (OpenSSL 3.5)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+      - name: Probe tests with a real OpenSSL 3.5
+        run: |
+          docker run --rm -v "$PWD":/w -w /w/qp_tests alpine:3.22@sha256:49340b346798875b5592e5d420241f2f9cfba5f47e62ebb1446a1b34734e898f sh -c '
+            apk add --no-cache bash python3 coreutils procps openssl >/dev/null &&
+            cat /etc/alpine-release && openssl version && openssl list -kem-algorithms | grep -i mlkem &&
+            QP_OPENSSL_35=/usr/bin/openssl python3 -m unittest test_m3_probe test_m3_remediation -v'
+
+  tls-macos:
+    # QP-PAR-U26 and NFR-03 platform evidence: the same loopback tests run natively on macOS, under the
+    # system Bash 3.2, against Homebrew OpenSSL. Real handshakes on 127.0.0.1 only; no external hosts.
+    # If OpenSSL is older than 3.5 or lacks ML-KEM, the precondition step fails: never a pass.
+    name: TLS loopback macOS (Homebrew OpenSSL, Bash 3.2)
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
+        with:
+          python-version: "3.13"
+      - name: Precondition (OpenSSL 3.5 or later with ML-KEM)
+        shell: bash
+        run: |
+          brew list openssl@3 >/dev/null 2>&1 || brew install openssl@3
+          OSSL="$(brew --prefix openssl@3)/bin/openssl"
+          "$OSSL" version
+          python -c "import sys; v = tuple(int(x) for x in sys.argv[1].split('-')[0].split('.')[:2]); sys.exit(0 if v >= (3, 5) else 'precondition failed: OpenSSL %s is older than 3.5' % sys.argv[1])" "$("$OSSL" version | awk '{print $2}')"
+          "$OSSL" list -kem-algorithms | grep -i mlkem
+          sw_vers
+          /bin/bash --version | head -1
+          echo "QP_OPENSSL_35=$OSSL" >> "$GITHUB_ENV"
+      - name: Probe tests with real handshakes
+        working-directory: qp_tests
+        run: QP_TEST_BASH=/bin/bash python -m unittest test_m3_probe test_m3_remediation test_m3_rereview -v
