@@ -34,7 +34,10 @@ meta JSON (written by the assistant):
   Annotations add only those four fields to existing findings; scanner fields are never changed.
   Tier and disposition must fit QALIS section 6: Q0 migrate (broken now only), Q1 hybrid or
   migrate, Q2 migrate or agile-wait, Q3 agile-wait, Q4 leave (only with a context
-  confirmation); an external owner keeps its tier with disposition external. A migration
+  confirmation); a tier always needs a disposition; an external owner keeps its tier with
+  disposition external, and only an external owner may have it.
+  records: meta may not add scan or probe records. Test, verification, rollback and review
+  records may cite a run of this report (run_id) as their evidence, if not dated before it. A migration
   decision (migrate, hybrid, agile-wait) without a current policy reference is labelled
   "not supported by current policy". meta's policy_snapshot must match the registry used.
 
@@ -47,6 +50,7 @@ import argparse
 import datetime
 import json
 import os
+import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -138,20 +142,26 @@ BROKEN_NOW = frozenset({"weak-hash-md5", "weak-hash-sha1", "weak-cipher-des", "w
 
 
 def check_tiers(findings, confirmations, records):
-    """QALIS section 6 (R12): the disposition fits the tier; an external owner keeps its tier
-    with disposition external; Q0 means broken now; Q4 (leave) needs a recorded context
-    confirmation; a reference to an algorithm is never treated as verified readiness."""
+    """QALIS section 6 (R12): a tiered finding has a disposition that fits its tier; an
+    external owner keeps its tier and always has disposition external, and only an external
+    owner may have it; Q0 means broken now; Q4 (leave) needs a recorded context confirmation;
+    a reference to an algorithm is never treated as verified readiness. A finding with no
+    tier, disposition or owner is an unclassified observation and is left as it is."""
     recs = {r["record_id"]: r for r in records}
     for f in findings:
         tier, disp, owner = f.get("tier"), f.get("disposition"), (f.get("owner") or {}).get("kind")
         if not (tier or disp or owner):
             continue
         fid = f["id"]
-        if owner == "external" and disp not in (None, "external"):
-            raise ValueError("finding {}: an external owner needs disposition external".format(fid))
-        if owner != "external" and disp == "external":
+        if owner == "external":
+            if disp != "external":
+                raise ValueError("finding {}: an external owner needs disposition external (got {})".format(
+                    fid, disp or "none"))
+        elif disp == "external":
             raise ValueError("finding {}: disposition external needs an external owner".format(fid))
-        if tier and disp and owner != "external" and disp not in TIER_DISPOSITIONS[tier]:
+        elif tier and not disp:
+            raise ValueError("finding {}: tier {} needs a disposition".format(fid, tier))
+        elif tier and disp not in TIER_DISPOSITIONS[tier]:
             raise ValueError("finding {}: disposition {} does not fit tier {}".format(fid, disp, tier))
         observed = f.get("source") == "observed"
         if tier == "Q0" and observed and f["rule"] not in BROKEN_NOW:
@@ -163,6 +173,45 @@ def check_tiers(findings, confirmations, records):
             if not rid or rid not in recs or recs[rid]["kind"] not in ("review", "verification"):
                 raise ValueError("finding {}: Q4 or leave needs a recorded context confirmation "
                                  "(context_confirmations -> a review or verification record)".format(fid))
+
+
+EVIDENCE_KINDS = ("test", "verification", "rollback", "review")  # may cite the run that produced their evidence
+
+
+_TIME = re.compile(r"^(\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d)(?:\.(\d+))?(Z|[+-]\d\d:\d\d)$")
+
+
+def _when(value, what):
+    """An RFC 3339 date-time as an aware datetime (any fraction length, Python 3.9 too)."""
+    m = _TIME.match(str(value))
+    if not m:
+        raise ValueError("{} has an unreadable time {}".format(what, value))
+    base = datetime.datetime.fromisoformat(m.group(1) + ("+00:00" if m.group(3) == "Z" else m.group(3)))
+    return base + datetime.timedelta(microseconds=int((m.group(2) or "0")[:6].ljust(6, "0")))
+
+
+def check_meta_records(meta_records, runs):
+    """R10. Tool results come only from tool documents: metadata may not add a scan or probe
+    record, so it cannot invent, restate or override one. Evidence records (test,
+    verification, rollback, review) may cite the run that produced their evidence: the run
+    must be one of this report's runs, and the record cannot predate it. Change, revision
+    and approval consistency is checked by the contract on the assembled report."""
+    byrun = {r["run_id"]: r for r in runs}
+    for r in meta_records:
+        rid, kind = r.get("record_id"), r.get("kind")
+        if kind in ("scan", "probe"):
+            raise ValueError("record {} is a {} record; scan and probe records come only from the scanner and "
+                             "probe documents".format(rid, kind))
+        if not r.get("run_id"):
+            continue
+        run = byrun.get(r["run_id"])
+        if run is None:
+            raise ValueError("record {} cites run {}, which is not one of this report's runs".format(rid, r["run_id"]))
+        if kind not in EVIDENCE_KINDS:
+            raise ValueError("record {} of kind {} cites run {}; only {} records may cite a tool run".format(
+                rid, kind, r["run_id"], ", ".join(EVIDENCE_KINDS)))
+        if _when(r.get("time"), "record " + str(rid)) < _when(run.get("time"), "run " + run["run_id"]):
+            raise ValueError("record {} predates run {}, which it cites as evidence".format(rid, r["run_id"]))
 
 
 def annotate(findings, annotations):
@@ -190,12 +239,6 @@ def assemble(meta, scan=None, probes=(), registry=None, as_of=None, warnings=Non
     else:
         coverage = {"status": "not_examined", "counts": {k: 0 for k in qp_contract.CLASSES}, "changed_during_scan": False}
         findings, suppressions = [], []
-    for r in meta.get("records", []):
-        # Tool-derived evidence comes only from tool documents: metadata cannot add, restate
-        # or override a scan or probe result (R10).
-        if r.get("kind") in ("scan", "probe") or r.get("run_id"):
-            raise ValueError("record {} restates tool evidence; scan and probe records come only from the "
-                             "scanner and probe documents".format(r.get("record_id")))
     approvals_for = meta.get("probe_approvals", {})
     for doc in probes:
         if doc.get("status") != "completed":
@@ -203,6 +246,7 @@ def assemble(meta, scan=None, probes=(), registry=None, as_of=None, warnings=Non
                 doc.get("run", {}).get("run_id"), (doc.get("error") or {}).get("reason", "error")))
         runs.append(probe_run(doc, approvals_for.get(doc["run"]["run_id"])))
         records.append(probe_record(doc, session))
+    check_meta_records(meta.get("records", []), runs)
     # The assistant may add inferred or user-reported findings; observed ones come only from runs.
     findings = [dict(f) for f in findings] + [f for f in meta.get("findings", []) if f.get("source") != "observed"]
     annotate(findings, meta.get("annotations", {}))

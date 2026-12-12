@@ -106,11 +106,13 @@ def oracle_problems(f, confirmed=()):
     if owner == "external":
         if disp != "external":
             out.append("external owner needs disposition external")
+    elif disp == "external":  # "recorded with owner external and disposition external"
+        out.append("disposition external needs an external owner")
     elif tier and disp not in TIER_DISPOSITIONS[tier]:
         out.append("disposition %s does not fit %s" % (disp, tier))
     if tier == "Q0" and f["rule"] not in BROKEN_NOW_RULES:
         out.append("Q0 means broken now; %s is not" % f["rule"])
-    if tier == "Q4" and f["id"] not in confirmed:
+    if (tier == "Q4" or disp == "leave") and f["id"] not in confirmed:  # "leave ... only after context confirms it"
         out.append("Q4/leave needs a recorded context confirmation")
     if f["rule"] == "pq-present" and tier in ("Q0", "Q4"):
         out.append("an algorithm reference is not verified readiness")
@@ -241,9 +243,11 @@ class R14Policy(unittest.TestCase):
         self.assertEqual(self.labels(report), [])
 
     def test_classification_without_decision_needs_no_reference(self):
+        # Re-review R12: a tier without a disposition is now rejected, so the classification
+        # without a migration decision is the QALIS external one (tier kept, disposition external).
         m = copy.deepcopy(self.meta)
         fid = next(iter(m["annotations"]))
-        m["annotations"] = {fid: {"tier": "Q3", "owner": {"kind": "self"}}}
+        m["annotations"] = {fid: {"tier": "Q3", "owner": {"kind": "external", "party": "CDN"}, "disposition": "external"}}
         report, warnings = self.assemble(m)
         self.assertEqual(self.labels(report), [])
 
