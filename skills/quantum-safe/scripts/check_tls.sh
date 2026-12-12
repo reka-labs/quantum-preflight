@@ -321,7 +321,13 @@ lines_of() { printf '%s\n' "$1" | sed -En "$2" | sed '/^$/d' | sort -u; }  # por
 count_of() { if [ -z "$1" ]; then echo 0; else printf '%s\n' "$1" | wc -l | tr -d ' '; fi; }
 
 classify() {  # offer index, s_client output, exit status. Fails closed (R07).
-  local o="$1" out="$2" rc="$3" proto group gl vok verr alert desc
+  # Precedence: execution error, timeout, local error, conflicting output, exit status,
+  # then version, verification, identity and group. A non-zero exit means the handshake
+  # was not shown to complete, so no version or group in the output can override it.
+  local o="$1" out="$2" rc="$3" proto group gl vok verr alert desc refusal=0
+  if [ "$rc" -eq 126 ] || [ "$rc" -eq 127 ]; then
+    OUT[o]="unsupported_local"; PEER[o]="no"; WHY[o]="s_client could not be run (status $rc)"; return
+  fi
   if [ "$rc" -eq 124 ] || [ "$rc" -eq 137 ] || [ "$rc" -eq 142 ]; then
     # A timeout is never evidence of refusal (DEV-02).
     if printf '%s' "$out" | grep -Eq 'CONNECTION ESTABLISHED|Protocol version|Verification|alert'; then
@@ -339,6 +345,17 @@ classify() {  # offer index, s_client output, exit status. Fails closed (R07).
   [ -n "$gl" ] || gl="$(lines_of "$out" 's/^(Server|Peer) Temp Key: *//p')"
   vok="$(printf '%s\n' "$out" | grep -c '^Verification: OK *$' || true)"
   verr="$( { printf '%s\n' "$out" | sed -n 's/^Verification error: *//p'; printf '%s\n' "$out" | sed -n 's/^verify error:\(num=[0-9]*:\)\{0,1\}//p'; } | sed '/^$/d' | sort -u)"
+  alert="$(printf '%s\n' "$out" | grep -Eio '(ssl/tls|sslv3|tlsv1[0-9.]*) alert [a-z ]+' | head -n1)"
+  if [ -n "$alert" ]; then
+    desc="$(printf '%s' "$alert" | tr '[:upper:]' '[:lower:]' | sed -E 's/^[^ ]+ alert //; s/ +$//')"
+    # Only an alert the peer sent (OpenSSL prints its number) that rejects the offered
+    # parameters counts as a refusal. Anything else, such as a request for a client
+    # certificate, is not attributable to the offer.
+    if printf '%s' "$out" | grep -q 'SSL alert number' && \
+       case "$desc" in "handshake failure"|"insufficient security"|"protocol version") true ;; *) false ;; esac; then
+      refusal=1
+    fi
+  fi
   if [ "$(count_of "$proto")" -gt 1 ] || [ "$(count_of "$gl")" -gt 1 ]; then
     OUT[o]="indeterminate"; PEER[o]="yes"; WHY[o]="conflicting handshake output"; return
   fi
@@ -350,14 +367,17 @@ classify() {  # offer index, s_client output, exit status. Fails closed (R07).
     esac
     group=""; [ -z "$gl" ] || group="$(canon_group "$gl")"
     GRP[o]="$group"
+    if [ "$refusal" -eq 1 ]; then
+      OUT[o]="indeterminate"; WHY[o]="$(clean_line "handshake output together with a peer $alert")"; return
+    fi
+    if [ "$rc" -ne 0 ]; then
+      OUT[o]="indeterminate"; WHY[o]="handshake output, but s_client ended with status $rc"; return
+    fi
     case "$proto" in
       SSLv3|TLSv1|TLSv1.1) OUT[o]="protocol_below_minimum"; WHY[o]="completed at $proto"; return ;;
     esac
     if { [ "$o" -eq 1 ] || [ "$o" -eq 3 ]; } && [ "$proto" != "TLSv1.3" ]; then
       OUT[o]="protocol_below_minimum"; WHY[o]="hybrid offer completed at $proto"; return
-    fi
-    if [ "$rc" -ne 0 ]; then
-      OUT[o]="indeterminate"; WHY[o]="handshake output, but s_client ended with status $rc"; return
     fi
     if [ "$vok" -gt 0 ] && [ -n "$verr" ]; then
       OUT[o]="indeterminate"; WHY[o]="conflicting verification output"; return
@@ -383,19 +403,19 @@ classify() {  # offer index, s_client output, exit status. Fails closed (R07).
     OUT[o]="authenticated"; WHY[o]=""
     return
   fi
-  alert="$(printf '%s\n' "$out" | grep -Eio '(ssl/tls|sslv3|tlsv1[0-9.]*) alert [a-z ]+' | head -n1)"
   if [ -n "$alert" ]; then
-    desc="$(printf '%s' "$alert" | tr '[:upper:]' '[:lower:]' | sed -E 's/^[^ ]+ alert //; s/ +$//')"
-    # Only an alert the peer sent (OpenSSL prints its number) that rejects the offered
-    # parameters counts as a refusal. Anything else, such as a request for a client
-    # certificate, is not attributable to the offer.
-    if printf '%s' "$out" | grep -q 'SSL alert number' && \
-       case "$desc" in "handshake failure"|"insufficient security"|"protocol version") true ;; *) false ;; esac; then
+    if [ "$refusal" -eq 1 ] && [ "$rc" -ne 0 ]; then
       OUT[o]="negotiation_refused"; PEER[o]="yes"; WHY[o]="$(clean_line "peer $alert in response to this offer")"; return
+    fi
+    if [ "$refusal" -eq 1 ]; then
+      OUT[o]="indeterminate"; PEER[o]="yes"; WHY[o]="$(clean_line "peer $alert reported, but s_client ended with status 0")"; return
     fi
     OUT[o]="indeterminate"; PEER[o]="yes"; WHY[o]="$(clean_line "alert not attributable to this offer: $alert")"; return
   fi
   if printf '%s' "$out" | grep -Eqi 'connection refused|no route to host|network is unreachable|name or service not known|nodename nor servname|getaddrinfo|could not resolve|connect:errno'; then
+    if [ "$rc" -eq 0 ]; then
+      OUT[o]="indeterminate"; PEER[o]="unknown"; WHY[o]="connection error reported, but s_client ended with status 0"; return
+    fi
     OUT[o]="transport_failure"; PEER[o]="no"; WHY[o]="no connection to the target"; return
   fi
   OUT[o]="indeterminate"; PEER[o]="unknown"; WHY[o]="no parseable handshake result"
