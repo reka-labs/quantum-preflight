@@ -12,6 +12,7 @@ Prepared with AI assistance on 12 December 2026. Status: **pending**. This packa
 
 | Input | Where |
 | --- | --- |
+| Reviewer handoff: all 233 items with full text, coverage, the D-JDK21 sources and empty verdict fields | [H04-HANDOFF.md](H04-HANDOFF.md) |
 | Checklist (233 items: topics, facts and, for U27, manual check commands) | [H04-GUIDANCE-CHECKLIST.md](../evidence/m4/H04-GUIDANCE-CHECKLIST.md) |
 | Guidance sources | `skills/quantum-preflight/SKILL.md` steps 3, 4, 5 and 7, and New projects; `skills/quantum-preflight/references/` |
 | Policy registry the guidance cites | `skills/quantum-preflight/references/policy-registry.json` (H-08 reviews the entries themselves) |

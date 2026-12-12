@@ -67,7 +67,7 @@ Commit `5cfaf79` changed `.gitignore`, an imported upstream file, without refres
 | 3 | Merge #4, #5, #6 with merge commits (closes M1 to M3) | 1, 2 | Maintainer |
 | 4 | H-08 review | None (start now) | Named reviewer |
 | 5 | Decide D-QA10, D-U02 (D-JDK21 resolved) | None | Maintainer |
-| 6 | H-04 review, including the corrected U37 items | None | Named reviewer |
+| 6 | H-04 review, including the corrected U37 items ([handoff](H04-HANDOFF.md)) | None | Named reviewer |
 | 7 | H-09 parts A to E, using `tools/host_fixtures.py` | 5 (D-U02) | Maintainer and a first-time user |
 | 8 | NFR-04 independent re-time | None | Haboque or another independent person |
 | 9 | IG review and merge #7 into the stack; M4 closes when C05 to C10, C19 and C21 are recorded | 3, 4, 6, 7 | Haboque, maintainer |

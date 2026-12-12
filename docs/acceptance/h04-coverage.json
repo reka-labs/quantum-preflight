@@ -1,0 +1,128 @@
+{
+ "_about": "Automated coverage of H-04 checklist items, by item ID. 'automated': a test exercises the claim as stated. 'partial': a test exercises part of it; 'not_covered' says what is left to source review. Items not listed here are source-only (or headings). Coverage never replaces a reviewer verdict. Prepared with AI assistance.",
+ "U20-80c24ea2": {
+  "level": "partial",
+  "evidence": "samples/python-app tests/test_sample.py test_dual_sign_and_verify (mldsa65 signs and verifies)",
+  "not_covered": "mldsa87"
+ },
+ "U20-9584c9de": {
+  "level": "automated",
+  "evidence": "samples/python-app test_disallowed_and_unknown_algorithms_fail_closed; samples/node-app 'disallowed algorithm, metadata tamper and wrong key fail closed'"
+ },
+ "U21-9353d214": {
+  "level": "partial",
+  "evidence": "samples/node-app 'sample TLS server negotiates X25519MLKEM768, verified by the probe' (group list X25519MLKEM768 first with X25519 fallback; hybrid and classical offers both authenticated)",
+  "not_covered": "which stacks already default to it; outbound clients"
+ },
+ "U24-1c9c05c7": {
+  "level": "partial",
+  "evidence": "samples/python-app test_dual_sign_and_verify (ML-DSA-65 with pyca/cryptography 51.0.1)",
+  "not_covered": "ML-DSA-87 for CNSA 2.0; library support elsewhere"
+ },
+ "U24-bbe29e7c": {
+  "level": "partial",
+  "evidence": "samples/python-app test_dual_sign_and_verify, test_both_policy_rejects_a_single_signature (ML-DSA-65 plus Ed25519 dual signatures)",
+  "not_covered": "composite formats and their draft status"
+ },
+ "U24-0bab52b7": {
+  "level": "partial",
+  "evidence": "samples/python-app test_old_classical_signature_still_verifies_under_any (old signatures still verify during the transition)",
+  "not_covered": "JOSE library support and the deployment order itself"
+ },
+ "U24-8404df82": {
+  "level": "partial",
+  "evidence": "samples/python-app test_signature_sizes_recorded (ML-DSA-65 signature is 3309 bytes)",
+  "not_covered": "base64url size, cookie and header limits"
+ },
+ "U27-a7739c62": {
+  "level": "automated",
+  "evidence": "qp_tests/test_m3_probe.py test_old_or_missing_openssl_is_a_preflight_error"
+ },
+ "U27-ed4d84c0": {
+  "level": "automated",
+  "evidence": "qp_tests/test_m3_probe.py LoopbackIntegration (the probe run against localhost:<port> served on 127.0.0.1 with throwaway certificates)"
+ },
+ "U27-64168de2": {
+  "level": "automated",
+  "evidence": "qp_tests/test_m3_probe.py LoopbackIntegration (default, hybrid-only and classical-only offers reported against real OpenSSL 3.5 servers)"
+ },
+ "U27-de143532": {
+  "level": "partial",
+  "evidence": "platform-evidence run 48975470223 diagnostic step: an OpenSSL 4.1.1 hybrid client (X25519MLKEM768) against a loopback server on Windows MSYS2 (runtime evidence, not a regression test); see docs/evidence/acceptance/windows-msys2-run-48975470223.txt",
+  "not_covered": "an external host; the exact grep form"
+ },
+ "U27-a33ee86a": {
+  "level": "partial",
+  "evidence": "same run printed 'Negotiated TLS1.3 group: X25519MLKEM768' (OpenSSL 4.1.1; runtime evidence, not a regression test)",
+  "not_covered": "other OpenSSL versions' wording"
+ },
+ "U32-dce4994e": {
+  "level": "partial",
+  "evidence": "qp_tests/test_m4_guidance.py GoRuntime test_defaults_negotiate_hybrid; qp_tests/test_m4_runtime.py RustRuntime test_aws_lc_rs_provider_offers_the_hybrid_group; GoRuntime test_hard_coded_curves_remove_hybrid and RustRuntime test_explicit_classical_kx_groups_remove_the_hybrid_group (overrides remove it)",
+  "not_covered": "other runtimes and base images; minimum versions"
+ },
+ "U32-013a5088": {
+  "level": "partial",
+  "evidence": "samples/python-app test_round_trip_new_format (AES-256-GCM, a256gcm, is the default write algorithm)",
+  "not_covered": "hybrid ML-KEM-768 app-level key exchange, SHA-384, HKDF-SHA-384, argon2id"
+ },
+ "U34-fe5d8d80": {
+  "level": "automated",
+  "evidence": "qp_tests/test_m4_guidance.py GoRuntime test_defaults_negotiate_hybrid (Go toolchain in CI)"
+ },
+ "U34-b6da072a": {
+  "level": "partial",
+  "evidence": "qp_tests/test_m4_guidance.py GoRuntime test_godebug_tlsmlkem_off_removes_hybrid",
+  "not_covered": "tlssecpmlkem=0; //go:debug directives and the go.mod godebug block"
+ },
+ "U34-42df88f7": {
+  "level": "partial",
+  "evidence": "qp_tests/test_m4_guidance.py GoRuntime (verifies with scripts/check_tls.sh)",
+  "not_covered": "ConnectionState().CurveID in Go 1.25+"
+ },
+ "U35-d40fadb6": {
+  "level": "partial",
+  "evidence": "samples/python-app (pyca/cryptography 51.0.1 ML-DSA-65 sign and verify)",
+  "not_covered": "ML-KEM; version boundaries 47.0 and 48.0"
+ },
+ "U35-d5cdc3b9": {
+  "level": "partial",
+  "evidence": "samples/python-app qp_sample/crypto.py imports cryptography.hazmat.primitives.asymmetric.mldsa and its tests run",
+  "not_covered": "the mlkem module"
+ },
+ "U36-71ffb600": {
+  "level": "partial",
+  "evidence": "samples/node-app TLS test: Node with OpenSSL 3.5+ negotiates X25519MLKEM768",
+  "not_covered": "the default: the sample sets ecdhCurve explicitly, so Node's default group list is not exercised; Node version boundaries"
+ },
+ "U37-c4b5306d": {
+  "level": "partial",
+  "evidence": "qp_tests/test_m4_runtime.py JvmRuntime: ML-KEM-768 works on Temurin 25.0.5.1 (asserted) and on Temurin 17.0.21.1, Temurin 21.0.13.1 and Ubuntu OpenJDK 21.0.13.1 (observed)",
+  "not_covered": "Oracle JDK 21.0.13 and 17.0.21 (release notes only); other vendors and updates; ML-KEM-512 and 1024"
+ },
+ "U37-2404a37e": {
+  "level": "partial",
+  "evidence": "qp_tests/test_m4_runtime.py JvmRuntime: ML-DSA-65 works on Temurin 25.0.5.1 (asserted) and on Temurin 17.0.21.1, Temurin 21.0.13.1 and Ubuntu OpenJDK 21.0.13.1 (observed)",
+  "not_covered": "Oracle builds (release notes only); other vendors and updates; ML-DSA-44 and 87"
+ },
+ "U37-0aabb68b": {
+  "level": "partial",
+  "evidence": "qp_tests/test_m4_runtime.py JvmRuntime runs the runtime check the paragraph recommends (KeyPairGenerator ML-KEM-768 and ML-DSA-65); JavaGuidanceClaims guards the wording",
+  "not_covered": "JSSE hybrid TLS on JDK 17 or 21 (not tested; release notes do not list it); Bouncy Castle and proxy options"
+ },
+ "U39-8f3bde1f": {
+  "level": "partial",
+  "evidence": "qp_tests/test_m4_runtime.py RustRuntime test_aws_lc_rs_provider_offers_the_hybrid_group (rustls 0.23.49 with aws-lc-rs)",
+  "not_covered": "prefer-post-quantum ordering; other 0.23 releases"
+ },
+ "U39-b90d56e8": {
+  "level": "partial",
+  "evidence": "qp_tests/test_m4_runtime.py RustRuntime test_aws_lc_rs_ml_kem_768_round_trip (aws-lc-rs 1.20.0 kem module)",
+  "not_covered": "FIPS validation status"
+ },
+ "U39-9cd8ce42": {
+  "level": "partial",
+  "evidence": "qp_tests/test_m4_runtime.py RustRuntime test_ring_provider_has_no_hybrid_group and test_explicit_classical_kx_groups_remove_the_hybrid_group",
+  "not_covered": "the prefer-post-quantum feature"
+ }
+}

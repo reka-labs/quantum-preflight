@@ -9,6 +9,7 @@ Prepared with AI assistance on 12 December 2026. This folder prepares the remain
 | [DECISIONS.md](DECISIONS.md) | Maintainer decisions, open questions and maintainer actions (tag, branch protection, merges) |
 | [NFR04-RETIMING-PLAN.md](NFR04-RETIMING-PLAN.md) | Independent NFR-04 re-timing plan, fixed before measurement |
 | [H04-REVIEW-PACKAGE.md](H04-REVIEW-PACKAGE.md) | H-04 guidance review: inputs and required reviewer evidence |
+| [H04-HANDOFF.md](H04-HANDOFF.md) | H-04 reviewer working copy: all 233 items, coverage, D-JDK21 sources, empty verdict fields (generated; coverage in `h04-coverage.json`) |
 | [H08-REVIEW-PACKAGE.md](H08-REVIEW-PACKAGE.md) | H-08 registry review: inputs and required reviewer evidence (M4 entry) |
 | [H09-REVIEW-PACKAGE.md](H09-REVIEW-PACKAGE.md) | H-09 distribution, usability and host behaviour checks |
 

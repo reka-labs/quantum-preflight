@@ -13,7 +13,7 @@ Prepared with AI assistance. Decisions are recorded by Haziq Faris, research and
 | D-U26W | Windows platform evidence for U26 is the loopback suite under MSYS2 (OpenSSL in MSYS2 on a Windows runner). Native Windows TLS (Schannel) is unclaimed | 12 December 2026 | Approved | CI job `TLS loopback Windows (MSYS2 OpenSSL)` (M3) |
 | D-NFR04 | The independent NFR-04 re-time measures the accepted scanner first; the `json.dumps` output optimisation is a separate, later change with its own re-time | 12 December 2026 | Approved | [NFR04-RETIMING-PLAN.md](NFR04-RETIMING-PLAN.md) |
 | D-MERGE | PRs #4 to #7 are merged in order with merge commits (not squash), so `a599bbf` and the reviewed history stay on `main` | 12 December 2026 | Approved; merges themselves are pending reviews | Maintainer action |
-| D-JDK21 | Correct the Java LTS guidance now, qualified by vendor and update; do not imply JSSE hybrid TLS on JDK 17 or 21 | 12 December 2026 | Resolved (see below) | `references/stacks/java.md`; `test_m4_runtime.JavaGuidanceClaims` |
+| D-JDK21 | Correct the Java LTS guidance now, qualified by vendor and update; do not imply JSSE hybrid TLS on JDK 17 or 21 | 12 December 2026 | Resolved; correction accepted (see below) | `references/stacks/java.md`; `test_m4_runtime.JavaGuidanceClaims` |
 
 ## D-JDK21 resolution
 
@@ -56,6 +56,8 @@ Prepared with AI assistance. Decisions are recorded by Haziq Faris, research and
 **Regression guard.** `test_m4_runtime.JavaGuidanceClaims` fails if the blanket claim returns, if the vendor and update qualifiers disappear, or if a line ties X25519MLKEM768 to JDK 17 or 21 without the "not listed", "do not assume" or "first half of 2027" qualification. Against the previous text it failed 6 checks (`docs/evidence/acceptance/djdk21-guidance-test-before.txt`).
 
 **H-04.** The six changed U37 checklist items were regenerated with new IDs and remain `pending`, as does the review record. The H-04 reviewer still reviews U37, including these lines.
+
+**Acceptance.** The maintainer reports that the reviewer Haboque accepted the Java LTS guidance correction (`46ff9b2a3dbdf4f43aa1cc46093cd0a517cfc0dd`) and its evidence commit (`ee091f1e113d11ba202bfeacfa49c8c4ec7c3068`). At 13 December 2026 the acceptance is not recorded on pull request #7. D-JDK21 stays closed unless new contradictory vendor or runtime evidence appears. The acceptance covers the correction only: H-04, including the six regenerated U37 items, stays pending until the designated reviewer performs it (handoff: [H04-HANDOFF.md](H04-HANDOFF.md)).
 
 ## Open (need the maintainer)
 
