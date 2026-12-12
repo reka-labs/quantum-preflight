@@ -1,0 +1,48 @@
+test_assembler_and_oracle_agree_on_every_combination (test_ig_rereview.R12TierDisposition.test_assembler_and_oracle_agree_on_every_combination) ... ok
+test_disposition_needs_a_tier (test_ig_rereview.R12TierDisposition.test_disposition_needs_a_tier)
+Maintainer decision D-R12b: a disposition is chosen by tier (QALIS section 6), so a ... 
+  test_disposition_needs_a_tier (test_ig_rereview.R12TierDisposition.test_disposition_needs_a_tier) (case='internal decision without a tier')
+Maintainer decision D-R12b: a disposition is chosen by tier (QALIS section 6), so a ... FAIL
+  test_disposition_needs_a_tier (test_ig_rereview.R12TierDisposition.test_disposition_needs_a_tier) (case='decision with no owner and no tier')
+Maintainer decision D-R12b: a disposition is chosen by tier (QALIS section 6), so a ... FAIL
+  test_disposition_needs_a_tier (test_ig_rereview.R12TierDisposition.test_disposition_needs_a_tier) (case='external classification without a tier')
+Maintainer decision D-R12b: a disposition is chosen by tier (QALIS section 6), so a ... FAIL
+test_end_to_end_rejection_through_assemble (test_ig_rereview.R12TierDisposition.test_end_to_end_rejection_through_assemble) ... ok
+test_existing_reports_still_assemble (test_ig_rereview.R12TierDisposition.test_existing_reports_still_assemble) ... ok
+test_required_negative_cases (test_ig_rereview.R12TierDisposition.test_required_negative_cases) ... ok
+test_required_positive_cases (test_ig_rereview.R12TierDisposition.test_required_positive_cases) ... ok
+
+======================================================================
+FAIL: test_disposition_needs_a_tier (test_ig_rereview.R12TierDisposition.test_disposition_needs_a_tier) (case='internal decision without a tier')
+Maintainer decision D-R12b: a disposition is chosen by tier (QALIS section 6), so a
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "qp_tests/test_ig_rereview.py", line 184, in test_disposition_needs_a_tier
+    self.assertTrue(assembler_rejects(f))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true
+
+======================================================================
+FAIL: test_disposition_needs_a_tier (test_ig_rereview.R12TierDisposition.test_disposition_needs_a_tier) (case='decision with no owner and no tier')
+Maintainer decision D-R12b: a disposition is chosen by tier (QALIS section 6), so a
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "qp_tests/test_ig_rereview.py", line 184, in test_disposition_needs_a_tier
+    self.assertTrue(assembler_rejects(f))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true
+
+======================================================================
+FAIL: test_disposition_needs_a_tier (test_ig_rereview.R12TierDisposition.test_disposition_needs_a_tier) (case='external classification without a tier')
+Maintainer decision D-R12b: a disposition is chosen by tier (QALIS section 6), so a
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "qp_tests/test_ig_rereview.py", line 184, in test_disposition_needs_a_tier
+    self.assertTrue(assembler_rejects(f))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.014s
+
+FAILED (failures=3)

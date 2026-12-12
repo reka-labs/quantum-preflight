@@ -103,6 +103,8 @@ def oracle_problems(f, confirmed=()):
     """Problems with a finding's classification under QALIS section 6."""
     out = []
     tier, disp, owner = f.get("tier"), f.get("disposition"), (f.get("owner") or {}).get("kind")
+    if disp and not tier:  # dispositions are given per tier (section 6 table); maintainer decision D-R12b
+        out.append("disposition %s needs a tier" % disp)
     if owner == "external":
         if disp != "external":
             out.append("external owner needs disposition external")

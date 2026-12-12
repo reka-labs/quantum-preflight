@@ -34,7 +34,7 @@ meta JSON (written by the assistant):
   Annotations add only those four fields to existing findings; scanner fields are never changed.
   Tier and disposition must fit QALIS section 6: Q0 migrate (broken now only), Q1 hybrid or
   migrate, Q2 migrate or agile-wait, Q3 agile-wait, Q4 leave (only with a context
-  confirmation); a tier always needs a disposition; an external owner keeps its tier with
+  confirmation); a tier always needs a disposition and a disposition always needs a tier; an external owner keeps its tier with
   disposition external, and only an external owner may have it.
   records: meta may not add scan or probe records. Test, verification, rollback and review
   records may cite a run of this report (run_id) as their evidence, if not dated before it. A migration
@@ -142,7 +142,7 @@ BROKEN_NOW = frozenset({"weak-hash-md5", "weak-hash-sha1", "weak-cipher-des", "w
 
 
 def check_tiers(findings, confirmations, records):
-    """QALIS section 6 (R12): a tiered finding has a disposition that fits its tier; an
+    """QALIS section 6 (R12): a tiered finding has a disposition that fits its tier, and a disposition needs a tier; an
     external owner keeps its tier and always has disposition external, and only an external
     owner may have it; Q0 means broken now; Q4 (leave) needs a recorded context confirmation;
     a reference to an algorithm is never treated as verified readiness. A finding with no
@@ -153,6 +153,8 @@ def check_tiers(findings, confirmations, records):
         if not (tier or disp or owner):
             continue
         fid = f["id"]
+        if disp and not tier:  # D-R12b: a disposition is chosen by tier; an external owner keeps its real tier
+            raise ValueError("finding {}: disposition {} needs a tier".format(fid, disp))
         if owner == "external":
             if disp != "external":
                 raise ValueError("finding {}: an external owner needs disposition external (got {})".format(

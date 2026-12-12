@@ -172,6 +172,18 @@ class R12TierDisposition(unittest.TestCase):
                 self.assertTrue(assembler_rejects(f))
                 self.assertTrue(t4.oracle_problems(f))
 
+    def test_disposition_needs_a_tier(self):
+        """Maintainer decision D-R12b: a disposition is chosen by tier (QALIS section 6), so a
+        disposition without a tier is rejected, including the external one (an external owner
+        keeps its real tier)."""
+        cases = {"internal decision without a tier": finding(disp="migrate", owner="self"),
+                 "decision with no owner and no tier": finding(disp="agile-wait"),
+                 "external classification without a tier": finding(disp="external", owner="external")}
+        for name, f in cases.items():
+            with self.subTest(case=name):
+                self.assertTrue(assembler_rejects(f))
+                self.assertTrue(t4.oracle_problems(f))
+
     def test_required_positive_cases(self):
         cases = {"valid external": finding(tier="Q1", disp="external", owner="external"),
                  "valid internal": finding(tier="Q1", disp="hybrid", owner="self"),
