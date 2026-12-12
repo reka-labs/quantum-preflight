@@ -37,7 +37,9 @@ class Checklist(unittest.TestCase):
             text = fh.read()
         for n in range(32, 42):
             self.assertIn("## U%d " % n, text)
-        self.assertIn("| pending | | U32 to U41 | |", text, "the human review must stay pending until a person records it")
+        # Scope widened by maintainer decision D-H04; the review itself stays pending.
+        self.assertIn("| pending | | U20 to U22, U24, U27, U32 to U41 | |", text,
+                      "the human review must stay pending until a person records it")
 
 
 @unittest.skipUnless(POSIX and OPENSSL_35 and GO, "needs Bash, QP_OPENSSL_35 and a local Go toolchain")

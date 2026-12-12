@@ -269,7 +269,7 @@
    "TLS loopback integration (OpenSSL 3.5)"
   ],
   "pending": [
-   "H-04 (guidance review: the topic is in H-04's definition, but the generated H-04 checklist covers U32 to U41 only; see decision D-H04)"
+   "H-04 (guidance review; items in H04-GUIDANCE-CHECKLIST.md since decision D-H04)"
   ],
   "unmet": [],
   "note": ""
@@ -283,7 +283,7 @@
    "TLS loopback integration (OpenSSL 3.5)"
   ],
   "pending": [
-   "H-04 (guidance review: the topic is in H-04's definition, but the generated H-04 checklist covers U32 to U41 only; see decision D-H04)"
+   "H-04 (guidance review; items in H04-GUIDANCE-CHECKLIST.md since decision D-H04)"
   ],
   "unmet": [
    "SSH and app-level KEM guidance has source review only"
@@ -298,7 +298,7 @@
    "sample applications"
   ],
   "pending": [
-   "H-04 (guidance review: the topic is in H-04's definition, but the generated H-04 checklist covers U32 to U41 only; see decision D-H04)"
+   "H-04 (guidance review; items in H04-GUIDANCE-CHECKLIST.md since decision D-H04)"
   ],
   "unmet": [],
   "note": "Dry run, resume, commit and rollback on disposable data"
@@ -323,7 +323,7 @@
    "sample applications"
   ],
   "pending": [
-   "H-04 (guidance review: the topic is in H-04's definition, but the generated H-04 checklist covers U32 to U41 only; see decision D-H04)"
+   "H-04 (guidance review; items in H04-GUIDANCE-CHECKLIST.md since decision D-H04)"
   ],
   "unmet": [
    "PKI, firmware and SSH key guidance has source review only; alg-confusion is tested in the sample only"
@@ -365,7 +365,7 @@
   "tests": [],
   "ci": [],
   "pending": [
-   "H-04 (SSH guidance and manual check instructions, browser and runtime guidance: the topic is in H-04's definition, but the generated H-04 checklist covers U32 to U41 only; see decision D-H04)"
+   "H-04 (SSH guidance and manual check commands, browser and runtime guidance; items in H04-GUIDANCE-CHECKLIST.md since decision D-H04)"
   ],
   "unmet": [
    "SSH checks are guidance only; no automated test"
