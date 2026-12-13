@@ -1,0 +1,62 @@
+# Platform evidence runs for QP-PAR-U26 and NFR-03 that are not required CI checks.
+# Triggered by hand, or by a push to an evidence/** branch (manual dispatch needs the workflow on the
+# default branch). Results are recorded as platform evidence, pass or fail; a failing run is recorded
+# as a failure, never as a pass. Loopback only; no external hosts. Prepared with AI assistance.
+name: platform-evidence
+
+on:
+  workflow_dispatch:
+  push:
+    branches: ["evidence/**"]
+
+permissions:
+  contents: read
+
+jobs:
+  tls-windows-msys2:
+    # The probe needs Bash, so this runs under MSYS2 with its OpenSSL and a POSIX Python: evidence
+    # for OpenSSL in MSYS2 on Windows, not for native Windows TLS (Schannel), which is unclaimed.
+    name: TLS loopback Windows (MSYS2 OpenSSL)
+    runs-on: windows-2025
+    defaults:
+      run:
+        shell: msys2 {0}
+    steps:
+      - name: Keep LF line endings for the Bash probe
+        shell: pwsh
+        run: git config --global core.autocrlf false
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+      - uses: msys2/setup-msys2@3c51bf698df1e37b2261f53cb67797b97761185c # v2.34.0
+        with:
+          msystem: MSYS
+          update: true
+          install: >-
+            bash coreutils diffutils grep sed gawk procps-ng openssl python
+      - name: Precondition (OpenSSL 3.5 or later with ML-KEM, POSIX Python)
+        run: |
+          uname -a
+          openssl version
+          python -c "import os, sys; print(sys.version, sys.platform); sys.exit(0 if os.name == 'posix' else 'precondition failed: Python is not POSIX')"
+          python -c "import sys; v = tuple(int(x) for x in sys.argv[1].split('-')[0].split('.')[:2]); sys.exit(0 if v >= (3, 5) else 'precondition failed: OpenSSL %s is older than 3.5' % sys.argv[1])" "$(openssl version | awk '{print $2}')"
+          openssl list -kem-algorithms | grep -i mlkem
+          bash --version | head -1
+      - name: Probe tests with real handshakes
+        run: |
+          cd qp_tests
+          QP_OPENSSL_35="$(command -v openssl)" python -m unittest test_m3_probe test_m3_remediation test_m3_rereview -v
+      - name: Diagnostic (raw s_client output for a refusal and a success)
+        if: always()
+        run: |
+          set +e  # s_client exits 1 on a refusal; the exit codes are printed, not treated as step failures
+          d="$(mktemp -d)"; cd "$d"
+          openssl version
+          openssl req -x509 -newkey ec -pkeyopt ec_paramgen_curve:P-256 -nodes -keyout k.pem -out c.pem -days 1 \
+            -subj /CN=localhost -addext subjectAltName=DNS:localhost >/dev/null 2>&1
+          openssl s_server -accept 127.0.0.1:44330 -cert c.pem -key k.pem -www -quiet -groups X25519MLKEM768 >/dev/null 2>&1 &
+          srv=$!
+          sleep 3
+          echo "--- classical-only client (X25519:P-256) against a hybrid-only server"
+          openssl s_client -connect 127.0.0.1:44330 -brief -groups X25519:P-256 </dev/null 2>&1; echo "exit=$?"
+          echo "--- hybrid client (X25519MLKEM768)"
+          openssl s_client -connect 127.0.0.1:44330 -brief -groups X25519MLKEM768 -CAfile c.pem -verify_hostname localhost -servername localhost </dev/null 2>&1; echo "exit=$?"
+          kill "$srv" 2>/dev/null || true
