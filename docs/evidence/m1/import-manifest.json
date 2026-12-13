@@ -385,5 +385,14 @@
       "executable": false
     }
   ],
-  "adaptations": []
+  "adaptations": [
+    {
+      "path": "skills/quantum-safe/scripts/pqc_scan.py",
+      "before_sha256": "15a7f402b7c43add2edbda04fc98c2c9396ba044512c1974aff83c22ae13e757",
+      "after_sha256": "a34a70565fdd0c0ba155989b1573ef12556a7b31a4d8a13c76bf761431d498d1",
+      "label": "DEV-03, DEV-04, DEV-05; fixes D2, D3, D4, D5; TS-01 to TS-06, TS-09 to TS-11",
+      "requirement": "QP-TS-01 to QP-TS-06, QP-TS-09 to QP-TS-11, QP-DEV-03 to QP-DEV-05, QP-IF-SCAN-CLI, QP-IF-JSONV2",
+      "reason": "M2 scanner safety and reporting: contained walk with ledger and limits, bounded key-header reads, context-aware redaction, header-only ignore marker (self-marker moved to line 2), explicit configuration inputs, json-v2, coverage output, root shown as '.', sanitised diagnostics. Findings and stats on the golden corpus and the upstream fixture are unchanged (differential allowances A1 to A4)."
+    }
+  ]
 }
