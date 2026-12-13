@@ -1,17 +1,18 @@
 # Phase 07 release-readiness report
 
-Prepared with AI assistance on 13 December 2026. This report marks no condition, review or milestone complete, and performs no release action. Quantum Preflight is not claimed to be quantum-safe, certified or independently security-reviewed.
+Prepared with AI assistance on 13 December 2026; review state updated the same day for review 6317236716. This report marks no condition, review or milestone complete, and performs no release action. Quantum Preflight is not claimed to be quantum-safe, certified or independently security-reviewed.
 
 ## 1. Verdict
 
-**Not ready for release, and M4 is not accepted.** The automated evidence passes, and M1 to M3 have recorded acceptances at their current heads. What remains is human, independent and maintainer work. Section 5 lists it as the exact blockers; [REGISTER.md](REGISTER.md) sets out owners, evidence, criteria and order.
+**Not ready for release, and M4 is not accepted.** The automated evidence passes. M1 to M3 have recorded acceptances at their current heads, and the IG review on #7 is recorded at `b551e75` (review 6317236716). What remains is human, independent and maintainer work. Section 5 lists it as the exact blockers; [REGISTER.md](REGISTER.md) sets out owners, evidence, criteria and order.
 
 ## 2. Repository state
 
 | Item | State |
 | --- | --- |
-| `impl/ig-m4` (PR #7) | `c1dcc57` before this report. The brief named `ee091f1`; two handoff commits followed it (`781fcf5`, `c1dcc57`) |
-| D-JDK21 commits | `46ff9b2a3dbdf4f43aa1cc46093cd0a517cfc0dd` and `ee091f1e113d11ba202bfeacfa49c8c4ec7c3068` are ancestors of the head. Accepted by Haboque, as reported by the maintainer; not recorded on PR #7 |
+| `impl/ig-m4` (PR #7) | `b551e75` carried this report and is the reviewed head. The brief named `ee091f1`; `781fcf5`, `c1dcc57` and `b551e75` followed it. A later documentation-only commit synchronises these records with the review |
+| #7 review | [6317236716](https://github.com/reka-labs/quantum-preflight/pull/7#pullrequestreview-6317236716), `b551e757ed8abfff3d760aa95ace6c200c3c1222`, 2026-12-13 03:08 UTC: IG accept; D-JDK21 accept; H-04 handoff and Phase 07 documentation accept; M4 not accepted |
+| D-JDK21 commits | `46ff9b2a3dbdf4f43aa1cc46093cd0a517cfc0dd` and `ee091f1e113d11ba202bfeacfa49c8c4ec7c3068` are ancestors of the head. Accepted in review 6317236716 |
 | Other heads | M1 `4b868b9` (#4), M2 `d705d72` (#5), M3 `d84a056` (#6), `main` `b08e42d` |
 | PRs | #4 to #7 open, not merged, mergeable, not drafts |
 | Tags | None. `contract-v1.0` not created |
@@ -36,7 +37,7 @@ Local run at `c1dcc57` on 12 December 2026, 17:45 UTC (13 December, Malaysia tim
 | CI at `c1dcc57` | Push run 48997662167: 17 of 17 jobs passed. PR run 48997668156: passed |
 | CI at `781fcf5` | Run 48996476416 failed 2 of 17 jobs (Windows baseline): the handoff's file digests depended on line endings. Fixed in `c1dcc57` |
 
-CI for the commit carrying this report is recorded in the private status and in the pull request checks.
+CI at `b551e75` (the commit carrying this report): push run 49006447277, 17 of 17 jobs passed; PR run 49006451271 passed.
 
 **Crosswalk:** 89 Core requirements: 49 Pass, 39 Partial, 1 Pending. Unchanged.
 
@@ -49,8 +50,8 @@ These checks are internal. They are not independent assurance, and they do not r
 | M1 (#4) | Recorded: accept with conditions, at `4b868b9`. The tag before the M4 merge remains a condition |
 | M2 (#5) | Recorded: accept, at `d705d72` |
 | M3 (#6) | Recorded: accept, at `d84a056` |
-| IG (#7) | Recorded: accept, at `956b7b9`. Four later commits and this report's commit have no recorded review |
-| M4 (#7) | Not accepted. Entry needs H-08; exit needs H-04, H-09, host checks, U02 (D-U02), the U37 review (C21) and the tag before merge |
+| IG (#7) | Recorded: accept, review 6317236716 at `b551e75`, covering D-JDK21, the H-04 handoff and this pack. The later synchronisation commit has no recorded review |
+| M4 (#7) | Not accepted (review 6317236716 states it is not an M4 approval). Entry needs H-08; exit needs H-04, H-09, host checks, U02 (D-U02), the U37 review (C21) and the tag before merge |
 | Release (Phase 10) | Not started: gates 1 to 8, including the Q review |
 
 ## 5. Exact outstanding blockers
@@ -60,11 +61,10 @@ These checks are internal. They are not independent assurance, and they do not r
 3. **H-04 not performed** (C06, C21). 233 items are pending, including the six D-JDK21 U37 items. The handoff is ready.
 4. **H-09 Parts A, B, C and E not performed** (C07, C08, C09, C19). Part E waits on decision D-U02.
 5. **Host checks not performed** (C10; H-09 Part D). The fixtures are built.
-6. **#7 has no recorded review at its current head.** M4 is not accepted.
-7. **Maintainer actions not done:** branch protection on `main` (M02) and the `contract-v1.0` tag (M01).
-8. **Open decisions:** D-QA10 (scope of the qualified-review evidence for C18) and D-U02 (Claude app upload, or declare the route unclaimed).
-9. **NFR-04 independent re-time not measured** (C11). It is not a milestone exit, but NFR-04 is not accepted without it.
-10. **Release conditions pending:**
+6. **Maintainer actions not done:** branch protection on `main` (M02) and the `contract-v1.0` tag (M01).
+7. **Open decisions:** D-QA10 (scope of the qualified-review evidence for C18) and D-U02 (Claude app upload, or declare the route unclaimed).
+8. **NFR-04 independent re-time not measured** (C11). It is not a milestone exit, but NFR-04 is not accepted without it.
+9. **Release conditions pending:**
     - C15 (U18);
     - C16 (QA-08);
     - C17 (QA-09);
@@ -73,19 +73,18 @@ These checks are internal. They are not independent assurance, and they do not r
     - NFR-06 and NFR-08;
     - release gates 1 to 7 (M04);
     - the Q review (M05, gate 8).
-11. **No PR merged.** Merges #4 to #6 wait only on branch protection; #7 waits on M4.
+10. **No PR merged.** Merges #4 to #6 wait only on branch protection; #7 waits on M4.
 
 ## 6. Recommended next actions
 
 | Order | Action | Who |
 | --- | --- | --- |
 | 1 | Name the H-08 and H-04 reviewers and send them their packages: [H08-REVIEW-PACKAGE.md](H08-REVIEW-PACKAGE.md), and [H04-HANDOFF.md](H04-HANDOFF.md) with [H04-REVIEW-PACKAGE.md](H04-REVIEW-PACKAGE.md) | Maintainer |
-| 2 | Ask Haboque to record a review on #7 at its current head, covering D-JDK21 and the handoff (IG scope; M4 stays open) | Maintainer, Haboque |
-| 3 | Turn on branch protection on `main`; create and push the tag on `a599bbf` (command in [DECISIONS.md](DECISIONS.md)) | Maintainer |
-| 4 | Decide D-QA10 and D-U02 | Maintainer |
-| 5 | Merge #4, #5 and #6 in order with merge commits, checking each base is `main` | Maintainer |
-| 6 | Arrange the NFR-04 re-time and identify the Q reviewer | Maintainer |
-| 7 | After H-08 and H-04 corrections land, run H-09 and the host checks on the rebuilt package | Maintainer; a first-time user |
+| 2 | Turn on branch protection on `main`; create and push the tag on `a599bbf` (command in [DECISIONS.md](DECISIONS.md)) | Maintainer |
+| 3 | Decide D-QA10 and D-U02 | Maintainer |
+| 4 | Merge #4, #5 and #6 in order with merge commits, checking each base is `main` | Maintainer |
+| 5 | Arrange the NFR-04 re-time and identify the Q reviewer | Maintainer |
+| 6 | After H-08 and H-04 corrections land, run H-09 and the host checks on the rebuilt package | Maintainer; a first-time user |
 
 The implementer can, on request:
 - apply reviewed corrections;

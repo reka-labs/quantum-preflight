@@ -1,6 +1,6 @@
 # Consolidated acceptance register (Phase 07)
 
-Prepared with AI assistance on 13 December 2026, at `impl/ig-m4` head `c1dcc57` plus the commit carrying this file. This register consolidates the items that stand between the implementation and release. It closes nothing, names no owner who has not been named in the project's records, and records no review that has not happened. Finer-grained conditions stay in [CONDITIONS.md](CONDITIONS.md); IDs in brackets point there.
+Prepared with AI assistance on 13 December 2026, at `impl/ig-m4` head `c1dcc57` plus the commit carrying this file; section 2 updated on 13 December 2026 for review 6317236716. This register consolidates the items that stand between the implementation and release. It closes nothing, names no owner who has not been named in the project's records, and records no review that has not happened. Finer-grained conditions stay in [CONDITIONS.md](CONDITIONS.md); IDs in brackets point there.
 
 **Owner** is the role the project's records assign. Where a person must still be chosen, the entry says so.
 
@@ -32,12 +32,19 @@ These are recorded GitHub reviews by Haboque. They are implementation reviews, n
 | #4 M1 | `4b868b9` (current head) | Accept with conditions: tag before the M4 merge; keep merge-forward order | 2026-12-12 13:26 |
 | #5 M2 | `d705d72` (current head) | Accept | 2026-12-12 13:26 |
 | #6 M3 | `d84a056` (current head) | Accept | 2026-12-12 13:26 |
-| #7 IG/M4 | `956b7b9` (not the current head) | IG: accept. M4: not accepted. Item 2e: changes required for D-JDK21 | 2026-12-12 13:26 |
+| #7 IG/M4 | `956b7b9` (superseded) | IG: accept. M4: not accepted. Item 2e: changes required for D-JDK21 | 2026-12-12 13:26 |
 
-**After `956b7b9` on #7.** These commits have no recorded review on the pull request:
-- `46ff9b2` and `ee091f1` (D-JDK21). The maintainer reports Haboque accepted both.
-- `781fcf5` and `c1dcc57` (H-04 handoff).
-- The commit carrying this register.
+**Current #7 review.** Review [6317236716](https://github.com/reka-labs/quantum-preflight/pull/7#pullrequestreview-6317236716), recorded on GitHub as a review comment, at `b551e757ed8abfff3d760aa95ace6c200c3c1222`, 2026-12-13 03:08 UTC:
+
+| Scope | Outcome |
+| --- | --- |
+| IG | Accept |
+| D-JDK21 (`46ff9b2`, `ee091f1`) | Accept. Accepts the correction and its evidence; does not complete the H-04 item review |
+| H-04 handoff (`781fcf5`, `c1dcc57`) | Accept. All 233 verdicts remain unfilled |
+| Phase 07 register and readiness pack (`b551e75`) | Accept |
+| M4 | **Not accepted.** The review states it is not an M4 approval |
+
+Every commit up to `b551e75` on #7 is covered by a recorded review. The documentation commit that synchronises these records with review 6317236716 came after it and has no recorded review.
 
 ## 3. Completion order
 
@@ -45,7 +52,7 @@ Items in the same stage can run in parallel.
 
 | Stage | Work | Why here |
 | --- | --- | --- |
-| 0 | Name the H-04, H-08, first-time-user and NFR-04 people; identify the Q reviewer. Decide D-QA10 and D-U02. Record a review on #7 at its current head (IG scope; M4 stays open) | Nothing else in stages 2 to 5 can start without people and decisions |
+| 0 | Name the H-04, H-08, first-time-user and NFR-04 people; identify the Q reviewer. Decide D-QA10 and D-U02. (The IG review on #7 is recorded: review 6317236716 at `b551e75`.) | Nothing else in stages 2 to 5 can start without people and decisions |
 | 1 | Branch protection on `main` (M02); `contract-v1.0` tag (R7) | Branch protection precedes the first merge; the tag has no dependency and is required before the M4 merge |
 | 2 | Merge #4, then #5, then #6 with merge commits (R8). Confirm each PR's base is `main` before merging; a stacked PR is retargeted automatically only when its base branch is deleted | Closes M1 to M3; reviews are recorded at these heads |
 | 3 | H-08 (R2) first, then or alongside H-04 (R1); NFR-04 re-time (R5) at any point | H-08 is the M4 entry condition. NFR-04 is independent of the others, but must be repeated after any scanner change |

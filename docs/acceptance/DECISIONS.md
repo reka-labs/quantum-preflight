@@ -57,7 +57,7 @@ Prepared with AI assistance. Decisions are recorded by Haziq Faris, research and
 
 **H-04.** The six changed U37 checklist items were regenerated with new IDs and remain `pending`, as does the review record. The H-04 reviewer still reviews U37, including these lines.
 
-**Acceptance.** The maintainer reports that the reviewer Haboque accepted the Java LTS guidance correction (`46ff9b2a3dbdf4f43aa1cc46093cd0a517cfc0dd`) and its evidence commit (`ee091f1e113d11ba202bfeacfa49c8c4ec7c3068`). At 13 December 2026 the acceptance is not recorded on pull request #7. D-JDK21 stays closed unless new contradictory vendor or runtime evidence appears. The acceptance covers the correction only: H-04, including the six regenerated U37 items, stays pending until the designated reviewer performs it (handoff: [H04-HANDOFF.md](H04-HANDOFF.md)).
+**Acceptance.** The reviewer Haboque accepted the Java LTS guidance correction (`46ff9b2a3dbdf4f43aa1cc46093cd0a517cfc0dd`) and its evidence commit (`ee091f1e113d11ba202bfeacfa49c8c4ec7c3068`) in review [6317236716](https://github.com/reka-labs/quantum-preflight/pull/7#pullrequestreview-6317236716) on PR #7, at head `b551e757ed8abfff3d760aa95ace6c200c3c1222` (13 December 2026). D-JDK21 stays closed unless new contradictory vendor or runtime evidence appears. The acceptance covers the correction only: H-04, including the six regenerated U37 items, stays pending until the designated reviewer performs it (handoff: [H04-HANDOFF.md](H04-HANDOFF.md)). The same review does not accept M4.
 
 ## Open (need the maintainer)
 
