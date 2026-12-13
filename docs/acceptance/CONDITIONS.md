@@ -32,8 +32,8 @@ Prepared with AI assistance on 12 December 2026. This checklist covers every out
 | C15 | 3 | U18 manual contextual review of the fixture | H | QP-PAR-U18 | U18 parity | Named reviewer | Review record against the U18 fixture: implicit session, auth, TLS, stored artefacts, external boundaries | Pending |
 | C16 | 3 | QA-08 verifier review | H | QP-QA-08 | Release | Named verifier | Verifier record, in a separate role or session, on an assessment | Pending |
 | C17 | 3 | QA-09 recorded human decision in a real objection | H | QP-QA-09 | Release | Maintainer | A recorded decision on a real objection (the challenge protocol itself is Advanced) | Pending |
-| C18 | 3 | QA-10 and IF-VERIFY: qualified review of a real C3 or C4 change | I | QP-QA-10, QP-IF-VERIFY | Release | Qualified person | Review record naming the person and qualification, against a real change (scope: D-QA10) | Pending; D-QA10 open |
-| C19 | 3 | U02 and IF-DIST: Claude app ZIP upload; generic Agent Skills hosts | P or M | QP-PAR-U02, QP-IF-DIST | M4 parity | Maintainer | A dated upload record, or a documented unclaimed entry | Pending; D-U02 open |
+| C18 | 3 | QA-10 and IF-VERIFY: qualified review of a real C3 or C4 change | I | QP-QA-10, QP-IF-VERIFY | Release | Qualified person | Review record naming the person and qualification, against a real change (scope: D-QA10) | Pending. D-QA10 decided 13 December 2026: a qualified, independent review of a C3 change to a sample application counts; no such change or reviewer yet |
+| C19 | 3 | U02 and IF-DIST: Claude app ZIP upload; generic Agent Skills hosts | P or M | QP-PAR-U02, QP-IF-DIST | M4 parity | Maintainer | A dated upload record, or a documented unclaimed entry | Pending. D-U02 decided 13 December 2026: generic Agent Skills hosts unclaimed; Claude app ZIP upload in the maintainer's H-09 session, otherwise pending and unclaimed. Route matrix (H-09 Part E) not yet updated |
 | C20 | 4 | QA-12 reviewer confirms the parity rows | H | QP-QA-12 | Release | Haboque | Review of the final crosswalk | Last; depends on the others |
 | C21 | 2 | JDK 21 guidance claim contradicted by current JDK 21 updates (Ubuntu and Temurin 21.0.13.1); corrected under D-JDK21 | H | QP-PAR-U37 | U37 parity | H-04 reviewer or maintainer | A correction commit, or a reviewer verdict on the item | Guidance corrected (D-JDK21); correction and evidence accepted in the recorded #7 review 6317236716. H-04 review of the six corrected U37 items pending |
 
@@ -41,7 +41,7 @@ Prepared with AI assistance on 12 December 2026. This checklist covers every out
 
 | # | Action | Cat | When | State |
 | --- | --- | --- | --- | --- |
-| M01 | `contract-v1.0` tag on `a599bbf` | M | Before the M4 merge (ROADMAP). The contract is unchanged since `a599bbf` | Pending. Command in [DECISIONS.md](DECISIONS.md) |
+| M01 | `contract-v1.0` tag on `a599bbf` | M | Before the M4 merge (ROADMAP). The contract is unchanged since `a599bbf` | Pending. Command in [MAINTAINER-ACTIONS.md](MAINTAINER-ACTIONS.md) |
 | M02 | Branch protection or ruleset on `main` | M | Before the first merge | Pending |
 | M03 | Merge #4, #5 and #6 in order with merge commits (closes M1 to M3), then #7 | M | After C01 for each PR | Pending |
 | M04 | Phase 10 release gates 1 to 7: provenance and licence; clean package; Core evidence; deviations; open defects; support matrix; host-facing review | M | Release | Pending |

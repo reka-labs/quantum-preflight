@@ -1,6 +1,6 @@
 # Phase 07 release-readiness report
 
-Prepared with AI assistance on 13 December 2026; review state updated the same day for review 6317236716. This report marks no condition, review or milestone complete, and performs no release action. Quantum Preflight is not claimed to be quantum-safe, certified or independently security-reviewed.
+Prepared with AI assistance on 13 December 2026; updated the same day for review 6317236716 and decisions D-QA10 and D-U02. This report marks no condition, review or milestone complete, and performs no release action. Quantum Preflight is not claimed to be quantum-safe, certified or independently security-reviewed.
 
 ## 1. Verdict
 
@@ -59,12 +59,11 @@ These checks are internal. They are not independent assurance, and they do not r
 1. **No named reviewers.** None is named for H-04, H-08 or the first-time-user review. The Q reviewer is not identified, and the NFR-04 measurer is not confirmed.
 2. **H-08 not performed** (C05). It blocks M4 entry.
 3. **H-04 not performed** (C06, C21). 233 items are pending, including the six D-JDK21 U37 items. The handoff is ready.
-4. **H-09 Parts A, B, C and E not performed** (C07, C08, C09, C19). Part E waits on decision D-U02.
+4. **H-09 Parts A, B, C and E not performed** (C07, C08, C09, C19). D-U02 is decided; the Part B reviewer is not named.
 5. **Host checks not performed** (C10; H-09 Part D). The fixtures are built.
 6. **Maintainer actions not done:** branch protection on `main` (M02) and the `contract-v1.0` tag (M01).
-7. **Open decisions:** D-QA10 (scope of the qualified-review evidence for C18) and D-U02 (Claude app upload, or declare the route unclaimed).
-8. **NFR-04 independent re-time not measured** (C11). It is not a milestone exit, but NFR-04 is not accepted without it.
-9. **Release conditions pending:**
+7. **NFR-04 independent re-time not measured** (C11). It is not a milestone exit, but NFR-04 is not accepted without it.
+8. **Release conditions pending:**
     - C15 (U18);
     - C16 (QA-08);
     - C17 (QA-09);
@@ -73,18 +72,17 @@ These checks are internal. They are not independent assurance, and they do not r
     - NFR-06 and NFR-08;
     - release gates 1 to 7 (M04);
     - the Q review (M05, gate 8).
-10. **No PR merged.** Merges #4 to #6 wait only on branch protection; #7 waits on M4.
+9. **No PR merged.** #4 to #6 wait on the ruleset and an approving review on #4 (Haboque's #4 review is a comment); #7 waits on M4.
 
 ## 6. Recommended next actions
 
 | Order | Action | Who |
 | --- | --- | --- |
 | 1 | Name the H-08 and H-04 reviewers and send them their packages: [H08-REVIEW-PACKAGE.md](H08-REVIEW-PACKAGE.md), and [H04-HANDOFF.md](H04-HANDOFF.md) with [H04-REVIEW-PACKAGE.md](H04-REVIEW-PACKAGE.md) | Maintainer |
-| 2 | Turn on branch protection on `main`; create and push the tag on `a599bbf` (command in [DECISIONS.md](DECISIONS.md)) | Maintainer |
-| 3 | Decide D-QA10 and D-U02 | Maintainer |
-| 4 | Merge #4, #5 and #6 in order with merge commits, checking each base is `main` | Maintainer |
-| 5 | Arrange the NFR-04 re-time and identify the Q reviewer | Maintainer |
-| 6 | After H-08 and H-04 corrections land, run H-09 and the host checks on the rebuilt package | Maintainer; a first-time user |
+| 2 | Turn on the ruleset on `main` and create and push the tag on `a599bbf`; ask Haboque for an approving review on #4 (exact steps: [MAINTAINER-ACTIONS.md](MAINTAINER-ACTIONS.md)) | Maintainer, Haboque |
+| 3 | Merge #4, #5 and #6 in order with merge commits, retargeting each to `main` first (commands in [MAINTAINER-ACTIONS.md](MAINTAINER-ACTIONS.md)) | Maintainer |
+| 4 | Arrange the NFR-04 re-time, identify the Q reviewer, and name the C18 reviewer (D-QA10: a C3 change to a sample application) | Maintainer |
+| 5 | After H-08 and H-04 corrections land, run H-09 and the host checks on the rebuilt package | Maintainer; a first-time user |
 
 The implementer can, on request:
 - apply reviewed corrections;

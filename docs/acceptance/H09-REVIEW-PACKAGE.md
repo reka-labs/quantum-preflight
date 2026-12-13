@@ -50,7 +50,7 @@ Build the fixtures with `python3 tools/host_fixtures.py OUTDIR`. For each fixtur
 
 ## Part E: route matrix (maintainer)
 
-Update the support matrix for each route (Claude Code plugin, manual skill copy, Claude app ZIP, generic Agent Skills hosts) as **tested** (with the evidence from A to D), **pending**, or **unclaimed**. M4 allows only documented unclaimed platforms to stay pending. Decision D-U02 is open.
+Update the support matrix for each route (Claude Code plugin, manual skill copy, Claude app ZIP, generic Agent Skills hosts) as **tested** (with the evidence from A to D), **pending**, or **unclaimed**. M4 allows only documented unclaimed platforms to stay pending. Decision D-U02 (13 December 2026): generic Agent Skills hosts are unclaimed; the Claude app ZIP upload is done in the Part A session on the same package, otherwise that route is recorded as pending and unclaimed.
 
 ## Not covered
 

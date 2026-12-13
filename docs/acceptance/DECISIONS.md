@@ -14,6 +14,8 @@ Prepared with AI assistance. Decisions are recorded by Haziq Faris, research and
 | D-NFR04 | The independent NFR-04 re-time measures the accepted scanner first; the `json.dumps` output optimisation is a separate, later change with its own re-time | 12 December 2026 | Approved | [NFR04-RETIMING-PLAN.md](NFR04-RETIMING-PLAN.md) |
 | D-MERGE | PRs #4 to #7 are merged in order with merge commits (not squash), so `a599bbf` and the reviewed history stay on `main` | 12 December 2026 | Approved; merges themselves are pending reviews | Maintainer action |
 | D-JDK21 | Correct the Java LTS guidance now, qualified by vendor and update; do not imply JSSE hybrid TLS on JDK 17 or 21 | 12 December 2026 | Resolved; correction accepted (see below) | `references/stacks/java.md`; `test_m4_runtime.JavaGuidanceClaims` |
+| D-QA10 | A C3 change to a sample application in this repository counts as "a real C3 or C4 change" for QA-10 and IF-VERIFY, if a qualified person independent of the maker reviews it against the shared contract's evidence rules. Claims stay limited to what was shown: a sample application, not a user's project. C4 stays prepared-only | 13 December 2026 | Decided (maintainer instruction in chat to adopt the implementer's recommendation) | C18; QA-10 and IF-VERIFY evidence. The qualified review itself is still pending |
+| D-U02 | Generic Agent Skills hosts are declared unclaimed for this release (offline layout checks only; no host claim). The Claude app ZIP upload is performed by the maintainer in the H-09 Part A session on the final-name package; if it has not been done when M4 is reviewed, it is recorded as pending and unclaimed and U02 makes no claim for that route | 13 December 2026 | Decided (maintainer instruction in chat to adopt the implementer's recommendation) | C19; H-09 Part E route matrix |
 
 ## D-JDK21 resolution
 
@@ -61,12 +63,9 @@ Prepared with AI assistance. Decisions are recorded by Haziq Faris, research and
 
 ## Open (need the maintainer)
 
-| ID | Question | Why it matters |
-| --- | --- | --- |
-| D-QA10 | Does a C3 change to a sample application, reviewed by a qualified person, count as "a real C3 or C4 change" for QA-10 and IF-VERIFY, or must it be a change in a user's project? | Decides whether QA-10 and IF-VERIFY can be satisfied inside this repository |
-| D-U02 | Will the maintainer perform the Claude app ZIP upload, or declare it and generic Agent Skills hosts unclaimed? | M4 exit allows only documented unclaimed platforms to stay pending |
+None. D-QA10 and D-U02 were decided on 13 December 2026 (table above).
 
 ## Maintainer actions (not decisions)
 
 - **`contract-v1.0` tag on `a599bbf`.** Pending. The frozen schemas, the 92 examples and the truth table are byte-unchanged since `a599bbf` on every branch, so the tag target is still correct. The ROADMAP requires the tag before the M4 merge. The implementation environment refuses tag creation; the maintainer runs `git tag -a contract-v1.0 a599bbf -m "Quantum Preflight shared contract v1.0" && git push origin contract-v1.0`.
-- **Branch protection on `main`.** `main` has no protection or ruleset, so "required reviews and checks" are a convention, not enforced. The recommendation is a ruleset that requires one approving review and the CI checks before merge.
+- **Branch protection on `main`.** `main` has no protection or ruleset, so "required reviews and checks" are a convention, not enforced. The recommended ruleset, with the exact command, is in [MAINTAINER-ACTIONS.md](MAINTAINER-ACTIONS.md): one approving review, the 12 CI checks common to #4 to #7, merge commits only, no force-push or deletion.
