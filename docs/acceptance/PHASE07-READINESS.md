@@ -4,7 +4,7 @@ Prepared with AI assistance on 13 December 2026; updated the same day for review
 
 ## 1. Verdict
 
-**Not ready for release, and M4 is not accepted.** The automated evidence passes. M1 to M3 have recorded acceptances at their current heads, and the IG review on #7 is recorded at `b551e75` (review 6317236716). What remains is human, independent and maintainer work. Section 5 lists it as the exact blockers; [REGISTER.md](REGISTER.md) sets out owners, evidence, criteria and order.
+**Not ready for release, and M4 is not accepted.** The automated evidence passes. M1 to M3 are accepted and merged into `main`, and the IG review on #7 is recorded at `b551e75` (review 6317236716). What remains is human, independent and maintainer work. Section 5 lists it as the exact blockers; [REGISTER.md](REGISTER.md) sets out owners, evidence, criteria and order.
 
 ## 2. Repository state
 
@@ -13,10 +13,10 @@ Prepared with AI assistance on 13 December 2026; updated the same day for review
 | `impl/ig-m4` (PR #7) | `b551e75` carried this report and is the reviewed head. The brief named `ee091f1`; `781fcf5`, `c1dcc57` and `b551e75` followed it. A later documentation-only commit synchronises these records with the review |
 | #7 review | [6317236716](https://github.com/reka-labs/quantum-preflight/pull/7#pullrequestreview-6317236716), `b551e757ed8abfff3d760aa95ace6c200c3c1222`, 2026-12-13 03:08 UTC: IG accept; D-JDK21 accept; H-04 handoff and Phase 07 documentation accept; M4 not accepted |
 | D-JDK21 commits | `46ff9b2a3dbdf4f43aa1cc46093cd0a517cfc0dd` and `ee091f1e113d11ba202bfeacfa49c8c4ec7c3068` are ancestors of the head. Accepted in review 6317236716 |
-| Other heads | M1 `4b868b9` (#4), M2 `d705d72` (#5), M3 `d84a056` (#6), `main` `b08e42d` |
-| PRs | #4 to #7 open, not merged, mergeable, not drafts |
-| Tags | None. `contract-v1.0` not created |
-| `main` protection | None: no branch protection and no ruleset |
+| Other heads | `main` `d9935ea` (after the #6 merge). M1 `4b868b9`, M2 `d705d72` and M3 `d84a056` are merged into it |
+| PRs | #4, #5 and #6 merged on 13 December 2026, in order, with merge commits at their approved heads (#4 `168ba83`, #5 `b2a8bd0`, #6 `d9935ea`), on the maintainer's instruction. #7 retargeted to `main`; open, not merged |
+| Tags | None. `contract-v1.0` not created: this session's git proxy refuses tag pushes (HTTP 403) |
+| `main` protection | None. This session cannot write rulesets (HTTP 403); #4 to #6 were merged before M02 on the maintainer's instruction |
 | History | Merge-forward only; nothing rebased or force-pushed |
 | Frozen contract | `docs/spec/schemas` (schemas and examples) unchanged since `a599bbf` |
 | Accepted guidance | `skills/` and `docs/evidence/m1/import-manifest.json` unchanged since `ee091f1`, including `java.md` and its adaptation record |
@@ -47,9 +47,9 @@ These checks are internal. They are not independent assurance, and they do not r
 
 | Milestone or gate | Position |
 | --- | --- |
-| M1 (#4) | Recorded: GitHub **Approved**, review [6317933597](https://github.com/reka-labs/quantum-preflight/pull/4#pullrequestreview-6317933597) at `4b868b9a566c67cc2475821708b9e2e1900107fa` (13 December 2026), for M1 only. Conditions retained: (1) `contract-v1.0` tag on `a599bbf` before the M4 merge; (2) #4, #5, #6 merged in order with merge commits, retargeted to `main`, with `--match-head-commit`; #7 only after M4 is separately accepted |
-| M2 (#5) | Recorded: accept, at `d705d72` |
-| M3 (#6) | Recorded: accept, at `d84a056` |
+| M1 (#4) | Merged `168ba83`. Recorded: GitHub **Approved**, review [6317933597](https://github.com/reka-labs/quantum-preflight/pull/4#pullrequestreview-6317933597) at `4b868b9a566c67cc2475821708b9e2e1900107fa` (13 December 2026), for M1 only. Conditions retained: (1) `contract-v1.0` tag on `a599bbf` before the M4 merge; (2) #4, #5, #6 merged in order with merge commits, retargeted to `main`, with `--match-head-commit`; #7 only after M4 is separately accepted |
+| M2 (#5) | Merged `b2a8bd0`. Recorded: accept, at `d705d72` |
+| M3 (#6) | Merged `d9935ea`. Recorded: accept, at `d84a056` |
 | IG (#7) | Recorded: accept, review 6317236716 at `b551e75` (GitHub state Commented, not an approval), covering D-JDK21, the H-04 handoff and this pack. The later synchronisation commit has no recorded review |
 | M4 (#7) | Not accepted (review 6317236716 states it is not an M4 approval). Entry needs H-08; exit needs H-04, H-09, host checks, U02 (D-U02), the U37 review (C21) and the tag before merge |
 | Release (Phase 10) | Not started: gates 1 to 8, including the Q review |
@@ -72,17 +72,16 @@ These checks are internal. They are not independent assurance, and they do not r
     - NFR-06 and NFR-08;
     - release gates 1 to 7 (M04);
     - the Q review (M05, gate 8).
-9. **No PR merged.** #4 to #6 have approvals at their current heads and wait on the ruleset and the tag; #7 waits on M4 acceptance, which #4's approval does not give.
+9. **#7 not merged.** #4 to #6 are merged. #7 waits on M4 acceptance and the tag; #4's approval does not authorise it. The ruleset (M02) is still recommended before it.
 
 ## 6. Recommended next actions
 
 | Order | Action | Who |
 | --- | --- | --- |
 | 1 | Name the H-08 and H-04 reviewers and send them their packages: [H08-REVIEW-PACKAGE.md](H08-REVIEW-PACKAGE.md), and [H04-HANDOFF.md](H04-HANDOFF.md) with [H04-REVIEW-PACKAGE.md](H04-REVIEW-PACKAGE.md) | Maintainer |
-| 2 | Turn on the ruleset on `main` and create and push the tag on `a599bbf` (exact steps: [MAINTAINER-ACTIONS.md](MAINTAINER-ACTIONS.md)). #4 approval 6317933597 is recorded | Maintainer |
-| 3 | Merge #4, #5 and #6 in order with merge commits, retargeting each to `main` first (commands in [MAINTAINER-ACTIONS.md](MAINTAINER-ACTIONS.md)) | Maintainer |
-| 4 | Arrange the NFR-04 re-time, identify the Q reviewer, and name the C18 reviewer (D-QA10: a C3 change to a sample application) | Maintainer |
-| 5 | After H-08 and H-04 corrections land, run H-09 and the host checks on the rebuilt package | Maintainer; a first-time user |
+| 2 | Push the `contract-v1.0` tag and create the `main` ruleset from your own machine; this session is refused both (exact steps: [MAINTAINER-ACTIONS.md](MAINTAINER-ACTIONS.md)) | Maintainer |
+| 3 | Arrange the NFR-04 re-time, identify the Q reviewer, and name the C18 reviewer (D-QA10: a C3 change to a sample application) | Maintainer |
+| 4 | After H-08 and H-04 corrections land, run H-09 and the host checks on the rebuilt package | Maintainer; a first-time user |
 
 The implementer can, on request:
 - apply reviewed corrections;

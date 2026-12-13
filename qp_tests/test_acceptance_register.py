@@ -45,7 +45,13 @@ class Register(unittest.TestCase):
         for rid in HUMAN:
             self.assertNotIn("**Recorded", rows[rid][5], rid)
         self.assertNotIn("**Recorded", rows["R7"][5])
-        self.assertNotIn("**Recorded", rows["R8"][5])
+        # R8: #4 to #6 may be recorded as merged (with their merge commits); #7 must stay blocked.
+        r8 = rows["R8"][5]
+        if "**Recorded" in r8:
+            self.assertRegex(r8, r"^#4 to #6: \*\*Recorded\.\*\*")
+            for sha in ("168ba83", "b2a8bd0", "d9935ea"):
+                self.assertIn(sha, r8)
+        self.assertIn("#7: **Blocked**", r8)
 
     def test_no_release_claims(self):
         for name in ("REGISTER.md", "PHASE07-READINESS.md"):

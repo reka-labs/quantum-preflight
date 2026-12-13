@@ -41,9 +41,9 @@ Prepared with AI assistance on 12 December 2026. This checklist covers every out
 
 | # | Action | Cat | When | State |
 | --- | --- | --- | --- | --- |
-| M01 | `contract-v1.0` tag on `a599bbf` | M | Before the M4 merge (ROADMAP; condition 1 of #4 approval 6317933597). The contract is unchanged since `a599bbf` | Pending. Command in [MAINTAINER-ACTIONS.md](MAINTAINER-ACTIONS.md) |
-| M02 | Branch protection or ruleset on `main` | M | Before the first merge | Pending |
-| M03 | Merge #4, #5 and #6 in order with merge commits (closes M1 to M3), then #7 | M | After C01 for each PR. Condition 2 of #4 approval 6317933597: retarget each to `main`, merge with `--match-head-commit`; #7 only after M4 is separately accepted | Pending. No merge performed |
+| M01 | `contract-v1.0` tag on `a599bbf` | M | Before the M4 merge (ROADMAP; condition 1 of #4 approval 6317933597). The contract is unchanged since `a599bbf` | Pending. Not created: this session's git proxy refuses tag pushes (HTTP 403, 13 December 2026). Still required before the M4 merge; command in [MAINTAINER-ACTIONS.md](MAINTAINER-ACTIONS.md) |
+| M02 | Branch protection or ruleset on `main` | M | Before the first merge | Pending. Not created: this session cannot write rulesets (HTTP 403). #4 to #6 were merged before it on the maintainer's instruction; it is still recommended before the #7 merge |
+| M03 | Merge #4, #5 and #6 in order with merge commits (closes M1 to M3), then #7 | M | After C01 for each PR. Condition 2 of #4 approval 6317933597: retarget each to `main`, merge with `--match-head-commit`; #7 only after M4 is separately accepted | Partly done. #4, #5 and #6 merged on 13 December 2026 on the maintainer's instruction, in order, with merge commits at their approved heads: #4 `168ba83`, #5 `b2a8bd0`, #6 `d9935ea`. #5 and #6 were retargeted to `main` first. #7 retargeted to `main` and still open; it merges only after M4 is separately accepted |
 | M04 | Phase 10 release gates 1 to 7: provenance and licence; clean package; Core evidence; deviations; open defects; support matrix; host-facing review | M | Release | Pending |
 | M05 | Independent qualified security review (Q), release gate 8, reviewer identified before the final candidate | I | Release | Pending. Separate from internal testing and CI, which are not independent assurance |
 

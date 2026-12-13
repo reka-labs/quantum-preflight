@@ -75,6 +75,8 @@ The same settings can be made in the web interface under Settings, then Rules, t
 
 ## 3. Merges #4, #5, #6 (M03)
 
+**Done 13 December 2026** on the maintainer's instruction, before sections 1 and 2, which this session cannot perform: #4 `168ba83`, #5 `b2a8bd0`, #6 `d9935ea`, each at its approved head, through the REST merge endpoint with the head SHA pinned. #7 retargeted to `main`. The steps below are kept for the record.
+
 Prerequisites:
 - sections 1 and 2 are done;
 - #4 has an approving review (recorded: 6317933597);
