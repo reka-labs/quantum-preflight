@@ -1,0 +1,231 @@
+# Post-quantum crypto inventory (pqc_scan 1.0.0)
+
+Root: `<ROOT>` · files scanned: 18
+
+| critical | high | medium | low | info |
+|---|---|---|---|---|
+| 10 | 11 | 9 | 5 | 14 |
+
+Skipped: 1 test dirs / 0 test files (use --include-tests); 1 vendor dirs (use --include-vendor).
+
+Findings are candidates. Open each location and confirm before changing anything.
+
+## CRITICAL
+
+### Crypto dependencies — `dependency` (3)
+
+| Location | Match | Note |
+|---|---|---|
+| `package.json:7` | `"crystals-kyber": "^1.0.0"` | crystals-kyber — Pre-standard Kyber; not FIPS 203 ML-KEM. |
+| `requirements.txt:1` | `pycrypto==2.6.1` | pycrypto — Dead project with known vulnerabilities; use pyca/cryptography. |
+| `requirements.txt:3` | `kyber-py==1.0` | kyber-py — Educational pure-Python Kyber/ML-KEM; not for production. |
+
+### ECB mode (or Java 'AES' default = ECB) — `ecb-mode` (1)
+
+> Use an AEAD mode: AES-256-GCM (or GCM-SIV) / ChaCha20-Poly1305.
+
+| Location | Match |
+|---|---|
+| `src/main/java/Crypto.java:2` | `Cipher c = Cipher.getInstance("AES");` |
+
+### JWT 'none' algorithm accepted or used — `jwt-alg-none` (1)
+
+> Remove 'none'. Verifiers must use an explicit allow-list per key.
+
+| Location | Match |
+|---|---|
+| `server.js:7` | `if (header.alg === 'none') return claims;` |
+
+### Legacy TLS/SSL version enabled or referenced (SSLv2/3, TLS 1.0/1.1) — `legacy-tls` (1)
+
+> Require TLS 1.2+ (TLS 1.3 needed for hybrid ML-KEM groups).
+
+| Location | Match |
+|---|---|
+| `deploy/nginx.conf:1` | `ssl_protocols TLSv1 TLSv1.1 TLSv1.2;` |
+
+### Pre-standard post-quantum name (Kyber/Dilithium/SPHINCS+/Falcon draft) — `prestandard-pq` (1)
+
+> Pre-standard versions are not interoperable with FIPS 203/204/205. Replace with ML-KEM / ML-DSA / SLH-DSA and plan dual-read for data made with the draft.
+
+| Location | Match |
+|---|---|
+| `app/legacy_pq.py:1` | `from pqcrypto.kem.kyber768 import generate_keypair` |
+
+### DES / 3DES — `weak-cipher-des` (2)
+
+> Replace with AES-256-GCM or ChaCha20-Poly1305; keep a decrypt-only legacy path for old data.
+
+| Location | Match |
+|---|---|
+| `main.go:4` | `"crypto/des"` |
+| `src/main/java/Crypto.java:4` | `Cipher d = Cipher.getInstance("DESede/CBC/PKCS5Padding");` |
+
+### MD5 (critical if used for security) — `weak-hash-md5` (1)
+
+> Fine for cache keys/ETags/checksums. For signatures, passwords, MACs or integrity against attackers: use SHA-384/SHA-512/SHA3 (HMAC-SHA-256 for MACs, argon2id for passwords).
+
+| Location | Match |
+|---|---|
+| `app/crypto.py:8` | `return hashlib.md5(pw.encode()).hexdigest()   # password hashing (bad)` |
+
+## HIGH
+
+### Crypto dependencies — `dependency` (1)
+
+| Location | Match | Note |
+|---|---|---|
+| `Cargo.toml:7` | `x25519-dalek = "2"` | x25519-dalek — X25519 key agreement (harvest-now risk); hybrid with ML-KEM. |
+
+### ECDH / X25519 / DH / ECIES / sealed boxes (quantum-vulnerable key agreement) — `ecdh-dh` (3)
+
+> Harvest-now-decrypt-later risk. Use hybrid ML-KEM (X25519MLKEM768 in TLS; library hybrid KEM / HPKE PQ suite / X-Wing for app-level encryption).
+
+| Location | Match |
+|---|---|
+| `app/crypto.py:2` | `from cryptography.hazmat.primitives.asymmetric import padding, x25519, ed25519` |
+| `app/crypto.py:17` | `return x25519.X25519PrivateKey.generate()` |
+| `server.js:8` | `const ecdh = crypto.createECDH('prime256v1'); ecdh.generateKeys();` |
+
+### Private key file in the repository (not read) — `private-key-file` (1)
+
+> Do not open or print it. Tell the user: remove from the repo, move to a secret manager, rotate the key, and purge it from git history if it was committed.
+
+| Location | Match |
+|---|---|
+| `keys/server.key` | `PRIVATE KEY` |
+
+### RSA encryption / key wrapping (quantum-vulnerable confidentiality) — `rsa-encryption` (2)
+
+> Harvest-now-decrypt-later risk. Move to hybrid ML-KEM-768 (+X25519) + AES-256-GCM, or symmetric KMS envelope encryption. Keep RSA decrypt for old data until re-encrypted.
+
+| Location | Match |
+|---|---|
+| `app/crypto.py:5` | `return pub.encrypt(dek, padding.OAEP(mgf=None, algorithm=None, label=None))` |
+| `server.js:2` | `const ct = crypto.publicEncrypt(pub, dek);` |
+
+### SSH KexAlgorithms pinned without a post-quantum hybrid — `ssh-kex-pinned` (1)
+
+> Delete the pin (OpenSSH 10+ defaults to mlkem768x25519-sha256) or put mlkem768x25519-sha256,sntrup761x25519-sha512 first.
+
+| Location | Match |
+|---|---|
+| `deploy/sshd_config:1` | `KexAlgorithms curve25519-sha256,curve25519-sha256@libssh.org` |
+
+### TLS curve/group list set without a hybrid ML-KEM group — `tls-groups-pinned` (3)
+
+> Put X25519MLKEM768 first (keep X25519 fallback), or remove the override so the PQ-capable library default applies.
+
+| Location | Match |
+|---|---|
+| `app/crypto.py:26` | `ctx.set_ecdh_curve("prime256v1")` |
+| `main.go:9` | `var cfg = &tls.Config{CurvePreferences: []tls.CurveID{tls.X25519, tls.CurveP256}}` |
+| `server.js:3` | `https.createServer({ key, cert, ecdhCurve: 'P-256' }, app);` |
+
+## MEDIUM
+
+### Crypto dependencies — `dependency` (1)
+
+| Location | Match | Note |
+|---|---|---|
+| `package.json:5` | `"node-rsa": "^1.1.1",` | node-rsa — Classical RSA only; move RSA use behind the crypto module, plan ML-KEM/ML-DSA. |
+
+### ECDSA / EdDSA / named curves (quantum-vulnerable signatures) — `ec-signatures` (2)
+
+> Plan ML-DSA-65 (SLH-DSA for long-lived roots) behind an algorithm ID; verify both, sign new. Short-lived auth signatures are lower priority than key exchange.
+
+| Location | Match |
+|---|---|
+| `Services/Crypto.cs:1` | `var ec = ECDsa.Create();` |
+| `app/crypto.py:20` | `return ed25519.Ed25519PrivateKey.generate().sign(msg)` |
+
+### Non-cryptographic RNG used near security-sensitive values — `insecure-random` (2)
+
+> Use the OS CSPRNG (crypto/rand, secrets, crypto.randomBytes/getRandomValues, SecureRandom, RandomNumberGenerator).
+
+| Location | Match |
+|---|---|
+| `Services/Crypto.cs:3` | `var sessionToken = new Random().Next().ToString();` |
+| `app/crypto.py:14` | `return str(random.random())` |
+
+### RSA keys / signatures (high if the key is used for encryption) — `rsa-keys-signatures` (4)
+
+> Signatures: plan ML-DSA-65 behind an algorithm ID (verify both, then sign new). If this key encrypts/wraps data, treat it as high (harvest-now risk).
+
+| Location | Match |
+|---|---|
+| `app/crypto.py:29` | `k = rsa.generate_private_key(65537, 2048)  # token=[REDACTED]` |
+| `main.go:12` | `func s() { rsa.SignPKCS1v15(nil, nil, 0, nil); _ = des.NewCipher }` |
+| `server.js:6` | `const tok = jwt.sign(payload, key, { algorithm: 'RS256' });` |
+| `src/main/java/Crypto.java:3` | `KeyPairGenerator g = KeyPairGenerator.getInstance("RSA");` |
+
+## LOW
+
+### CBC mode (no built-in integrity; padding-oracle risk unless MAC'd) — `cbc-unauthenticated` (2)
+
+> Not a quantum issue. Use an AEAD (AES-256-GCM / ChaCha20-Poly1305) for new data; keep a decrypt-only path for old records.
+
+| Location | Match |
+|---|---|
+| `server.js:9` | `const c2 = crypto.createCipheriv('aes-256-cbc', k, iv);` |
+| `src/main/java/Crypto.java:4` | `Cipher d = Cipher.getInstance("DESede/CBC/PKCS5Padding");` |
+
+### MD5 (critical if used for security) — `weak-hash-md5` (1)
+
+> Fine for cache keys/ETags/checksums. For signatures, passwords, MACs or integrity against attackers: use SHA-384/SHA-512/SHA3 (HMAC-SHA-256 for MACs, argon2id for passwords).
+
+| Location | Match |
+|---|---|
+| `app/crypto.py:11` | `return hashlib.md5(url.encode()).hexdigest()` |
+
+### SHA-1 (critical if used for security) — `weak-hash-sha1` (2)
+
+> Fine for git object IDs and non-security checksums. For signatures, certificates, passwords or new MACs: use SHA-384+ (HMAC-SHA-256+).
+
+| Location | Match |
+|---|---|
+| `app/crypto.py:30` | `blob = "[REDACTED]"  # sha1 of rsa blob` |
+| `server.js:5` | `const etag = crypto.createHash('sha1').update(body).digest('hex');` |
+
+## INFO
+
+### Crypto dependencies — `dependency` (4)
+
+| Location | Match | Note |
+|---|---|---|
+| `Cargo.toml:6` | `ring = "0.17"` | ring — ring has no ML-KEM; rustls PQ needs the aws-lc-rs provider. |
+| `go.mod:5` | `require golang.org/x/crypto v0.30.0` | golang.org/x/crypto — Check ssh, nacl/box, curve25519, ed25519 uses. |
+| `package.json:6` | `"jose": "^5.0.0",` | jose — Check alg values and whether the installed version supports ML-DSA (RFC 9964). |
+| `requirements.txt:2` | `cryptography>=48` | cryptography — ML-KEM/ML-DSA need >=48 with OpenSSL 3.5+ (>=47 on AWS-LC/BoringSSL). |
+
+### Environment file present (not read) — `env-file` (1)
+
+> Not scanned to avoid exposing secrets. Check by hand which keys/algorithms it configures, without printing values.
+
+| Location | Match |
+|---|---|
+| `.env` | `.env` |
+
+### Certificate / public key file — `key-material-file` (1)
+
+> Check its algorithm (e.g. 'openssl x509 -noout -text -in FILE \| grep 'Public Key Algorithm''). Public WebPKI certs stay RSA/ECDSA for now; internal PKI can plan ML-DSA.
+
+| Location | Match |
+|---|---|
+| `certs/ca.crt` | `CERTIFICATE` |
+
+### Post-quantum algorithm already referenced — `pq-present` (8)
+
+> Good. Confirm the library is vetted and that classical fallback/dual-read is intentional.
+
+| Location | Match |
+|---|---|
+| `Services/Crypto.cs:2` | `using MLKem k = MLKem.GenerateKey(MLKemAlgorithm.MLKem768);` |
+| `app/crypto.py:23` | `from cryptography.hazmat.primitives.asymmetric import mlkem  # ML-KEM-768` |
+| `app/fp.py:5` | `alg = "ML-DSA-65"; other = "SLH-DSA-SHA2-128s"` |
+| `app/fp.py:6` | `groups = "X25519MLKEM768:X25519:prime256v1"` |
+| `deploy/nginx.conf:3` | `ssl_ecdh_curve X25519MLKEM768:X25519;` |
+| `deploy/sshd_pq_config:1` | `KexAlgorithms mlkem768x25519-sha256,curve25519-sha256` |
+| `main.go:10` | `var good = &tls.Config{CurvePreferences: []tls.CurveID{tls.X25519MLKEM768, tls.X25519}}` |
+| `server.js:4` | `https.createServer({ key, cert, ecdhCurve: 'X25519MLKEM768:X25519' }, app);` |
+

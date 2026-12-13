@@ -1,0 +1,34 @@
+name: test
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+        python: ["3.9", "3.13"]
+        exclude:
+          # Ubuntu 26.04 runners have no Python 3.9 build; 3.9 is still tested on macOS and Windows.
+          - os: ubuntu-latest
+            python: "3.9"
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Unit tests
+        run: python -m unittest discover -s tests -v
+      - name: Shell syntax
+        if: runner.os != 'Windows'
+        run: bash -n skills/quantum-safe/scripts/check_tls.sh
+      - name: ShellCheck
+        if: runner.os == 'Linux'
+        run: shellcheck skills/quantum-safe/scripts/check_tls.sh

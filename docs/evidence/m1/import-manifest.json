@@ -1,0 +1,389 @@
+{
+  "upstream": "https://github.com/DrCintas/quantum-safe",
+  "commit": "bd93c57fecb2bd0a4181de4b7aac7b51099eb0bc",
+  "licence": "MIT",
+  "copyright": "Copyright (c) 2026 dr_cintas",
+  "imported_by": "WP1.1",
+  "files": [
+    {
+      "upstream_path": ".claude-plugin/marketplace.json",
+      "path": ".claude-plugin/marketplace.json",
+      "sha256": "8992294689732ab2a2b05a87c1d3cc0f655cd17fba61a121ab3e467880d3aebb",
+      "upstream_blob": "632b4fa4c1bc486bfe20c8c57270c88257ba505f",
+      "executable": false
+    },
+    {
+      "upstream_path": ".claude-plugin/plugin.json",
+      "path": ".claude-plugin/plugin.json",
+      "sha256": "3ee5c1a22564712df5d0c617c8987acb838f70d35f2c71956b1ceed8f07472fe",
+      "upstream_blob": "ba731f0a54ac5f80ca529ff94338e10487d13255",
+      "executable": false
+    },
+    {
+      "upstream_path": ".github/workflows/test.yml",
+      "path": "upstream/.github/workflows/test.yml",
+      "sha256": "efc1c503bd81a505cd92517c6be7532549532eb3ce12e6928b77d94b13f540cf",
+      "upstream_blob": "f00efff61e97da86a1c622079fcaf5a6e6d5ac49",
+      "executable": false
+    },
+    {
+      "upstream_path": ".gitignore",
+      "path": ".gitignore",
+      "sha256": "03acd806e5fa41cc436e3340249bfdab70c3249e9f5f787310e78390d361103f",
+      "upstream_blob": "fcd4046f7608ab52ca92e38dae24ef323b594ce8",
+      "executable": false
+    },
+    {
+      "upstream_path": "LICENSE",
+      "path": null,
+      "sha256": "2860202e2d3a724bcaab234165e777c69607675b620a3cc35cc860ac396b1cdd",
+      "upstream_blob": "2f5308380b8221b50b2089e013a6acefa9d3b09a",
+      "executable": false,
+      "note": "Licence text retained in the root LICENSE with the upstream copyright notice; a REKA line is added for original contributions"
+    },
+    {
+      "upstream_path": "README.md",
+      "path": "upstream/README.md",
+      "sha256": "0312fca27de55dc94048cd295ec2ce607444b9ac3106afe9a43f0bd387148832",
+      "upstream_blob": "dc7a1788bc2deeabe177a80c28f18e5362f5b389",
+      "executable": false
+    },
+    {
+      "upstream_path": "docs/images/banner.png",
+      "path": "upstream/docs/images/banner.png",
+      "sha256": "7aed44ca733e816b4b7c0bd04d490e6f490a576f8e5e17fce563d39f6406495a",
+      "upstream_blob": "cba09be44d2594c4e11f58556a3efd1f821e4baf",
+      "executable": false
+    },
+    {
+      "upstream_path": "docs/images/scan.png",
+      "path": "upstream/docs/images/scan.png",
+      "sha256": "602552a63cf017aad29d4b62efa45326dd1686e0f0178254b4b7d7c466254b63",
+      "upstream_blob": "4cce44b26bd8d6ce2f92de312bc1cee5e75a6a40",
+      "executable": false
+    },
+    {
+      "upstream_path": "docs/images/tls.png",
+      "path": "upstream/docs/images/tls.png",
+      "sha256": "ce79ec1a94b960b9597ada2b84d808470301f4eb0676e9a9122bae66dd1d6edb",
+      "upstream_blob": "11413944b9b89f9cb9d14e756708ae9cbbb2dbc5",
+      "executable": false
+    },
+    {
+      "upstream_path": "docs/images/workflow.png",
+      "path": "upstream/docs/images/workflow.png",
+      "sha256": "fd3345792aec92d2237e1ccb0621e6bbc15905ab3c68081b346ebb7ab5598f40",
+      "upstream_blob": "842d03bed72747dae05f622a3df72f3709cf1b1f",
+      "executable": false
+    },
+    {
+      "upstream_path": "skills/quantum-safe/SKILL.md",
+      "path": "skills/quantum-safe/SKILL.md",
+      "sha256": "40ec903b9e9efa4dbb476244a58b85ef529034dbb3a884ef1f614af55f07eff3",
+      "upstream_blob": "621ea71801b3233b3af133420005152edbbb856d",
+      "executable": false
+    },
+    {
+      "upstream_path": "skills/quantum-safe/references/agents-rules.md",
+      "path": "skills/quantum-safe/references/agents-rules.md",
+      "sha256": "847fbb03b0178a88f92423fa29f80ed5a6e0ec05e8abbcb2f485fb96fe962dd0",
+      "upstream_blob": "3311b6835e92a669f537618b71569e5142109992",
+      "executable": false
+    },
+    {
+      "upstream_path": "skills/quantum-safe/references/algorithms.md",
+      "path": "skills/quantum-safe/references/algorithms.md",
+      "sha256": "29282605473411136bdce83939a141aef0d557a10f5d18189143dbca57b3e7f3",
+      "upstream_blob": "a6020b25d937062233a132418151fe99185bd408",
+      "executable": false
+    },
+    {
+      "upstream_path": "skills/quantum-safe/references/crypto-module.md",
+      "path": "skills/quantum-safe/references/crypto-module.md",
+      "sha256": "e1fae5988e43017ab5f4ceaa0719cd4f90354c49f2067ab3f771a5a8eb675106",
+      "upstream_blob": "cbb794bfe182c5e5ac3488515e8450b79db677c8",
+      "executable": false
+    },
+    {
+      "upstream_path": "skills/quantum-safe/references/data-at-rest.md",
+      "path": "skills/quantum-safe/references/data-at-rest.md",
+      "sha256": "7830684c2383c4e9e0d31feb2fbc79e1ca9d2df99743f1f385e416e4e8560fa5",
+      "upstream_blob": "7d1b73b54da8002ce8d6c582e19d07c5edf27033",
+      "executable": false
+    },
+    {
+      "upstream_path": "skills/quantum-safe/references/infrastructure.md",
+      "path": "skills/quantum-safe/references/infrastructure.md",
+      "sha256": "256146de42720090b05f3dd6fedd27d96dc0eb5cc39bbbf30a6e65b551c04ca2",
+      "upstream_blob": "f16ee68e7ed797e0f512594159ca21fff60a3764",
+      "executable": false
+    },
+    {
+      "upstream_path": "skills/quantum-safe/references/inventory.md",
+      "path": "skills/quantum-safe/references/inventory.md",
+      "sha256": "ccce60a3bb8cc91a6a91882f62b31db972252b1c2901fd0280d95839e5b23264",
+      "upstream_blob": "219ddb18127be8055b6ed2ad94d9550c60f12515",
+      "executable": false
+    },
+    {
+      "upstream_path": "skills/quantum-safe/references/report-template.md",
+      "path": "skills/quantum-safe/references/report-template.md",
+      "sha256": "c860d65c0a0674366bbc5d45a6a12b02867de1fc5633fc58aba6469fa53ec739",
+      "upstream_blob": "4fdcc0fdfd5d6eb5e9516c65da1118a02e2a2ef5",
+      "executable": false
+    },
+    {
+      "upstream_path": "skills/quantum-safe/references/stacks/dotnet.md",
+      "path": "skills/quantum-safe/references/stacks/dotnet.md",
+      "sha256": "e54199c040ef60b527de0c87ed196599c21ba0ddc5aaed7ca76bd4fae61502d1",
+      "upstream_blob": "7467a4ddcaa672df4b96994eebe008bb5ad93e0c",
+      "executable": false
+    },
+    {
+      "upstream_path": "skills/quantum-safe/references/stacks/go.md",
+      "path": "skills/quantum-safe/references/stacks/go.md",
+      "sha256": "45f2988cd218ad43b47241e2997d14b166aab2db1c8a5ac4f92ee2efb2c9ddfc",
+      "upstream_blob": "5c7028f1f7788145b7427cbd4bdad79f150f21bc",
+      "executable": false
+    },
+    {
+      "upstream_path": "skills/quantum-safe/references/stacks/java.md",
+      "path": "skills/quantum-safe/references/stacks/java.md",
+      "sha256": "eb032c104235c7ed56cfc3acd35b21ba8e6d5e570d2013ee89ce17aa3d316ab4",
+      "upstream_blob": "65f70f250d289fd7e08d2cef3263a467361dce4a",
+      "executable": false
+    },
+    {
+      "upstream_path": "skills/quantum-safe/references/stacks/node.md",
+      "path": "skills/quantum-safe/references/stacks/node.md",
+      "sha256": "2229e71b2796023941ca36df05bcd2330784a4871081ad155d2bb86d70b56e35",
+      "upstream_blob": "0933379c76750873b31f43ca83c963ea91eaf4f0",
+      "executable": false
+    },
+    {
+      "upstream_path": "skills/quantum-safe/references/stacks/other.md",
+      "path": "skills/quantum-safe/references/stacks/other.md",
+      "sha256": "918f83a7e9e25474ac730791177e388ba3fc18f93a6a1444e526b9f825f1d0b6",
+      "upstream_blob": "644a8483254a23be8fc8a9922077c8eb457b8218",
+      "executable": false
+    },
+    {
+      "upstream_path": "skills/quantum-safe/references/stacks/python.md",
+      "path": "skills/quantum-safe/references/stacks/python.md",
+      "sha256": "81d96297f3efd1b5f967edc7f349b2270c24eb91a22222ff656c676f1b95e4b2",
+      "upstream_blob": "527d68ff49be75e1abff1b54c663cf9d38a5311f",
+      "executable": false
+    },
+    {
+      "upstream_path": "skills/quantum-safe/references/stacks/rust.md",
+      "path": "skills/quantum-safe/references/stacks/rust.md",
+      "sha256": "f91cc81060373c6eceda01aaf5cbe712a6bd6cdacba1c5294d0fe71a9852e58e",
+      "upstream_blob": "bc7085ab01e39b7e6b741a64902d66d9ca1c9309",
+      "executable": false
+    },
+    {
+      "upstream_path": "skills/quantum-safe/references/testing.md",
+      "path": "skills/quantum-safe/references/testing.md",
+      "sha256": "015ce6574d455cc43dde380570aeb59e339e617517945988bb3f430b87d781ac",
+      "upstream_blob": "61a00e4dbaeb5d5a9a1c26c727ef3f5fcdb7714c",
+      "executable": false
+    },
+    {
+      "upstream_path": "skills/quantum-safe/references/tokens-certs-signing.md",
+      "path": "skills/quantum-safe/references/tokens-certs-signing.md",
+      "sha256": "d00b9978b34327198240df2bcc87e567f1cd53dc338522fd0a8a4c6a46c9afbf",
+      "upstream_blob": "87d65beb01e0b362127bb9e41e2c8068907bd00b",
+      "executable": false
+    },
+    {
+      "upstream_path": "skills/quantum-safe/scripts/check_tls.sh",
+      "path": "skills/quantum-safe/scripts/check_tls.sh",
+      "sha256": "28f5b9c539f353f74a8cbd7558561feec7ae453c0dd50bbfcee127ab3273fbb1",
+      "upstream_blob": "38f9303938e2e9211025cc385829b4307b72afb7",
+      "executable": true
+    },
+    {
+      "upstream_path": "skills/quantum-safe/scripts/pqc_scan.py",
+      "path": "skills/quantum-safe/scripts/pqc_scan.py",
+      "sha256": "15a7f402b7c43add2edbda04fc98c2c9396ba044512c1974aff83c22ae13e757",
+      "upstream_blob": "392949e3dbed4578a555530b62c5d60cf0c6e543",
+      "executable": true
+    },
+    {
+      "upstream_path": "tests/fixtures/sample_app/.env",
+      "path": "tests/fixtures/sample_app/.env",
+      "sha256": "9e0b384ca26635321ac9b981bc2980a82e2a9b2136a21bad2d43f65777bf29da",
+      "upstream_blob": "ddbbb08b5e887c9b68d6eeb37748ad59d8dab9be",
+      "executable": false
+    },
+    {
+      "upstream_path": "tests/fixtures/sample_app/.pqcignore",
+      "path": "tests/fixtures/sample_app/.pqcignore",
+      "sha256": "b406343b7c7e8269bab8750309b7d5a1fd6115ec8658127957109979cebef83b",
+      "upstream_blob": "8f797fb7c6384e52619a62595a0e7714e80af083",
+      "executable": false
+    },
+    {
+      "upstream_path": "tests/fixtures/sample_app/Cargo.toml",
+      "path": "tests/fixtures/sample_app/Cargo.toml",
+      "sha256": "7e87c4fe14e03717203a2b4995420a53308d149856b46a4e7c702f25153a7ec0",
+      "upstream_blob": "de53b3d9be1a290349dd88525c79b8c45e6febbe",
+      "executable": false
+    },
+    {
+      "upstream_path": "tests/fixtures/sample_app/Services/Crypto.cs",
+      "path": "tests/fixtures/sample_app/Services/Crypto.cs",
+      "sha256": "650a95900d086bf5519b806f49f848acefc31b0dbe85e9aacff681c8df734899",
+      "upstream_blob": "8a4b68334c58f3015ba4f7dfe24bea614555d834",
+      "executable": false
+    },
+    {
+      "upstream_path": "tests/fixtures/sample_app/app/crypto.py",
+      "path": "tests/fixtures/sample_app/app/crypto.py",
+      "sha256": "056f61ece5f0431595f35a3418668b8d73e9f1cb139f21f06aaabf6c3dfedccd",
+      "upstream_blob": "7a3e5ccd278401fdcde7956914759d146b744589",
+      "executable": false
+    },
+    {
+      "upstream_path": "tests/fixtures/sample_app/app/fp.py",
+      "path": "tests/fixtures/sample_app/app/fp.py",
+      "sha256": "534e5eb095be0e877394b00f817ef22564ce462f9e50710a794a94c8d643d262",
+      "upstream_blob": "1946ae420a5080836c7835e480a151424ae064c2",
+      "executable": false
+    },
+    {
+      "upstream_path": "tests/fixtures/sample_app/app/ignored.py",
+      "path": "tests/fixtures/sample_app/app/ignored.py",
+      "sha256": "1ba3cf166f7c5cdedd98b10306c8b3e2e8efb0f869418dd0db4843d0e6ddf802",
+      "upstream_blob": "e2108f6a3fc261ae7a0661f9f70caf2eb3f71c88",
+      "executable": false
+    },
+    {
+      "upstream_path": "tests/fixtures/sample_app/app/legacy_pq.py",
+      "path": "tests/fixtures/sample_app/app/legacy_pq.py",
+      "sha256": "26358f585cee0c571586bd9eff45d3cc96b0d9edc085c84888917dcf3fadf2fc",
+      "upstream_blob": "703ac0745796b179e08a2e83839bfde128c4eb78",
+      "executable": false
+    },
+    {
+      "upstream_path": "tests/fixtures/sample_app/certs/ca.crt",
+      "path": "tests/fixtures/sample_app/certs/ca.crt",
+      "sha256": "f72f72bccf88cda7fe5d7c9837f49f76f995ee6ec1daeb31b3a005eb5df6b937",
+      "upstream_blob": "78dbb62a966e0f58ffe3dc74551c0005229fa781",
+      "executable": false
+    },
+    {
+      "upstream_path": "tests/fixtures/sample_app/deploy/apache.conf",
+      "path": "tests/fixtures/sample_app/deploy/apache.conf",
+      "sha256": "adfd898372a7ac55d07afec819dd7dd57eeedd05101417ac8c54dfe304dce1ea",
+      "upstream_blob": "137a9b356d924c5a08b7b63781a3b9ba4def6651",
+      "executable": false
+    },
+    {
+      "upstream_path": "tests/fixtures/sample_app/deploy/nginx.conf",
+      "path": "tests/fixtures/sample_app/deploy/nginx.conf",
+      "sha256": "862e493f60722e3ad2a307033b140d9262b109d1cd7ffb5154dfedcda47b4249",
+      "upstream_blob": "3d66b13ece3c2af604d967d7f60684bf1d696be7",
+      "executable": false
+    },
+    {
+      "upstream_path": "tests/fixtures/sample_app/deploy/sshd_config",
+      "path": "tests/fixtures/sample_app/deploy/sshd_config",
+      "sha256": "39a6b42f5481e309e3005284d18a125ac4c2062c945423da2a445d91d28afb08",
+      "upstream_blob": "ccdbc11d8181b6d9774c5d00816a11d006247f15",
+      "executable": false
+    },
+    {
+      "upstream_path": "tests/fixtures/sample_app/deploy/sshd_pq_config",
+      "path": "tests/fixtures/sample_app/deploy/sshd_pq_config",
+      "sha256": "308dbe0b6c9244f0dd038b184d5b5c8222d7c55a7ba1de74f4b72c2799022663",
+      "upstream_blob": "f5de2acb1b7dac7f0015556949ab276d0e515c2c",
+      "executable": false
+    },
+    {
+      "upstream_path": "tests/fixtures/sample_app/docs/README.md",
+      "path": "tests/fixtures/sample_app/docs/README.md",
+      "sha256": "0616a911e28ba29aae53340649077642cb2cf7c3718af8ea1bf58a024eed46e4",
+      "upstream_blob": "ffd2e011adb8b556ee57ca2015c97dc8a44c22dc",
+      "executable": false
+    },
+    {
+      "upstream_path": "tests/fixtures/sample_app/go.mod",
+      "path": "tests/fixtures/sample_app/go.mod",
+      "sha256": "fc34526ecd76b1d2f6f6ade72e67a9a46865140a0617a7f2b3d9aee4afdcb5cf",
+      "upstream_blob": "66fa8bc352c89e3d3dc8f698ebe951d68d093fc7",
+      "executable": false
+    },
+    {
+      "upstream_path": "tests/fixtures/sample_app/keys/server.key",
+      "path": "tests/fixtures/sample_app/keys/server.key",
+      "sha256": "04b09c3f0afa8cee83b6c8e401aaa569cddf4fdb00f1ca91a5998da466fd2348",
+      "upstream_blob": "f0050aa31cd62ab7a73a359ec0383fe6e1bfda7a",
+      "executable": false
+    },
+    {
+      "upstream_path": "tests/fixtures/sample_app/main.go",
+      "path": "tests/fixtures/sample_app/main.go",
+      "sha256": "0febff2ad3ac94555fb044a715c80f1c6049688f5c03ef785cc793486fa922b2",
+      "upstream_blob": "7cd7d2b073fa6ab0f2e31e068202fcbdcabe9694",
+      "executable": false
+    },
+    {
+      "upstream_path": "tests/fixtures/sample_app/package.json",
+      "path": "tests/fixtures/sample_app/package.json",
+      "sha256": "46da9862be2b46b922c4b937e3d202ef9450c2ca6cf94ff0d70c7e5827a5f388",
+      "upstream_blob": "e28e3918684d815b7ddf3dd339b660df911ce493",
+      "executable": false
+    },
+    {
+      "upstream_path": "tests/fixtures/sample_app/requirements.txt",
+      "path": "tests/fixtures/sample_app/requirements.txt",
+      "sha256": "a0e7923aa4d5ac4cbd6e8253fb3649b01cc948c188eb6628cb954d15062bb060",
+      "upstream_blob": "4ba50ae9bd374b7a588e5475facb98e79f30dd0e",
+      "executable": false
+    },
+    {
+      "upstream_path": "tests/fixtures/sample_app/server.js",
+      "path": "tests/fixtures/sample_app/server.js",
+      "sha256": "a9d0489f77f6f4292dbbf350f8448d89c9c38c001427eca98163301385a7a5c5",
+      "upstream_blob": "c2f25d9e8df8103d8b259b18714038663fad45c8",
+      "executable": false
+    },
+    {
+      "upstream_path": "tests/fixtures/sample_app/src/main/java/Crypto.java",
+      "path": "tests/fixtures/sample_app/src/main/java/Crypto.java",
+      "sha256": "235512b4cc848873f09e184b1c996d1c8a53834391c60ca7f31885a3ec577c13",
+      "upstream_blob": "425153b6e77f37bd26b396644c6178784d2c74d9",
+      "executable": false
+    },
+    {
+      "upstream_path": "tests/fixtures/sample_app/tests/test_x.py",
+      "path": "tests/fixtures/sample_app/tests/test_x.py",
+      "sha256": "0525703a2725cd988fc03e8fccb164e3c6c19cdf2bd7ccb8382a44208b39416a",
+      "upstream_blob": "448276dbd9b11408ade4260ece3388457593ca23",
+      "executable": false
+    },
+    {
+      "upstream_path": "tests/fixtures/sample_app/vendor/lib/rsa_util.py",
+      "path": "tests/fixtures/sample_app/vendor/lib/rsa_util.py",
+      "sha256": "09e2690559c4f4caaf6014f98e367ece7df90b585b381b426b70417f1c19b409",
+      "upstream_blob": "34b17764c1c3448addd27350f6b1b4d4c7c770dd",
+      "executable": false
+    },
+    {
+      "upstream_path": "tests/test_pqc_scan.py",
+      "path": "tests/test_pqc_scan.py",
+      "sha256": "f7bd38d778e9e23d57f5edf31a4d2b111d9dd1a051a02b8f87921755a29de7ad",
+      "upstream_blob": "9800b3496348d0cfbef9df21d4a5e282f9e9fe89",
+      "executable": false
+    },
+    {
+      "upstream_path": "tests/test_skill_package.py",
+      "path": "tests/test_skill_package.py",
+      "sha256": "676748da467fe06b2a8e17d07299be6c7a4aea12e178d1f99d385046c4c6b4f2",
+      "upstream_blob": "43dae102a1999e3377b8bed7ff6274ec29898c96",
+      "executable": false
+    }
+  ],
+  "adaptations": []
+}

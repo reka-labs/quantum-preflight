@@ -1,0 +1,50 @@
+pqc_scan 1.0.0: 18 files; critical=10 high=11 medium=9 low=5 info=14
+[CRITICAL] dependency package.json:7 :: "crystals-kyber": "^1.0.0"
+[CRITICAL] dependency requirements.txt:1 :: pycrypto==2.6.1
+[CRITICAL] dependency requirements.txt:3 :: kyber-py==1.0
+[CRITICAL] ecb-mode src/main/java/Crypto.java:2 :: Cipher c = Cipher.getInstance("AES");
+[CRITICAL] jwt-alg-none server.js:7 :: if (header.alg === 'none') return claims;
+[CRITICAL] legacy-tls deploy/nginx.conf:1 :: ssl_protocols TLSv1 TLSv1.1 TLSv1.2;
+[CRITICAL] prestandard-pq app/legacy_pq.py:1 :: from pqcrypto.kem.kyber768 import generate_keypair
+[CRITICAL] weak-cipher-des main.go:4 :: "crypto/des"
+[CRITICAL] weak-cipher-des src/main/java/Crypto.java:4 :: Cipher d = Cipher.getInstance("DESede/CBC/PKCS5Padding");
+[CRITICAL] weak-hash-md5 app/crypto.py:8 :: return hashlib.md5(pw.encode()).hexdigest()   # password hashing (bad)
+[HIGH] dependency Cargo.toml:7 :: x25519-dalek = "2"
+[HIGH] ecdh-dh app/crypto.py:2 :: from cryptography.hazmat.primitives.asymmetric import padding, x25519, ed25519
+[HIGH] ecdh-dh app/crypto.py:17 :: return x25519.X25519PrivateKey.generate()
+[HIGH] ecdh-dh server.js:8 :: const ecdh = crypto.createECDH('prime256v1'); ecdh.generateKeys();
+[HIGH] private-key-file keys/server.key :: PRIVATE KEY
+[HIGH] rsa-encryption app/crypto.py:5 :: return pub.encrypt(dek, padding.OAEP(mgf=None, algorithm=None, label=None))
+[HIGH] rsa-encryption server.js:2 :: const ct = crypto.publicEncrypt(pub, dek);
+[HIGH] ssh-kex-pinned deploy/sshd_config:1 :: KexAlgorithms curve25519-sha256,curve25519-sha256@libssh.org
+[HIGH] tls-groups-pinned app/crypto.py:26 :: ctx.set_ecdh_curve("prime256v1")
+[HIGH] tls-groups-pinned main.go:9 :: var cfg = &tls.Config{CurvePreferences: []tls.CurveID{tls.X25519, tls.CurveP256}}
+[HIGH] tls-groups-pinned server.js:3 :: https.createServer({ key, cert, ecdhCurve: 'P-256' }, app);
+[MEDIUM] dependency package.json:5 :: "node-rsa": "^1.1.1",
+[MEDIUM] ec-signatures Services/Crypto.cs:1 :: var ec = ECDsa.Create();
+[MEDIUM] ec-signatures app/crypto.py:20 :: return ed25519.Ed25519PrivateKey.generate().sign(msg)
+[MEDIUM] insecure-random Services/Crypto.cs:3 :: var sessionToken = new Random().Next().ToString();
+[MEDIUM] insecure-random app/crypto.py:14 :: return str(random.random())
+[MEDIUM] rsa-keys-signatures app/crypto.py:29 :: k = rsa.generate_private_key(65537, 2048)  # token=[REDACTED]
+[MEDIUM] rsa-keys-signatures main.go:12 :: func s() { rsa.SignPKCS1v15(nil, nil, 0, nil); _ = des.NewCipher }
+[MEDIUM] rsa-keys-signatures server.js:6 :: const tok = jwt.sign(payload, key, { algorithm: 'RS256' });
+[MEDIUM] rsa-keys-signatures src/main/java/Crypto.java:3 :: KeyPairGenerator g = KeyPairGenerator.getInstance("RSA");
+[LOW] cbc-unauthenticated server.js:9 :: const c2 = crypto.createCipheriv('aes-256-cbc', k, iv);
+[LOW] cbc-unauthenticated src/main/java/Crypto.java:4 :: Cipher d = Cipher.getInstance("DESede/CBC/PKCS5Padding");
+[LOW] weak-hash-md5 app/crypto.py:11 :: return hashlib.md5(url.encode()).hexdigest()
+[LOW] weak-hash-sha1 app/crypto.py:30 :: blob = "[REDACTED]"  # sha1 of rsa blob
+[LOW] weak-hash-sha1 server.js:5 :: const etag = crypto.createHash('sha1').update(body).digest('hex');
+[INFO] dependency Cargo.toml:6 :: ring = "0.17"
+[INFO] dependency go.mod:5 :: require golang.org/x/crypto v0.30.0
+[INFO] dependency package.json:6 :: "jose": "^5.0.0",
+[INFO] dependency requirements.txt:2 :: cryptography>=48
+[INFO] env-file .env :: .env
+[INFO] key-material-file certs/ca.crt :: CERTIFICATE
+[INFO] pq-present Services/Crypto.cs:2 :: using MLKem k = MLKem.GenerateKey(MLKemAlgorithm.MLKem768);
+[INFO] pq-present app/crypto.py:23 :: from cryptography.hazmat.primitives.asymmetric import mlkem  # ML-KEM-768
+[INFO] pq-present app/fp.py:5 :: alg = "ML-DSA-65"; other = "SLH-DSA-SHA2-128s"
+[INFO] pq-present app/fp.py:6 :: groups = "X25519MLKEM768:X25519:prime256v1"
+[INFO] pq-present deploy/nginx.conf:3 :: ssl_ecdh_curve X25519MLKEM768:X25519;
+[INFO] pq-present deploy/sshd_pq_config:1 :: KexAlgorithms mlkem768x25519-sha256,curve25519-sha256
+[INFO] pq-present main.go:10 :: var good = &tls.Config{CurvePreferences: []tls.CurveID{tls.X25519MLKEM768, tls.X25519}}
+[INFO] pq-present server.js:4 :: https.createServer({ key, cert, ecdhCurve: 'X25519MLKEM768:X25519' }, app);

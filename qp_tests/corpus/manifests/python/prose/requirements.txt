@@ -1,0 +1,2 @@
+# we removed pycrypto long ago
+requests==2.0.0

@@ -1,0 +1,28 @@
+pqc_scan 1.0.0: 130 files; critical=14 high=11 medium=31 low=7 info=44
+[CRITICAL] dependency manifests/npm/12-crystals-kyber/package.json:3 :: "crystals-kyber": "1.0.0"
+[CRITICAL] ecb-mode rules/ecb_mode.py:1 :: box = AES.new(k, AES.MODE_ECB)
+[CRITICAL] jwt-alg-none rules/jwt_alg_none.py:1 :: claims = jwt.decode(raw, algorithms=["none"])
+[CRITICAL] legacy-tls rules/legacy_tls.py:1 :: ctx = ssl.SSLContext(ssl.PROTOCOL_TLSv1)
+[CRITICAL] prestandard-pq rules/prestandard_pq.py:1 :: KEM_NAME = "kyber768"
+[CRITICAL] ssh-dss rules/ssh_dss/ssh_config:1 :: HostKeyAlgorithms ssh-dss
+[CRITICAL] weak-cipher-des rules/weak_cipher_des.py:1 :: from Crypto.Cipher import DES3
+[CRITICAL] weak-cipher-rc4 rules/weak_cipher_rc4.py:1 :: stream = ARC4.new(k)
+[CRITICAL] weak-hash-md5 rules/weak_hash_md5_security.py:1 :: stored = hashlib.md5(password).hexdigest()
+[CRITICAL] weak-hash-sha1 rules/weak_hash_sha1_security.py:1 :: mac = hmac.new(k, msg, "sha1")
+[HIGH] ecdh-dh neg/pq_present.py:1 :: GROUP = "X25519"
+[HIGH] godebug-pq-off rules/godebug/Dockerfile:1 :: ENV GODEBUG=tlsmlkem=0
+[HIGH] pgp-encrypt rules/pgp_encrypt.sh:1 :: gpg --encrypt --recipient ops@example.org backup.tar
+[HIGH] private-key-inline rules/private_key_inline.yaml:2 :: -----BEGIN PRIVATE KEY-----
+[HIGH] rsa-encryption rules/rsa_encryption.py:1 :: ct = pub.encrypt(m, padding.OAEP(mgf=mgf, algorithm=alg, label=None))
+[HIGH] ssh-kex-pinned rules/ssh_kex/sshd_config:1 :: KexAlgorithms curve25519-sha256
+[HIGH] tls-groups-pinned rules/tls_groups/nginx.conf:1 :: ssl_ecdh_curve X25519:prime256v1;
+[MEDIUM] cert-or-key-generation rules/cert_generation.sh:1 :: openssl req -new -x509 -key k.pem -out c.pem
+[MEDIUM] dsa rules/Dsa.java:1 :: Signature s = Signature.getInstance("SHA256withDSA");
+[MEDIUM] ec-signatures neg/jwt_alg_none.py:1 :: claims = jwt.decode(raw, algorithms=["ES256"])
+[MEDIUM] insecure-random rules/insecure_random.py:2 :: reset_code = random.randint(0, 999999)
+[MEDIUM] kms-asymmetric-spec rules/kms.tf:1 :: customer_master_key_spec = "RSA_2048"
+[MEDIUM] pq-prototype-lib rules/pq_prototype_lib.py:1 :: import oqs
+[MEDIUM] rsa-keys-signatures rules/rsa_keys_signatures.py:1 :: key = rsa.generate_private_key(public_exponent=65537, key_size=2048)
+[LOW] aes-128 rules/aes_128.py:1 :: MODE = "aes-128-gcm"
+[LOW] cbc-unauthenticated rules/cbc_unauthenticated.py:1 :: box = AES.new(k, AES.MODE_CBC, iv)
+[INFO] pq-present neg/Dsa.java:1 :: Signature s = Signature.getInstance("ML-DSA-65");

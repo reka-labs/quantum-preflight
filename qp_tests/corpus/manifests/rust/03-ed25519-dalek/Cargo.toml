@@ -1,0 +1,5 @@
+[package]
+name = "app"
+
+[dependencies]
+ed25519-dalek = "1"

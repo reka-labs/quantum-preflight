@@ -1,0 +1,7 @@
+<project>
+  <dependencies>
+    <dependency>
+      <artifactId>liboqs-java</artifactId>
+    </dependency>
+  </dependencies>
+</project>
