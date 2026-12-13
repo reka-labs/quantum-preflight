@@ -1,6 +1,6 @@
 # Consolidated acceptance register (Phase 07)
 
-Prepared with AI assistance on 13 December 2026, at `impl/ig-m4` head `c1dcc57` plus the commit carrying this file; section 2 updated on 13 December 2026 for review 6317236716. This register consolidates the items that stand between the implementation and release. It closes nothing, names no owner who has not been named in the project's records, and records no review that has not happened. Finer-grained conditions stay in [CONDITIONS.md](CONDITIONS.md); IDs in brackets point there.
+Prepared with AI assistance on 13 December 2026, at `impl/ig-m4` head `c1dcc57` plus the commit carrying this file; section 2 updated on 13 December 2026 for reviews 6317236716 (#7) and 6317933597 (#4). This register consolidates the items that stand between the implementation and release. It closes nothing, names no owner who has not been named in the project's records, and records no review that has not happened. Finer-grained conditions stay in [CONDITIONS.md](CONDITIONS.md); IDs in brackets point there.
 
 **Owner** is the role the project's records assign. Where a person must still be chosen, the entry says so.
 
@@ -21,20 +21,24 @@ Prepared with AI assistance on 13 December 2026, at `impl/ig-m4` head `c1dcc57` 
 | R5 | **NFR-04 independent re-time** (C11) | An independent person: the records name "Haboque or another independent person". Not yet confirmed | Five unedited JSON outputs of `tools/nfr04_timing.py` at a named commit, with the three file hashes and the environment record. See [NFR04-RETIMING-PLAN.md](NFR04-RETIMING-PLAN.md) | Calculation fixed in the plan: legacy headline median ratio at most 1.50 on that machine, or a documented investigation; `json-v2` reported and investigated if above 1.50; spread reported | **Ready to start.** Plan fixed before measurement; internal timings only (1.31x to 1.35x legacy), not independent | Measurer confirmed. A later scanner change needs its own re-time |
 | R6 | **Independent qualified security review (Q)** (M05; release gate 8) | An independent qualified reviewer. Not yet identified | A review record naming the reviewer, qualification, independence, scope, the reviewed commit and findings | Review performed on the final release candidate; findings resolved or accepted by the maintainer; kept separate from internal testing and CI | **Not started.** Reviewer to be identified before the final candidate | Final candidate (R1 to R4 done, release gates 1 to 7) |
 | R7 | **`contract-v1.0` tag** (M01) | Maintainer | The annotated tag `contract-v1.0` on `a599bbf`, pushed | Tag exists on `a599bbf`; schemas, the 92 examples and the truth table unchanged since `a599bbf` | **Ready to start.** Not created. Steps in [MAINTAINER-ACTIONS.md](MAINTAINER-ACTIONS.md). `docs/spec/schemas` unchanged since `a599bbf` (checked 13 December 2026). Haboque's M1 review makes the tag a condition before the M4 merge | None |
-| R8 | **Required merges** (M02, M03) | Maintainer | Branch protection or ruleset on `main`; merge commits for #4, #5, #6, then #7 | #4, #5, #6 merged in order with merge commits, each after its recorded review at the merged head; #7 merged only after M4 is accepted and R7 exists; no rebase or squash | #4 to #6: **Blocked** on the ruleset, and for #4 on an approving review: reviews are recorded at the current heads (section 2), but GitHub records #4's as a comment, and the recommended ruleset counts approvals only. #7: **Blocked** | Branch protection; for #7: M4 acceptance and R7 |
+| R8 | **Required merges** (M02, M03) | Maintainer | Branch protection or ruleset on `main`; merge commits for #4, #5, #6, then #7 | #4, #5, #6 merged in order with merge commits, each after its recorded review at the merged head; #7 merged only after M4 is accepted and R7 exists; no rebase or squash | #4 to #6: **Blocked** on the ruleset (M02) and, by the recommended order, the tag (R7). All three have GitHub approvals at their current heads (#4: 6317933597, with conditions retained). #7: **Blocked** on M4 acceptance; #4's approval does not authorise merging #7 | Branch protection; for #7: M4 acceptance and R7 |
 
 ## 2. Recorded implementation reviews (C01)
 
 These are recorded GitHub reviews by Haboque. They are implementation reviews, not security certification or independent qualified security review.
 
-| PR | Head | Recorded outcome | Date (UTC) |
-| --- | --- | --- | --- |
-| #4 M1 | `4b868b9` (current head) | Accept with conditions: tag before the M4 merge; keep merge-forward order | 2026-12-12 13:26 |
-| #5 M2 | `d705d72` (current head) | Accept | 2026-12-12 13:26 |
-| #6 M3 | `d84a056` (current head) | Accept | 2026-12-12 13:26 |
-| #7 IG/M4 | `956b7b9` (superseded) | IG: accept. M4: not accepted. Item 2e: changes required for D-JDK21 | 2026-12-12 13:26 |
+GitHub review state (Approved, Commented) is shown separately from the technical outcome written in the review.
 
-**Current #7 review.** Review [6317236716](https://github.com/reka-labs/quantum-preflight/pull/7#pullrequestreview-6317236716), recorded on GitHub as a review comment, at `b551e757ed8abfff3d760aa95ace6c200c3c1222`, 2026-12-13 03:08 UTC:
+| PR | Review | Head | GitHub state | Technical outcome | Date (UTC) |
+| --- | --- | --- | --- | --- | --- |
+| #4 M1 | 6313071687 | `4b868b9` | Commented | Accept with conditions: tag before the M4 merge; keep merge-forward order | 2026-12-12 13:26 |
+| #4 M1 | [6317933597](https://github.com/reka-labs/quantum-preflight/pull/4#pullrequestreview-6317933597) | `4b868b9a566c67cc2475821708b9e2e1900107fa` (current head) | **Approved** | M1 approval, for #4 only. Conditions retained, in order: (1) annotated `contract-v1.0` tag on `a599bbf` before the M4 merge; (2) merge #4, #5, #6 in order with merge commits, retargeting each to `main` and using `--match-head-commit`; #7 only after M4 is separately accepted. Not M4 acceptance; not a security certification; no tag or merge performed | 2026-12-13 04:57 |
+| #5 M2 | 6313071811 | `d705d72` (current head) | Approved | Accept | 2026-12-12 13:26 |
+| #6 M3 | 6313071913 | `d84a056` (current head) | Approved | Accept | 2026-12-12 13:26 |
+| #7 IG/M4 | 6313072032 | `956b7b9` (superseded) | Commented | IG: accept. M4: not accepted. Item 2e: changes required for D-JDK21 | 2026-12-12 13:26 |
+| #7 IG/M4 | [6317236716](https://github.com/reka-labs/quantum-preflight/pull/7#pullrequestreview-6317236716) | `b551e75` | Commented (not an approval) | See below. M4: not accepted | 2026-12-13 03:08 |
+
+**Current #7 review.** Review [6317236716](https://github.com/reka-labs/quantum-preflight/pull/7#pullrequestreview-6317236716), GitHub state Commented (a review comment, not an approval), at `b551e757ed8abfff3d760aa95ace6c200c3c1222`, 2026-12-13 03:08 UTC:
 
 | Scope | Outcome |
 | --- | --- |
@@ -53,8 +57,8 @@ Items in the same stage can run in parallel.
 | Stage | Work | Why here |
 | --- | --- | --- |
 | 0 | Name the H-04, H-08, first-time-user and NFR-04 people; identify the Q reviewer. (D-QA10 and D-U02 decided 13 December 2026; the IG review on #7 is recorded: review 6317236716 at `b551e75`.) | Nothing else in stages 2 to 5 can start without people and decisions |
-| 1 | Branch protection on `main` (M02); `contract-v1.0` tag (R7). Exact steps: [MAINTAINER-ACTIONS.md](MAINTAINER-ACTIONS.md). Haboque submits an approving review on #4 (his #4 review is a comment) | Branch protection precedes the first merge; the tag has no dependency and is required before the M4 merge |
-| 2 | Merge #4, then #5, then #6 with merge commits (R8). Confirm each PR's base is `main` before merging; a stacked PR is retargeted automatically only when its base branch is deleted | Closes M1 to M3; reviews are recorded at these heads |
+| 1 | Branch protection on `main` (M02); `contract-v1.0` tag (R7). Exact steps: [MAINTAINER-ACTIONS.md](MAINTAINER-ACTIONS.md). #4 approval 6317933597 recorded; its conditions are this tag and the stage 2 order | Branch protection precedes the first merge; the tag has no dependency and is required before the M4 merge |
+| 2 | Merge #4, then #5, then #6 with merge commits (R8). Confirm each PR's base is `main` before merging; a stacked PR is retargeted automatically only when its base branch is deleted | Closes M1 to M3; approvals are recorded at these heads. Condition 2 of #4 approval 6317933597: retarget each to `main` and merge with `--match-head-commit` |
 | 3 | H-08 (R2) first, then or alongside H-04 (R1); NFR-04 re-time (R5) at any point | H-08 is the M4 entry condition. NFR-04 is independent of the others, but must be repeated after any scanner change |
 | 4 | Corrections from R1 and R2: reviewed commits, checklist and handoff regenerated, review recorded on #7 | Guidance and registry must be final before the package is installed and tested |
 | 5 | H-09 Parts A to E (R3) and host checks (R4) on the package built after stage 4 | The install-and-load record names the package checksum; testing an earlier package would need a repeat |

@@ -71,13 +71,13 @@ gh api repos/reka-labs/quantum-preflight/rulesets --jq '.[] | "\(.id) \(.name) \
 
 The same settings can be made in the web interface under Settings, then Rules, then Rulesets.
 
-**Approvals.** The pull request author cannot approve their own pull request. Haboque's reviews on #5 and #6 have the state "Approved". His #4 review ("accept with conditions") and both #7 reviews have the state "Commented", so they do not count as approvals. Before #4 can merge, Haboque needs to submit an approving review on #4. Its conditions are met by sections 1 and 3: the tag exists before the M4 merge, and the merges go forward in order.
+**Approvals.** The pull request author cannot approve their own pull request. #4 (review 6317933597, 13 December 2026), #5 and #6 have GitHub approvals at their current heads. Both #7 reviews have the state "Commented" and do not count as approvals; #7 also needs M4 acceptance.
 
 ## 3. Merges #4, #5, #6 (M03)
 
 Prerequisites:
 - sections 1 and 2 are done;
-- #4 has an approving review;
+- #4 has an approving review (recorded: 6317933597);
 - each head below is still the reviewed head.
 
 `delete_branch_on_merge` is off, so GitHub does not retarget the stacked pull requests. Retarget each one to `main` before merging it. `--match-head-commit` makes the merge fail if the head has moved since review.

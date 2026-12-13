@@ -1,6 +1,6 @@
 # Phase 07 release-readiness report
 
-Prepared with AI assistance on 13 December 2026; updated the same day for review 6317236716 and decisions D-QA10 and D-U02. This report marks no condition, review or milestone complete, and performs no release action. Quantum Preflight is not claimed to be quantum-safe, certified or independently security-reviewed.
+Prepared with AI assistance on 13 December 2026; updated the same day for reviews 6317236716 (#7) and 6317933597 (#4) and decisions D-QA10 and D-U02. This report marks no condition, review or milestone complete, and performs no release action. Quantum Preflight is not claimed to be quantum-safe, certified or independently security-reviewed.
 
 ## 1. Verdict
 
@@ -47,10 +47,10 @@ These checks are internal. They are not independent assurance, and they do not r
 
 | Milestone or gate | Position |
 | --- | --- |
-| M1 (#4) | Recorded: accept with conditions, at `4b868b9`. The tag before the M4 merge remains a condition |
+| M1 (#4) | Recorded: GitHub **Approved**, review [6317933597](https://github.com/reka-labs/quantum-preflight/pull/4#pullrequestreview-6317933597) at `4b868b9a566c67cc2475821708b9e2e1900107fa` (13 December 2026), for M1 only. Conditions retained: (1) `contract-v1.0` tag on `a599bbf` before the M4 merge; (2) #4, #5, #6 merged in order with merge commits, retargeted to `main`, with `--match-head-commit`; #7 only after M4 is separately accepted |
 | M2 (#5) | Recorded: accept, at `d705d72` |
 | M3 (#6) | Recorded: accept, at `d84a056` |
-| IG (#7) | Recorded: accept, review 6317236716 at `b551e75`, covering D-JDK21, the H-04 handoff and this pack. The later synchronisation commit has no recorded review |
+| IG (#7) | Recorded: accept, review 6317236716 at `b551e75` (GitHub state Commented, not an approval), covering D-JDK21, the H-04 handoff and this pack. The later synchronisation commit has no recorded review |
 | M4 (#7) | Not accepted (review 6317236716 states it is not an M4 approval). Entry needs H-08; exit needs H-04, H-09, host checks, U02 (D-U02), the U37 review (C21) and the tag before merge |
 | Release (Phase 10) | Not started: gates 1 to 8, including the Q review |
 
@@ -72,14 +72,14 @@ These checks are internal. They are not independent assurance, and they do not r
     - NFR-06 and NFR-08;
     - release gates 1 to 7 (M04);
     - the Q review (M05, gate 8).
-9. **No PR merged.** #4 to #6 wait on the ruleset and an approving review on #4 (Haboque's #4 review is a comment); #7 waits on M4.
+9. **No PR merged.** #4 to #6 have approvals at their current heads and wait on the ruleset and the tag; #7 waits on M4 acceptance, which #4's approval does not give.
 
 ## 6. Recommended next actions
 
 | Order | Action | Who |
 | --- | --- | --- |
 | 1 | Name the H-08 and H-04 reviewers and send them their packages: [H08-REVIEW-PACKAGE.md](H08-REVIEW-PACKAGE.md), and [H04-HANDOFF.md](H04-HANDOFF.md) with [H04-REVIEW-PACKAGE.md](H04-REVIEW-PACKAGE.md) | Maintainer |
-| 2 | Turn on the ruleset on `main` and create and push the tag on `a599bbf`; ask Haboque for an approving review on #4 (exact steps: [MAINTAINER-ACTIONS.md](MAINTAINER-ACTIONS.md)) | Maintainer, Haboque |
+| 2 | Turn on the ruleset on `main` and create and push the tag on `a599bbf` (exact steps: [MAINTAINER-ACTIONS.md](MAINTAINER-ACTIONS.md)). #4 approval 6317933597 is recorded | Maintainer |
 | 3 | Merge #4, #5 and #6 in order with merge commits, retargeting each to `main` first (commands in [MAINTAINER-ACTIONS.md](MAINTAINER-ACTIONS.md)) | Maintainer |
 | 4 | Arrange the NFR-04 re-time, identify the Q reviewer, and name the C18 reviewer (D-QA10: a C3 change to a sample application) | Maintainer |
 | 5 | After H-08 and H-04 corrections land, run H-09 and the host checks on the rebuilt package | Maintainer; a first-time user |
