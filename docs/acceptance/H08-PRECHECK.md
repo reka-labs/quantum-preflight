@@ -2,6 +2,8 @@
 
 Prepared with AI assistance on 14 December 2026, against `skills/quantum-preflight/references/policy-registry.json` (registry version 2026.12, `reviewed` 2026-12-11).
 
+**Correction made after this pre-check (14 December 2026):** the `nsa-cnsa-2-faq` entry now cites FAQ version 2.1 as served by nsa.gov, with its dates (finding 1); the CNSA 2.0 line in `references/algorithms.md` follows it. The correction needs the H-08 verdict like every other entry.
+
 **This is not the H-08 review.** The implementer prepared it to save the H-08 reviewer time; it is not independent and records no verdict. H-08 (C05) stays pending until a named reviewer completes [H08-REVIEW-PACKAGE.md](H08-REVIEW-PACKAGE.md). This pre-check changes nothing in the registry or the guidance.
 
 **Method.** Each entry's source was fetched on 13 or 14 December 2026. Some fetches returned a stored copy; the retrieval time it gave is shown. Where a primary source could not be read, the fallback used is named. The comparison covers the four fields the package asks about: source and section, `requirement`, `status` and `applies_to`.

@@ -90,7 +90,7 @@
   "evidence": "samples/python-app qp_sample/crypto.py imports cryptography.hazmat.primitives.asymmetric.mldsa and its tests run",
   "not_covered": "the mlkem module"
  },
- "U36-71ffb600": {
+ "U36-52cd47af": {
   "level": "partial",
   "evidence": "samples/node-app TLS test: Node with OpenSSL 3.5+ negotiates X25519MLKEM768",
   "not_covered": "the default: the sample sets ecdhCurve explicitly, so Node's default group list is not exercised; Node version boundaries"

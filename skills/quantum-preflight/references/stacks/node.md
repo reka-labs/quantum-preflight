@@ -4,7 +4,7 @@ Check: `node -p "process.versions.node + ' openssl ' + process.versions.openssl"
 
 | Feature | Version |
 |---|---|
-| TLS hybrid `X25519MLKEM768` by default | Node versions bundling OpenSSL 3.5+ (Node 24 line onward; confirm `process.versions.openssl`) |
+| TLS hybrid `X25519MLKEM768` by default | Node versions bundling OpenSSL 3.5+ (official builds from 22.20 and 24.5; distribution builds may link another OpenSSL, so confirm `process.versions.openssl`) |
 | WebCrypto / `crypto` ML-KEM-512/768/1024 | Node 24.7+ (needs OpenSSL 3.5+) |
 | WebCrypto ML-DSA-44/65/87 | recent Node 24.x+ (check the `webcrypto` docs for your version) |
 | WebCrypto hybrid KEMs (e.g. `MLKEM768-X25519`, `MLKEM1024-P384`) | Node 26.10+ / 24.22+ |

@@ -86,7 +86,7 @@ class Handoff(unittest.TestCase):
     def test_jsse_hybrid_never_marked_covered_for_lts(self):
         with open(handoff.COVERAGE, encoding="utf-8") as fh:
             coverage = json.load(fh)
-        self.assertNotIn("U37-05d35ece", coverage)
+        self.assertNotIn("U37-8522c639", coverage)
         self.assertIn("JSSE hybrid TLS on JDK 17 or 21", coverage["U37-0aabb68b"]["not_covered"])
 
     def test_djdk21_sources_and_status(self):

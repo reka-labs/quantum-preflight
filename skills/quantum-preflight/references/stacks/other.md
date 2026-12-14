@@ -5,7 +5,7 @@ The pattern is the same everywhere: **TLS PQ comes from the TLS library (usually
 ## PHP
 
 - TLS: PHP streams and cURL use the linked OpenSSL/libcurl; the base image decides. Check `php -i | grep -i "openssl\|curl"`. Remove `ecdh_curve` stream-context options that pin a classical curve.
-- App crypto: `openssl_*` functions (OpenSSL), `sodium_*` (libsodium; no ML-KEM/ML-DSA in core as of Dec 2026). Check whether your PHP version exposes PQ algorithms through `openssl_*` before relying on it; otherwise `TODO(pqc)`.
+- App crypto: `openssl_*` functions (OpenSSL), `sodium_*` (libsodium 1.0.22+ adds ML-KEM-768 and the X-Wing hybrid KEM, but no ML-DSA; check whether your PHP `sodium` extension exposes them). Check whether your PHP version exposes PQ algorithms through `openssl_*` before relying on it; otherwise `TODO(pqc)`.
 - Symmetric: `sodium_crypto_aead_xchacha20poly1305_ietf_*` or `openssl_encrypt('aes-256-gcm', ...)`. Passwords: `password_hash(..., PASSWORD_ARGON2ID)`. Remove `mcrypt`, `md5()`/`sha1()` for security, `openssl_public_encrypt` for new designs.
 - JWT: `firebase/php-jwt`, `lcobucci/jwt`, `web-token/jwt-framework`: check ML-DSA support.
 - Grep: `openssl_public_encrypt`, `openssl_sign(... OPENSSL_ALGO_SHA256)`, `openssl_pkey_new(['private_key_type' => OPENSSL_KEYTYPE_RSA`, `sodium_crypto_box`, `phpseclib\Crypt\RSA`, `'RS256'`, `md5(`, `sha1(`, `MCRYPT_`.

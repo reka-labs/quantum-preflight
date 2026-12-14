@@ -164,7 +164,7 @@ Runtime scenario: none in this repository; source review only
 | U33-157cc058 | topic | Standards and deadlines | pending |
 | U33-814cbbd1 | fact | - **FIPS 203** (ML-KEM), **FIPS 204** (ML-DSA), **FIPS 205** (SLH-DSA): final, August 2024 `[nist-fips-203]` `[nist-fips-204]` `[nist-fips-205]`. **FIPS 206**… | pending |
 | U33-9526827b | fact | - **NIST IR 8547** (final, October 2026) `[nist-ir-8547]`: all quantum-vulnerable digital signature algorithms (RSA, ECDSA, EdDSA) and key-establishment scheme… | pending |
-| U33-900d78fb | fact | - **NSA CNSA 2.0** (US national security systems) `[nsa-cnsa-2-faq]`: ML-KEM-1024, ML-DSA-87, LMS/XMSS for firmware, AES-256, SHA-384/512. Support and prefer C… | pending |
+| U33-baf1f918 | fact | - **NSA CNSA 2.0** (US national security systems) `[nsa-cnsa-2-faq]`: ML-KEM-1024, ML-DSA-87, LMS/XMSS for firmware, AES-256, SHA-384/512. For national securit… | pending |
 | U33-338b6807 | fact | - **NSA advisory PP-26-4956, "Immediate Actions to Push Toward Post-Quantum" (2 Dec 2026)** `[nsa-pp-26-4956]`: six actions in order: inventory (flag RSA, DH,… | pending |
 | U33-3ffe9320 | fact | - **EU coordinated roadmap (2025)** `[eu-pqc-roadmap]`: start transition by end of 2026, high-risk use cases by 2030, as much as feasible by 2035. | pending |
 | U33-04de4417 | fact | - **Lattice cryptanalysis (30 Nov 2026)** `[cirg-statement-1]`: a theoretical quantum algorithm against certain module-lattice problems behind ML-KEM and ML-DS… | pending |
@@ -233,7 +233,7 @@ Runtime scenario: samples/node-app: Node TLS server with X25519MLKEM768 first, p
 | Item | Kind | Text | Review |
 | --- | --- | --- | --- |
 | U36-a409f795 | topic | Node.js / JavaScript / TypeScript (and browsers) | pending |
-| U36-71ffb600 | fact | \| TLS hybrid `X25519MLKEM768` by default \| Node versions bundling OpenSSL 3.5+ (Node 24 line onward; confirm `process.versions.openssl`) \| | pending |
+| U36-52cd47af | fact | \| TLS hybrid `X25519MLKEM768` by default \| Node versions bundling OpenSSL 3.5+ (official builds from 22.20 and 24.5; distribution builds may link another Ope… | pending |
 | U36-e1c46738 | fact | \| WebCrypto / `crypto` ML-KEM-512/768/1024 \| Node 24.7+ (needs OpenSSL 3.5+) \| | pending |
 | U36-bd9e6bd3 | fact | \| WebCrypto hybrid KEMs (e.g. `MLKEM768-X25519`, `MLKEM1024-P384`) \| Node 26.10+ / 24.22+ \| | pending |
 | U36-d1c18ec0 | topic | TLS | pending |
@@ -257,8 +257,8 @@ Runtime scenario: qp_tests/test_m4_runtime.py JvmRuntime: JDK 25 ML-KEM-768 and 
 | U37-09077246 | fact | Check: `java -version` (runtime, and the vendor), Gradle/Maven `release`/`toolchain`, the base image (`eclipse-temurin:XX`, `amazoncorretto:XX`), and whether T… | pending |
 | U37-c4b5306d | fact | \| `KEM` API + ML-KEM-512/768/1024 (JEP 496) \| JDK 24+. Backported to some October 2026 LTS updates: Oracle JDK 21.0.13 and 17.0.21, and OpenJDK 21u 21.0.13 (… | pending |
 | U37-2404a37e | fact | \| ML-DSA-44/65/87 via `KeyPairGenerator`/`Signature`/`KeyFactory` (JEP 497) \| JDK 24+. Backported in the same October 2026 updates as ML-KEM (above). Vendors… | pending |
-| U37-05d35ece | fact | \| JSSE TLS 1.3 hybrid `X25519MLKEM768` (default, preferred), plus `SecP256r1MLKEM768`, `SecP384r1MLKEM1024` (JEP 527) \| JDK 27 (Oct 2026). Oracle announced b… | pending |
-| U37-809eb9ae | fact | \| Bouncy Castle ML-KEM, ML-DSA, SLH-DSA, composite, PQ TLS (BCJSSE) \| BC 1.79+ (check current release notes) \| | pending |
+| U37-8522c639 | fact | \| JSSE TLS 1.3 hybrid `X25519MLKEM768` (default, preferred), plus `SecP256r1MLKEM768`, `SecP384r1MLKEM1024` (JEP 527) \| JDK 27 (Sep 2026). Oracle announced b… | pending |
+| U37-cb98a6d3 | fact | \| Bouncy Castle ML-KEM, ML-DSA, SLH-DSA, composite, PQ TLS (BCJSSE) \| BC 1.79+ for ML-KEM, ML-DSA, SLH-DSA and composite drafts; BCJSSE PQ TLS (ML-KEM and hy… | pending |
 | U37-0aabb68b | fact | LTS reality: most production apps run JDK 17 or 21. Built-in ML-KEM and ML-DSA reached those lines only in some October 2026 updates (table above), so it depen… | pending |
 | U37-13a057b6 | topic | TLS (JSSE) | pending |
 | U37-ec0cd82e | fact | On a JDK with JEP 527, defaults already put `X25519MLKEM768` first. Remove overrides: | pending |
@@ -329,7 +329,7 @@ Runtime scenario: none in this repository; source review only
 | U40-0cfe6a04 | topic | Other stacks: PHP, Ruby, C/C++, mobile, serverless/edge | pending |
 | U40-1a56ab7c | fact | The pattern is the same everywhere: **TLS PQ comes from the TLS library (usually OpenSSL 3.5+)**, so upgrade the runtime/image and remove group overrides; **ap… | pending |
 | U40-0a6a1534 | topic | PHP | pending |
-| U40-79107002 | fact | - App crypto: `openssl_*` functions (OpenSSL), `sodium_*` (libsodium; no ML-KEM/ML-DSA in core as of Dec 2026). Check whether your PHP version exposes PQ algor… | pending |
+| U40-32c52efe | fact | - App crypto: `openssl_*` functions (OpenSSL), `sodium_*` (libsodium 1.0.22+ adds ML-KEM-768 and the X-Wing hybrid KEM, but no ML-DSA; check whether your PHP `… | pending |
 | U40-108040ac | topic | Ruby | pending |
 | U40-6457cfd6 | fact | - TLS: `OpenSSL::SSL::SSLContext` uses the linked OpenSSL. Remove `ecdh_curves =` / `ecdh_curve=` overrides or put `X25519MLKEM768` first (`ctx.groups =` / `ec… | pending |
 | U40-73c117eb | topic | C / C++ | pending |

@@ -110,13 +110,13 @@
       "id": "nsa-cnsa-2-faq",
       "issuer": "NSA",
       "title": "The Commercial National Security Algorithm Suite 2.0 and Quantum Computing FAQ",
-      "version_or_date": "FAQ version 2.0, April 2024 (PP-24-1178), as retrieved; a later revision (2.1, December 2024) is published under the same path",
-      "url": "https://media.defense.gov/2022/Sep/07/2003071836/-1/-1/1/CSI_CNSA_2.0_FAQ_.PDF",
+      "version_or_date": "FAQ version 2.1, December 2024 (PP-24-4014), as served by nsa.gov; secondary sources report a version 2.2 (October 2026, PP-26-3194) with the same dates, not retrieved",
+      "url": "https://www.nsa.gov/Portals/75/documents/CNSA%20Suite%20documents%2009-2026/CSI_CNSA_2.0_FAQ_.pdf",
       "section": "CNSA 2.0 (algorithm table); Timeframe",
-      "requirement": "CNSA 2.0 for US National Security Systems: ML-KEM-1024, ML-DSA-87, AES-256, SHA-384 or SHA-512, and LMS or XMSS for software and firmware signing. All NSS quantum resistant by 2035; exclusive use by 2030 for software and firmware signing and traditional networking, and by 2033 for web browsers and servers, cloud services and operating systems.",
+      "requirement": "CNSA 2.0 for US National Security Systems: ML-KEM-1024, ML-DSA-87, AES-256, SHA-384 or SHA-512, and LMS or XMSS for software and firmware signing. New NSS acquisitions CNSA 2.0 compliant from 1 January 2027; equipment that cannot support CNSA 2.0 phased out by 31 December 2030; CNSA 2.0 mandated by 31 December 2031; all NSS quantum resistant by 2035.",
       "applies_to": "US National Security Systems; informative for others",
-      "retrieved": "2026-12-11",
-      "review_by": "2027-06-11",
+      "retrieved": "2026-12-14",
+      "review_by": "2027-06-14",
       "status": "current"
     },
     {

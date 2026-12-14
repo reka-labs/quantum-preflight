@@ -72,8 +72,9 @@ def build():
         "",
         "**This is not the H-04 review.** The implementer prepared it to save the H-04 reviewer time. It is "
         "not independent and records no verdict. H-04 (C06, C21) stays pending until the designated reviewer "
-        "completes [H04-HANDOFF.md](H04-HANDOFF.md), whose verdict fields remain empty. This pre-check changes "
-        "no guidance.",
+        "completes [H04-HANDOFF.md](H04-HANDOFF.md), whose verdict fields remain empty. The five discrepancies "
+        "it found were corrected in a separate change (listed below); the corrections still need the reviewer's "
+        "verdict like every other item.",
         "",
         "**Result values:**",
         "",
@@ -91,11 +92,21 @@ def build():
         out.append("| %s | %d |" % (LABELS[k], counts[k]))
     out.append("| **Total** | **%d** |" % total)
     out += ["", "## Discrepancies to read first", ""]
+    found = False
     for _, _, _, rows in secs:
         for iid, _, text in rows:
             e = items.get(iid)
             if e and e["result"] == "D":
+                found = True
                 out.append("- **%s**: %s *Item:* %s" % (iid, e["note"][0].upper() + e["note"][1:] + ".", short(text, 120)))
+    if not found:
+        out.append("None open.")
+    out += ["", "## Corrected after the pre-check", ""]
+    for _, _, _, rows in secs:
+        for iid, _, text in rows:
+            e = items.get(iid)
+            if e and e["note"].startswith("corrected in this change"):
+                out.append("- **%s**: %s." % (iid, e["note"][len("corrected in this change: "):]))
     out += [
         "",
         "## Sources",

@@ -43,21 +43,21 @@ Advanced capabilities and specialist agents are not included.
 | NFR-06 readability, NFR-08 dependency review | Reports readable without colour; no runtime dependency beyond stdlib, Bash, OpenSSL | Not performed |
 | Independent qualified security review | Independent assessment of the tool's security | Not performed; no reviewer identified |
 
-## Known guidance issues found by the implementer's pre-checks
+## Guidance corrected after the implementer's pre-checks
 
-These issues are not corrected in this release. The independent reviews would decide each correction.
+The pre-checks found six errors. All six were corrected on 14 December 2026. The corrections have not been independently reviewed yet.
 
-- **Policy registry `nsa-cnsa-2-faq`, and the CNSA 2.0 line in the algorithm guidance:**
-  - The entry cites CNSA 2.0 FAQ version 2.0 (April 2024), and both the entry and the guidance follow its per-category table.
-  - The current version 2.1 (December 2024) gives general dates instead. For national security systems, new acquisitions must be CNSA 2.0 compliant by 1 January 2027, and CNSA 2.0 is mandated by 31 December 2031.
-- **Node guidance:**
-  - Hybrid TLS by default comes with OpenSSL 3.5. Node 24 has it from 24.5.0, and Node 22 also has it from 22.20.0. Check `process.versions.openssl`.
+- **Policy registry `nsa-cnsa-2-faq`, and the CNSA 2.0 line in the algorithm guidance:** now follow NSA FAQ version 2.1. For national security systems:
+  - new acquisitions must be CNSA 2.0 compliant from 1 January 2027;
+  - equipment that cannot support it is phased out by 31 December 2030;
+  - CNSA 2.0 is mandated by 31 December 2031;
+  - all systems should be quantum resistant by 2035.
+- **Node guidance:** official builds bundle OpenSSL 3.5 from 22.20 and 24.5.
 - **JVM guidance:**
-  - JDK 27 was released on 15 September 2026, not in October.
-  - Bouncy Castle's post-quantum TLS (BCJSSE) arrived in 1.81, not 1.79.
-- **Other-stack guidance:**
-  - libsodium 1.0.22 adds ML-KEM-768 and X-Wing. The guidance says it has no ML-KEM.
-- **Partly confirmed:** 37 guidance items and 4 registry entries were only partly confirmed. 141 guidance items, mostly headings and advice, were not checked. The pre-check documents list each one.
+  - JDK 27 was released in September 2026;
+  - Bouncy Castle's post-quantum TLS dates from 1.81.
+- **Other-stack guidance:** libsodium 1.0.22 adds ML-KEM-768 and X-Wing.
+- **Not yet confirmed:** some guidance items and 4 registry entries were only partly confirmed against sources, and many items were not checked. The pre-check documents list each one.
 
 ## What has been checked
 

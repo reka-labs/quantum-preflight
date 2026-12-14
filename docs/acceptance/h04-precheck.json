@@ -140,6 +140,11 @@
    "This repository's automated tests (see h04-coverage.json)",
    "h04-coverage.json",
    "CI run at the reviewed commit"
+  ],
+  "S29": [
+   "NSA CNSA 2.0 FAQ version 2.1 (December 2024) as served by nsa.gov",
+   "https://www.nsa.gov/Portals/75/documents/CNSA%20Suite%20documents%2009-2026/CSI_CNSA_2.0_FAQ_.pdf",
+   "stored copy 2026-12-14"
   ]
  },
  "items": {
@@ -464,13 +469,6 @@
    ],
    "note": "sections 4.1.1 and 4.1.2; equal dates at 112 and 128 bits"
   },
-  "U33-900d78fb": {
-   "result": "D",
-   "sources": [
-    "S26"
-   ],
-   "note": "FAQ v2.1 (Dec 2024) gives general dates (acquisitions 1 Jan 2027; phase-out 31 Dec 2030; mandate 31 Dec 2031; all NSS by 2035), not a 2030 to 2033 per-category table (H08-PRECHECK finding 1)"
-  },
   "U33-338b6807": {
    "result": "P",
    "sources": [
@@ -652,13 +650,6 @@
    "sources": [],
    "note": "advice or procedure; no external fact to check"
   },
-  "U36-71ffb600": {
-   "result": "D",
-   "sources": [
-    "S9"
-   ],
-   "note": "Node 24 bundles OpenSSL 3.5 only from 24.5.0 (31 Jul 2025), and Node 22.20.0 also bundles OpenSSL 3.5.2; 'Node 24 line onward' is wrong in both directions (the row does say to confirm process.versions.openssl)"
-  },
   "U36-e1c46738": {
    "result": "C",
    "sources": [
@@ -709,21 +700,6 @@
     "S27"
    ],
    "note": "checked under D-JDK21"
-  },
-  "U37-05d35ece": {
-   "result": "D",
-   "sources": [
-    "S13",
-    "S14"
-   ],
-   "note": "JDK 27 was released on 15 September 2026, not October; the rest of the row (JEP 527 groups and default; LTS roadmap: JDK 25 October 2026, JDK 21 and 17 first half 2027) matches the sources and D-JDK21 stands"
-  },
-  "U37-809eb9ae": {
-   "result": "D",
-   "sources": [
-    "S23"
-   ],
-   "note": "BC 1.79 (30 Oct 2024) added ML-KEM, ML-DSA, SLH-DSA and composite drafts; PQ TLS in BCJSSE (ML-KEM and hybrid) arrived in 1.81 (June 2025), so '1.79+' is too early for that part (the row says to check current release notes)"
   },
   "U37-0aabb68b": {
    "result": "C",
@@ -856,13 +832,6 @@
    "result": "N",
    "sources": [],
    "note": "advice or procedure; no external fact to check"
-  },
-  "U40-79107002": {
-   "result": "D",
-   "sources": [
-    "S22"
-   ],
-   "note": "libsodium 1.0.22 (2026) adds ML-KEM-768 (crypto_kem_mlkem768_*) and X-Wing (crypto_kem_*); 'no ML-KEM in core as of Dec 2026' is wrong. ML-DSA was not found; whether PHP's sodium_* exposes these not looked up in this pre-check"
   },
   "U40-6457cfd6": {
    "result": "N",
@@ -1043,6 +1012,43 @@
     "S15"
    ],
    "note": "ML-DSA is [Experimental] in .NET 10"
+  },
+  "U33-baf1f918": {
+   "result": "C",
+   "sources": [
+    "S29"
+   ],
+   "note": "corrected in this change: dates now follow NSA FAQ version 2.1 (1 Jan 2027 acquisitions; 31 Dec 2030 phase-out; 31 Dec 2031 mandate; 2035)"
+  },
+  "U36-52cd47af": {
+   "result": "C",
+   "sources": [
+    "S9"
+   ],
+   "note": "corrected in this change: official builds from 22.20 and 24.5 bundle OpenSSL 3.5"
+  },
+  "U37-8522c639": {
+   "result": "C",
+   "sources": [
+    "S13",
+    "S14",
+    "S27"
+   ],
+   "note": "corrected in this change: JDK 27 released September 2026; the rest unchanged from D-JDK21"
+  },
+  "U37-cb98a6d3": {
+   "result": "C",
+   "sources": [
+    "S23"
+   ],
+   "note": "corrected in this change: BC 1.79 for ML-KEM, ML-DSA, SLH-DSA and composite drafts; BCJSSE PQ TLS from 1.81"
+  },
+  "U40-32c52efe": {
+   "result": "P",
+   "sources": [
+    "S22"
+   ],
+   "note": "corrected in this change: libsodium 1.0.22 adds ML-KEM-768 and X-Wing, no ML-DSA; whether PHP's sodium extension exposes them not looked up"
   }
  }
 }

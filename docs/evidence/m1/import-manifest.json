@@ -429,10 +429,10 @@
     {
       "path": "skills/quantum-preflight/references/algorithms.md",
       "before_sha256": "29282605473411136bdce83939a141aef0d557a10f5d18189143dbca57b3e7f3",
-      "after_sha256": "60e38126ea61b9dc7253ac9b9777b70a2ad4689abaf61ef163f1941bb7244e88",
+      "after_sha256": "0338f7135dda80e436ea16feb8d44c9d44a0268a273fd8cad908074b9476e848",
       "label": "WP4.1 reference corrections",
       "requirement": "QP-IF-POLICY, QP-PAR-U33",
-      "reason": "NIST IR 8547 timeline corrected (same dates at any classical strength); every policy statement cites a registry entry."
+      "reason": "NIST IR 8547 timeline corrected (same dates at any classical strength); every policy statement cites a registry entry. Later correction (implementer pre-check, 14 Dec 2026): the CNSA 2.0 dates follow the NSA FAQ version 2.1 (2027, 2030, 2031, 2035) instead of the superseded per-category table."
     },
     {
       "path": "skills/quantum-preflight/references/inventory.md",
@@ -517,10 +517,26 @@
     {
       "path": "skills/quantum-preflight/references/stacks/java.md",
       "before_sha256": "eb032c104235c7ed56cfc3acd35b21ba8e6d5e570d2013ee89ce17aa3d316ab4",
-      "after_sha256": "6fee5fc7b963c0358226202eda11e0972807d067c589be4147be861af9d52047",
+      "after_sha256": "51a7f34d7cbce9c3bcdbea12aa46cc67b18544fc2b291d41bdb1f76e79aac0f5",
       "label": "D-JDK21 Java LTS guidance",
       "requirement": "QP-PAR-U37 (H-04 finding)",
-      "reason": "The blanket line that JDK 17 and 21 have none of the built-in PQ features is replaced with statements qualified by vendor and update: ML-KEM and ML-DSA are in Oracle JDK 21.0.13 and 17.0.21 and OpenJDK 21u 21.0.13 (release notes), checked working in Temurin and Ubuntu 21.0.13.1; JSSE hybrid TLS is not listed for those updates (Oracle expects H1 2027). Two section headings follow. Code samples unchanged."
+      "reason": "The blanket line that JDK 17 and 21 have none of the built-in PQ features is replaced with statements qualified by vendor and update: ML-KEM and ML-DSA are in Oracle JDK 21.0.13 and 17.0.21 and OpenJDK 21u 21.0.13 (release notes), checked working in Temurin and Ubuntu 21.0.13.1; JSSE hybrid TLS is not listed for those updates (Oracle expects H1 2027). Two section headings follow. Code samples unchanged. Later correction (implementer pre-check, 14 Dec 2026): JDK 27 was released in September 2026; Bouncy Castle BCJSSE PQ TLS dates from 1.81."
+    },
+    {
+      "path": "skills/quantum-preflight/references/stacks/node.md",
+      "before_sha256": "2229e71b2796023941ca36df05bcd2330784a4871081ad155d2bb86d70b56e35",
+      "after_sha256": "0361410913aadf2e34549f57c8e2429f4c1154d44f54d2abfccbfcd4309054fe",
+      "label": "Pre-check correction: Node OpenSSL 3.5",
+      "requirement": "QP-PAR-U36 (H-04 pre-check finding)",
+      "reason": "Hybrid TLS by default comes with OpenSSL 3.5, bundled in official Node builds from 22.20.0 and 24.5.0 (release notes); the row said 'Node 24 line onward'."
+    },
+    {
+      "path": "skills/quantum-preflight/references/stacks/other.md",
+      "before_sha256": "918f83a7e9e25474ac730791177e388ba3fc18f93a6a1444e526b9f825f1d0b6",
+      "after_sha256": "59ce680f3585da6d2f4f02c8de97bc25e91e4d3784e631371aa179ab74cce447",
+      "label": "Pre-check correction: libsodium ML-KEM",
+      "requirement": "QP-PAR-U40 (H-04 pre-check finding)",
+      "reason": "libsodium 1.0.22 adds ML-KEM-768 and X-Wing (release notes); the line said libsodium had no ML-KEM."
     }
   ]
 }
