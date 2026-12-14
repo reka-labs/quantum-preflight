@@ -139,7 +139,7 @@ Under D-REVIEW, the reviews below are open to anyone who did not author the mate
 | Step | How | Why |
 | --- | --- | --- |
 | Turn on private vulnerability reporting | Settings, then Security, then "Private vulnerability reporting" | `SECURITY.md` points to it; it is off |
-| Open the README pull request for `main` | Open a PR from `docs/preview-notice` into `main` (README only) and merge it after review | Visitors land on `main`, whose README still describes the foundation stage |
+| README on `main` | **Done 14 December 2026:** PR #8 from `docs/preview-notice`, merged as `9fd61b0` without review on the maintainer's instruction (README only) | Visitors land on `main` |
 | Create the issue labels | `review`, `H-04`, `H-08`, `first-time-use`, `NFR-04` | The issue forms apply them; GitHub skips labels that do not exist |
 | Read the CodeQL results | Security, then Code scanning | This session cannot read code-scanning alerts |
 | Optional: list in Anthropic's plugin directory | Claude Code documentation, "Submit to Anthropic's directory" | Wider reach; the directory runs its own safety scan and policy review |
