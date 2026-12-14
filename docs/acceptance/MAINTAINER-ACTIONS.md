@@ -127,3 +127,27 @@ Under D-REVIEW, the reviews below are open to anyone who did not author the mate
 | NFR-04 (R5) | [NFR04-RETIMING-PLAN.md](NFR04-RETIMING-PLAN.md) | Open review: anyone other than the implementer, on their own machine |
 | C18 (D-QA10) | A C3 change to a sample application, with its evidence records | A qualified person independent of the maker |
 | Q review (R6) | The final release candidate, when it exists | An independent qualified security reviewer, identified before the final candidate |
+
+## 6. Public preview (D-PREVIEW)
+
+**State on 14 December 2026:**
+- **Preview branch:** `preview` is at `7ef5d879d4f9e78cd195dcbc2f862d2e31391485`. CI passed (17 of 17) and CodeQL ran.
+- **Install check:** installing from GitHub with `reka-labs/quantum-preflight#preview` was checked in a throwaway configuration. The transcript is in [preview-install-2026-12-14.txt](../evidence/acceptance/preview-install-2026-12-14.txt). This is not the H-09 host session.
+
+**Maintainer switches, none of which this session can make:**
+
+| Step | How | Why |
+| --- | --- | --- |
+| Turn on private vulnerability reporting | Settings, then Security, then "Private vulnerability reporting" | `SECURITY.md` points to it; it is off |
+| Open the README pull request for `main` | Open a PR from `docs/preview-notice` into `main` (README only) and merge it after review | Visitors land on `main`, whose README still describes the foundation stage |
+| Create the issue labels | `review`, `H-04`, `H-08`, `first-time-use`, `NFR-04` | The issue forms apply them; GitHub skips labels that do not exist |
+| Read the CodeQL results | Security, then Code scanning | This session cannot read code-scanning alerts |
+| Optional: list in Anthropic's plugin directory | Claude Code documentation, "Submit to Anthropic's directory" | Wider reach; the directory runs its own safety scan and policy review |
+
+**Updating the preview:**
+1. Push to `impl/ig-m4`.
+2. Wait for CI to pass.
+3. Move `preview` to that commit (fast-forward only): `git push origin impl/ig-m4:preview`.
+
+Raise `version` in `.claude-plugin/plugin.json` and `marketplace.json` (for example `2.0.0-preview.2`) whenever the skill's files change. Installed users only receive an update when the version changes.
+

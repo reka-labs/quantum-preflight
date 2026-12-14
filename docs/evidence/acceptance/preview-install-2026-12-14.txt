@@ -1,0 +1,65 @@
+Public preview install check from GitHub, 14 December 2026 (UTC 03:48)
+Throwaway CLAUDE_CONFIG_DIR, Linux x86_64, CLAUDE_CODE_PLUGIN_PREFER_HTTPS=1. Preview branch at 7ef5d879d4f9e78cd195dcbc2f862d2e31391485.
+This is a non-interactive CLI install and a script run. It is not the H-09 host session (C07), which stays pending.
+
++ claude --version
+2.1.346 (Claude Code)
++ claude plugin marketplace add reka-labs/quantum-preflight#preview
+Adding marketplace…Cloning via HTTPS: https://github.com/reka-labs/quantum-preflight.git
+Refreshing marketplace cache (timeout: 120s)…
+Cloning repository (timeout: 120s): https://github.com/reka-labs/quantum-preflight.git (ref: preview)
+Clone complete, validating marketplace…
+Cleaning up old marketplace cache…
+√ Successfully added marketplace: quantum-preflight (declared in user settings)
+exit 0
++ claude plugin install quantum-preflight@quantum-preflight
+Installing plugin "quantum-preflight@quantum-preflight"...√ Successfully installed plugin: quantum-preflight@quantum-preflight (scope: user)
+exit 0
++ claude plugin list
+Installed plugins:
+
+  > quantum-preflight@quantum-preflight
+    Version: 2.0.0-preview.1
+    Scope: user
+    Status: √ enabled
+
++ claude plugin details quantum-preflight
+quantum-preflight 2.0.0-preview.1
+  Description: Inventory, authenticated TLS checks, careful hybrid ML-KEM and ML-DSA changes with approval, crypto agility, tests, and a QUANTUM_SAFE.md evidence record.
+  Source: quantum-preflight@quantum-preflight
+
+Component inventory
+  Skills (1)  quantum-preflight
+  Agents (0)
+  Hooks (0)
+  MCP servers (0)
+  LSP servers (0)
+
+Projected token cost
+  Always-on:   ~234 tok   added to every session
+
+Per-component (rounded)
+  component          always-on  on-invoke
+  quantum-preflight       ~230      ~7.3k
+
+  On-invoke cost is paid each time a skill or agent fires.
+  Token counts are estimates and may differ from actual usage.
+
++ python3 <installed>/scripts/pqc_scan.py <sample python app> --format text
+pqc_scan 2.0.0.dev0: 3 files; critical=0 high=0 medium=0 low=2 info=5
+[LOW] aes-128 qp_sample/crypto.py:23 :: SYMMETRIC = {"a128gcm": 16, "a256gcm": 32}  # algorithm ID -> key length in bytes
+[LOW] aes-128 qp_sample/crypto.py:42 :: read_allow: frozenset = frozenset({"a128gcm", "a256gcm"})
+[INFO] pq-present qp_sample/crypto.py:5 :: Ed25519 and ML-DSA-65 are library calls, and the format below only labels and
+[INFO] pq-present qp_sample/crypto.py:20 :: from cryptography.hazmat.primitives.asymmetric import ed25519, mldsa
+[INFO] pq-present qp_sample/crypto.py:24 :: SIGNATURE = ("ed25519", "mldsa65")
+[INFO] pq-present qp_sample/crypto.py:43 :: signature_write: tuple = ("ed25519", "mldsa65")  # sign with both during transition
+[INFO] pq-present qp_sample/crypto.py:58 :: key = ed25519.Ed25519PrivateKey.generate() if alg == "ed25519" else mldsa.MLDSA65PrivateKey.generate()
+coverage: complete; examined 3; skipped 0; suppressed 0; unreadable 0
+exit 0
++ bash <installed>/scripts/check_tls.sh --help (usage only, no network)
+check_tls.sh - authenticated check of hybrid post-quantum TLS key exchange.
+Part of the Quantum Preflight agent skill (derived from the `quantum-safe` skill). Read-only: opens TLS handshakes, sends no data.
+
+Usage: check_tls.sh HOST[:PORT] [--servername NAME] [--also-p384]
+
+Prepared with AI assistance.

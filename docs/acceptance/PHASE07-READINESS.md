@@ -21,6 +21,12 @@ Prepared with AI assistance on 13 December 2026; updated the same day for review
 | Frozen contract | `docs/spec/schemas` (schemas and examples) unchanged since `a599bbf` |
 | Accepted guidance | `skills/` and `docs/evidence/m1/import-manifest.json` unchanged since `ee091f1`, including `java.md` and its adaptation record |
 
+## 2a. Public preview (14 December 2026)
+
+- **Decisions:** D-PREVIEW, D-REVIEW and D-SEC are recorded.
+- **Install:** the skill is installable with `/plugin marketplace add reka-labs/quantum-preflight#preview`. A throwaway-configuration install from GitHub succeeded: [preview-install-2026-12-14.txt](../evidence/acceptance/preview-install-2026-12-14.txt).
+- **Status:** this is a preview. It does not accept M4, and it does not change the verdict below on a stable release.
+
 ## 3. Automated checks (actual results)
 
 Local run at `c1dcc57` on 12 December 2026, 17:45 UTC (13 December, Malaysia time). Full record: [phase07-local-checks.txt](../evidence/acceptance/phase07-local-checks.txt). Environment: Linux x86_64, Python 3.13.18, OpenSSL 3.5.9, Bash 5.2, Node 22, Go 1.24, Ubuntu OpenJDK 21.0.13.1, running as root.
