@@ -1,5 +1,7 @@
 # M3 evidence: trustworthy TLS probe
 
+**Review 6294782830 (11 December 2026): changes required (R06 to R08). The exit below is reopened.** The findings are resolved in 1161571 and a8dacf0 with regression tests, including real loopback identity tests, and are awaiting re-review; see the [remediation record](../remediation/REMEDIATION.md). The original record below is kept as history.
+
 **Status: exit criteria met** on CI run 48711068871 (commit aab04d3, all 13 jobs passed). "Passed" means the named check ran and passed in the stated environment. A probe result attests only to the offers tested, against the server and trust it was run with. It is not a certification.
 
 ## Implementation summary

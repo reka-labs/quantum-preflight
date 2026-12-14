@@ -1,0 +1,42 @@
+name: H-04 guidance review
+description: Check one or more guidance items against primary sources (open review, D-REVIEW).
+title: "H-04 review: <item IDs>"
+labels: ["review", "H-04"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for reviewing. Item IDs, full text and coverage are in `docs/acceptance/H04-HANDOFF.md`; the implementer's pre-check is in `docs/acceptance/H04-PRECHECK.md`. You can review a single item. A maintainer checks your cited source before recording it. This is not a security audit.
+  - type: input
+    id: commit
+    attributes:
+      label: Commit reviewed
+      description: The commit of the guidance you read (for example the head of the `preview` branch).
+    validations:
+      required: true
+  - type: textarea
+    id: verdicts
+    attributes:
+      label: Verdicts
+      description: One line per item, as "ITEM-ID | confirmed / needs correction / not verifiable | source URL and section | retrieval date | note".
+      placeholder: "U34-fe5d8d80 | confirmed | https://go.dev/doc/go1.24 (crypto/tls) | 2026-12-20 |"
+    validations:
+      required: true
+  - type: textarea
+    id: corrections
+    attributes:
+      label: Proposed corrections
+      description: For items that need a correction, the text you propose and the source that supports it.
+  - type: input
+    id: background
+    attributes:
+      label: Relevant background (optional)
+  - type: checkboxes
+    id: independence
+    attributes:
+      label: Independence
+      options:
+        - label: I did not write the guidance items I am reviewing.
+          required: true
+        - label: I checked each source myself; I did not copy a verdict from a tool or another person without checking it.
+          required: true

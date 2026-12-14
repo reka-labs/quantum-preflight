@@ -1,0 +1,45 @@
+test_alert_without_peer_number_is_not_a_refusal (test_m3_openssl4.OpenSSL4Alerts.test_alert_without_peer_number_is_not_a_refusal) ... ok
+test_openssl3_refusal_unchanged (test_m3_openssl4.OpenSSL4Alerts.test_openssl3_refusal_unchanged) ... ok
+test_openssl4_refusal_is_recognised (test_m3_openssl4.OpenSSL4Alerts.test_openssl4_refusal_is_recognised) ... FAIL
+test_r07_rules_still_apply_to_openssl4_output (test_m3_openssl4.OpenSSL4Alerts.test_r07_rules_still_apply_to_openssl4_output) ... FAIL
+
+======================================================================
+FAIL: test_openssl4_refusal_is_recognised (test_m3_openssl4.OpenSSL4Alerts.test_openssl4_refusal_is_recognised)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "qp_tests/test_m3_openssl4.py", line 42, in test_openssl4_refusal_is_recognised
+    self.assertEqual((o["outcome"], o["peer_response"]), ("negotiation_refused", "yes"))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: ('indeterminate', 'unknown') != ('negotiation_refused', 'yes')
+
+First differing element 0:
+'indeterminate'
+'negotiation_refused'
+
+- ('indeterminate', 'unknown')
++ ('negotiation_refused', 'yes')
+
+======================================================================
+FAIL: test_r07_rules_still_apply_to_openssl4_output (test_m3_openssl4.OpenSSL4Alerts.test_r07_rules_still_apply_to_openssl4_output)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "qp_tests/test_m3_openssl4.py", line 51, in test_r07_rules_still_apply_to_openssl4_output
+    self.assertEqual((o["outcome"], o["peer_response"]), ("indeterminate", "yes"))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: ('indeterminate', 'unknown') != ('indeterminate', 'yes')
+
+First differing element 1:
+'unknown'
+'yes'
+
+- ('indeterminate', 'unknown')
+?                    ^^^^^^^
+
++ ('indeterminate', 'yes')
+?                    ^^^
+
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.817s
+
+FAILED (failures=2)

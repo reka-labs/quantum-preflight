@@ -1,8 +1,12 @@
 # Security policy
 
+## Status
+
+Quantum Preflight has not had an independent security audit. Its own threat model is in [docs/security/THREAT-MODEL.md](docs/security/THREAT-MODEL.md), and the scope offered to independent reviewers is in [docs/security/REVIEW-BRIEF.md](docs/security/REVIEW-BRIEF.md).
+
 ## Supported versions
 
-Quantum Preflight is currently in its foundation stage. There are no supported executable releases yet. This policy covers the repository, documentation and future distributable components.
+The public preview (the `preview` branch, plugin version `2.0.0-preview.1`) is the only supported version. There is no stable release yet. This policy covers the repository, the preview and its documentation.
 
 ## Reporting a vulnerability
 

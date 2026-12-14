@@ -1,0 +1,7 @@
+FAIL: test_invalid_enum_and_missing_field (test_ig_remediation.R09Structure.test_invalid_enum_and_missing_field)
+FAIL: test_separate_session_without_verifier_session (test_ig_remediation.R09Structure.test_separate_session_without_verifier_session)
+FAIL: test_approval_used_for_wrong_kind (test_ig_remediation.R10Consistency.test_approval_used_for_wrong_kind)
+FAIL: test_independence_claim_needs_identity (test_ig_remediation.R10Consistency.test_independence_claim_needs_identity)
+FAIL: test_meta_cannot_add_probe_record (test_ig_remediation.R10Consistency.test_meta_cannot_add_probe_record)
+Ran 19 tests in 1.548s
+FAILED (failures=5, skipped=1)

@@ -1,0 +1,1054 @@
+{
+ "_about": "Implementer pre-check of H-04 items, by item ID. Not the H-04 review: no verdicts. C consistent, D discrepancy, P partly checked, N not checked. Items not listed are section headings, not checked. Prepared with AI assistance.",
+ "sources": {
+  "S1": [
+   "OpenSSH release notes",
+   "https://www.openssh.org/releasenotes.html",
+   "stored copy 2026-12-13"
+  ],
+  "S2": [
+   "Go 1.24 release notes",
+   "https://go.dev/doc/go1.24",
+   "stored copy 2026-12-13"
+  ],
+  "S3": [
+   "Go 1.25 release notes",
+   "https://go.dev/doc/go1.25",
+   "stored copy 2026-12-13"
+  ],
+  "S4": [
+   "Go 1.26 release notes",
+   "https://go.dev/doc/go1.26",
+   "stored copy 2026-12-13"
+  ],
+  "S5": [
+   "Go 1.27 release notes",
+   "https://go.dev/doc/go1.27",
+   "stored copy 2026-12-13"
+  ],
+  "S6": [
+   "pyca/cryptography changelog",
+   "https://cryptography.io/en/latest/changelog/",
+   "stored copy 2026-12-13"
+  ],
+  "S7": [
+   "Python 3.15 ssl module documentation",
+   "https://docs.python.org/3.15/library/ssl.html",
+   "2026-12-14"
+  ],
+  "S8": [
+   "Node.js Web Crypto API documentation (history table)",
+   "https://nodejs.org/api/webcrypto.html",
+   "2026-12-14"
+  ],
+  "S9": [
+   "Node.js release notes: 24.5.0 and 24.24.0 (nodejs.org), 22.20.0 and 24.22.0 (release-note copies in dependency-update tools)",
+   "https://nodejs.org/en/blog/release/v24.5.0",
+   "2026-12-14"
+  ],
+  "S10": [
+   "Node.js tls documentation",
+   "https://nodejs.org/api/tls.html",
+   "stored copy 2026-12-13"
+  ],
+  "S11": [
+   "Node.js CLI documentation",
+   "https://nodejs.org/api/cli.html",
+   "stored copy 2026-12-13"
+  ],
+  "S12": [
+   "nginx ngx_http_core_module documentation",
+   "https://nginx.org/en/docs/http/ngx_http_core_module.html",
+   "stored copy 2026-12-13"
+  ],
+  "S13": [
+   "JEP 527, JDK-8377391 release note, Oracle Java 27 press release (15 September 2026)",
+   "https://openjdk.org/jeps/527",
+   "2026-12-14"
+  ],
+  "S14": [
+   "Oracle blog: Post-Quantum Cryptography in Long-Term Support JDK Releases (6 August 2026)",
+   "https://blogs.oracle.com/java/post-quantum-cryptography-in-long-term-support-jdk-releases",
+   "stored copy 2026-12-13"
+  ],
+  "S15": [
+   ".NET 10 What's new: libraries; CompositeMLDsa draft-08 breaking change",
+   "https://learn.microsoft.com/en-us/dotnet/core/whats-new/dotnet-10/libraries",
+   "stored copy 2026-12-09"
+  ],
+  "S16": [
+   "rustls manual: defaults (0.23.49); rustls feature flags (0.23.48)",
+   "https://docs.rs/rustls/latest/rustls/manual/_05_defaults/index.html",
+   "stored copies 2026-12-05 and 2026-12-13"
+  ],
+  "S17": [
+   "AWS Security Blog: AWS-LC FIPS 3.0 and ML-KEM",
+   "https://aws.amazon.com/blogs/security/aws-lc-fips-3-0-first-cryptographic-library-to-include-ml-kem-in-fips-140-3-validation",
+   "2026-12-14"
+  ],
+  "S18": [
+   "AWS ELB security policies documentation; What's New 21 November 2025",
+   "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/describe-ssl-policies.html",
+   "2026-12-14"
+  ],
+  "S19": [
+   "Kubernetes blog: Ingress NGINX retirement (11 Nov 2025) and statement (29 Jan 2026)",
+   "https://kubernetes.io/blog/2025/11/11/ingress-nginx-retirement/",
+   "2026-12-14"
+  ],
+  "S20": [
+   "strongSwan 6.0.0 release announcement",
+   "https://strongswan.org/blog/2024/12/03/strongswan-6.0.0-released.html",
+   "2026-12-14"
+  ],
+  "S21": [
+   "Apple: Prepare your network for quantum-secure encryption in TLS; Apple Platform Security guide",
+   "https://support.apple.com/en-us/122756",
+   "2026-12-14"
+  ],
+  "S22": [
+   "libsodium 1.0.22 release notes (Fedora update record and ChangeLog)",
+   "https://bodhi.fedoraproject.org/updates/FEDORA-2026-5cf66aaeb5",
+   "2026-12-14"
+  ],
+  "S23": [
+   "Bouncy Castle Java 1.79 announcement and 1.81 announcement",
+   "https://bouncycastle.org/resources/latest-nist-pqc-standards-and-more-bouncy-castle-java-1-79/",
+   "2026-12-14"
+  ],
+  "S24": [
+   "Cloudflare docs: post-quantum between Cloudflare and origin servers",
+   "https://developers.cloudflare.com/ssl/post-quantum-cryptography/pqc-to-origin/",
+   "2026-12-14"
+  ],
+  "S25": [
+   "OpenSSL 3.5 series release notes",
+   "https://openssl-library.org/news/openssl-3.5-notes/",
+   "stored copy 2026-12-13"
+  ],
+  "S26": [
+   "Policy registry sources checked in H08-PRECHECK.md (FIPS 203 to 206, NIST IR 8547, SP 800-227, RFC 10024, RFC 9964, NSA, EU, CIRG)",
+   "H08-PRECHECK.md",
+   "2026-12-13 to 2026-12-14"
+  ],
+  "S27": [
+   "D-JDK21 sources and tested behaviour (DECISIONS.md), accepted in review 6317236716",
+   "DECISIONS.md",
+   "2026-12-12"
+  ],
+  "S28": [
+   "This repository's automated tests (see h04-coverage.json)",
+   "h04-coverage.json",
+   "CI run at the reviewed commit"
+  ],
+  "S29": [
+   "NSA CNSA 2.0 FAQ version 2.1 (December 2024) as served by nsa.gov",
+   "https://www.nsa.gov/Portals/75/documents/CNSA%20Suite%20documents%2009-2026/CSI_CNSA_2.0_FAQ_.pdf",
+   "stored copy 2026-12-14"
+  ]
+ },
+ "items": {
+  "U20-376f0fb3": {
+   "result": "N",
+   "sources": [],
+   "note": "project design (algorithm IDs, DEV-01); no external fact to check"
+  },
+  "U20-e2588f7f": {
+   "result": "N",
+   "sources": [],
+   "note": "project design (algorithm IDs, DEV-01); no external fact to check"
+  },
+  "U20-80c24ea2": {
+   "result": "N",
+   "sources": [],
+   "note": "project design (algorithm IDs, DEV-01); no external fact to check"
+  },
+  "U20-9584c9de": {
+   "result": "N",
+   "sources": [],
+   "note": "project design (algorithm IDs, DEV-01); no external fact to check"
+  },
+  "U20-160ba05f": {
+   "result": "P",
+   "sources": [
+    "S8",
+    "S4"
+   ],
+   "note": "Node WebCrypto MLKEM768-X25519 (26.10.0) and Go crypto/hpke (1.26) confirmed; BoringSSL and AWS-LC hybrid APIs not looked up in this pre-check"
+  },
+  "U21-9353d214": {
+   "result": "P",
+   "sources": [
+    "S25",
+    "S2",
+    "S13",
+    "S9",
+    "S16",
+    "S28"
+   ],
+   "note": "OpenSSL 3.5, Go 1.24, JDK 27, Node with OpenSSL 3.5 and rustls with aws-lc-rs confirmed; BoringSSL default not looked up in this pre-check"
+  },
+  "U21-38706f3e": {
+   "result": "N",
+   "sources": [],
+   "note": "advice or procedure; no external fact to check"
+  },
+  "U21-a066c665": {
+   "result": "C",
+   "sources": [
+    "S1"
+   ],
+   "note": "10.0 made mlkem768x25519-sha256 the default; 10.6 enabled ssh-mldsa44-ed25519"
+  },
+  "U21-60c9a220": {
+   "result": "P",
+   "sources": [
+    "S8",
+    "S4"
+   ],
+   "note": "Library options confirmed for Node and Go; other libraries not looked up in this pre-check"
+  },
+  "U24-c7d209cb": {
+   "result": "N",
+   "sources": [],
+   "note": "pointer to another reference file"
+  },
+  "U24-1c9c05c7": {
+   "result": "C",
+   "sources": [
+    "S26"
+   ],
+   "note": "CNSA 2.0 lists ML-DSA-87"
+  },
+  "U24-bbe29e7c": {
+   "result": "P",
+   "sources": [
+    "S15"
+   ],
+   "note": ".NET marks CompositeMLDsa [Experimental] (SYSLIB5006) and moved it from draft-07 to draft-08; the words 'not for production' were not found in the pages read"
+  },
+  "U24-d1d11a8d": {
+   "result": "P",
+   "sources": [
+    "S26"
+   ],
+   "note": "RFC 9964 algorithms and AKP confirmed; JWT library and identity-provider support not looked up in this pre-check"
+  },
+  "U24-012fe8e4": {
+   "result": "P",
+   "sources": [
+    "S26"
+   ],
+   "note": "RFC 9964 confirmed; status of composite JOSE signatures and JOSE/COSE ML-KEM not looked up in this pre-check"
+  },
+  "U24-0bab52b7": {
+   "result": "N",
+   "sources": [],
+   "note": "advice or procedure; no external fact to check"
+  },
+  "U24-8404df82": {
+   "result": "P",
+   "sources": [
+    "S26",
+    "S12",
+    "S11",
+    "S28"
+   ],
+   "note": "3,309-byte ML-DSA-65 signature (FIPS 204; sample test), nginx 'large_client_header_buffers 4 8k' and Node 16 KiB confirmed; cookie and ALB/CDN limits not looked up in this pre-check"
+  },
+  "U24-6822239c": {
+   "result": "P",
+   "sources": [
+    "S5",
+    "S25"
+   ],
+   "note": "Go 1.27 ML-DSA in crypto/x509 and TLS 1.3, and OpenSSL 3.5 ML-DSA confirmed; tool-specific support (cert-manager, Vault, step-ca, SPIRE, meshes) not looked up in this pre-check"
+  },
+  "U24-07668e21": {
+   "result": "C",
+   "sources": [
+    "S26"
+   ],
+   "note": "CNSA 2.0 approves LMS and XMSS for software and firmware signing"
+  },
+  "U24-f48544af": {
+   "result": "C",
+   "sources": [
+    "S1"
+   ],
+   "note": "10.0 default"
+  },
+  "U24-ff406ee4": {
+   "result": "P",
+   "sources": [
+    "S1"
+   ],
+   "note": "10.6 (6 Oct 2026), experimental in 10.4 with the suffix, and the need to regenerate experimental keys confirmed; the draft name and other SSH implementations not looked up in this pre-check"
+  },
+  "U27-a7739c62": {
+   "result": "C",
+   "sources": [
+    "S28"
+   ],
+   "note": "automated: test_old_or_missing_openssl_is_a_preflight_error"
+  },
+  "U27-8e72ee5c": {
+   "result": "P",
+   "sources": [
+    "S28"
+   ],
+   "note": "loopback form tested; the external-host form was not run (external hosts are out of scope)"
+  },
+  "U27-ed4d84c0": {
+   "result": "C",
+   "sources": [
+    "S28"
+   ],
+   "note": "automated: LoopbackIntegration"
+  },
+  "U27-64168de2": {
+   "result": "C",
+   "sources": [
+    "S28"
+   ],
+   "note": "automated: LoopbackIntegration"
+  },
+  "U27-de143532": {
+   "result": "P",
+   "sources": [
+    "S28"
+   ],
+   "note": "run against a loopback server with OpenSSL 4.1.1 on Windows MSYS2 (run 48975470223); not against an external host"
+  },
+  "U27-a33ee86a": {
+   "result": "P",
+   "sources": [
+    "S28"
+   ],
+   "note": "the same run printed this line (OpenSSL 4.1.1); other versions' wording not checked"
+  },
+  "U27-d06ca35d": {
+   "result": "N",
+   "sources": [],
+   "note": "Chrome DevTools Security panel not looked up in this pre-check"
+  },
+  "U27-7bb24466": {
+   "result": "N",
+   "sources": [],
+   "note": "not run: no SSH server was started in this pre-check"
+  },
+  "U27-654c91da": {
+   "result": "P",
+   "sources": [
+    "S1"
+   ],
+   "note": "algorithm names confirmed; the exact log line not checked"
+  },
+  "U27-83031dd1": {
+   "result": "N",
+   "sources": [],
+   "note": "sshd -t not looked up in this pre-check"
+  },
+  "U27-dca8e1ed": {
+   "result": "P",
+   "sources": [
+    "S12",
+    "S11"
+   ],
+   "note": "nginx 8k buffers and Node 16 KiB confirmed; load balancer, CDN and cookie limits not looked up in this pre-check"
+  },
+  "U32-dce4994e": {
+   "result": "P",
+   "sources": [
+    "S28",
+    "S2",
+    "S25"
+   ],
+   "note": "Go and rustls defaults tested; base-image claims not looked up in this pre-check"
+  },
+  "U32-896aff65": {
+   "result": "N",
+   "sources": [],
+   "note": "advice or procedure; no external fact to check"
+  },
+  "U32-013a5088": {
+   "result": "N",
+   "sources": [],
+   "note": "recommended defaults; no external fact to check"
+  },
+  "U33-4625d382": {
+   "result": "C",
+   "sources": [
+    "S26"
+   ],
+   "note": "NIST IR 8547 4.1.3: primitives of at least 128-bit strength meet category 1; AES-128 not deprecated"
+  },
+  "U33-0f17f171": {
+   "result": "N",
+   "sources": [],
+   "note": "table header"
+  },
+  "U33-73edd11d": {
+   "result": "P",
+   "sources": [
+    "S26"
+   ],
+   "note": "curve flagging is in secondary reporting only; the advisory PDF was not read (see H08-PRECHECK finding 2)"
+  },
+  "U33-0b759ff2": {
+   "result": "C",
+   "sources": [
+    "S1"
+   ],
+   "note": "names confirmed"
+  },
+  "U33-e07d21e4": {
+   "result": "N",
+   "sources": [],
+   "note": "hedged signing as library default not looked up in this pre-check"
+  },
+  "U33-cd293cbe": {
+   "result": "C",
+   "sources": [
+    "S26"
+   ],
+   "note": "no final FIPS 206 found; NIST IR 8547: HQC approved only after its FIPS is published"
+  },
+  "U33-c1ec8b32": {
+   "result": "N",
+   "sources": [],
+   "note": "classical key and signature sizes not looked up in this pre-check"
+  },
+  "U33-40cdf6b4": {
+   "result": "C",
+   "sources": [
+    "S17",
+    "S26"
+   ],
+   "note": "1,216 = 32 + 1,184 (ML-KEM-768 encapsulation key) and 1,120 = 32 + 1,088 (ciphertext)"
+  },
+  "U33-3901a0ef": {
+   "result": "C",
+   "sources": [
+    "S1"
+   ],
+   "note": "added in 9.9; default since 10.0"
+  },
+  "U33-125972b2": {
+   "result": "P",
+   "sources": [
+    "S1"
+   ],
+   "note": "default in 9.0 confirmed, and the IANA name added in 9.9; 'OpenSSH 8.5+' not confirmed in the part of the notes read"
+  },
+  "U33-f1483eec": {
+   "result": "C",
+   "sources": [
+    "S1"
+   ],
+   "note": "experimental in 10.4 with the suffix; enabled in 10.6 without it"
+  },
+  "U33-a9278af6": {
+   "result": "C",
+   "sources": [
+    "S1"
+   ],
+   "note": "client warning in 10.1; server-side logging in 10.6"
+  },
+  "U33-814cbbd1": {
+   "result": "C",
+   "sources": [
+    "S26"
+   ],
+   "note": "FIPS 203 to 205 final 13 Aug 2024; FIPS 206 not final; SP 800-227 final"
+  },
+  "U33-9526827b": {
+   "result": "C",
+   "sources": [
+    "S26"
+   ],
+   "note": "sections 4.1.1 and 4.1.2; equal dates at 112 and 128 bits"
+  },
+  "U33-338b6807": {
+   "result": "P",
+   "sources": [
+    "S26"
+   ],
+   "note": "date and immediate-acceleration message confirmed from the NSA press release; the six actions, curve list and root guidance only from secondary reporting"
+  },
+  "U33-3ffe9320": {
+   "result": "P",
+   "sources": [
+    "S26"
+   ],
+   "note": "2026 and 2030 confirmed on the EC policy page; 2035 from ENISA and secondary sources"
+  },
+  "U33-04de4417": {
+   "result": "C",
+   "sources": [
+    "S26"
+   ],
+   "note": "CIRG statement, 30 Nov 2026"
+  },
+  "U33-24de7ff0": {
+   "result": "C",
+   "sources": [
+    "S25"
+   ],
+   "note": "3.5.0 adds ML-KEM, ML-DSA, SLH-DSA; default keyshares X25519MLKEM768 and X25519"
+  },
+  "U33-dc76246c": {
+   "result": "C",
+   "sources": [
+    "S26"
+   ],
+   "note": "RFC 10024 section 7"
+  },
+  "U33-664c25dd": {
+   "result": "P",
+   "sources": [
+    "S26"
+   ],
+   "note": "RFC 9964 confirmed; composite JOSE status not looked up in this pre-check"
+  },
+  "U34-30b5fa3a": {
+   "result": "N",
+   "sources": [],
+   "note": "Go GODEBUG defaults by go line not looked up in this pre-check"
+  },
+  "U34-fe5d8d80": {
+   "result": "C",
+   "sources": [
+    "S2",
+    "S28"
+   ],
+   "note": "Go 1.24; also GoRuntime test"
+  },
+  "U34-c22e391e": {
+   "result": "C",
+   "sources": [
+    "S2"
+   ],
+   "note": "crypto/mlkem implements ML-KEM-768 and ML-KEM-1024"
+  },
+  "U34-ede4917d": {
+   "result": "C",
+   "sources": [
+    "S4"
+   ],
+   "note": "secp hybrids on by default, crypto/hpke with PQ hybrid KEMs, crypto/mlkem/mlkemtest"
+  },
+  "U34-65f11c52": {
+   "result": "C",
+   "sources": [
+    "S5"
+   ],
+   "note": "crypto/mldsa, crypto/x509 ML-DSA, TLS 1.3 MLDSA44/65/87; Go 1.27 released August 2026"
+  },
+  "U34-1c5ad424": {
+   "result": "N",
+   "sources": [],
+   "note": "golang.org/x/crypto/ssh not looked up in this pre-check"
+  },
+  "U34-b6da072a": {
+   "result": "P",
+   "sources": [
+    "S2",
+    "S4"
+   ],
+   "note": "tlsmlkem=0 (1.24) and tlssecpmlkem=0 (1.26) confirmed; go.mod godebug mechanics not looked up in this pre-check"
+  },
+  "U34-42df88f7": {
+   "result": "C",
+   "sources": [
+    "S3"
+   ],
+   "note": "ConnectionState.CurveID added in Go 1.25"
+  },
+  "U34-8ff35de0": {
+   "result": "C",
+   "sources": [
+    "S4"
+   ],
+   "note": "crypto/hpke in Go 1.26"
+  },
+  "U34-793354c1": {
+   "result": "P",
+   "sources": [
+    "S5"
+   ],
+   "note": "crypto/mldsa in Go 1.27 confirmed; the context-string option not looked up in this pre-check"
+  },
+  "U34-b667ebfd": {
+   "result": "P",
+   "sources": [
+    "S2"
+   ],
+   "note": "rand.Text in Go 1.24 confirmed; other API notes not looked up in this pre-check"
+  },
+  "U34-3cad09cf": {
+   "result": "N",
+   "sources": [],
+   "note": "search patterns; no external fact to check"
+  },
+  "U35-b9fe760e": {
+   "result": "P",
+   "sources": [
+    "S25"
+   ],
+   "note": "OpenSSL 3.5 defaults confirmed; which Python builds link 3.5 not looked up in this pre-check"
+  },
+  "U35-88d7c941": {
+   "result": "C",
+   "sources": [
+    "S7"
+   ],
+   "note": "'Added in version 3.15' for both methods"
+  },
+  "U35-d40fadb6": {
+   "result": "C",
+   "sources": [
+    "S6"
+   ],
+   "note": "47.0.0 (AWS-LC and BoringSSL only), 48.0.0 with OpenSSL 3.5+ including wheels"
+  },
+  "U35-7f669ae9": {
+   "result": "C",
+   "sources": [
+    "S6"
+   ],
+   "note": "sign_mu and enc_length() in 49.0.0"
+  },
+  "U35-b55107e8": {
+   "result": "P",
+   "sources": [
+    "S25"
+   ],
+   "note": "OpenSSL default confirmed; library behaviour not looked up in this pre-check"
+  },
+  "U35-a077fd09": {
+   "result": "N",
+   "sources": [],
+   "note": "advice or procedure; no external fact to check"
+  },
+  "U35-669d124e": {
+   "result": "P",
+   "sources": [
+    "S7"
+   ],
+   "note": "set_groups in 3.15 confirmed; set_ecdh_curve behaviour not looked up in this pre-check"
+  },
+  "U35-d5cdc3b9": {
+   "result": "P",
+   "sources": [
+    "S28"
+   ],
+   "note": "mldsa module used by the Python sample (cryptography 51.0.1); mlkem class names not looked up in this pre-check"
+  },
+  "U35-7b58a0bc": {
+   "result": "N",
+   "sources": [],
+   "note": "advice or procedure; no external fact to check"
+  },
+  "U36-e1c46738": {
+   "result": "C",
+   "sources": [
+    "S8"
+   ],
+   "note": "history table: v24.7.0 ML-KEM"
+  },
+  "U36-bd9e6bd3": {
+   "result": "P",
+   "sources": [
+    "S8",
+    "S9"
+   ],
+   "note": "v26.10.0 confirmed in the history table; 24.22.0 ('add Hybrid KEMs to Web Cryptography', 14 Oct 2026) from a copy of the release notes, not nodejs.org"
+  },
+  "U36-1a24fe39": {
+   "result": "N",
+   "sources": [],
+   "note": "advice or procedure; no external fact to check"
+  },
+  "U36-350937e7": {
+   "result": "C",
+   "sources": [
+    "S10"
+   ],
+   "note": "'The default value is auto'"
+  },
+  "U36-65a30c3d": {
+   "result": "N",
+   "sources": [],
+   "note": "JWT library support not looked up in this pre-check"
+  },
+  "U37-09077246": {
+   "result": "N",
+   "sources": [],
+   "note": "advice or procedure; no external fact to check"
+  },
+  "U37-c4b5306d": {
+   "result": "C",
+   "sources": [
+    "S27"
+   ],
+   "note": "checked under D-JDK21; Temurin 17, 21 and Ubuntu 21 observations only"
+  },
+  "U37-2404a37e": {
+   "result": "C",
+   "sources": [
+    "S27"
+   ],
+   "note": "checked under D-JDK21"
+  },
+  "U37-0aabb68b": {
+   "result": "C",
+   "sources": [
+    "S27"
+   ],
+   "note": "checked under D-JDK21"
+  },
+  "U37-ec0cd82e": {
+   "result": "C",
+   "sources": [
+    "S13"
+   ],
+   "note": "X25519MLKEM768 placed first in the default named groups"
+  },
+  "U37-8653c25b": {
+   "result": "N",
+   "sources": [],
+   "note": "SSLParameters.setNamedGroups (JDK 20) not looked up in this pre-check"
+  },
+  "U37-3255297f": {
+   "result": "N",
+   "sources": [],
+   "note": "JEP 510 page could not be fetched; not confirmed"
+  },
+  "U37-936769e7": {
+   "result": "N",
+   "sources": [],
+   "note": "Java API notes not looked up in this pre-check"
+  },
+  "U38-677db37c": {
+   "result": "C",
+   "sources": [
+    "S15"
+   ],
+   "note": "MLKem not [Experimental] as a type; some methods are"
+  },
+  "U38-9496836e": {
+   "result": "C",
+   "sources": [
+    "S15"
+   ],
+   "note": "MLDsa and SlhDsa [Experimental], SYSLIB5006"
+  },
+  "U38-2eb732e8": {
+   "result": "P",
+   "sources": [
+    "S15"
+   ],
+   "note": "[Experimental] and the draft-07 to draft-08 change confirmed; the 'don't depend on it in production' wording was not found in the pages read"
+  },
+  "U38-9c60c7d8": {
+   "result": "P",
+   "sources": [
+    "S15"
+   ],
+   "note": "OpenSSL 3.5+ or Windows CNG with PQC confirmed; the page says nothing about macOS"
+  },
+  "U38-2f9c81bc": {
+   "result": "N",
+   "sources": [],
+   "note": ".NET TLS group handling not looked up in this pre-check"
+  },
+  "U38-8f590f0e": {
+   "result": "C",
+   "sources": [
+    "S15"
+   ],
+   "note": "IsSupported pattern and SYSLIB5006"
+  },
+  "U38-f498451b": {
+   "result": "N",
+   "sources": [],
+   "note": "advice or procedure; no external fact to check"
+  },
+  "U38-702c66b1": {
+   "result": "N",
+   "sources": [],
+   "note": "ASP.NET Core Data Protection defaults not looked up in this pre-check"
+  },
+  "U39-572f7f82": {
+   "result": "P",
+   "sources": [
+    "S28"
+   ],
+   "note": "ring offers no hybrid group in the RustRuntime test; 'ring has no ML-KEM' as a crate statement not looked up in this pre-check"
+  },
+  "U39-8f3bde1f": {
+   "result": "C",
+   "sources": [
+    "S16",
+    "S28"
+   ],
+   "note": "X25519MLKEM768 available with aws-lc-rs; prefer-post-quantum is a default feature (0.23.48); RustRuntime test"
+  },
+  "U39-b90d56e8": {
+   "result": "P",
+   "sources": [
+    "S17",
+    "S28"
+   ],
+   "note": "kem module tested; AWS-LC FIPS 3.0 includes ML-KEM, but the source read describes it as in the CMVP process list, not a certificate"
+  },
+  "U39-b65f4cb6": {
+   "result": "P",
+   "sources": [
+    "S25"
+   ],
+   "note": "OpenSSL default confirmed; the openssl crate not looked up in this pre-check"
+  },
+  "U39-bd0578de": {
+   "result": "N",
+   "sources": [],
+   "note": "advice or procedure; no external fact to check"
+  },
+  "U39-9cd8ce42": {
+   "result": "C",
+   "sources": [
+    "S16",
+    "S28"
+   ],
+   "note": "feature exists (default in 0.23.48); RustRuntime test"
+  },
+  "U39-e2b980fd": {
+   "result": "N",
+   "sources": [],
+   "note": "advice or procedure; no external fact to check"
+  },
+  "U40-1a56ab7c": {
+   "result": "N",
+   "sources": [],
+   "note": "advice or procedure; no external fact to check"
+  },
+  "U40-6457cfd6": {
+   "result": "N",
+   "sources": [],
+   "note": "Ruby openssl gem not looked up in this pre-check"
+  },
+  "U40-5f7ecfa5": {
+   "result": "P",
+   "sources": [
+    "S25"
+   ],
+   "note": "OpenSSL 3.5 adds the algorithms; exact EVP names not looked up in this pre-check"
+  },
+  "U40-12beb70a": {
+   "result": "N",
+   "sources": [],
+   "note": "OpenSSL API names not looked up in this pre-check"
+  },
+  "U40-bc68d73c": {
+   "result": "N",
+   "sources": [],
+   "note": "oqs-provider status not looked up in this pre-check"
+  },
+  "U40-eb77aa56": {
+   "result": "P",
+   "sources": [
+    "S21"
+   ],
+   "note": "iOS 26, iPadOS 26, macOS Tahoe 26 and visionOS 26 (2025) advertise X25519MLKEM768; CryptoKit ML-KEM-768/1024 and ML-DSA-65/87 confirmed; X-Wing (HPKE suite) from secondary reporting"
+  },
+  "U40-fa69fe7a": {
+   "result": "P",
+   "sources": [
+    "S24"
+   ],
+   "note": "Cloudflare default confirmed; Deno, Bun and Vercel not looked up in this pre-check"
+  },
+  "U41-5ab4b48f": {
+   "result": "N",
+   "sources": [],
+   "note": "advice or procedure; no external fact to check"
+  },
+  "U41-c41f2100": {
+   "result": "C",
+   "sources": [
+    "S26"
+   ],
+   "note": "RFC 10024 defines the groups for TLS 1.3"
+  },
+  "U41-85e9851f": {
+   "result": "N",
+   "sources": [],
+   "note": "advice or procedure; no external fact to check"
+  },
+  "U41-ae3a639c": {
+   "result": "C",
+   "sources": [
+    "S25"
+   ],
+   "note": "default supported groups prefer hybrid PQC groups"
+  },
+  "U41-1db0b873": {
+   "result": "N",
+   "sources": [],
+   "note": "advice or procedure; no external fact to check"
+  },
+  "U41-f014c3f7": {
+   "result": "N",
+   "sources": [],
+   "note": "lead-in line; the configuration that follows is a heading or command not in this list"
+  },
+  "U41-418ee5bc": {
+   "result": "N",
+   "sources": [],
+   "note": "lead-in line; the configuration that follows is a heading or command not in this list"
+  },
+  "U41-08895366": {
+   "result": "N",
+   "sources": [],
+   "note": "lead-in line; the configuration that follows is a heading or command not in this list"
+  },
+  "U41-f245bfe3": {
+   "result": "N",
+   "sources": [],
+   "note": "Caddy not looked up in this pre-check"
+  },
+  "U41-18b6a620": {
+   "result": "N",
+   "sources": [],
+   "note": "Traefik not looked up in this pre-check"
+  },
+  "U41-ebde62ac": {
+   "result": "N",
+   "sources": [],
+   "note": "Envoy not looked up in this pre-check"
+  },
+  "U41-2ab2c71e": {
+   "result": "P",
+   "sources": [
+    "S19"
+   ],
+   "note": "ingress-nginx retirement in March 2026 confirmed; other controllers not looked up in this pre-check"
+  },
+  "U41-d5dfd349": {
+   "result": "C",
+   "sources": [
+    "S18"
+   ],
+   "note": "policy names and November 2025 launch confirmed"
+  },
+  "U41-3246a498": {
+   "result": "C",
+   "sources": [
+    "S24"
+   ],
+   "note": "automatic PQ to origins when the origin supports it"
+  },
+  "U41-3462bf4f": {
+   "result": "C",
+   "sources": [
+    "S1"
+   ],
+   "note": "10.0 (9 Apr 2025), 9.0 to 9.9 sntrup default, 10.1 warning, 10.6 (6 Oct 2026)"
+  },
+  "U41-b42f6e31": {
+   "result": "N",
+   "sources": [],
+   "note": "advice or procedure; no external fact to check"
+  },
+  "U41-a455ae21": {
+   "result": "N",
+   "sources": [],
+   "note": "ssh-rsa and ssh-dss status not looked up in this pre-check"
+  },
+  "U41-4786da87": {
+   "result": "N",
+   "sources": [],
+   "note": "SSH library KEX lists not looked up in this pre-check"
+  },
+  "U41-cdf6bb64": {
+   "result": "C",
+   "sources": [
+    "S20"
+   ],
+   "note": "strongSwan 6.0.0: RFC 9370 and ML-KEM"
+  },
+  "U34-89ecf24e": {
+   "result": "C",
+   "sources": [
+    "S5"
+   ],
+   "note": "crypto/mldsa in Go 1.27"
+  },
+  "U35-bce61204": {
+   "result": "C",
+   "sources": [
+    "S6"
+   ],
+   "note": "48.0.0 brings ML-KEM and ML-DSA to OpenSSL builds and wheels"
+  },
+  "U37-db409912": {
+   "result": "C",
+   "sources": [
+    "S27"
+   ],
+   "note": "checked under D-JDK21"
+  },
+  "U37-1225ef5c": {
+   "result": "C",
+   "sources": [
+    "S27"
+   ],
+   "note": "checked under D-JDK21"
+  },
+  "U38-3fdf5227": {
+   "result": "C",
+   "sources": [
+    "S15"
+   ],
+   "note": "ML-DSA is [Experimental] in .NET 10"
+  },
+  "U33-baf1f918": {
+   "result": "C",
+   "sources": [
+    "S29"
+   ],
+   "note": "corrected in this change: dates now follow NSA FAQ version 2.1 (1 Jan 2027 acquisitions; 31 Dec 2030 phase-out; 31 Dec 2031 mandate; 2035)"
+  },
+  "U36-52cd47af": {
+   "result": "C",
+   "sources": [
+    "S9"
+   ],
+   "note": "corrected in this change: official builds from 22.20 and 24.5 bundle OpenSSL 3.5"
+  },
+  "U37-8522c639": {
+   "result": "C",
+   "sources": [
+    "S13",
+    "S14",
+    "S27"
+   ],
+   "note": "corrected in this change: JDK 27 released September 2026; the rest unchanged from D-JDK21"
+  },
+  "U37-cb98a6d3": {
+   "result": "C",
+   "sources": [
+    "S23"
+   ],
+   "note": "corrected in this change: BC 1.79 for ML-KEM, ML-DSA, SLH-DSA and composite drafts; BCJSSE PQ TLS from 1.81"
+  },
+  "U40-32c52efe": {
+   "result": "P",
+   "sources": [
+    "S22"
+   ],
+   "note": "corrected in this change: libsodium 1.0.22 adds ML-KEM-768 and X-Wing, no ML-DSA; whether PHP's sodium extension exposes them not looked up"
+  }
+ }
+}

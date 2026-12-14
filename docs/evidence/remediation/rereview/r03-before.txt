@@ -1,0 +1,530 @@
+test_block_after_code_on_every_slash_language (test_m2_rereview.R03MultilineBlockState.test_block_after_code_on_every_slash_language) ... 
+  test_block_after_code_on_every_slash_language (test_m2_rereview.R03MultilineBlockState.test_block_after_code_on_every_slash_language) (ext='.adoc') ... FAIL
+  test_block_after_code_on_every_slash_language (test_m2_rereview.R03MultilineBlockState.test_block_after_code_on_every_slash_language) (ext='.c') ... FAIL
+  test_block_after_code_on_every_slash_language (test_m2_rereview.R03MultilineBlockState.test_block_after_code_on_every_slash_language) (ext='.cc') ... FAIL
+  test_block_after_code_on_every_slash_language (test_m2_rereview.R03MultilineBlockState.test_block_after_code_on_every_slash_language) (ext='.cjs') ... FAIL
+  test_block_after_code_on_every_slash_language (test_m2_rereview.R03MultilineBlockState.test_block_after_code_on_every_slash_language) (ext='.cpp') ... FAIL
+  test_block_after_code_on_every_slash_language (test_m2_rereview.R03MultilineBlockState.test_block_after_code_on_every_slash_language) (ext='.cs') ... FAIL
+  test_block_after_code_on_every_slash_language (test_m2_rereview.R03MultilineBlockState.test_block_after_code_on_every_slash_language) (ext='.cts') ... FAIL
+  test_block_after_code_on_every_slash_language (test_m2_rereview.R03MultilineBlockState.test_block_after_code_on_every_slash_language) (ext='.cxx') ... FAIL
+  test_block_after_code_on_every_slash_language (test_m2_rereview.R03MultilineBlockState.test_block_after_code_on_every_slash_language) (ext='.dart') ... FAIL
+  test_block_after_code_on_every_slash_language (test_m2_rereview.R03MultilineBlockState.test_block_after_code_on_every_slash_language) (ext='.fs') ... FAIL
+  test_block_after_code_on_every_slash_language (test_m2_rereview.R03MultilineBlockState.test_block_after_code_on_every_slash_language) (ext='.go') ... FAIL
+  test_block_after_code_on_every_slash_language (test_m2_rereview.R03MultilineBlockState.test_block_after_code_on_every_slash_language) (ext='.gradle') ... FAIL
+  test_block_after_code_on_every_slash_language (test_m2_rereview.R03MultilineBlockState.test_block_after_code_on_every_slash_language) (ext='.groovy') ... FAIL
+  test_block_after_code_on_every_slash_language (test_m2_rereview.R03MultilineBlockState.test_block_after_code_on_every_slash_language) (ext='.h') ... FAIL
+  test_block_after_code_on_every_slash_language (test_m2_rereview.R03MultilineBlockState.test_block_after_code_on_every_slash_language) (ext='.hh') ... FAIL
+  test_block_after_code_on_every_slash_language (test_m2_rereview.R03MultilineBlockState.test_block_after_code_on_every_slash_language) (ext='.hpp') ... FAIL
+  test_block_after_code_on_every_slash_language (test_m2_rereview.R03MultilineBlockState.test_block_after_code_on_every_slash_language) (ext='.java') ... FAIL
+  test_block_after_code_on_every_slash_language (test_m2_rereview.R03MultilineBlockState.test_block_after_code_on_every_slash_language) (ext='.js') ... FAIL
+  test_block_after_code_on_every_slash_language (test_m2_rereview.R03MultilineBlockState.test_block_after_code_on_every_slash_language) (ext='.jsx') ... FAIL
+  test_block_after_code_on_every_slash_language (test_m2_rereview.R03MultilineBlockState.test_block_after_code_on_every_slash_language) (ext='.kt') ... FAIL
+  test_block_after_code_on_every_slash_language (test_m2_rereview.R03MultilineBlockState.test_block_after_code_on_every_slash_language) (ext='.kts') ... FAIL
+  test_block_after_code_on_every_slash_language (test_m2_rereview.R03MultilineBlockState.test_block_after_code_on_every_slash_language) (ext='.m') ... FAIL
+  test_block_after_code_on_every_slash_language (test_m2_rereview.R03MultilineBlockState.test_block_after_code_on_every_slash_language) (ext='.mjs') ... FAIL
+  test_block_after_code_on_every_slash_language (test_m2_rereview.R03MultilineBlockState.test_block_after_code_on_every_slash_language) (ext='.mm') ... FAIL
+  test_block_after_code_on_every_slash_language (test_m2_rereview.R03MultilineBlockState.test_block_after_code_on_every_slash_language) (ext='.mts') ... FAIL
+  test_block_after_code_on_every_slash_language (test_m2_rereview.R03MultilineBlockState.test_block_after_code_on_every_slash_language) (ext='.php') ... FAIL
+  test_block_after_code_on_every_slash_language (test_m2_rereview.R03MultilineBlockState.test_block_after_code_on_every_slash_language) (ext='.rs') ... FAIL
+  test_block_after_code_on_every_slash_language (test_m2_rereview.R03MultilineBlockState.test_block_after_code_on_every_slash_language) (ext='.scala') ... FAIL
+  test_block_after_code_on_every_slash_language (test_m2_rereview.R03MultilineBlockState.test_block_after_code_on_every_slash_language) (ext='.sol') ... FAIL
+  test_block_after_code_on_every_slash_language (test_m2_rereview.R03MultilineBlockState.test_block_after_code_on_every_slash_language) (ext='.swift') ... FAIL
+  test_block_after_code_on_every_slash_language (test_m2_rereview.R03MultilineBlockState.test_block_after_code_on_every_slash_language) (ext='.ts') ... FAIL
+  test_block_after_code_on_every_slash_language (test_m2_rereview.R03MultilineBlockState.test_block_after_code_on_every_slash_language) (ext='.tsx') ... FAIL
+  test_block_after_code_on_every_slash_language (test_m2_rereview.R03MultilineBlockState.test_block_after_code_on_every_slash_language) (ext='.zig') ... FAIL
+test_invalid_markers_never_suppress_findings (test_m2_rereview.R03MultilineBlockState.test_invalid_markers_never_suppress_findings) ... 
+  test_invalid_markers_never_suppress_findings (test_m2_rereview.R03MultilineBlockState.test_invalid_markers_never_suppress_findings) (rel='r03/after_code_closes.ts') ... FAIL
+  test_invalid_markers_never_suppress_findings (test_m2_rereview.R03MultilineBlockState.test_invalid_markers_never_suppress_findings) (rel='r03/after_code_continued.js') ... FAIL
+  test_invalid_markers_never_suppress_findings (test_m2_rereview.R03MultilineBlockState.test_invalid_markers_never_suppress_findings) (rel='r03/after_code_long.c') ... FAIL
+  test_invalid_markers_never_suppress_findings (test_m2_rereview.R03MultilineBlockState.test_invalid_markers_never_suppress_findings) (rel='r03/after_string.go') ... FAIL
+test_lexer_decisions (test_m2_rereview.R03MultilineBlockState.test_lexer_decisions) ... 
+  test_lexer_decisions (test_m2_rereview.R03MultilineBlockState.test_lexer_decisions) (rel='r03/after_code_continued.js') ... FAIL
+  test_lexer_decisions (test_m2_rereview.R03MultilineBlockState.test_lexer_decisions) (rel='r03/after_code_long.c') ... FAIL
+  test_lexer_decisions (test_m2_rereview.R03MultilineBlockState.test_lexer_decisions) (rel='r03/after_code_closes.ts') ... FAIL
+  test_lexer_decisions (test_m2_rereview.R03MultilineBlockState.test_lexer_decisions) (rel='r03/after_string.go') ... FAIL
+test_valid_markers_still_suppress (test_m2_rereview.R03MultilineBlockState.test_valid_markers_still_suppress) ... ok
+
+======================================================================
+FAIL: test_block_after_code_on_every_slash_language (test_m2_rereview.R03MultilineBlockState.test_block_after_code_on_every_slash_language) (ext='.adoc')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "qp_tests/test_m2_rereview.py", line 80, in test_block_after_code_on_every_slash_language
+    self.assertEqual(pqc_scan.marker_position(text, rel), "elsewhere")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'header' != 'elsewhere'
+- header
++ elsewhere
+
+
+======================================================================
+FAIL: test_block_after_code_on_every_slash_language (test_m2_rereview.R03MultilineBlockState.test_block_after_code_on_every_slash_language) (ext='.c')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "qp_tests/test_m2_rereview.py", line 80, in test_block_after_code_on_every_slash_language
+    self.assertEqual(pqc_scan.marker_position(text, rel), "elsewhere")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'header' != 'elsewhere'
+- header
++ elsewhere
+
+
+======================================================================
+FAIL: test_block_after_code_on_every_slash_language (test_m2_rereview.R03MultilineBlockState.test_block_after_code_on_every_slash_language) (ext='.cc')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "qp_tests/test_m2_rereview.py", line 80, in test_block_after_code_on_every_slash_language
+    self.assertEqual(pqc_scan.marker_position(text, rel), "elsewhere")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'header' != 'elsewhere'
+- header
++ elsewhere
+
+
+======================================================================
+FAIL: test_block_after_code_on_every_slash_language (test_m2_rereview.R03MultilineBlockState.test_block_after_code_on_every_slash_language) (ext='.cjs')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "qp_tests/test_m2_rereview.py", line 80, in test_block_after_code_on_every_slash_language
+    self.assertEqual(pqc_scan.marker_position(text, rel), "elsewhere")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'header' != 'elsewhere'
+- header
++ elsewhere
+
+
+======================================================================
+FAIL: test_block_after_code_on_every_slash_language (test_m2_rereview.R03MultilineBlockState.test_block_after_code_on_every_slash_language) (ext='.cpp')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "qp_tests/test_m2_rereview.py", line 80, in test_block_after_code_on_every_slash_language
+    self.assertEqual(pqc_scan.marker_position(text, rel), "elsewhere")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'header' != 'elsewhere'
+- header
++ elsewhere
+
+
+======================================================================
+FAIL: test_block_after_code_on_every_slash_language (test_m2_rereview.R03MultilineBlockState.test_block_after_code_on_every_slash_language) (ext='.cs')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "qp_tests/test_m2_rereview.py", line 80, in test_block_after_code_on_every_slash_language
+    self.assertEqual(pqc_scan.marker_position(text, rel), "elsewhere")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'header' != 'elsewhere'
+- header
++ elsewhere
+
+
+======================================================================
+FAIL: test_block_after_code_on_every_slash_language (test_m2_rereview.R03MultilineBlockState.test_block_after_code_on_every_slash_language) (ext='.cts')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "qp_tests/test_m2_rereview.py", line 80, in test_block_after_code_on_every_slash_language
+    self.assertEqual(pqc_scan.marker_position(text, rel), "elsewhere")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'header' != 'elsewhere'
+- header
++ elsewhere
+
+
+======================================================================
+FAIL: test_block_after_code_on_every_slash_language (test_m2_rereview.R03MultilineBlockState.test_block_after_code_on_every_slash_language) (ext='.cxx')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "qp_tests/test_m2_rereview.py", line 80, in test_block_after_code_on_every_slash_language
+    self.assertEqual(pqc_scan.marker_position(text, rel), "elsewhere")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'header' != 'elsewhere'
+- header
++ elsewhere
+
+
+======================================================================
+FAIL: test_block_after_code_on_every_slash_language (test_m2_rereview.R03MultilineBlockState.test_block_after_code_on_every_slash_language) (ext='.dart')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "qp_tests/test_m2_rereview.py", line 80, in test_block_after_code_on_every_slash_language
+    self.assertEqual(pqc_scan.marker_position(text, rel), "elsewhere")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'header' != 'elsewhere'
+- header
++ elsewhere
+
+
+======================================================================
+FAIL: test_block_after_code_on_every_slash_language (test_m2_rereview.R03MultilineBlockState.test_block_after_code_on_every_slash_language) (ext='.fs')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "qp_tests/test_m2_rereview.py", line 80, in test_block_after_code_on_every_slash_language
+    self.assertEqual(pqc_scan.marker_position(text, rel), "elsewhere")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'header' != 'elsewhere'
+- header
++ elsewhere
+
+
+======================================================================
+FAIL: test_block_after_code_on_every_slash_language (test_m2_rereview.R03MultilineBlockState.test_block_after_code_on_every_slash_language) (ext='.go')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "qp_tests/test_m2_rereview.py", line 80, in test_block_after_code_on_every_slash_language
+    self.assertEqual(pqc_scan.marker_position(text, rel), "elsewhere")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'header' != 'elsewhere'
+- header
++ elsewhere
+
+
+======================================================================
+FAIL: test_block_after_code_on_every_slash_language (test_m2_rereview.R03MultilineBlockState.test_block_after_code_on_every_slash_language) (ext='.gradle')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "qp_tests/test_m2_rereview.py", line 80, in test_block_after_code_on_every_slash_language
+    self.assertEqual(pqc_scan.marker_position(text, rel), "elsewhere")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'header' != 'elsewhere'
+- header
++ elsewhere
+
+
+======================================================================
+FAIL: test_block_after_code_on_every_slash_language (test_m2_rereview.R03MultilineBlockState.test_block_after_code_on_every_slash_language) (ext='.groovy')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "qp_tests/test_m2_rereview.py", line 80, in test_block_after_code_on_every_slash_language
+    self.assertEqual(pqc_scan.marker_position(text, rel), "elsewhere")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'header' != 'elsewhere'
+- header
++ elsewhere
+
+
+======================================================================
+FAIL: test_block_after_code_on_every_slash_language (test_m2_rereview.R03MultilineBlockState.test_block_after_code_on_every_slash_language) (ext='.h')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "qp_tests/test_m2_rereview.py", line 80, in test_block_after_code_on_every_slash_language
+    self.assertEqual(pqc_scan.marker_position(text, rel), "elsewhere")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'header' != 'elsewhere'
+- header
++ elsewhere
+
+
+======================================================================
+FAIL: test_block_after_code_on_every_slash_language (test_m2_rereview.R03MultilineBlockState.test_block_after_code_on_every_slash_language) (ext='.hh')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "qp_tests/test_m2_rereview.py", line 80, in test_block_after_code_on_every_slash_language
+    self.assertEqual(pqc_scan.marker_position(text, rel), "elsewhere")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'header' != 'elsewhere'
+- header
++ elsewhere
+
+
+======================================================================
+FAIL: test_block_after_code_on_every_slash_language (test_m2_rereview.R03MultilineBlockState.test_block_after_code_on_every_slash_language) (ext='.hpp')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "qp_tests/test_m2_rereview.py", line 80, in test_block_after_code_on_every_slash_language
+    self.assertEqual(pqc_scan.marker_position(text, rel), "elsewhere")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'header' != 'elsewhere'
+- header
++ elsewhere
+
+
+======================================================================
+FAIL: test_block_after_code_on_every_slash_language (test_m2_rereview.R03MultilineBlockState.test_block_after_code_on_every_slash_language) (ext='.java')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "qp_tests/test_m2_rereview.py", line 80, in test_block_after_code_on_every_slash_language
+    self.assertEqual(pqc_scan.marker_position(text, rel), "elsewhere")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'header' != 'elsewhere'
+- header
++ elsewhere
+
+
+======================================================================
+FAIL: test_block_after_code_on_every_slash_language (test_m2_rereview.R03MultilineBlockState.test_block_after_code_on_every_slash_language) (ext='.js')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "qp_tests/test_m2_rereview.py", line 80, in test_block_after_code_on_every_slash_language
+    self.assertEqual(pqc_scan.marker_position(text, rel), "elsewhere")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'header' != 'elsewhere'
+- header
++ elsewhere
+
+
+======================================================================
+FAIL: test_block_after_code_on_every_slash_language (test_m2_rereview.R03MultilineBlockState.test_block_after_code_on_every_slash_language) (ext='.jsx')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "qp_tests/test_m2_rereview.py", line 80, in test_block_after_code_on_every_slash_language
+    self.assertEqual(pqc_scan.marker_position(text, rel), "elsewhere")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'header' != 'elsewhere'
+- header
++ elsewhere
+
+
+======================================================================
+FAIL: test_block_after_code_on_every_slash_language (test_m2_rereview.R03MultilineBlockState.test_block_after_code_on_every_slash_language) (ext='.kt')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "qp_tests/test_m2_rereview.py", line 80, in test_block_after_code_on_every_slash_language
+    self.assertEqual(pqc_scan.marker_position(text, rel), "elsewhere")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'header' != 'elsewhere'
+- header
++ elsewhere
+
+
+======================================================================
+FAIL: test_block_after_code_on_every_slash_language (test_m2_rereview.R03MultilineBlockState.test_block_after_code_on_every_slash_language) (ext='.kts')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "qp_tests/test_m2_rereview.py", line 80, in test_block_after_code_on_every_slash_language
+    self.assertEqual(pqc_scan.marker_position(text, rel), "elsewhere")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'header' != 'elsewhere'
+- header
++ elsewhere
+
+
+======================================================================
+FAIL: test_block_after_code_on_every_slash_language (test_m2_rereview.R03MultilineBlockState.test_block_after_code_on_every_slash_language) (ext='.m')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "qp_tests/test_m2_rereview.py", line 80, in test_block_after_code_on_every_slash_language
+    self.assertEqual(pqc_scan.marker_position(text, rel), "elsewhere")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'header' != 'elsewhere'
+- header
++ elsewhere
+
+
+======================================================================
+FAIL: test_block_after_code_on_every_slash_language (test_m2_rereview.R03MultilineBlockState.test_block_after_code_on_every_slash_language) (ext='.mjs')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "qp_tests/test_m2_rereview.py", line 80, in test_block_after_code_on_every_slash_language
+    self.assertEqual(pqc_scan.marker_position(text, rel), "elsewhere")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'header' != 'elsewhere'
+- header
++ elsewhere
+
+
+======================================================================
+FAIL: test_block_after_code_on_every_slash_language (test_m2_rereview.R03MultilineBlockState.test_block_after_code_on_every_slash_language) (ext='.mm')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "qp_tests/test_m2_rereview.py", line 80, in test_block_after_code_on_every_slash_language
+    self.assertEqual(pqc_scan.marker_position(text, rel), "elsewhere")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'header' != 'elsewhere'
+- header
++ elsewhere
+
+
+======================================================================
+FAIL: test_block_after_code_on_every_slash_language (test_m2_rereview.R03MultilineBlockState.test_block_after_code_on_every_slash_language) (ext='.mts')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "qp_tests/test_m2_rereview.py", line 80, in test_block_after_code_on_every_slash_language
+    self.assertEqual(pqc_scan.marker_position(text, rel), "elsewhere")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'header' != 'elsewhere'
+- header
++ elsewhere
+
+
+======================================================================
+FAIL: test_block_after_code_on_every_slash_language (test_m2_rereview.R03MultilineBlockState.test_block_after_code_on_every_slash_language) (ext='.php')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "qp_tests/test_m2_rereview.py", line 80, in test_block_after_code_on_every_slash_language
+    self.assertEqual(pqc_scan.marker_position(text, rel), "elsewhere")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'header' != 'elsewhere'
+- header
++ elsewhere
+
+
+======================================================================
+FAIL: test_block_after_code_on_every_slash_language (test_m2_rereview.R03MultilineBlockState.test_block_after_code_on_every_slash_language) (ext='.rs')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "qp_tests/test_m2_rereview.py", line 80, in test_block_after_code_on_every_slash_language
+    self.assertEqual(pqc_scan.marker_position(text, rel), "elsewhere")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'header' != 'elsewhere'
+- header
++ elsewhere
+
+
+======================================================================
+FAIL: test_block_after_code_on_every_slash_language (test_m2_rereview.R03MultilineBlockState.test_block_after_code_on_every_slash_language) (ext='.scala')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "qp_tests/test_m2_rereview.py", line 80, in test_block_after_code_on_every_slash_language
+    self.assertEqual(pqc_scan.marker_position(text, rel), "elsewhere")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'header' != 'elsewhere'
+- header
++ elsewhere
+
+
+======================================================================
+FAIL: test_block_after_code_on_every_slash_language (test_m2_rereview.R03MultilineBlockState.test_block_after_code_on_every_slash_language) (ext='.sol')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "qp_tests/test_m2_rereview.py", line 80, in test_block_after_code_on_every_slash_language
+    self.assertEqual(pqc_scan.marker_position(text, rel), "elsewhere")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'header' != 'elsewhere'
+- header
++ elsewhere
+
+
+======================================================================
+FAIL: test_block_after_code_on_every_slash_language (test_m2_rereview.R03MultilineBlockState.test_block_after_code_on_every_slash_language) (ext='.swift')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "qp_tests/test_m2_rereview.py", line 80, in test_block_after_code_on_every_slash_language
+    self.assertEqual(pqc_scan.marker_position(text, rel), "elsewhere")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'header' != 'elsewhere'
+- header
++ elsewhere
+
+
+======================================================================
+FAIL: test_block_after_code_on_every_slash_language (test_m2_rereview.R03MultilineBlockState.test_block_after_code_on_every_slash_language) (ext='.ts')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "qp_tests/test_m2_rereview.py", line 80, in test_block_after_code_on_every_slash_language
+    self.assertEqual(pqc_scan.marker_position(text, rel), "elsewhere")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'header' != 'elsewhere'
+- header
++ elsewhere
+
+
+======================================================================
+FAIL: test_block_after_code_on_every_slash_language (test_m2_rereview.R03MultilineBlockState.test_block_after_code_on_every_slash_language) (ext='.tsx')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "qp_tests/test_m2_rereview.py", line 80, in test_block_after_code_on_every_slash_language
+    self.assertEqual(pqc_scan.marker_position(text, rel), "elsewhere")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'header' != 'elsewhere'
+- header
++ elsewhere
+
+
+======================================================================
+FAIL: test_block_after_code_on_every_slash_language (test_m2_rereview.R03MultilineBlockState.test_block_after_code_on_every_slash_language) (ext='.zig')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "qp_tests/test_m2_rereview.py", line 80, in test_block_after_code_on_every_slash_language
+    self.assertEqual(pqc_scan.marker_position(text, rel), "elsewhere")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'header' != 'elsewhere'
+- header
++ elsewhere
+
+
+======================================================================
+FAIL: test_invalid_markers_never_suppress_findings (test_m2_rereview.R03MultilineBlockState.test_invalid_markers_never_suppress_findings) (rel='r03/after_code_closes.ts')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "qp_tests/test_m2_rereview.py", line 60, in test_invalid_markers_never_suppress_findings
+    self.assertIn(rel, flagged)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^
+AssertionError: 'r03/after_code_closes.ts' not found in {'r03/template.ts', 'r03/late_block.js', 'r03/late.js', 'r03/triple.py'}
+
+======================================================================
+FAIL: test_invalid_markers_never_suppress_findings (test_m2_rereview.R03MultilineBlockState.test_invalid_markers_never_suppress_findings) (rel='r03/after_code_continued.js')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "qp_tests/test_m2_rereview.py", line 60, in test_invalid_markers_never_suppress_findings
+    self.assertIn(rel, flagged)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^
+AssertionError: 'r03/after_code_continued.js' not found in {'r03/template.ts', 'r03/late_block.js', 'r03/late.js', 'r03/triple.py'}
+
+======================================================================
+FAIL: test_invalid_markers_never_suppress_findings (test_m2_rereview.R03MultilineBlockState.test_invalid_markers_never_suppress_findings) (rel='r03/after_code_long.c')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "qp_tests/test_m2_rereview.py", line 60, in test_invalid_markers_never_suppress_findings
+    self.assertIn(rel, flagged)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^
+AssertionError: 'r03/after_code_long.c' not found in {'r03/template.ts', 'r03/late_block.js', 'r03/late.js', 'r03/triple.py'}
+
+======================================================================
+FAIL: test_invalid_markers_never_suppress_findings (test_m2_rereview.R03MultilineBlockState.test_invalid_markers_never_suppress_findings) (rel='r03/after_string.go')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "qp_tests/test_m2_rereview.py", line 60, in test_invalid_markers_never_suppress_findings
+    self.assertIn(rel, flagged)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^
+AssertionError: 'r03/after_string.go' not found in {'r03/template.ts', 'r03/late_block.js', 'r03/late.js', 'r03/triple.py'}
+
+======================================================================
+FAIL: test_lexer_decisions (test_m2_rereview.R03MultilineBlockState.test_lexer_decisions) (rel='r03/after_code_continued.js')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "qp_tests/test_m2_rereview.py", line 49, in test_lexer_decisions
+    self.assertEqual(pqc_scan.marker_position(tpl.format(m=MARK), rel), want)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'header' != 'elsewhere'
+- header
++ elsewhere
+
+
+======================================================================
+FAIL: test_lexer_decisions (test_m2_rereview.R03MultilineBlockState.test_lexer_decisions) (rel='r03/after_code_long.c')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "qp_tests/test_m2_rereview.py", line 49, in test_lexer_decisions
+    self.assertEqual(pqc_scan.marker_position(tpl.format(m=MARK), rel), want)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'header' != 'elsewhere'
+- header
++ elsewhere
+
+
+======================================================================
+FAIL: test_lexer_decisions (test_m2_rereview.R03MultilineBlockState.test_lexer_decisions) (rel='r03/after_code_closes.ts')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "qp_tests/test_m2_rereview.py", line 49, in test_lexer_decisions
+    self.assertEqual(pqc_scan.marker_position(tpl.format(m=MARK), rel), want)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'header' != 'elsewhere'
+- header
++ elsewhere
+
+
+======================================================================
+FAIL: test_lexer_decisions (test_m2_rereview.R03MultilineBlockState.test_lexer_decisions) (rel='r03/after_string.go')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "qp_tests/test_m2_rereview.py", line 49, in test_lexer_decisions
+    self.assertEqual(pqc_scan.marker_position(tpl.format(m=MARK), rel), want)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'header' != 'elsewhere'
+- header
++ elsewhere
+
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.018s
+
+FAILED (failures=41)

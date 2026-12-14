@@ -1,0 +1,2 @@
+Counterexample tests (R07ConnectionErrorContradiction) run against the previous IG/M4 classifier from 3ed2b41:
+FAILED (failures=6)

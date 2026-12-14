@@ -1,0 +1,231 @@
+test_change_and_revision_rules_still_apply (test_ig_rereview.R10EvidenceRelationships.test_change_and_revision_rules_still_apply)
+A record bound to a change must carry that change's post revision (SR-V9, contract). ... ERROR
+test_each_evidence_kind_may_cite_the_scanner_run (test_ig_rereview.R10EvidenceRelationships.test_each_evidence_kind_may_cite_the_scanner_run) ... 
+  test_each_evidence_kind_may_cite_the_scanner_run (test_ig_rereview.R10EvidenceRelationships.test_each_evidence_kind_may_cite_the_scanner_run) (kind='test') ... ERROR
+  test_each_evidence_kind_may_cite_the_scanner_run (test_ig_rereview.R10EvidenceRelationships.test_each_evidence_kind_may_cite_the_scanner_run) (kind='verification') ... ERROR
+  test_each_evidence_kind_may_cite_the_scanner_run (test_ig_rereview.R10EvidenceRelationships.test_each_evidence_kind_may_cite_the_scanner_run) (kind='rollback') ... ERROR
+  test_each_evidence_kind_may_cite_the_scanner_run (test_ig_rereview.R10EvidenceRelationships.test_each_evidence_kind_may_cite_the_scanner_run) (kind='review') ... ERROR
+test_evidence_may_cite_the_probe_run (test_ig_rereview.R10EvidenceRelationships.test_evidence_may_cite_the_probe_run) ... ERROR
+test_frozen_example_evidence_records_assemble (test_ig_rereview.R10EvidenceRelationships.test_frozen_example_evidence_records_assemble)
+The reviewer's case: the test, verification, rollback and review records of ... ERROR
+test_frozen_examples_keep_their_verdicts (test_ig_rereview.R10EvidenceRelationships.test_frozen_examples_keep_their_verdicts) ... FAIL
+test_nonexistent_run_is_rejected (test_ig_rereview.R10EvidenceRelationships.test_nonexistent_run_is_rejected) ... FAIL
+test_other_kind_cannot_cite_a_run (test_ig_rereview.R10EvidenceRelationships.test_other_kind_cannot_cite_a_run) ... FAIL
+test_record_cannot_predate_its_run (test_ig_rereview.R10EvidenceRelationships.test_record_cannot_predate_its_run) ... FAIL
+test_tool_results_cannot_be_added_or_restated (test_ig_rereview.R10EvidenceRelationships.test_tool_results_cannot_be_added_or_restated) ... ok
+test_assembler_and_oracle_agree_on_every_combination (test_ig_rereview.R12TierDisposition.test_assembler_and_oracle_agree_on_every_combination) ... FAIL
+test_end_to_end_rejection_through_assemble (test_ig_rereview.R12TierDisposition.test_end_to_end_rejection_through_assemble) ... 
+  test_end_to_end_rejection_through_assemble (test_ig_rereview.R12TierDisposition.test_end_to_end_rejection_through_assemble) (change={'disposition': None}) ... FAIL
+  test_end_to_end_rejection_through_assemble (test_ig_rereview.R12TierDisposition.test_end_to_end_rejection_through_assemble) (change={'owner': {'kind': 'external', 'party': 'x'}, 'disposition': None}) ... FAIL
+test_existing_reports_still_assemble (test_ig_rereview.R12TierDisposition.test_existing_reports_still_assemble) ... ok
+test_required_negative_cases (test_ig_rereview.R12TierDisposition.test_required_negative_cases) ... 
+  test_required_negative_cases (test_ig_rereview.R12TierDisposition.test_required_negative_cases) (case='tier without disposition') ... FAIL
+  test_required_negative_cases (test_ig_rereview.R12TierDisposition.test_required_negative_cases) (case='external owner without disposition') ... FAIL
+  test_required_negative_cases (test_ig_rereview.R12TierDisposition.test_required_negative_cases) (case='external owner, no tier, no disposition') ... FAIL
+test_required_positive_cases (test_ig_rereview.R12TierDisposition.test_required_positive_cases) ... ok
+
+======================================================================
+ERROR: test_change_and_revision_rules_still_apply (test_ig_rereview.R10EvidenceRelationships.test_change_and_revision_rules_still_apply)
+A record bound to a change must carry that change's post revision (SR-V9, contract).
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "qp_tests/test_ig_rereview.py", line 121, in test_change_and_revision_rules_still_apply
+    report = qp_report.assemble(m, self.scan, [self.probe])
+  File "skills/quantum-preflight/scripts/qp_report.py", line 197, in assemble
+    raise ValueError("record {} restates tool evidence; scan and probe records come only from the "
+                     "scanner and probe documents".format(r.get("record_id")))
+ValueError: record rec-t1 restates tool evidence; scan and probe records come only from the scanner and probe documents
+
+======================================================================
+ERROR: test_each_evidence_kind_may_cite_the_scanner_run (test_ig_rereview.R10EvidenceRelationships.test_each_evidence_kind_may_cite_the_scanner_run) (kind='test')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "qp_tests/test_ig_rereview.py", line 70, in test_each_evidence_kind_may_cite_the_scanner_run
+    report = self.assembled([self.evidence(kind)])
+  File "qp_tests/test_ig_rereview.py", line 56, in assembled
+    report = qp_report.assemble(m, self.scan, [self.probe])
+  File "skills/quantum-preflight/scripts/qp_report.py", line 197, in assemble
+    raise ValueError("record {} restates tool evidence; scan and probe records come only from the "
+                     "scanner and probe documents".format(r.get("record_id")))
+ValueError: record rec-test restates tool evidence; scan and probe records come only from the scanner and probe documents
+
+======================================================================
+ERROR: test_each_evidence_kind_may_cite_the_scanner_run (test_ig_rereview.R10EvidenceRelationships.test_each_evidence_kind_may_cite_the_scanner_run) (kind='verification')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "qp_tests/test_ig_rereview.py", line 70, in test_each_evidence_kind_may_cite_the_scanner_run
+    report = self.assembled([self.evidence(kind)])
+  File "qp_tests/test_ig_rereview.py", line 56, in assembled
+    report = qp_report.assemble(m, self.scan, [self.probe])
+  File "skills/quantum-preflight/scripts/qp_report.py", line 197, in assemble
+    raise ValueError("record {} restates tool evidence; scan and probe records come only from the "
+                     "scanner and probe documents".format(r.get("record_id")))
+ValueError: record rec-verification restates tool evidence; scan and probe records come only from the scanner and probe documents
+
+======================================================================
+ERROR: test_each_evidence_kind_may_cite_the_scanner_run (test_ig_rereview.R10EvidenceRelationships.test_each_evidence_kind_may_cite_the_scanner_run) (kind='rollback')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "qp_tests/test_ig_rereview.py", line 70, in test_each_evidence_kind_may_cite_the_scanner_run
+    report = self.assembled([self.evidence(kind)])
+  File "qp_tests/test_ig_rereview.py", line 56, in assembled
+    report = qp_report.assemble(m, self.scan, [self.probe])
+  File "skills/quantum-preflight/scripts/qp_report.py", line 197, in assemble
+    raise ValueError("record {} restates tool evidence; scan and probe records come only from the "
+                     "scanner and probe documents".format(r.get("record_id")))
+ValueError: record rec-rollback restates tool evidence; scan and probe records come only from the scanner and probe documents
+
+======================================================================
+ERROR: test_each_evidence_kind_may_cite_the_scanner_run (test_ig_rereview.R10EvidenceRelationships.test_each_evidence_kind_may_cite_the_scanner_run) (kind='review')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "qp_tests/test_ig_rereview.py", line 70, in test_each_evidence_kind_may_cite_the_scanner_run
+    report = self.assembled([self.evidence(kind)])
+  File "qp_tests/test_ig_rereview.py", line 56, in assembled
+    report = qp_report.assemble(m, self.scan, [self.probe])
+  File "skills/quantum-preflight/scripts/qp_report.py", line 197, in assemble
+    raise ValueError("record {} restates tool evidence; scan and probe records come only from the "
+                     "scanner and probe documents".format(r.get("record_id")))
+ValueError: record rec-review restates tool evidence; scan and probe records come only from the scanner and probe documents
+
+======================================================================
+ERROR: test_evidence_may_cite_the_probe_run (test_ig_rereview.R10EvidenceRelationships.test_evidence_may_cite_the_probe_run)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "qp_tests/test_ig_rereview.py", line 75, in test_evidence_may_cite_the_probe_run
+    self.assembled([self.evidence("verification", run_id=self.rid, time=self.probe["run"]["time"])])
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "qp_tests/test_ig_rereview.py", line 56, in assembled
+    report = qp_report.assemble(m, self.scan, [self.probe])
+  File "skills/quantum-preflight/scripts/qp_report.py", line 197, in assemble
+    raise ValueError("record {} restates tool evidence; scan and probe records come only from the "
+                     "scanner and probe documents".format(r.get("record_id")))
+ValueError: record rec-verification restates tool evidence; scan and probe records come only from the scanner and probe documents
+
+======================================================================
+ERROR: test_frozen_example_evidence_records_assemble (test_ig_rereview.R10EvidenceRelationships.test_frozen_example_evidence_records_assemble)
+The reviewer's case: the test, verification, rollback and review records of
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "qp_tests/test_ig_rereview.py", line 89, in test_frozen_example_evidence_records_assemble
+    report = qp_report.assemble(m, self.scan, [self.probe])
+  File "skills/quantum-preflight/scripts/qp_report.py", line 197, in assemble
+    raise ValueError("record {} restates tool evidence; scan and probe records come only from the "
+                     "scanner and probe documents".format(r.get("record_id")))
+ValueError: record rec-t1 restates tool evidence; scan and probe records come only from the scanner and probe documents
+
+======================================================================
+FAIL: test_frozen_examples_keep_their_verdicts (test_ig_rereview.R10EvidenceRelationships.test_frozen_examples_keep_their_verdicts)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "qp_tests/test_ig_rereview.py", line 127, in test_frozen_examples_keep_their_verdicts
+    self.assertEqual((len(valid), len(invalid)), (16, 76))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (16, 77) != (16, 76)
+
+First differing element 1:
+77
+76
+
+- (16, 77)
+?       ^
+
++ (16, 76)
+?       ^
+
+
+======================================================================
+FAIL: test_nonexistent_run_is_rejected (test_ig_rereview.R10EvidenceRelationships.test_nonexistent_run_is_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "qp_tests/test_ig_rereview.py", line 94, in test_nonexistent_run_is_rejected
+    self.assertIn("not one of this report's runs", msg)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: "not one of this report's runs" not found in 'record rec-test restates tool evidence; scan and probe records come only from the scanner and probe documents'
+
+======================================================================
+FAIL: test_other_kind_cannot_cite_a_run (test_ig_rereview.R10EvidenceRelationships.test_other_kind_cannot_cite_a_run)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "qp_tests/test_ig_rereview.py", line 105, in test_other_kind_cannot_cite_a_run
+    self.assertIn("only test, verification, rollback, review",
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                  self.rejected([self.evidence("other")], "other kind"))
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'only test, verification, rollback, review' not found in 'record rec-other restates tool evidence; scan and probe records come only from the scanner and probe documents'
+
+======================================================================
+FAIL: test_record_cannot_predate_its_run (test_ig_rereview.R10EvidenceRelationships.test_record_cannot_predate_its_run)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "qp_tests/test_ig_rereview.py", line 109, in test_record_cannot_predate_its_run
+    self.assertIn("predates", self.rejected([self.evidence("test", time="2000-01-01T00:00:00Z")], "predates"))
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'predates' not found in 'record rec-test restates tool evidence; scan and probe records come only from the scanner and probe documents'
+
+======================================================================
+FAIL: test_assembler_and_oracle_agree_on_every_combination (test_ig_rereview.R12TierDisposition.test_assembler_and_oracle_agree_on_every_combination)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "qp_tests/test_ig_rereview.py", line 190, in test_assembler_and_oracle_agree_on_every_combination
+    self.assertEqual(disagreements, [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [('weak-hash-md5', None, None, 'external',[4284 chars]rue)] != []
+
+First list contains 90 additional elements.
+First extra element 0:
+('weak-hash-md5', None, None, 'external', False)
+
+Diff is 4606 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_end_to_end_rejection_through_assemble (test_ig_rereview.R12TierDisposition.test_end_to_end_rejection_through_assemble) (change={'disposition': None})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "qp_tests/test_ig_rereview.py", line 211, in test_end_to_end_rejection_through_assemble
+    with self.subTest(change=bad), self.assertRaises(ValueError):
+                                   ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_end_to_end_rejection_through_assemble (test_ig_rereview.R12TierDisposition.test_end_to_end_rejection_through_assemble) (change={'owner': {'kind': 'external', 'party': 'x'}, 'disposition': None})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "qp_tests/test_ig_rereview.py", line 211, in test_end_to_end_rejection_through_assemble
+    with self.subTest(change=bad), self.assertRaises(ValueError):
+                                   ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_required_negative_cases (test_ig_rereview.R12TierDisposition.test_required_negative_cases) (case='tier without disposition')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "qp_tests/test_ig_rereview.py", line 171, in test_required_negative_cases
+    self.assertTrue(assembler_rejects(f))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true
+
+======================================================================
+FAIL: test_required_negative_cases (test_ig_rereview.R12TierDisposition.test_required_negative_cases) (case='external owner without disposition')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "qp_tests/test_ig_rereview.py", line 171, in test_required_negative_cases
+    self.assertTrue(assembler_rejects(f))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true
+
+======================================================================
+FAIL: test_required_negative_cases (test_ig_rereview.R12TierDisposition.test_required_negative_cases) (case='external owner, no tier, no disposition')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "qp_tests/test_ig_rereview.py", line 171, in test_required_negative_cases
+    self.assertTrue(assembler_rejects(f))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.281s
+
+FAILED (failures=10, errors=7)
+
+Note: test_frozen_examples_keep_their_verdicts failed in this run because the test counted EXPECTED.json (the expectations index) as a 77th invalid example. That was a defect in the new test, fixed before the after-fix run; the 92 frozen examples were unchanged throughout.

@@ -1,5 +1,7 @@
 # M1 evidence: freeze the upstream contract
 
+**Review 6294782830 (11 December 2026): accepted with conditions.** R01 (adapted upstream test methods were not pinned) is addressed by the guard added in 83352f1. M1 itself adapts no upstream test; the three adapted methods are on `impl/ig-m4` (see [R01-UPSTREAM-TESTS.md](../remediation/rereview/R01-UPSTREAM-TESTS.md)); the `contract-v1.0` tag remains a pending maintainer action. See the [remediation record](../remediation/REMEDIATION.md).
+
 **Status: exit criteria met** (see [Exit check](#exit-check)). This records executed results only. "Passed" means the named check ran and passed in the stated environment. It says nothing about safety, compliance or quantum readiness.
 
 ## Implementation summary

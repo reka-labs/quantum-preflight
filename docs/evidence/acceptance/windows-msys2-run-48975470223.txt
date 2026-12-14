@@ -1,0 +1,19 @@
+Platform-evidence run 48975470223 (job 150635800947), commit d84a056, Windows runner, MSYS2. Job passed.
+Excerpt of the job log (full log in GitHub Actions). Prepared with AI assistance.
+
+MSYS_NT-10.0-26100 <runner> 3.6.12-50c44b7c.x86_64 2026-10-30 16:46 UTC x86_64 Msys
+OpenSSL 4.1.1 1 Dec 2026 (Library: OpenSSL 4.1.1 1 Dec 2026)
+GNU bash, version 5.3.20(3)-release (x86_64-pc-cygwin)
+test_no_time_limit_mechanism_exit_2 (test_m3_probe.Arguments.test_no_time_limit_mechanism_exit_2) ... skipped 'MSYS2: a PATH of linked tools cannot reproduce the POSIX layout (the probe stops earlier, at its private temporary directory, still with exit 2)'
+test_ancestor_link_to_external_file_accepted (test_m3_probe.CAFile.test_ancestor_link_to_external_file_accepted) ... skipped 'MSYS2: directory symlinks are emulated, so a POSIX ancestor link cannot be created'
+Ran 66 tests in 1837.206s
+OK (skipped=2)
+AT-TLS-INT environment: {"openssl": "OpenSSL 4.1.1 1 Dec 2026 (Library: OpenSSL 4.1.1 1 Dec 2026)", "hybrid_groups": ["X25519MLKEM768", "SecP256r1MLKEM768", "SecP384r1MLKEM1024"]}
+--- classical-only client (X25519:P-256) against a hybrid-only server
+100000000A000000:error:0A000410:SSL routines:ssl3_read_bytes:tls alert handshake failure:ssl/record/rec_layer_s3.c:921:SSL alert number 40
+exit=1
+--- hybrid client (X25519MLKEM768)
+Protocol version: TLSv1.3
+Verification: OK
+Negotiated TLS1.3 group: X25519MLKEM768
+exit=0

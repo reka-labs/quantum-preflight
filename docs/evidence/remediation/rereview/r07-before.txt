@@ -1,0 +1,179 @@
+test_below_minimum_versions_with_nonzero_exit_are_indeterminate (test_m3_rereview.R07Precedence.test_below_minimum_versions_with_nonzero_exit_are_indeterminate) ... 
+  test_below_minimum_versions_with_nonzero_exit_are_indeterminate (test_m3_rereview.R07Precedence.test_below_minimum_versions_with_nonzero_exit_are_indeterminate) (proto='TLSv1', rc=1) ... FAIL
+  test_below_minimum_versions_with_nonzero_exit_are_indeterminate (test_m3_rereview.R07Precedence.test_below_minimum_versions_with_nonzero_exit_are_indeterminate) (proto='TLSv1', rc=2) ... FAIL
+  test_below_minimum_versions_with_nonzero_exit_are_indeterminate (test_m3_rereview.R07Precedence.test_below_minimum_versions_with_nonzero_exit_are_indeterminate) (proto='TLSv1.1', rc=1) ... FAIL
+  test_below_minimum_versions_with_nonzero_exit_are_indeterminate (test_m3_rereview.R07Precedence.test_below_minimum_versions_with_nonzero_exit_are_indeterminate) (proto='TLSv1.1', rc=2) ... FAIL
+  test_below_minimum_versions_with_nonzero_exit_are_indeterminate (test_m3_rereview.R07Precedence.test_below_minimum_versions_with_nonzero_exit_are_indeterminate) (proto='SSLv3', rc=1) ... FAIL
+  test_below_minimum_versions_with_nonzero_exit_are_indeterminate (test_m3_rereview.R07Precedence.test_below_minimum_versions_with_nonzero_exit_are_indeterminate) (proto='SSLv3', rc=2) ... FAIL
+test_error_without_handshake_output (test_m3_rereview.R07Precedence.test_error_without_handshake_output) ... ok
+test_exit_0_keeps_the_version_rules (test_m3_rereview.R07Precedence.test_exit_0_keeps_the_version_rules) ... ok
+test_handshake_and_refusal_together_are_indeterminate (test_m3_rereview.R07Precedence.test_handshake_and_refusal_together_are_indeterminate) ... 
+  test_handshake_and_refusal_together_are_indeterminate (test_m3_rereview.R07Precedence.test_handshake_and_refusal_together_are_indeterminate) (rc=0) ... FAIL
+  test_handshake_and_refusal_together_are_indeterminate (test_m3_rereview.R07Precedence.test_handshake_and_refusal_together_are_indeterminate) (rc=1) ... FAIL
+test_refusal_alert_with_exit_0_is_indeterminate (test_m3_rereview.R07Precedence.test_refusal_alert_with_exit_0_is_indeterminate) ... FAIL
+test_s_client_that_cannot_execute_is_a_local_error (test_m3_rereview.R07Precedence.test_s_client_that_cannot_execute_is_a_local_error) ... 
+  test_s_client_that_cannot_execute_is_a_local_error (test_m3_rereview.R07Precedence.test_s_client_that_cannot_execute_is_a_local_error) (rc=126) ... FAIL
+  test_s_client_that_cannot_execute_is_a_local_error (test_m3_rereview.R07Precedence.test_s_client_that_cannot_execute_is_a_local_error) (rc=127) ... FAIL
+test_timeout_after_partial_output_is_never_refusal (test_m3_rereview.R07Precedence.test_timeout_after_partial_output_is_never_refusal) ... ok
+test_tls12_output_with_exit_1_is_indeterminate (test_m3_rereview.R07Precedence.test_tls12_output_with_exit_1_is_indeterminate) ... FAIL
+test_tls13_output_with_exit_1_is_indeterminate (test_m3_rereview.R07Precedence.test_tls13_output_with_exit_1_is_indeterminate) ... ok
+test_transport_error_with_exit_0_is_indeterminate (test_m3_rereview.R07Precedence.test_transport_error_with_exit_0_is_indeterminate) ... FAIL
+
+======================================================================
+FAIL: test_below_minimum_versions_with_nonzero_exit_are_indeterminate (test_m3_rereview.R07Precedence.test_below_minimum_versions_with_nonzero_exit_are_indeterminate) (proto='TLSv1', rc=1)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "qp_tests/test_m3_rereview.py", line 62, in test_below_minimum_versions_with_nonzero_exit_are_indeterminate
+    self.assertEqual(o["outcome"], "indeterminate")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'protocol_below_minimum' != 'indeterminate'
+- protocol_below_minimum
++ indeterminate
+
+
+======================================================================
+FAIL: test_below_minimum_versions_with_nonzero_exit_are_indeterminate (test_m3_rereview.R07Precedence.test_below_minimum_versions_with_nonzero_exit_are_indeterminate) (proto='TLSv1', rc=2)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "qp_tests/test_m3_rereview.py", line 62, in test_below_minimum_versions_with_nonzero_exit_are_indeterminate
+    self.assertEqual(o["outcome"], "indeterminate")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'protocol_below_minimum' != 'indeterminate'
+- protocol_below_minimum
++ indeterminate
+
+
+======================================================================
+FAIL: test_below_minimum_versions_with_nonzero_exit_are_indeterminate (test_m3_rereview.R07Precedence.test_below_minimum_versions_with_nonzero_exit_are_indeterminate) (proto='TLSv1.1', rc=1)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "qp_tests/test_m3_rereview.py", line 62, in test_below_minimum_versions_with_nonzero_exit_are_indeterminate
+    self.assertEqual(o["outcome"], "indeterminate")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'protocol_below_minimum' != 'indeterminate'
+- protocol_below_minimum
++ indeterminate
+
+
+======================================================================
+FAIL: test_below_minimum_versions_with_nonzero_exit_are_indeterminate (test_m3_rereview.R07Precedence.test_below_minimum_versions_with_nonzero_exit_are_indeterminate) (proto='TLSv1.1', rc=2)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "qp_tests/test_m3_rereview.py", line 62, in test_below_minimum_versions_with_nonzero_exit_are_indeterminate
+    self.assertEqual(o["outcome"], "indeterminate")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'protocol_below_minimum' != 'indeterminate'
+- protocol_below_minimum
++ indeterminate
+
+
+======================================================================
+FAIL: test_below_minimum_versions_with_nonzero_exit_are_indeterminate (test_m3_rereview.R07Precedence.test_below_minimum_versions_with_nonzero_exit_are_indeterminate) (proto='SSLv3', rc=1)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "qp_tests/test_m3_rereview.py", line 62, in test_below_minimum_versions_with_nonzero_exit_are_indeterminate
+    self.assertEqual(o["outcome"], "indeterminate")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'protocol_below_minimum' != 'indeterminate'
+- protocol_below_minimum
++ indeterminate
+
+
+======================================================================
+FAIL: test_below_minimum_versions_with_nonzero_exit_are_indeterminate (test_m3_rereview.R07Precedence.test_below_minimum_versions_with_nonzero_exit_are_indeterminate) (proto='SSLv3', rc=2)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "qp_tests/test_m3_rereview.py", line 62, in test_below_minimum_versions_with_nonzero_exit_are_indeterminate
+    self.assertEqual(o["outcome"], "indeterminate")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'protocol_below_minimum' != 'indeterminate'
+- protocol_below_minimum
++ indeterminate
+
+
+======================================================================
+FAIL: test_handshake_and_refusal_together_are_indeterminate (test_m3_rereview.R07Precedence.test_handshake_and_refusal_together_are_indeterminate) (rc=0)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "qp_tests/test_m3_rereview.py", line 118, in test_handshake_and_refusal_together_are_indeterminate
+    self.assertEqual(o["outcome"], "indeterminate")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'protocol_below_minimum' != 'indeterminate'
+- protocol_below_minimum
++ indeterminate
+
+
+======================================================================
+FAIL: test_handshake_and_refusal_together_are_indeterminate (test_m3_rereview.R07Precedence.test_handshake_and_refusal_together_are_indeterminate) (rc=1)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "qp_tests/test_m3_rereview.py", line 118, in test_handshake_and_refusal_together_are_indeterminate
+    self.assertEqual(o["outcome"], "indeterminate")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'protocol_below_minimum' != 'indeterminate'
+- protocol_below_minimum
++ indeterminate
+
+
+======================================================================
+FAIL: test_refusal_alert_with_exit_0_is_indeterminate (test_m3_rereview.R07Precedence.test_refusal_alert_with_exit_0_is_indeterminate)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "qp_tests/test_m3_rereview.py", line 104, in test_refusal_alert_with_exit_0_is_indeterminate
+    self.assertEqual((o["outcome"], o["peer_response"]), ("indeterminate", "yes"))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: ('negotiation_refused', 'yes') != ('indeterminate', 'yes')
+
+First differing element 0:
+'negotiation_refused'
+'indeterminate'
+
+- ('negotiation_refused', 'yes')
++ ('indeterminate', 'yes')
+
+======================================================================
+FAIL: test_s_client_that_cannot_execute_is_a_local_error (test_m3_rereview.R07Precedence.test_s_client_that_cannot_execute_is_a_local_error) (rc=126)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "qp_tests/test_m3_rereview.py", line 88, in test_s_client_that_cannot_execute_is_a_local_error
+    self.assertEqual(code, 2, err)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+AssertionError: 1 != 2 : 
+
+======================================================================
+FAIL: test_s_client_that_cannot_execute_is_a_local_error (test_m3_rereview.R07Precedence.test_s_client_that_cannot_execute_is_a_local_error) (rc=127)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "qp_tests/test_m3_rereview.py", line 88, in test_s_client_that_cannot_execute_is_a_local_error
+    self.assertEqual(code, 2, err)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+AssertionError: 1 != 2 : 
+
+======================================================================
+FAIL: test_tls12_output_with_exit_1_is_indeterminate (test_m3_rereview.R07Precedence.test_tls12_output_with_exit_1_is_indeterminate)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "qp_tests/test_m3_rereview.py", line 45, in test_tls12_output_with_exit_1_is_indeterminate
+    self.assertEqual(o["outcome"], "indeterminate")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'protocol_below_minimum' != 'indeterminate'
+- protocol_below_minimum
++ indeterminate
+
+
+======================================================================
+FAIL: test_transport_error_with_exit_0_is_indeterminate (test_m3_rereview.R07Precedence.test_transport_error_with_exit_0_is_indeterminate)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "qp_tests/test_m3_rereview.py", line 110, in test_transport_error_with_exit_0_is_indeterminate
+    self.assertEqual(o["outcome"], "indeterminate")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'transport_failure' != 'indeterminate'
+- transport_failure
++ indeterminate
+
+
+----------------------------------------------------------------------
+Ran 10 tests in 3.774s
+
+FAILED (failures=13)

@@ -6,7 +6,7 @@ import re
 import unittest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SKILL_DIR = os.path.join(ROOT, "skills", "quantum-safe")
+SKILL_DIR = os.path.join(ROOT, "skills", "quantum-preflight")
 SKILL_MD = os.path.join(SKILL_DIR, "SKILL.md")
 
 
@@ -67,6 +67,8 @@ class SkillPackage(unittest.TestCase):
     def test_long_reference_files_have_contents(self):
         for dirpath, _, files in os.walk(os.path.join(SKILL_DIR, "references")):
             for fn in files:
+                if not fn.endswith(".md"):  # Quantum Preflight adaptation: Markdown only (JSON registry has a schema test)
+                    continue
                 body = read(os.path.join(dirpath, fn))
                 if len(body.splitlines()) > 100:
                     self.assertIn("## Contents", body, fn)
@@ -79,8 +81,8 @@ class SkillPackage(unittest.TestCase):
     def test_plugin_manifests(self):
         plugin = json.loads(read(os.path.join(ROOT, ".claude-plugin", "plugin.json")))
         market = json.loads(read(os.path.join(ROOT, ".claude-plugin", "marketplace.json")))
-        self.assertEqual(plugin["name"], "quantum-safe")
-        self.assertEqual(market["plugins"][0]["name"], "quantum-safe")
+        self.assertEqual(plugin["name"], "quantum-preflight")  # Quantum Preflight rename (WP4.6)
+        self.assertEqual(market["plugins"][0]["name"], "quantum-preflight")  # Quantum Preflight rename (WP4.6)
         self.assertEqual(plugin["version"], market["plugins"][0]["version"])
 
 

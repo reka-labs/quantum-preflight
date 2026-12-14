@@ -1,0 +1,379 @@
+{
+  "schema_version": "2.0",
+  "profile": "assessment",
+  "runs": [
+    {
+      "run_id": "scan-eed9775cff3f",
+      "kind": "scanner",
+      "tool": {
+        "name": "pqc_scan",
+        "version": "2.0.0.dev0"
+      },
+      "time": "2026-12-11T11:03:02Z",
+      "parameters": [
+        "<root>",
+        "--format",
+        "json-v2"
+      ],
+      "provenance": {
+        "vcs": "unavailable",
+        "revision": null,
+        "dirty": null,
+        "content_digest": "sha256:249e3724cb0ba7909536c6390e6c6d1580b45710c28be0f959d0d112b7b7835f",
+        "config_inputs": [
+          {
+            "kind": "implicit_ignore",
+            "digest": null
+          }
+        ]
+      }
+    }
+  ],
+  "coverage": {
+    "status": "complete",
+    "counts": {
+      "examined": 6,
+      "header_inspected": 0,
+      "skipped": 0,
+      "suppressed": 0,
+      "unreadable": 0,
+      "link_not_followed": 0,
+      "excluded_subtree": 2
+    },
+    "changed_during_scan": false,
+    "entries": [
+      {
+        "path": "node-app/lib/crypto.js",
+        "class": "examined"
+      },
+      {
+        "path": "node-app/lib/tls-config.js",
+        "class": "examined"
+      },
+      {
+        "path": "node-app/package.json",
+        "class": "examined"
+      },
+      {
+        "path": "node-app/test",
+        "class": "excluded_subtree",
+        "reason": "test directory (use --include-tests)"
+      },
+      {
+        "path": "python-app/qp_sample/__init__.py",
+        "class": "examined"
+      },
+      {
+        "path": "python-app/qp_sample/crypto.py",
+        "class": "examined"
+      },
+      {
+        "path": "python-app/qp_sample/reencrypt.py",
+        "class": "examined"
+      },
+      {
+        "path": "python-app/tests",
+        "class": "excluded_subtree",
+        "reason": "test directory (use --include-tests)"
+      }
+    ]
+  },
+  "suppressions": [],
+  "findings": [
+    {
+      "rule": "aes-128",
+      "severity": "low",
+      "category": "symmetric",
+      "title": "AES-128 (fine today; AES-256 for new/long-lived data, CNSA 2.0)",
+      "path": "node-app/lib/crypto.js",
+      "line": 7,
+      "snippet": "const ALGS = { a128gcm: { cipher: 'aes-128-gcm', len: 16 }, a256gcm: { cipher: 'aes-256-gcm', len: 32 } };",
+      "advice": "Not broken by quantum computers in practice. Use AES-256 for new code and long-lived data.",
+      "id": "f-0001",
+      "run_id": "scan-eed9775cff3f",
+      "source": "observed",
+      "confidence": "medium",
+      "tier": "Q3",
+      "owner": {
+        "kind": "self"
+      },
+      "disposition": "agile-wait",
+      "policy_refs": [
+        "nsa-cnsa-2-faq"
+      ]
+    },
+    {
+      "rule": "aes-128",
+      "severity": "low",
+      "category": "symmetric",
+      "title": "AES-128 (fine today; AES-256 for new/long-lived data, CNSA 2.0)",
+      "path": "python-app/qp_sample/crypto.py",
+      "line": 23,
+      "snippet": "SYMMETRIC = {\"a128gcm\": 16, \"a256gcm\": 32}  # algorithm ID -> key length in bytes",
+      "advice": "Not broken by quantum computers in practice. Use AES-256 for new code and long-lived data.",
+      "id": "f-0002",
+      "run_id": "scan-eed9775cff3f",
+      "source": "observed",
+      "confidence": "medium",
+      "tier": "Q3",
+      "owner": {
+        "kind": "self"
+      },
+      "disposition": "agile-wait",
+      "policy_refs": [
+        "nsa-cnsa-2-faq"
+      ]
+    },
+    {
+      "rule": "aes-128",
+      "severity": "low",
+      "category": "symmetric",
+      "title": "AES-128 (fine today; AES-256 for new/long-lived data, CNSA 2.0)",
+      "path": "python-app/qp_sample/crypto.py",
+      "line": 42,
+      "snippet": "read_allow: frozenset = frozenset({\"a128gcm\", \"a256gcm\"})",
+      "advice": "Not broken by quantum computers in practice. Use AES-256 for new code and long-lived data.",
+      "id": "f-0003",
+      "run_id": "scan-eed9775cff3f",
+      "source": "observed",
+      "confidence": "medium",
+      "tier": "Q3",
+      "owner": {
+        "kind": "self"
+      },
+      "disposition": "agile-wait",
+      "policy_refs": [
+        "nsa-cnsa-2-faq"
+      ]
+    },
+    {
+      "rule": "pq-present",
+      "severity": "info",
+      "category": "pq",
+      "title": "Post-quantum algorithm already referenced",
+      "path": "node-app/lib/tls-config.js",
+      "line": 1,
+      "snippet": "// TLS server settings for the sample app: hybrid X25519MLKEM768 first, classical",
+      "advice": "Good. Confirm the library is vetted and that classical fallback/dual-read is intentional.",
+      "id": "f-0004",
+      "run_id": "scan-eed9775cff3f",
+      "source": "observed",
+      "confidence": "medium",
+      "tier": "Q3",
+      "owner": {
+        "kind": "self"
+      },
+      "disposition": "agile-wait",
+      "policy_refs": [
+        "ietf-rfc-10024",
+        "nist-fips-203"
+      ]
+    },
+    {
+      "rule": "pq-present",
+      "severity": "info",
+      "category": "pq",
+      "title": "Post-quantum algorithm already referenced",
+      "path": "node-app/lib/tls-config.js",
+      "line": 7,
+      "snippet": "return { key, cert, minVersion: 'TLSv1.2', ecdhCurve: 'X25519MLKEM768:X25519:P-256' };",
+      "advice": "Good. Confirm the library is vetted and that classical fallback/dual-read is intentional.",
+      "id": "f-0005",
+      "run_id": "scan-eed9775cff3f",
+      "source": "observed",
+      "confidence": "medium",
+      "tier": "Q3",
+      "owner": {
+        "kind": "self"
+      },
+      "disposition": "agile-wait",
+      "policy_refs": [
+        "ietf-rfc-10024",
+        "nist-fips-203"
+      ]
+    },
+    {
+      "rule": "pq-present",
+      "severity": "info",
+      "category": "pq",
+      "title": "Post-quantum algorithm already referenced",
+      "path": "python-app/qp_sample/crypto.py",
+      "line": 5,
+      "snippet": "Ed25519 and ML-DSA-65 are library calls, and the format below only labels and",
+      "advice": "Good. Confirm the library is vetted and that classical fallback/dual-read is intentional.",
+      "id": "f-0006",
+      "run_id": "scan-eed9775cff3f",
+      "source": "observed",
+      "confidence": "medium",
+      "tier": "Q3",
+      "owner": {
+        "kind": "self"
+      },
+      "disposition": "agile-wait",
+      "policy_refs": [
+        "nist-fips-204"
+      ]
+    },
+    {
+      "rule": "pq-present",
+      "severity": "info",
+      "category": "pq",
+      "title": "Post-quantum algorithm already referenced",
+      "path": "python-app/qp_sample/crypto.py",
+      "line": 20,
+      "snippet": "from cryptography.hazmat.primitives.asymmetric import ed25519, mldsa",
+      "advice": "Good. Confirm the library is vetted and that classical fallback/dual-read is intentional.",
+      "id": "f-0007",
+      "run_id": "scan-eed9775cff3f",
+      "source": "observed",
+      "confidence": "medium",
+      "tier": "Q3",
+      "owner": {
+        "kind": "self"
+      },
+      "disposition": "agile-wait",
+      "policy_refs": [
+        "nist-fips-204"
+      ]
+    },
+    {
+      "rule": "pq-present",
+      "severity": "info",
+      "category": "pq",
+      "title": "Post-quantum algorithm already referenced",
+      "path": "python-app/qp_sample/crypto.py",
+      "line": 24,
+      "snippet": "SIGNATURE = (\"ed25519\", \"mldsa65\")",
+      "advice": "Good. Confirm the library is vetted and that classical fallback/dual-read is intentional.",
+      "id": "f-0008",
+      "run_id": "scan-eed9775cff3f",
+      "source": "observed",
+      "confidence": "medium",
+      "tier": "Q3",
+      "owner": {
+        "kind": "self"
+      },
+      "disposition": "agile-wait",
+      "policy_refs": [
+        "nist-fips-204"
+      ]
+    },
+    {
+      "rule": "pq-present",
+      "severity": "info",
+      "category": "pq",
+      "title": "Post-quantum algorithm already referenced",
+      "path": "python-app/qp_sample/crypto.py",
+      "line": 43,
+      "snippet": "signature_write: tuple = (\"ed25519\", \"mldsa65\")  # sign with both during transition",
+      "advice": "Good. Confirm the library is vetted and that classical fallback/dual-read is intentional.",
+      "id": "f-0009",
+      "run_id": "scan-eed9775cff3f",
+      "source": "observed",
+      "confidence": "medium",
+      "tier": "Q3",
+      "owner": {
+        "kind": "self"
+      },
+      "disposition": "agile-wait",
+      "policy_refs": [
+        "nist-fips-204"
+      ]
+    },
+    {
+      "rule": "pq-present",
+      "severity": "info",
+      "category": "pq",
+      "title": "Post-quantum algorithm already referenced",
+      "path": "python-app/qp_sample/crypto.py",
+      "line": 58,
+      "snippet": "key = ed25519.Ed25519PrivateKey.generate() if alg == \"ed25519\" else mldsa.MLDSA65PrivateKey.generate()",
+      "advice": "Good. Confirm the library is vetted and that classical fallback/dual-read is intentional.",
+      "id": "f-0010",
+      "run_id": "scan-eed9775cff3f",
+      "source": "observed",
+      "confidence": "medium",
+      "tier": "Q3",
+      "owner": {
+        "kind": "self"
+      },
+      "disposition": "agile-wait",
+      "policy_refs": [
+        "nist-fips-204"
+      ]
+    }
+  ],
+  "records": [
+    {
+      "record_id": "rec-scan-eed9775cff3f",
+      "kind": "scan",
+      "check": "scanner run",
+      "run_id": "scan-eed9775cff3f",
+      "time": "2026-12-11T11:03:02Z",
+      "level": "E1",
+      "proves": "component",
+      "maker": {
+        "role": "scanner",
+        "session": "scan-eed9775cff3f"
+      },
+      "independence": "none",
+      "result": "Pass",
+      "artefact": "stdout:json-v2"
+    }
+  ],
+  "assessment": {
+    "mode": "assess",
+    "intensity": "standard",
+    "policy_snapshot": {
+      "registry_version": "2026.12",
+      "reviewed": "2026-12-11"
+    },
+    "limitations": [
+      "Pattern-based detection: findings are references in code, not proof of runtime use.",
+      "Test directories were excluded from the scan (scanner default); the sample tests were run separately.",
+      "No TLS probe: no target was authorised for this fixture, so key exchange in deployment is Not run.",
+      "Fixture only: the sample applications are disposable and hold no real keys or data."
+    ],
+    "protections": {
+      "enforced": [
+        "scanner reads only inside the scan root",
+        "scanner writes nothing"
+      ],
+      "advisory": [
+        "approvals for change sets, commands and probes",
+        "human-only actions"
+      ]
+    },
+    "risks": []
+  },
+  "capabilities": [
+    {
+      "flag": "read_repo",
+      "state": "available",
+      "scope": "samples/",
+      "evidence": "listed the directory",
+      "time": "2026-12-11T09:00:00Z"
+    },
+    {
+      "flag": "run_commands",
+      "state": "permitted",
+      "scope": "bundled scanner only",
+      "evidence": "pqc_scan.py --version ran",
+      "time": "2026-12-11T09:00:00Z"
+    },
+    {
+      "flag": "network",
+      "state": "denied",
+      "scope": "no target named",
+      "evidence": "no probe target was authorised",
+      "time": "2026-12-11T09:00:00Z"
+    }
+  ],
+  "summary": {
+    "critical": 0,
+    "high": 0,
+    "medium": 0,
+    "low": 3,
+    "info": 7
+  }
+}

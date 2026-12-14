@@ -208,7 +208,7 @@ class TS03Containment(Tree):
 @unittest.skipUnless(os.name == "nt", "Windows junctions (AT-TS-03-h)")
 class TS03WindowsJunction(Tree):
     def test_junction_not_followed_and_nothing_outside_read(self):
-        sentinel = self.write("sentinel.py", "x = hashlib.md5(password)\n", base=self.outside)
+        self.write("sentinel.py", "x = hashlib.md5(password)\n", base=self.outside)
         link = os.path.join(self.root, "junction")
         r = subprocess.run(["cmd", "/c", "mklink", "/J", link, self.outside], stdout=subprocess.PIPE, stderr=subprocess.PIPE)
         self.assertEqual(r.returncode, 0, r.stderr)

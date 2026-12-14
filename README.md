@@ -1,9 +1,9 @@
 <p align="center">
-  <img src="assets/preflight-banner.svg" alt="Quantum Preflight — Preparation, not promises. An open initiative by REKA Labs." width="100%">
+  <img src="assets/preflight-banner.svg" alt="Quantum Preflight: Preparation, not promises. An open initiative by REKA Labs." width="100%">
 </p>
 
 <p align="center">
-  <a href="LICENSE">MIT licence</a> · <strong>Foundation stage</strong> · Claude-first · Open to other AI platforms
+  <a href="LICENSE">MIT licence</a> · <strong>Public preview</strong> · Claude-first · Open to other AI platforms
 </p>
 
 <p align="center">
@@ -16,7 +16,7 @@ Quantum Preflight is an open-source initiative to help people understand how qua
 
 We are developing a reusable AI skill, not a new encryption algorithm, certification service or commercial platform. It is intended to help individuals, developers and organisations discover risks, plan improvements, implement approved changes and verify their results.
 
-> **Project status: foundation stage.** This repository contains our mission, project design and contribution policies. The scanner, installable skill, migration automation and specialist agents are not yet implemented here. No compatibility or security certification is claimed.
+> **Project status: public preview, version 2.0.0-preview.1.** The Core skill (scanner, authenticated TLS probe, evidence record and guidance) can be installed as a Claude Code plugin from the `preview` branch, and every change is checked by automated tests. Its guidance and policy registry are open for public review ([how to review](CONTRIBUTING.md#how-to-review-open-review)). **Quantum Preflight has not had an independent security audit** ([threat model](docs/security/THREAT-MODEL.md)). It helps you prepare; it cannot make an application quantum-safe or certify anything. Use it on code you own or are authorised to work on, review every change it proposes, and get qualified review before changing production cryptography.
 
 ## Our mission
 
@@ -32,7 +32,7 @@ This is our contribution towards a safer, more resilient and better-prepared dig
 
 **Preparation, not promises.**
 
-— REKA
+*REKA*
 
 ## Why this matters
 
@@ -74,11 +74,45 @@ Start in learning mode. Do not modify files, run scans or claim I am quantum-saf
 
 This is a guided learning preview, not a working scanner or an audit. An assistant must say when it cannot retrieve the repository or inspect a project.
 
-### 2. Install as a skill (planned)
+### 2. Install as a Claude skill (public preview)
 
-Claude Code is our primary target. We intend to provide a native skill, installation instructions and tools for authorised projects. Other Agent Skills-compatible environments will be supported where verified.
+**Claude Code** (recommended). In a Claude Code session:
 
-For the existing upstream skill today, see [DrCintas/quantum-safe](https://github.com/DrCintas/quantum-safe).
+```text
+/plugin marketplace add reka-labs/quantum-preflight#preview
+/plugin install quantum-preflight@quantum-preflight
+```
+
+From a shell, the same commands are `claude plugin marketplace add reka-labs/quantum-preflight#preview` and `claude plugin install quantum-preflight@quantum-preflight`. To get later preview versions, run `/plugin marketplace update quantum-preflight`, or turn on auto-update for the marketplace in `/plugin`.
+
+**Other ways to install:**
+
+```bash
+# Copy the skill folder from a clone of the preview branch
+git clone --branch preview https://github.com/reka-labs/quantum-preflight.git
+cp -r quantum-preflight/skills/quantum-preflight ~/.claude/skills/   # all your projects
+cp -r quantum-preflight/skills/quantum-preflight .claude/skills/     # one project only
+
+# Claude apps: build an archive to upload where skill uploads are supported
+python3 tools/package_skill.py                                       # writes dist/ and dist/SHA256SUMS
+```
+
+**Requirements:**
+- Python 3.9 or later, and Bash.
+- OpenSSL 3.5 or later, for the TLS checks.
+
+**Supported routes:**
+- The Claude Code plugin route is checked automatically on every change.
+- The Claude app upload route and other Agent Skills hosts have not been verified yet. They are listed as unclaimed in the [release notes](docs/release/RELEASE-NOTES-DRAFT.md).
+
+**First steps.** Open a project you own and ask, for example:
+
+```text
+Use Quantum Preflight in assess mode on this repository. Do not change any files.
+Tell me what quantum-vulnerable cryptography you find, how you know, and what to do first.
+```
+
+The skill asks before it runs a command, probes a host or changes a file. It keeps a written evidence record (`QUANTUM_SAFE.md`) only if you approve it.
 
 ### 3. Optional specialist agents (planned)
 
@@ -88,22 +122,22 @@ For more complex projects, we intend to offer a Coordinator, Scout, Analyst, Arc
 
 | Environment | Intended experience | Status |
 | --- | --- | --- |
-| Claude Code | Native skill, scripts and optional specialist agents | Planned |
+| Claude Code | Native skill and scripts; specialist agents later | Development preview: plugin install checked in CI, not released |
 | Claude Chat | Repository guidance or skill import where supported | Planned |
 | ChatGPT / Codex | Repository guidance or compatible skill/runtime | Planned |
 | Grok | Repository guidance; execution depends on tools | Planned |
 | DeepSeek | Repository guidance; execution depends on tools | Planned |
 | Other assistants | Portable instructions or manual workflow | Planned |
 
-No integration is certified or tested yet. Merely opening a URL does not grant an AI access to private files, a terminal or subagents. See [START.md](START.md) for capability checks and safe fallback guidance.
+No integration is certified. Only the Claude Code plugin install is checked automatically. Merely opening a URL does not grant an AI access to private files, a terminal or subagents. See [START.md](START.md) for capability checks and safe fallback guidance.
 
 ## Built on open foundations
 
-Quantum Preflight builds upon [quantum-safe](https://github.com/DrCintas/quantum-safe), created by **Dr. Alvaro Cintas (@DrCintas)**. The original project provides a cryptographic scanner, migration guidance, TLS checks, testing and reporting. We intend to preserve its functional capabilities and extend them using selected REKA engineering practices.
+Quantum Preflight builds upon [quantum-safe](https://github.com/DrCintas/quantum-safe), created by **Dr. Alvaro Cintas (@DrCintas)**. The original project provides a cryptographic scanner, migration guidance, TLS checks, testing and reporting. Quantum Preflight imports it from a pinned upstream revision and extends it using selected REKA engineering practices.
 
-We will validate parity against a pinned upstream revision before claiming it, keep original notices intact and contribute generally useful fixes upstream where appropriate. See [NOTICE.md](NOTICE.md).
+Parity with that revision is checked by differential tests, and every change to imported files is recorded with its reason. We keep original notices intact and contribute generally useful fixes upstream where appropriate. See [NOTICE.md](NOTICE.md).
 
-The underlying methodology is called **QALIS — Quantum Assurance Layer for Intelligent Systems**. You do not need to understand that name to use the project.
+The underlying methodology is called **QALIS (Quantum Assurance Layer for Intelligent Systems)**. You do not need to understand that name to use the project.
 
 ## Important limitations
 
