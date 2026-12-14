@@ -10,6 +10,8 @@ Prepared with AI assistance on 12 December 2026. Status: **pending**.
 
 ## Input
 
+An implementer pre-check (not a review) of all 15 entries, with one discrepancy and four partly checked entries, is in [H08-PRECHECK.md](H08-PRECHECK.md).
+
 `skills/quantum-preflight/references/policy-registry.json`, registry `2026.12` (reviewed field `2026-12-11` by the implementer, not by H-08). It has 15 entries: 14 `current` and 1 `draft`. Every entry was retrieved on 2026-12-11 and is due for review on 2027-06-11.
 
 | Entry | Issuer | Status |
