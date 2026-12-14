@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <a href="LICENSE">MIT licence</a> · <strong>Foundation stage</strong> · Claude-first · Open to other AI platforms
+  <a href="LICENSE">MIT licence</a> · <strong>Public preview</strong> · Claude-first · Open to other AI platforms
 </p>
 
 <p align="center">
@@ -16,7 +16,7 @@ Quantum Preflight is an open-source initiative to help people understand how qua
 
 We are developing a reusable AI skill, not a new encryption algorithm, certification service or commercial platform. It is intended to help individuals, developers and organisations discover risks, plan improvements, implement approved changes and verify their results.
 
-> **Project status: foundation stage.** This repository contains our mission, project design and contribution policies. The scanner, installable skill, migration automation and specialist agents are not yet implemented here. No compatibility or security certification is claimed.
+> **Project status: public preview, version 2.0.0-preview.1.** The Core skill (scanner, authenticated TLS probe, evidence record and guidance) can be installed as a Claude Code plugin from the [`preview` branch](https://github.com/reka-labs/quantum-preflight/tree/preview), where its full README, threat model and review guide live. **Quantum Preflight has not had an independent security audit.** It helps you prepare; it cannot make an application quantum-safe or certify anything. Specialist agents are not implemented. No compatibility or security certification is claimed.
 
 ## Our mission
 
@@ -74,11 +74,18 @@ Start in learning mode. Do not modify files, run scans or claim I am quantum-saf
 
 This is a guided learning preview, not a working scanner or an audit. An assistant must say when it cannot retrieve the repository or inspect a project.
 
-### 2. Install as a skill (planned)
+### 2. Install as a Claude skill (public preview)
 
-Claude Code is our primary target. We intend to provide a native skill, installation instructions and tools for authorised projects. Other Agent Skills-compatible environments will be supported where verified.
+In a Claude Code session:
 
-For the existing upstream skill today, see [DrCintas/quantum-safe](https://github.com/DrCintas/quantum-safe).
+```text
+/plugin marketplace add reka-labs/quantum-preflight#preview
+/plugin install quantum-preflight@quantum-preflight
+```
+
+Then open a project you own and ask, for example: "Use Quantum Preflight in assess mode on this repository. Do not change any files." The skill asks before it runs a command, probes a host or changes a file.
+
+Requirements, other install routes and what has and has not been reviewed are in the [preview README](https://github.com/reka-labs/quantum-preflight/tree/preview#getting-started).
 
 ### 3. Optional specialist agents (planned)
 
