@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <a href="LICENSE">MIT licence</a> · <strong>Foundation stage</strong> · Claude-first · Open to other AI platforms
+  <a href="LICENSE">MIT licence</a> · <strong>Public preview</strong> · Claude-first · Open to other AI platforms
 </p>
 
 <p align="center">
@@ -16,7 +16,7 @@ Quantum Preflight is an open-source initiative to help people understand how qua
 
 We are developing a reusable AI skill, not a new encryption algorithm, certification service or commercial platform. It is intended to help individuals, developers and organisations discover risks, plan improvements, implement approved changes and verify their results.
 
-> **Project status: Core implementation in review (development preview, not released).** The Core skill (scanner, authenticated TLS probe, evidence record and guidance) is implemented in open pull requests and checked by automated tests. It has not had an independent qualified security review, and no release has been published. Advanced capabilities and specialist agents are not implemented. No compatibility or security certification is claimed. Test it yourself, in an authorised environment, before relying on any result.
+> **Project status: public preview, version 2.0.0-preview.1.** The Core skill (scanner, authenticated TLS probe, evidence record and guidance) can be installed as a Claude Code plugin from the `preview` branch, and every change is checked by automated tests. Its guidance and policy registry are open for public review ([how to review](CONTRIBUTING.md#how-to-review-open-review)). **Quantum Preflight has not had an independent security audit** ([threat model](docs/security/THREAT-MODEL.md)). It helps you prepare; it cannot make an application quantum-safe or certify anything. Use it on code you own or are authorised to work on, review every change it proposes, and get qualified review before changing production cryptography.
 
 ## Our mission
 
@@ -74,24 +74,45 @@ Start in learning mode. Do not modify files, run scans or claim I am quantum-saf
 
 This is a guided learning preview, not a working scanner or an audit. An assistant must say when it cannot retrieve the repository or inspect a project.
 
-### 2. Install as a skill (development preview)
+### 2. Install as a Claude skill (public preview)
 
-Claude Code is our primary target. Until the Core work is merged and released, install from a local clone of this repository:
+**Claude Code** (recommended). In a Claude Code session:
 
-```bash
-# Claude Code plugin (from a local clone)
-claude plugin marketplace add /path/to/quantum-preflight
-claude plugin install quantum-preflight@quantum-preflight
-
-# Or copy the skill folder
-cp -r skills/quantum-preflight ~/.claude/skills/      # all your projects
-cp -r skills/quantum-preflight .claude/skills/        # this project only
-
-# Claude apps: build an archive to upload where skill uploads are supported
-python3 tools/package_skill.py                         # writes dist/ and dist/SHA256SUMS
+```text
+/plugin marketplace add reka-labs/quantum-preflight#preview
+/plugin install quantum-preflight@quantum-preflight
 ```
 
-The plugin route is checked automatically (validate, install and inspect in a throwaway configuration). The app upload route and first-time usability have not yet been reviewed by a person. The scripts need Python 3.9 or later and Bash; authenticated TLS checks need OpenSSL 3.5 or later. Other Agent Skills-compatible environments can load `skills/quantum-preflight/` as is, but we have not verified them.
+From a shell, the same commands are `claude plugin marketplace add reka-labs/quantum-preflight#preview` and `claude plugin install quantum-preflight@quantum-preflight`. To get later preview versions, run `/plugin marketplace update quantum-preflight`, or turn on auto-update for the marketplace in `/plugin`.
+
+**Other ways to install:**
+
+```bash
+# Copy the skill folder from a clone of the preview branch
+git clone --branch preview https://github.com/reka-labs/quantum-preflight.git
+cp -r quantum-preflight/skills/quantum-preflight ~/.claude/skills/   # all your projects
+cp -r quantum-preflight/skills/quantum-preflight .claude/skills/     # one project only
+
+# Claude apps: build an archive to upload where skill uploads are supported
+python3 tools/package_skill.py                                       # writes dist/ and dist/SHA256SUMS
+```
+
+**Requirements:**
+- Python 3.9 or later, and Bash.
+- OpenSSL 3.5 or later, for the TLS checks.
+
+**Supported routes:**
+- The Claude Code plugin route is checked automatically on every change.
+- The Claude app upload route and other Agent Skills hosts have not been verified yet. They are listed as unclaimed in the [release notes](docs/release/RELEASE-NOTES-DRAFT.md).
+
+**First steps.** Open a project you own and ask, for example:
+
+```text
+Use Quantum Preflight in assess mode on this repository. Do not change any files.
+Tell me what quantum-vulnerable cryptography you find, how you know, and what to do first.
+```
+
+The skill asks before it runs a command, probes a host or changes a file. It keeps a written evidence record (`QUANTUM_SAFE.md`) only if you approve it.
 
 ### 3. Optional specialist agents (planned)
 

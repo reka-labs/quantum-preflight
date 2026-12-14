@@ -91,16 +91,17 @@ def build():
         "",
         "## 2. Reviewer record (to be completed by the reviewer)",
         "",
-        "**Required qualification.** Working knowledge of TLS 1.3 key exchange, ML-KEM and ML-DSA (FIPS 203 and "
-        "FIPS 204), and X.509, SSH and JOSE practice; able to verify claims against primary sources (standards, "
-        "vendor release notes, library changelogs and documentation) for the stacks in scope. The reviewer must not "
-        "be an author of the guidance under review. The maintainer confirms that the stated background is sufficient.",
+        "**Who can review (D-REVIEW).** Anyone who did not author the guidance under review. Each verdict must cite "
+        "a primary source (standard, vendor release notes, library changelog or documentation) with its section and "
+        "retrieval date; a maintainer checks the cited source before recording it. Contributors can review a single "
+        "requirement or a single item, through the \"H-04 guidance review\" issue form. Relevant background "
+        "(TLS 1.3 key exchange, ML-KEM and ML-DSA, X.509, SSH, JOSE, the stacks in scope) is welcome but not required.",
         "",
         "| Field | Entry |",
         "| --- | --- |",
-        "| Reviewer name | |",
+        "| Reviewer (name or GitHub handle) | |",
         "| Organisation | |",
-        "| Relevant qualification and experience | |",
+        "| Relevant background (optional) | |",
         "| Independence statement (not an author of the guidance; any conflict of interest) | |",
         "| Review started (date) | |",
         "| Review completed (date) | |",

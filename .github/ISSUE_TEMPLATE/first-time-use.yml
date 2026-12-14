@@ -1,0 +1,49 @@
+name: First-time use report
+description: Tell us how installing and first using Quantum Preflight went (open review, D-REVIEW).
+title: "First-time use: <environment>"
+labels: ["review", "first-time-use"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use only a project you own or a throwaway one, and remove secrets, hostnames and customer data from anything you paste. Read only the README before starting.
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: Host and version (for example Claude Code 2.x), operating system, and how you installed (preview marketplace, copied skill folder, ZIP upload).
+    validations:
+      required: true
+  - type: input
+    id: time
+    attributes:
+      label: Time from reading the README to a first useful result
+  - type: textarea
+    id: confusions
+    attributes:
+      label: What confused you
+      description: Steps, wording or results you did not understand.
+  - type: dropdown
+    id: approvals
+    attributes:
+      label: Did you understand what each approval request would allow?
+      options: ["Yes", "Partly", "No"]
+    validations:
+      required: true
+  - type: dropdown
+    id: colour
+    attributes:
+      label: Could you read the results without colour (status given in words)?
+      options: ["Yes", "Partly", "No", "Did not check"]
+  - type: textarea
+    id: verdict
+    attributes:
+      label: Overall
+      description: Would you use it again, and what would you change first?
+  - type: checkboxes
+    id: new
+    attributes:
+      label: Independence
+      options:
+        - label: I have not worked on Quantum Preflight before.
+          required: true

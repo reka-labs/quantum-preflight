@@ -56,7 +56,7 @@ These checks are internal. They are not independent assurance, and they do not r
 
 ## 5. Exact outstanding blockers
 
-1. **No named reviewers.** None is named for H-04, H-08 or the first-time-user review. The Q reviewer is not identified, and the NFR-04 measurer is not confirmed.
+1. **Reviews not yet contributed.** H-04, H-08, the first-time-user review and the NFR-04 re-time are open to anyone (D-REVIEW), and none has been contributed yet. The independent security reviewer and the C18 qualified reviewer are not identified (D-SEC).
 2. **H-08 not performed** (C05). It blocks M4 entry.
 3. **H-04 not performed** (C06, C21). 233 items are pending, including the six D-JDK21 U37 items. The handoff is ready.
 4. **H-09 Parts A, B, C and E not performed** (C07, C08, C09, C19). D-U02 is decided; the Part B reviewer is not named.
@@ -78,9 +78,9 @@ These checks are internal. They are not independent assurance, and they do not r
 
 | Order | Action | Who |
 | --- | --- | --- |
-| 1 | Name the H-08 and H-04 reviewers and send them their packages: [H08-REVIEW-PACKAGE.md](H08-REVIEW-PACKAGE.md), and [H04-HANDOFF.md](H04-HANDOFF.md) with [H04-REVIEW-PACKAGE.md](H04-REVIEW-PACKAGE.md) | Maintainer |
+| 1 | Announce the public preview and invite open review through the issue forms (H-04, H-08, first-time use, NFR-04 timing); check each cited source before recording it | Maintainer |
 | 2 | Push the `contract-v1.0` tag and create the `main` ruleset from your own machine; this session is refused both (exact steps: [MAINTAINER-ACTIONS.md](MAINTAINER-ACTIONS.md)) | Maintainer |
-| 3 | Arrange the NFR-04 re-time, identify the Q reviewer, and name the C18 reviewer (D-QA10: a C3 change to a sample application) | Maintainer |
+| 3 | Seek an independent security audit of the scope in `docs/security/REVIEW-BRIEF.md` (funded programme or commissioned), and a qualified reviewer for C18 | Maintainer |
 | 4 | After H-08 and H-04 corrections land, run H-09 and the host checks on the rebuilt package | Maintainer; a first-time user |
 
 The implementer can, on request:

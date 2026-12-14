@@ -75,7 +75,8 @@ class ReleaseNotesDraft(unittest.TestCase):
     def test_draft_states_what_has_not_happened(self):
         with open(os.path.join(S.REPO, "docs", "release", "RELEASE-NOTES-DRAFT.md"), encoding="utf-8") as fh:
             text = fh.read()
-        self.assertIn("**Draft: nothing has been released.**", text)
+        self.assertIn("**Public preview, not a stable release.**", text)
+        self.assertIn("Quantum Preflight has not had an independent security audit", text)
         self.assertIn("has **not** had an independent qualified security review", text)
         for item in ("H-04", "H-08", "H-09", "NFR-04", "Independent qualified security review"):
             self.assertIn(item, text)
@@ -85,3 +86,33 @@ class ReleaseNotesDraft(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class PublicPreview(unittest.TestCase):
+    """The public entry points state the preview status and the audit gap (D-PREVIEW, D-SEC)."""
+
+    def read_root(self, name):
+        with open(os.path.join(S.REPO, name), encoding="utf-8") as fh:
+            return fh.read()
+
+    def test_readme_and_security_state_the_audit_gap(self):
+        for name in ("README.md", "SECURITY.md"):
+            self.assertIn("has not had an independent security audit", self.read_root(name), name)
+
+    def test_readme_install_points_at_the_preview_branch(self):
+        text = self.read_root("README.md")
+        self.assertIn("/plugin marketplace add reka-labs/quantum-preflight#preview", text)
+        self.assertIn("/plugin install quantum-preflight@quantum-preflight", text)
+        self.assertIn("public preview, version 2.0.0-preview.1", text)
+
+    def test_plugin_version_is_the_preview_version(self):
+        for name in (".claude-plugin/plugin.json", ".claude-plugin/marketplace.json"):
+            self.assertIn('"version": "2.0.0-preview.1"', self.read_root(name), name)
+
+    def test_issue_forms_require_independence(self):
+        forms = os.path.join(S.REPO, ".github", "ISSUE_TEMPLATE")
+        for name in ("h04-guidance-review.yml", "h08-registry-review.yml", "first-time-use.yml", "nfr04-timing.yml"):
+            with open(os.path.join(forms, name), encoding="utf-8") as fh:
+                text = fh.read()
+            self.assertIn("id: independence" if name != "first-time-use.yml" else "id: new", text, name)
+            self.assertIn("required: true", text, name)

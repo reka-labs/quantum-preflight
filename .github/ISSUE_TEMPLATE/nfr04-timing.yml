@@ -1,0 +1,36 @@
+name: Scanner timing (NFR-04)
+description: Run the paired scanner timing on your own machine and post the raw results (open review, D-REVIEW).
+title: "NFR-04 timing: <machine>"
+labels: ["review", "NFR-04"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Follow `docs/acceptance/NFR04-RETIMING-PLAN.md` exactly. Post the five unedited JSON outputs of `tools/nfr04_timing.py`; do not edit numbers.
+  - type: input
+    id: commit
+    attributes:
+      label: Commit measured
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment record
+      description: CPU, memory, OS, Python version, and the three file hashes the plan asks for.
+    validations:
+      required: true
+  - type: textarea
+    id: outputs
+    attributes:
+      label: The five JSON outputs, unedited
+      render: json
+    validations:
+      required: true
+  - type: checkboxes
+    id: independence
+    attributes:
+      label: Independence
+      options:
+        - label: I am not the implementer of the scanner, and I ran this on a machine I control.
+          required: true

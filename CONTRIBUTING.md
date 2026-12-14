@@ -11,6 +11,17 @@ Thank you for helping us make cryptographic preparation more accessible. We welc
 - For upstream changes, identify the original revision and licence; prefer contributing generic fixes upstream when appropriate.
 - Include reproducible, sanitised examples. Never publish customer information, credentials, private keys, exploit details for unresolved vulnerabilities or confidential internal material.
 
+## How to review (open review)
+
+Quantum Preflight's guidance, policy registry, first-time use and scanner timing are reviewed in the open (decision D-REVIEW in `docs/acceptance/DECISIONS.md`). You do not need to be invited. You need to be someone who did not write the material you review, and to cite your evidence.
+
+1. Pick what to review. The H-04 guidance items, with IDs and full text, are in `docs/acceptance/H04-HANDOFF.md`. The H-08 policy registry entries are in `docs/acceptance/H08-REVIEW-PACKAGE.md`. The implementer's pre-checks (`H04-PRECHECK.md`, `H08-PRECHECK.md`) show what was already checked and where to look first. Reviewing one item is useful.
+2. Check each claim against a primary source: a standard, vendor release notes, a library changelog or official documentation. Note the URL, section and the date you retrieved it.
+3. Open an issue with the matching form: "H-04 guidance review", "H-08 policy registry review", "First-time use report" or "Scanner timing (NFR-04)".
+4. A maintainer checks the cited source or output. Confirmed verdicts are recorded with your GitHub handle and date. Corrections go in through a pull request that names the item ID.
+
+Open review is not a security audit. The independent security review and the qualified review of code changes (QA-10) need a reviewer who states a relevant qualification and independence; if that is you, contact the maintainers (see `docs/security/REVIEW-BRIEF.md`). Report vulnerabilities through [SECURITY.md](SECURITY.md), never in a public issue.
+
 ## Review expectations
 
 Changes should preserve upstream feature parity, avoid unnecessary cryptographic rewrites and use established implementations rather than bespoke algorithms. Include positive and negative tests as appropriate. Do not describe untested behaviour as supported.

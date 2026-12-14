@@ -1,0 +1,35 @@
+name: H-08 policy registry review
+description: Check policy registry entries against their primary sources (open review, D-REVIEW).
+title: "H-08 review: <entry IDs>"
+labels: ["review", "H-08"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        The registry is `skills/quantum-preflight/references/policy-registry.json`. The review package is `docs/acceptance/H08-REVIEW-PACKAGE.md`; the implementer's pre-check is `docs/acceptance/H08-PRECHECK.md`. A maintainer checks your cited source before recording it.
+  - type: input
+    id: commit
+    attributes:
+      label: Commit reviewed
+    validations:
+      required: true
+  - type: textarea
+    id: entries
+    attributes:
+      label: Entries
+      description: Per entry, the source retrieved (URL, title, version or date, section), whether requirement, status and applies_to are right (yes, or your correction), and the retrieval date.
+    validations:
+      required: true
+  - type: input
+    id: background
+    attributes:
+      label: Relevant background (optional)
+  - type: checkboxes
+    id: independence
+    attributes:
+      label: Independence
+      options:
+        - label: I did not write the registry entries I am reviewing.
+          required: true
+        - label: I retrieved each source myself.
+          required: true

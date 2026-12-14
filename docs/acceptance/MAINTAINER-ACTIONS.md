@@ -115,13 +115,15 @@ Do this after the H-08 and H-04 corrections land (REGISTER stage 5), in one auth
    - Claude app ZIP: tested or unclaimed;
    - generic Agent Skills hosts: unclaimed (D-U02).
 
-## 5. People to name, and what to send them
+## 5. Reviews: open review and the remaining gaps
 
-| Item | Send | Who |
+Under D-REVIEW, the reviews below are open to anyone who did not author the material, through the issue forms in `.github/ISSUE_TEMPLATE/`; a maintainer checks each cited source or output before recording it. C18 and the security review stay qualified reviews (D-SEC).
+
+| Item | Material | Who |
 | --- | --- | --- |
-| H-08 (R2) | [H08-REVIEW-PACKAGE.md](H08-REVIEW-PACKAGE.md) and `skills/quantum-preflight/references/policy-registry.json` | A reviewer able to read the cited standards and agency guidance |
-| H-04 (R1) | [H04-HANDOFF.md](H04-HANDOFF.md) and [H04-REVIEW-PACKAGE.md](H04-REVIEW-PACKAGE.md) | A reviewer with the qualification stated in the handoff, not an author of the guidance |
-| H-09 Part B (R3) | The README only, and the fixture `u04-existing-app` | A person who has not worked on the project |
-| NFR-04 (R5) | [NFR04-RETIMING-PLAN.md](NFR04-RETIMING-PLAN.md) | A person other than the implementer, on a machine the implementer does not control |
+| H-08 (R2) | [H08-REVIEW-PACKAGE.md](H08-REVIEW-PACKAGE.md) and `skills/quantum-preflight/references/policy-registry.json` | Open review: any contributor who did not author the registry |
+| H-04 (R1) | [H04-HANDOFF.md](H04-HANDOFF.md) and [H04-REVIEW-PACKAGE.md](H04-REVIEW-PACKAGE.md) | Open review: any contributor who did not author the guidance |
+| H-09 Part B (R3) | The README only, and the fixture `u04-existing-app` | Open review: anyone new to the project |
+| NFR-04 (R5) | [NFR04-RETIMING-PLAN.md](NFR04-RETIMING-PLAN.md) | Open review: anyone other than the implementer, on their own machine |
 | C18 (D-QA10) | A C3 change to a sample application, with its evidence records | A qualified person independent of the maker |
 | Q review (R6) | The final release candidate, when it exists | An independent qualified security reviewer, identified before the final candidate |

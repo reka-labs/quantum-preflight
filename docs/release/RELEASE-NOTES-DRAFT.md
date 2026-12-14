@@ -1,6 +1,15 @@
-# Quantum Preflight Core: release notes (draft)
+# Quantum Preflight Core 2.0.0-preview.1: public preview notes
 
-Prepared with AI assistance on 14 December 2026. **Draft: nothing has been released.** There is no release tag, M4 is not accepted, and PR #7 is not merged. These notes are written for the case where the maintainer decides to publish a release before the outstanding human and independent reviews are done. They say plainly which reviews have not happened, and the release makes no claim that depends on them.
+Prepared with AI assistance on 14 December 2026.
+
+**Public preview, not a stable release.**
+- Install from the `preview` branch (see [README.md](../../README.md), section 2).
+- There is no release tag yet, M4 is not accepted, and PR #7 is not merged.
+- These notes say plainly which reviews have not happened, and the preview makes no claim that depends on them (decision D-PREVIEW).
+
+**Security.** Quantum Preflight has not had an independent security audit. The threat model is in [THREAT-MODEL.md](../security/THREAT-MODEL.md), and the scope offered to independent reviewers is in [REVIEW-BRIEF.md](../security/REVIEW-BRIEF.md) (decision D-SEC).
+
+**Open review.** The guidance, the policy registry, first-time use and scanner timing are open for anyone to review (decision D-REVIEW). See [CONTRIBUTING.md](../../CONTRIBUTING.md#how-to-review-open-review).
 
 ## What this is
 
@@ -34,14 +43,14 @@ Advanced capabilities and specialist agents are not included.
 
 | Item | What it would establish | State |
 | --- | --- | --- |
-| H-04 guidance review (233 items) | Guidance claims match primary sources | Not performed; no reviewer named. Implementer pre-check: [H04-PRECHECK.md](../acceptance/H04-PRECHECK.md) |
-| H-08 policy registry review (15 entries) | Registry entries match their sources | Not performed; no reviewer named. Implementer pre-check: [H08-PRECHECK.md](../acceptance/H08-PRECHECK.md) |
+| H-04 guidance review (233 items) | Guidance claims match primary sources | Open for public review; none contributed yet. Implementer pre-check: [H04-PRECHECK.md](../acceptance/H04-PRECHECK.md) |
+| H-08 policy registry review (15 entries) | Registry entries match their sources | Open for public review; none contributed yet. Implementer pre-check: [H08-PRECHECK.md](../acceptance/H08-PRECHECK.md) |
 | H-09 distribution, first-time use, no-capability behaviour, route matrix | The package installs and is usable on the claimed routes | Not performed |
 | Host checks (H-09 Part D) | Detection works on real projects in a host session | Not performed; fixtures built |
 | NFR-04 independent re-time | Scanner overhead within 1.5x, measured independently | Internal timings only (1.31x to 1.35x); independent re-time not done |
 | U18 review, QA-08 verifier review, QA-09 decision, QA-10 qualified review of a C3 change, QA-12 parity confirmation | The release conditions C15 to C18 and C20 | Not performed |
 | NFR-06 readability, NFR-08 dependency review | Reports readable without colour; no runtime dependency beyond stdlib, Bash, OpenSSL | Not performed |
-| Independent qualified security review | Independent assessment of the tool's security | Not performed; no reviewer identified |
+| Independent qualified security review | Independent assessment of the tool's security | Not performed; no reviewer identified. Scope offered in REVIEW-BRIEF.md |
 
 ## Guidance corrected after the implementer's pre-checks
 
@@ -82,7 +91,7 @@ The pre-checks found six errors. All six were corrected on 14 December 2026. The
 
 | Route | State |
 | --- | --- |
-| Claude Code plugin and manual copy | Install checked in CI; host session evidence (H-09) pending |
+| Claude Code plugin (`reka-labs/quantum-preflight#preview`) and manual copy | Install checked in CI and from GitHub; host session evidence (H-09) pending |
 | Claude app ZIP upload | Pending; unclaimed unless the maintainer records an upload |
 | Generic Agent Skills hosts | Unclaimed for this release (D-U02) |
 | Native Windows TLS (Schannel) | Unclaimed (D-U26W) |
