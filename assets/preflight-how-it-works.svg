@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 500" role="img" aria-labelledby="title desc">
+<title id="title">How the Quantum Preflight skill works</title>
+<desc id="desc">Six steps: choose a mode, inventory, plan, change with approval, verify, record. Assess runs steps 1 to 3 and 6; plan does the same with a written change plan; migrate runs all six; verify runs step 5; maintain runs steps 2 and 6; learn only explains. Every scope, command, host check, change and commit needs your approval, and merges, deploys, installs, live keys and production stay with you.</desc>
+<rect width="1200" height="500" rx="18" fill="#191919"/>
+<text x="30" y="37" font-family="Arial,sans-serif" fill="#FB9800" font-size="18" letter-spacing="2">HOW THE SKILL WORKS</text>
+<g transform="translate(30 64)"><rect width="175" height="145" rx="8" fill="#252525" stroke="#575757"/><text x="15" y="30" fill="#FB9800" font-family="Arial,sans-serif" font-size="17" font-weight="700">01</text><text x="15" y="62" fill="#F5F5F0" font-family="Arial,sans-serif" font-size="23" font-weight="700">Choose</text><text x="15" y="92" fill="#C8C8C0" font-family="Arial,sans-serif" font-size="14">You pick the mode</text><text x="15" y="110" fill="#C8C8C0" font-family="Arial,sans-serif" font-size="14">and how strict.</text><text x="15" y="128" fill="#C8C8C0" font-family="Arial,sans-serif" font-size="14">Nothing is guessed.</text></g>
+<path d="M205 136h18m-6-5 6 5-6 5" stroke="#FB9800" fill="none" stroke-width="2"/>
+<g transform="translate(223 64)"><rect width="175" height="145" rx="8" fill="#252525" stroke="#575757"/><text x="15" y="30" fill="#FB9800" font-family="Arial,sans-serif" font-size="17" font-weight="700">02</text><text x="15" y="62" fill="#F5F5F0" font-family="Arial,sans-serif" font-size="23" font-weight="700">Inventory</text><text x="15" y="92" fill="#C8C8C0" font-family="Arial,sans-serif" font-size="14">Scanner reads code,</text><text x="15" y="110" fill="#C8C8C0" font-family="Arial,sans-serif" font-size="14">config and deps.</text><text x="15" y="128" fill="#C8C8C0" font-family="Arial,sans-serif" font-size="14">Coverage recorded.</text></g>
+<path d="M398 136h18m-6-5 6 5-6 5" stroke="#FB9800" fill="none" stroke-width="2"/>
+<g transform="translate(416 64)"><rect width="175" height="145" rx="8" fill="#252525" stroke="#575757"/><text x="15" y="30" fill="#FB9800" font-family="Arial,sans-serif" font-size="17" font-weight="700">03</text><text x="15" y="62" fill="#F5F5F0" font-family="Arial,sans-serif" font-size="23" font-weight="700">Plan</text><text x="15" y="92" fill="#C8C8C0" font-family="Arial,sans-serif" font-size="14">Ranks each finding:</text><text x="15" y="110" fill="#C8C8C0" font-family="Arial,sans-serif" font-size="14">migrate, hybrid,</text><text x="15" y="128" fill="#C8C8C0" font-family="Arial,sans-serif" font-size="14">wait or leave.</text></g>
+<path d="M591 136h18m-6-5 6 5-6 5" stroke="#FB9800" fill="none" stroke-width="2"/>
+<g transform="translate(609 64)"><rect width="175" height="145" rx="8" fill="#252525" stroke="#575757"/><text x="15" y="30" fill="#FB9800" font-family="Arial,sans-serif" font-size="17" font-weight="700">04</text><text x="15" y="62" fill="#F5F5F0" font-family="Arial,sans-serif" font-size="23" font-weight="700">Change</text><text x="15" y="92" fill="#C8C8C0" font-family="Arial,sans-serif" font-size="14">Small change sets</text><text x="15" y="110" fill="#C8C8C0" font-family="Arial,sans-serif" font-size="14">you approve, on a</text><text x="15" y="128" fill="#C8C8C0" font-family="Arial,sans-serif" font-size="14">separate branch.</text></g>
+<path d="M784 136h18m-6-5 6 5-6 5" stroke="#FB9800" fill="none" stroke-width="2"/>
+<g transform="translate(802 64)"><rect width="175" height="145" rx="8" fill="#252525" stroke="#575757"/><text x="15" y="30" fill="#FB9800" font-family="Arial,sans-serif" font-size="17" font-weight="700">05</text><text x="15" y="62" fill="#F5F5F0" font-family="Arial,sans-serif" font-size="23" font-weight="700">Verify</text><text x="15" y="92" fill="#C8C8C0" font-family="Arial,sans-serif" font-size="14">Re-scan, tests and</text><text x="15" y="110" fill="#C8C8C0" font-family="Arial,sans-serif" font-size="14">TLS check, by a</text><text x="15" y="128" fill="#C8C8C0" font-family="Arial,sans-serif" font-size="14">separate role.</text></g>
+<path d="M977 136h18m-6-5 6 5-6 5" stroke="#FB9800" fill="none" stroke-width="2"/>
+<g transform="translate(995 64)"><rect width="175" height="145" rx="8" fill="#252525" stroke="#575757"/><text x="15" y="30" fill="#FB9800" font-family="Arial,sans-serif" font-size="17" font-weight="700">06</text><text x="15" y="62" fill="#F5F5F0" font-family="Arial,sans-serif" font-size="23" font-weight="700">Record</text><text x="15" y="92" fill="#C8C8C0" font-family="Arial,sans-serif" font-size="14">QUANTUM_SAFE.md</text><text x="15" y="110" fill="#C8C8C0" font-family="Arial,sans-serif" font-size="14">evidence record,</text><text x="15" y="128" fill="#C8C8C0" font-family="Arial,sans-serif" font-size="14">if you approve.</text></g>
+<text x="30" y="246" font-family="Arial,sans-serif" fill="#FB9800" font-size="15" letter-spacing="2">WHICH STEPS EACH MODE RUNS</text>
+<rect x="30" y="260" width="1140" height="24" rx="5" fill="none" stroke="#575757" stroke-dasharray="5 4"/>
+<text x="45" y="277" fill="#C8C8C0" font-family="Arial,sans-serif" font-size="14">learn: explains the risks and gives a checklist. Runs nothing, reads nothing.</text>
+<rect x="30" y="292" width="561" height="24" rx="5" fill="#3A2A10" stroke="#FB9800"/>
+<text x="42" y="309" fill="#F5F5F0" font-family="Arial,sans-serif" font-size="14" font-weight="700">assess</text>
+<rect x="995" y="292" width="175" height="24" rx="5" fill="#3A2A10" stroke="#FB9800"/>
+<rect x="30" y="324" width="561" height="24" rx="5" fill="#3A2A10" stroke="#FB9800"/>
+<text x="42" y="341" fill="#F5F5F0" font-family="Arial,sans-serif" font-size="14" font-weight="700">plan + written change plan</text>
+<rect x="995" y="324" width="175" height="24" rx="5" fill="#3A2A10" stroke="#FB9800"/>
+<rect x="30" y="356" width="1140" height="24" rx="5" fill="#3A2A10" stroke="#FB9800"/>
+<text x="42" y="373" fill="#F5F5F0" font-family="Arial,sans-serif" font-size="14" font-weight="700">migrate</text>
+<rect x="802" y="388" width="175" height="24" rx="5" fill="#3A2A10" stroke="#FB9800"/>
+<text x="814" y="405" fill="#F5F5F0" font-family="Arial,sans-serif" font-size="14" font-weight="700">verify</text>
+<rect x="223" y="420" width="175" height="24" rx="5" fill="#3A2A10" stroke="#FB9800"/>
+<text x="235" y="437" fill="#F5F5F0" font-family="Arial,sans-serif" font-size="14" font-weight="700">maintain</text>
+<rect x="995" y="420" width="175" height="24" rx="5" fill="#3A2A10" stroke="#FB9800"/>
+<text x="428" y="437" fill="#C8C8C0" font-family="Arial,sans-serif" font-size="14">+ policy refresh</text>
+<line x1="30" y1="460" x2="1170" y2="460" stroke="#575757"/>
+<text x="30" y="485" fill="#F5F5F0" font-family="Arial,sans-serif" font-size="15">You approve every scope, command, host check, change set and commit. Merges, deploys, installs, live keys and production always stay with you.</text>
+</svg>
