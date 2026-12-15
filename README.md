@@ -103,7 +103,7 @@ If you don't name a mode, the skill asks. Starting a new project? Say so, and it
 
 ### Check a server's TLS
 
-Ask the skill to check a host you control, for example "Check whether my-server.example:443 offers hybrid post-quantum key exchange." It asks for approval once per host. To run the check yourself from a clone:
+Ask the skill to check a host you control, for example "Check whether my-server.example:443 offers hybrid post-quantum key exchange." It asks for approval once per host. To run the check yourself from a clone of the `preview` branch:
 
 ```bash
 bash skills/quantum-preflight/scripts/check_tls.sh my-server.example:443
@@ -113,6 +113,8 @@ bash skills/quantum-preflight/scripts/check_tls.sh my-server.example:443 --polic
 The check opens real TLS handshakes and sends no data. A result counts only if the certificate and host name verify. The default `transitional` policy passes when the server accepts hybrid `X25519MLKEM768` and still serves classical clients. `strict` also requires hybrid by default and refuses classical-only clients. Exit codes: `0` policy met, `1` reached but policy not met, `2` local problem (for example OpenSSL older than 3.5), `3` server not reached.
 
 ### Run the scanner yourself
+
+From a clone of the `preview` branch:
 
 ```bash
 python3 skills/quantum-preflight/scripts/pqc_scan.py /path/to/your/project
