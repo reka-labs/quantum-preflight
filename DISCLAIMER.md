@@ -14,6 +14,6 @@ Future assessment outputs must state scope, observed evidence, limitations, unte
 
 The software and documentation are provided as-is under the [MIT License](LICENSE). Nothing here creates a professional engagement or guarantees fitness for a particular purpose.
 
-**Preparation, not promises.**
+**Be prepared even before Quantum hits.**
 
 — REKA
