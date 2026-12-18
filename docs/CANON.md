@@ -4,7 +4,7 @@
 **Public identity:** Quantum Preflight. **Repository and intended skill name:** quantum-preflight.  
 **Methodology:** QALIS — Quantum Assurance Layer for Intelligent Systems.  
 **Mission:** Help everyone understand, prepare for and adapt to emerging cryptographic threats.  
-**Tagline:** Preparation, not promises.  
+**Tagline:** Be prepared even before Quantum hits.  
 **Status:** Foundation; not an executable release.
 
 ## Product boundaries

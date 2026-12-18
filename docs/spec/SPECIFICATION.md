@@ -3,7 +3,7 @@
 **Version 0.3 · Status: Accepted for implementation (Phase 05b closed after review findings V01 to V16 and W01 to W09) · Phase 06 Core**
 **Publisher:** REKA Labs · **Licence:** MIT · **Methodology:** [QALIS v1.0](../qalis/QALIS.md)
 
-> Preparation, not promises.
+> Be prepared even before Quantum hits.
 
 This specification turns QALIS v1.0 into implementable requirements for Phase 06. It covers **Core** only; Advanced and Future items appear as boundaries, not requirements. Every requirement has an ID, source, component, tier, expected and failure behaviour, acceptance test, evidence type, milestone, dependencies, release implications and limitations in [Appendix A](appendix/A-REQUIREMENTS.md). Acceptance tests are listed in [Appendix B](appendix/B-ACCEPTANCE-TESTS.md). **No test listed here has been executed.** Every requirement is *planned*.
 

@@ -5,7 +5,7 @@
     "url": "https://github.com/reka-labs"
   },
   "metadata": {
-    "description": "Quantum Preflight: post-quantum readiness skill for Claude Code and other Agent Skills-compatible agents. Preparation, not promises."
+    "description": "Quantum Preflight: post-quantum readiness skill for Claude Code and other Agent Skills-compatible agents. Be prepared even before Quantum hits."
   },
   "plugins": [
     {
