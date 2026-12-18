@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/preflight-banner.svg" alt="Quantum Preflight: Preparation, not promises. An open initiative by REKA Labs." width="100%">
+  <img src="assets/preflight-banner.svg" alt="Quantum Preflight: Be prepared even before Quantum hits. An open initiative by REKA Labs." width="100%">
 </p>
 
 <p align="center">
@@ -204,7 +204,7 @@ We do not claim to have all the answers. We cannot promise absolute security. Bu
 
 This is our contribution towards a safer, more resilient and better-prepared digital future.
 
-**Preparation, not promises.**
+**Be prepared even before Quantum hits.**
 
 *REKA*
 
@@ -226,6 +226,6 @@ Quantum Preflight is an educational and engineering assistance initiative. It ca
 
 We welcome constructive criticism, reproducible tests, documentation, accessibility improvements and responsible security research. The guidance, the policy registry and first-time use are open for anyone to review: see [how to review](CONTRIBUTING.md#how-to-review-open-review). Read [CONTRIBUTING.md](CONTRIBUTING.md), our [project canon](docs/CANON.md) and [roadmap](docs/ROADMAP.md).
 
-<p align="center"><strong>Preparation, not promises.</strong><br>Built in the spirit of open collaboration by <a href="https://reka.re">REKA</a> · <a href="https://github.com/reka-labs">REKA Labs</a></p>
+<p align="center"><strong>Be prepared even before Quantum hits.</strong><br>Built in the spirit of open collaboration by <a href="https://reka.re">REKA</a> · <a href="https://github.com/reka-labs">REKA Labs</a></p>
 
 [MIT License](LICENSE) · [Upstream acknowledgement](NOTICE.md)

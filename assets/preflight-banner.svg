@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" role="img" aria-labelledby="title desc">
-<title id="title">Quantum Preflight: Preparation, not promises.</title><desc id="desc">Orange orbital lines and a geometric flight path over a carbon background, REKA Labs open initiative.</desc>
+<title id="title">Quantum Preflight: Be prepared even before Quantum hits.</title><desc id="desc">Orange orbital lines and a geometric flight path over a carbon background, REKA Labs open initiative.</desc>
 <rect width="1200" height="520" rx="26" fill="#141414"/>
 <g stroke="#383838" stroke-width="1" opacity=".55"><path d="M0 80H1200M0 440H1200M80 0V520M1120 0V520"/><path d="M0 260H1200M600 0V520" stroke-dasharray="4 10"/></g>
 <text x="80" y="52" fill="#FB9800" font-family="Arial,sans-serif" font-size="22" font-weight="700" letter-spacing="4">REKA LABS</text>
@@ -23,7 +23,7 @@
 <path d="M-25 8L-7 26L30-22" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
 </g>
 <g font-family="Arial,sans-serif"><text x="80" y="190" fill="#F5F5F0" font-size="82" font-weight="700" letter-spacing="-3">Quantum</text><text x="80" y="277" fill="#F5F5F0" font-size="82" font-weight="700" letter-spacing="-3">Preflight<tspan fill="#FB9800">.</tspan></text>
-<text x="82" y="334" fill="#FB9800" font-size="31" font-weight="700">Preparation, not promises.</text>
+<text x="82" y="334" fill="#FB9800" font-size="31" font-weight="700">Be prepared even before Quantum hits.</text>
 <text x="82" y="382" fill="#D5D5D5" font-size="22">Helping everyone prepare for a post-quantum future.</text>
 <text x="80" y="479" fill="#B6B6B6" font-size="18" letter-spacing="2">POWERED BY QALIS</text><text x="1120" y="479" text-anchor="end" fill="#B6B6B6" font-size="18">An open initiative by REKA</text></g>
 </svg>
