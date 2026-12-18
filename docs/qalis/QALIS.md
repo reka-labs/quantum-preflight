@@ -3,7 +3,7 @@
 **Methodology specification · version 1.0 · Status: Methodology accepted by maintainers (11 December 2026). Not implemented, not verified, not independently security reviewed, not approved for release.**
 **Publisher:** REKA Labs · **Licence:** MIT · **Applies to:** Quantum Preflight
 
-> Preparation, not promises.
+> Be prepared even before Quantum hits.
 
 QALIS is the working method behind Quantum Preflight. It describes how an AI assistant, with or without a person at the keyboard, should help someone understand their exposure to quantum-era cryptographic risk, find the cryptography in their systems, decide what to change first, change it safely and check that the change works.
 
