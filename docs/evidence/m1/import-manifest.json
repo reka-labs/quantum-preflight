@@ -401,6 +401,22 @@
       "label": "DEV-02; fixes D1, D-TLS; TS-04, TS-07 to TS-11",
       "requirement": "QP-DEV-02, QP-TS-04, QP-TS-07, QP-TS-08, QP-TS-09, QP-TS-10, QP-TS-11, QP-IF-TLS",
       "reason": "M3 trustworthy TLS probe: arguments validated before any subprocess (D1 fixed); chain and identity verification with system trust or exclusively a validated CA file copy; per-offer outcomes with peer-response evidence; exact group and version allowlists; transitional and strict policies; four-step exit procedure matching the reference oracle; 15 s per offer and 90 s total deadlines with no unbounded fallback; interruptible handshakes with child cleanup; probe JSON and error documents; Bash 3.2 compatible. Upstream usage text, offers and exit codes 0, 1, 2 and 3 are kept in meaning; --help still exits 2."
+    },
+    {
+      "path": ".claude-plugin/plugin.json",
+      "before_sha256": "3ee5c1a22564712df5d0c617c8987acb838f70d35f2c71956b1ceed8f07472fe",
+      "after_sha256": "40f06f8d7abe8578c41a3f4910f0cc77eb2cebea8c738534c098a68ca5fce9b5",
+      "label": "Wording adaptation (section 16): bounded claims",
+      "requirement": "QP-PAR-U01, QP-IF-DIST",
+      "reason": "Description reworded from \"Make any codebase quantum-safe\" to bounded readiness wording, so the listing claims no outcome the tool cannot verify. Name, version, author and keywords are unchanged; the rename stays with WP4.6."
+    },
+    {
+      "path": ".claude-plugin/marketplace.json",
+      "before_sha256": "8992294689732ab2a2b05a87c1d3cc0f655cd17fba61a121ab3e467880d3aebb",
+      "after_sha256": "46aa0d5c48e80760404e9b80ed1de28955b0da914608ac702bfbe41f9222935b",
+      "label": "Wording adaptation (section 16): bounded claims",
+      "requirement": "QP-PAR-U01, QP-IF-DIST",
+      "reason": "Plugin description reworded from \"Make any codebase quantum-safe\" to bounded readiness wording, and \"report\" to \"evidence record\". Names, version and keywords are unchanged; the rename stays with WP4.6."
     }
   ]
 }

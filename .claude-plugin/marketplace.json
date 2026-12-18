@@ -8,7 +8,7 @@
     {
       "name": "quantum-safe",
       "source": "./",
-      "description": "Make any codebase quantum-safe: inventory, hybrid ML-KEM key exchange, ML-DSA signatures, crypto agility, tests, and a QUANTUM_SAFE.md report.",
+      "description": "Post-quantum readiness: inventory, hybrid ML-KEM key exchange, ML-DSA signatures, crypto agility, tests, and a QUANTUM_SAFE.md evidence record.",
       "version": "1.0.0",
       "category": "security",
       "keywords": ["post-quantum", "pqc", "ml-kem", "ml-dsa", "cryptography", "security"]

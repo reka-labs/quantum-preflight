@@ -1,7 +1,7 @@
 {
   "name": "quantum-safe",
   "version": "1.0.0",
-  "description": "Make any codebase quantum-safe: inventory classical crypto, migrate to hybrid ML-KEM / ML-DSA / AES-256 behind a crypto-agile module, keep the app working, and document what's left.",
+  "description": "Post-quantum readiness for codebases: inventory classical crypto, plan careful hybrid ML-KEM / ML-DSA / AES-256 changes behind a crypto-agile module, keep the app working, and document what's left. Preparation, not a guarantee.",
   "author": { "name": "Dr. Alvaro Cintas", "url": "https://github.com/DrCintas" },
   "homepage": "https://github.com/DrCintas/quantum-safe",
   "repository": "https://github.com/DrCintas/quantum-safe",
